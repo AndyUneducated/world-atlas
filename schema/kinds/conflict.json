@@ -17,7 +17,10 @@
   "image": "pipeline/tools/paintings.py"
  },
  "fields": {
-  "names": "text",
+  "names": {
+   "$sealed": "displayName, otherName, shortName, namesOf",
+   "$type": "text"
+  },
   "subtype": "#war_status",
   "status": "#card_status",
   "notes": "text",

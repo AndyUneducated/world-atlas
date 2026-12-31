@@ -18,9 +18,10 @@ that would change for no named reason, is listed, and nothing is written until m
 
     .venv/bin/python pipeline/tools/migrations/m314_honours.py          # report
     .venv/bin/python pipeline/tools/migrations/m314_honours.py --write  # edit the sources
+        [--classes FILE]   # which class each changed sentence is of (default: in the system's temporary directory)
 
-It prints no text of the cards in QUIET or of the ids in scratch/m248/villa-ids.txt: their lines are read by the
-same rules, unseen, and only counted. On migrated sources it reports 0 edits.
+It prints no text of the cards in QUIET or of the people on the private list (tools/private_ids.py): their lines are
+read by the same rules, unseen, and only counted. On migrated sources it reports 0 edits.
 """
 from __future__ import annotations
 
@@ -29,6 +30,7 @@ import copy
 import json
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 import yaml
@@ -37,11 +39,12 @@ import m313_lib as lib
 
 sys.path.insert(0, str(lib.ROOT / "pipeline"))
 from atlas import orders as O  # noqa: E402
+from tools import private_ids  # noqa: E402
 
 QUIET = "democratic-people-s-republic-3.yaml"
-UNSEEN = set((lib.ROOT / "scratch" / "m248" / "villa-ids.txt").read_text(encoding="utf-8").split())
+UNSEEN = private_ids.read()
 HAND = json.loads(Path(__file__).with_name("m314_by_hand.json").read_text(encoding="utf-8"))
-CLASSES_OUT = lib.ROOT / "scratch" / "m314" / "honour-classes.json"
+CLASSES_OUT = lib.option("--classes", Path(tempfile.gettempdir()) / "m314-honour-classes.json")
 
 Y = r"(?:1[7-9]\d\d|20[0-5]\d)"
 ZH_YEARS = re.compile(rf"{Y}(?:、{Y})*")
@@ -552,6 +555,7 @@ def main() -> None:
             total += lib.rewrite(path, edits_of, expect, write)
     if write and classes:
         CLASSES_OUT.write_text(json.dumps(classes, ensure_ascii=False, indent=0, sort_keys=True), encoding="utf-8")
+        print(f"the class of each changed sentence: {CLASSES_OUT}")
     print(f"{total} {'edits made' if write else 'edits to make (run with --write)'}")
 
 

@@ -257,7 +257,7 @@ def _holders(world):
 
 
 def honour_errors(world, entities: dict) -> list[str]:
-    """M314: every honour is a record its order bears out (registered in atlas/facts.py; both builds stop on it).
+    """M314: every honour is a record its order bears out (a row of atlas/checks.py; every build stops on it).
 
     - It names an order by id, or (an honour with no card) gives its `name`: one of the two. A decoration the
       holder's own state gives is never a `name`: it has a card.

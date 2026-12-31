@@ -1,0 +1,511 @@
+# Armed forces (M292): People's Republic of China (country:CN), part 6 of the subunits, laid over
+# world/military/people-s-republic-of-china-10.yaml (read that file first: notes, ranks ladders, uniforms). This part: under
+# the Southern Theatre its air force (the Nanning and Kunming bases and the 24th Bomber Brigade) and its ground force (the
+# 1st Border Defence Brigade and the 1st Engineer Brigade); under the Western Theatre the 77th Group Army (the 149th and
+# 40th Mountain and the 139th Medium Combined-Arms Brigades), its air force (the Urumqi and Lhasa bases and the 10th
+# Transport Brigade) and its ground force (the 1st Long-Range Rocket Artillery Brigade and the High-Altitude Service
+# Support Brigade). The group armies answer to the theatre; a theatre ground force holds only what is listed under it.
+# Three of the 77th's six combined-arms brigades have cards. Real institutions, real or plausible
+# designations, fictional people. Mainland units take the state as headquarters and draw no zone. Cards:
+# world/people/cards/people-s-republic-of-china-8.yaml.
+forces:
+  - id: mil_16kqw2
+    precedence: 149
+    state: "country:CN"
+    parent: mil_yk6j7d
+    type: air_command
+    branch: air_force
+    arms: [air]
+    names: {zh: "南部战区空军", en: "Southern Theatre Air Force"}
+    aliases: {zh: ["中国人民解放军南部战区空军"], en: ["Southern Theatre Command Air Force"]}
+    founded: "2016.02"
+    hq_in: "country:CN"
+    strength: 52000
+    commander:
+      title: {zh: "南部战区空军司令员", en: "Commander of the Southern Theatre Air Force"}
+      name: {zh: "黎卫东", en: "Li Weidong"}
+    offices:
+      - title: {zh: "南部战区空军政治委员", en: "Political Commissar of the Southern Theatre Air Force"}
+        name: {zh: "岳文静", en: "Yue Wenjing"}
+      - title: {zh: "南部战区空军参谋长", en: "Chief of Staff of the Southern Theatre Air Force"}
+        name: {zh: "骆建平", en: "Luo Jianping"}
+    uniform:
+      zh: "深蓝灰色常服，帽徽为八一五星加银色双翼，领花是金色翅膀和五星，飞行员左胸佩飞行等级章；飞行时穿橄榄色抗荷服和头盔。"
+      en: "A deep blue-grey service uniform; the cap badge sets the August 1 star between silver wings, the collar badges are gold wings and a star, and pilots wear their flying grade badge on the left breast; in the air, olive anti-g suits and helmets."
+      prompt: "a deep blue-grey PLA Air Force officer's service uniform, a peaked cap with a red star between silver wings, gold wing collar badges, pilot's badge on the left breast, shoulder boards with gold stars, ribbon bars"
+    motto: {zh: "南天有我，风雨无阻", en: "The southern sky is ours to guard, in any weather"}
+    honours:
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
+    equipment:
+      zh: "南宁、昆明两个基地的歼击航空兵旅、地空导弹旅和雷达旅，一个远程轰炸航空兵旅，直属的运输搜救旅、特种机团和无人作战飞机大队，以及两广、海南、云贵和湖南的二十多个场站。"
+      en: "The fighter, surface-to-air missile and radar brigades of the Nanning and Kunming bases; a long-range bomber brigade; a transport and rescue brigade, a special-mission regiment and squadrons of combat drones held directly; and more than twenty airfield stations in Guangdong, Guangxi, Hainan, Yunnan, Guizhou and Hunan."
+    notes:
+      zh: "南部战区空军 2016 年 2 月由原广州军区空军和成都军区空军在云贵的部队合编而成，机关在广州，作战上听南部战区指挥，建设上归空军。它的防空区从云南的雪山一直伸到南海的礁盘，雨季里雷雨云常常一天要压住半数机场，所以机关里值夜班的气象员和作战参谋坐同一张桌子。2041 年西江特大洪水时，它的直升机和运输机从柳州、桂林的机场往梧州飞了一千七百多架次。空军副司令员[[per_dq2eyv]]在 2034 年到 2039 年任司令员，他从轰炸航空兵带来的远海远程训练办法一直用到今天。现任司令员[[per_czq5k0]]上任后把两个基地的地空导弹和歼击机放进同一个指挥所里值班。"
+      en: "The Southern Theatre Air Force was put together in February 2016 from the old Guangzhou Military Region Air Force and the units of the Chengdu Military Region Air Force in Yunnan and Guizhou. Its headquarters is in Guangzhou; it answers to the Southern Theatre for operations and to the Air Force for training and equipment. Its air defence area runs from the snow mountains of Yunnan to the reefs of the South China Sea, and in the rainy season thunderclouds may sit on half its airfields in a single day, so the night-duty forecaster shares a desk with the operations officer. In the great West River flood of 2041 its helicopters and transports flew more than 1,700 sorties to Wuzhou from the fields at Liuzhou and Guilin. The Deputy Commander of the Air Force, [[per_dq2eyv]], commanded it from 2034 to 2039, and the long-range overwater training he brought with him from the bombers is still in use. Its present commander, [[per_czq5k0]], has put the missiles and fighters of both bases on watch in one command post."
+
+  - id: mil_v57b2j
+    precedence: 150
+    state: "country:CN"
+    parent: mil_16kqw2
+    type: air_command
+    arms: [air]
+    names: {zh: "南部战区空军南宁基地", en: "Nanning Base of the Southern Theatre Air Force"}
+    aliases: {zh: ["空军南宁基地"], en: ["Nanning Air Base Command"]}
+    founded: "2017.05"
+    hq_in: "country:CN"
+    strength: 15500
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "韦国锋", en: "Wei Guofeng"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "罗晓玥", en: "Luo Xiaoyue"}
+    motto: {zh: "八桂长空，昼夜有人", en: "Over Guangxi, someone is up there day and night"}
+    honours:
+      - {order: ord_2dgk7m, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
+    equipment:
+      zh: "歼击航空兵第 124、第 125、第 126 旅（隐身战斗机和多用途战斗机），两个地空导弹旅、一个雷达旅，以及百色、南宁、柳州和桂林的场站。"
+      en: "The 124th, 125th and 126th Fighter Brigades (stealth and multirole fighters), two surface-to-air missile brigades and a radar brigade, with airfield stations at Baise, Nanning, Liuzhou and Guilin."
+    notes:
+      zh: "南宁基地 2017 年空军撤师改旅时组建，管着广西上空和北部湾方向的防空，是南部战区空军最大的基地。它的三个歼击航空兵旅分驻百色、南宁和柳州，喀斯特山里挖出来的机库冬暖夏凉，夏天飞行员爱在洞口的风里等起飞。2041 年西江特大洪水时，柳州场站有一段跑道泡在水里，场站的兵用沙袋围出一千八百米，直升机和小型运输机照常起降了二十多天。司令员[[per_y0pdcq]]当时是第 126 旅的旅长，沙袋墙的图就是他在塔台上画的。副司令员[[per_hxtxdk]]是地空导弹兵出身，基地里导弹旅和航空旅的混合值班由她管。"
+      en: "The Nanning Base was formed in 2017, when the Air Force replaced its divisions with brigades, to defend the air over Guangxi and the approaches of the Beibu Gulf; it is the largest base of the Southern Theatre Air Force. Its three fighter brigades are at Baise, Nanning and Liuzhou, and the hangars cut into the karst hills are warm in winter and cool in summer, so that pilots like to wait for take-off in the draught at the tunnel mouth. In the great West River flood of 2041 part of the runway at Liuzhou was under water; the station's soldiers walled off 1,800 metres of it with sandbags, and helicopters and light transports went on using it for more than twenty days. Its commander, [[per_y0pdcq]], then commanded the 126th Brigade and drew the plan of the wall in the control tower. The deputy commander, [[per_hxtxdk]], comes from the missile troops and runs the base's mixed watch of missile and fighter brigades."
+
+  - id: mil_wkn4ca
+    precedence: 151
+    state: "country:CN"
+    parent: mil_16kqw2
+    type: air_command
+    arms: [air]
+    names: {zh: "南部战区空军昆明基地", en: "Kunming Base of the Southern Theatre Air Force"}
+    aliases: {zh: ["空军昆明基地"], en: ["Kunming Air Base Command"]}
+    founded: "2017.05"
+    hq_in: "country:CN"
+    strength: 13500
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "段正阳", en: "Duan Zhengyang"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "欧文杰", en: "Ou Wenjie"}
+    motto: {zh: "彩云之上，鹰击南疆", en: "Above the coloured clouds, eagles over the southern frontier"}
+    equipment:
+      zh: "歼击航空兵第 130、第 131、第 132 旅，一个地空导弹旅、一个雷达旅和一个无人侦察机大队，以及蒙自、陆良、祥云、昆明和贵州两处场站。"
+      en: "The 130th, 131st and 132nd Fighter Brigades, a surface-to-air missile brigade, a radar brigade and a reconnaissance drone group, with airfield stations at Mengzi, Luliang, Xiangyun and Kunming and two in Guizhou."
+    notes:
+      zh: "昆明基地 2017 年组建，负责云南和贵州的防空，机场大多在海拔两千米上下的坝子里，四面都是山，进场航线要顺着山谷拐弯。基地的雷达站散在横断山的山头上，最高的一座在香格里拉，海拔四千三百米，补给靠骡马和无人机。它还管着一个无人侦察机大队，长年给边境的陆军边防旅和武警送图像。司令员[[per_ggchxd]]是洱海边长大的白族飞行员，在祥云的第 132 旅飞了十几年。副司令员[[per_aph28e]]修机场出身，基地近几年加长的三条跑道都是他带人修的。"
+      en: "The Kunming Base was formed in 2017 to defend the air over Yunnan and Guizhou. Most of its airfields lie about two thousand metres up in upland basins ringed by mountains, and the approaches bend with the valleys. Its radar stations are scattered over the peaks of the Hengduan range; the highest, at Shangri-La, stands at 4,300 metres and is supplied by mule and drone. It also runs a reconnaissance drone group that sends pictures all year round to the army's border brigade and the Armed Police on the frontier. Its commander, [[per_ggchxd]], a Bai pilot who grew up beside Lake Erhai, flew for more than ten years with the 132nd Brigade at Xiangyun. The deputy commander, [[per_aph28e]], began as an airfield engineer, and the three runways the base has lengthened in recent years were all his work."
+
+  - id: mil_vtt26a
+    precedence: 152
+    state: "country:CN"
+    parent: mil_16kqw2
+    type: brigade
+    arms: [air]
+    number: 24
+    names: {zh: "南部战区空军轰炸航空兵第 24 旅", en: "24th Bomber Brigade of the Southern Theatre Air Force"}
+    aliases: {zh: ["轰炸航空兵第 24 旅"], en: ["24th Bomber Brigade"]}
+    founded: "2017.05"
+    hq_in: "country:CN"
+    strength: 4300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "卫鹏举", en: "Wei Pengju"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "沈雨晴", en: "Shen Yuqing"}
+    motto: {zh: "湘江起飞，远海归来", en: "Off from the Xiang River, home from the far sea"}
+    equipment:
+      zh: "两个远程隐身轰炸机大队、一个轰-6K 大队、一个空射无人机中队和一个机务大队，驻湖南衡阳耒阳的机场，配空射巡航导弹和反舰导弹。"
+      en: "Two squadrons of long-range stealth bombers, a squadron of H-6Ks, a flight of air-launched drones and a maintenance group at the airfield at Leiyang, Hengyang, Hunan, with air-launched cruise and anti-ship missiles."
+    notes:
+      zh: "轰炸航空兵第 24 旅 2017 年由原轰炸航空兵第 8 师的一个团扩编而成，驻湖南耒阳，是南部战区空军唯一的轰炸机旅。它的飞机从湘江边起飞，经巴士海峡到西太平洋转一圈再回来，一趟要十个小时以上，机组在座位上吃两顿饭。2039 年起旅里换装远程隐身轰炸机，老轰-6K 留了一个大队，专门用来带新飞行员和投放无人机。旅长[[per_f75crx]]是最后一批从轰-6K 改装过来的机长之一。副旅长[[per_37yvmc]]是武器系统军官，换装时的投弹程序是她带人一条一条试出来的。"
+      en: "The 24th Bomber Brigade was built up in 2017 from a regiment of the old 8th Bomber Division. Based at Leiyang in Hunan, it is the only bomber brigade of the Southern Theatre Air Force. Its aircraft take off beside the Xiang River, go out through the Bashi Channel, circle over the western Pacific and come home, a trip of ten hours or more on which the crews eat two meals in their seats. It began to convert to long-range stealth bombers in 2039 and kept one squadron of its old H-6Ks to bring on new pilots and launch drones. Its commander, [[per_f75crx]], was one of the last captains to convert from the H-6K. The deputy commander, [[per_37yvmc]], is a weapon systems officer, and it was her team that tried out the release procedures of the new aircraft one by one."
+
+  - id: mil_3j687y
+    precedence: 153
+    state: "country:CN"
+    parent: mil_yk6j7d
+    type: command
+    branch: army
+    names: {zh: "南部战区陆军", en: "Southern Theatre Ground Force"}
+    aliases: {zh: ["中国人民解放军南部战区陆军"], en: ["Southern Theatre Command Ground Force"]}
+    founded: "2016.02"
+    hq_in: "country:CN"
+    strength: 22000
+    commander:
+      title: {zh: "南部战区陆军司令员", en: "Commander of the Southern Theatre Ground Force"}
+      name: {zh: "梁世昌", en: "Liang Shichang"}
+    offices:
+      - title: {zh: "南部战区陆军政治委员", en: "Political Commissar of the Southern Theatre Ground Force"}
+        name: {zh: "祝卫平", en: "Zhu Weiping"}
+      - title: {zh: "南部战区陆军参谋长", en: "Chief of Staff of the Southern Theatre Ground Force"}
+        name: {zh: "湛玉兰", en: "Zhan Yulan"}
+    motto: {zh: "守得住边关，扛得住洪水", en: "Hold the frontier, hold back the flood"}
+    honours:
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
+    equipment:
+      zh: "直属的边防旅、工兵旅、海南岛的海防部队、一个陆航旅、一个信息保障旅和训练基地；装备边境监视系统、舟桥、排雷机器人和岸舰导弹。"
+      en: "The border defence brigade, the engineer brigade, the coastal defence units on Hainan, an army aviation brigade, an information support brigade and training bases, all held directly; border surveillance systems, pontoon bridges, mine-clearing robots and coastal anti-ship missiles."
+    notes:
+      zh: "南部战区陆军 2016 年 2 月成立，机关在广西南宁，管南部战区陆军部队的训练、管理和建设。第 74、第 75 集团军打仗听战区指挥，直接留在它手里的是边防、海防、工兵和陆航这些部队，另有一部分人在各省的训练基地和仓库。广西和云南的陆地边境四千多公里，山高林密，过去埋下的地雷清了几十年还没有全部清完。2041 年西江特大洪水时，司令员[[per_nk3f56]]把指挥所搬到梧州，它的工兵在江上架了六座浮桥。他 2048 年升任战区副司令员，由[[per_ch0xd5]]接任。南部战区司令员[[per_vxxayq]]也当过这里的司令员。"
+      en: "The Southern Theatre Ground Force was set up in February 2016. From its headquarters at Nanning in Guangxi it trains, administers and equips the theatre's army units. The 74th and 75th Group Armies take their operational orders from the theatre; what stays directly in its hands is the border and coastal defence troops, the engineers and the army aviation, with others of its people in training bases and depots across the provinces. The land frontier of Guangxi and Yunnan runs for more than four thousand kilometres through steep forest, and after decades of clearing the old minefields are still not all gone. In the great West River flood of 2041 its commander, [[per_nk3f56]], moved his command post to Wuzhou, and its engineers threw six pontoon bridges across the river. When he became Deputy Commander of the theatre in 2048, [[per_ch0xd5]] succeeded him. The Commander of the Southern Theatre, [[per_vxxayq]], once held the post too."
+
+  - id: mil_xjn1y9
+    precedence: 154
+    state: "country:CN"
+    parent: mil_3j687y
+    type: brigade
+    arms: [border]
+    number: 1
+    names: {zh: "南部战区陆军边防第 1 旅", en: "1st Border Defence Brigade of the Southern Theatre Ground Force"}
+    aliases: {zh: ["南部战区边防第 1 旅"], en: ["Southern Theatre Border Brigade"]}
+    founded: "2018.01"
+    hq_in: "country:CN"
+    strength: 7600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "岑伟强", en: "Cen Weiqiang"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "盘志勇", en: "Pan Zhiyong"}
+    motto: {zh: "一座界碑，一个家", en: "Every boundary stone is a home"}
+    equipment:
+      zh: "九个边防营和一个无人机侦察营、一个机动营，沿桂滇边境设一百四十多个哨所，用光纤震动传感器、热像仪和无人机巡逻，步兵装备山地全地形车。"
+      en: "Nine border battalions, a drone reconnaissance battalion and a mobile battalion in more than 140 posts along the Guangxi and Yunnan frontier, patrolling with fibre-optic vibration sensors, thermal cameras and drones; the infantry has all-terrain vehicles for the mountains."
+    notes:
+      zh: "边防第 1 旅 2018 年 1 月由广西和滇东南的几个边防团合编而成，旅部在广西崇左，防区从北仑河口一直排到红河边。边境上的界碑有两千多块，战士每年要把每一块都走到，用红漆重描一遍上面的字。雨季山洪常把巡逻路冲断，边民就和哨兵一起修，哨所的电也接进附近的寨子。旅里壮族、瑶族、苗族和彝族的兵占了四成，巡逻时能用几种土话和两边赶集的人打招呼。旅长[[per_zx3aw3]]和副旅长[[per_fqkgdr]]都是广西山里人，一个从小在边贸集市上长大，一个能认出一百多种草药。"
+      en: "The 1st Border Defence Brigade was formed in January 2018 from several border regiments in Guangxi and south-eastern Yunnan. Its headquarters is at Chongzuo in Guangxi, and its sector runs from the mouth of the Beilun River to the banks of the Red River. There are more than two thousand boundary stones on it; every year the soldiers walk to each of them and repaint the characters in red. Flash floods cut the patrol paths in the rainy season, and the villagers repair them alongside the sentries; the posts' electricity is run on into the hamlets nearby. Four in ten of its soldiers are Zhuang, Yao, Miao or Yi, and on patrol they can greet the people coming to market from both sides in several local tongues. Its commander, [[per_zx3aw3]], and his deputy, [[per_fqkgdr]], are both from the hills of Guangxi: one grew up in a border market, the other can tell more than a hundred medicinal herbs."
+
+  - id: mil_b6ccrm
+    precedence: 155
+    state: "country:CN"
+    parent: mil_3j687y
+    type: brigade
+    arms: [engineers]
+    number: 1
+    names: {zh: "南部战区陆军工兵第 1 旅", en: "1st Engineer Brigade of the Southern Theatre Ground Force"}
+    aliases: {zh: ["南部战区工兵第 1 旅"], en: ["Southern Theatre Engineer Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 5600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "黄继业", en: "Huang Jiye"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "侬秀梅", en: "Nong Xiumei"}
+    motto: {zh: "逢山开路，遇水架桥，见雷排雷", en: "A road through every hill, a bridge over every river, and no mine left behind"}
+    honours:
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
+    equipment:
+      zh: "一个工兵团（扫雷和道路）、两个舟桥营、一个工程防护营和一个工程无人装备营，重型舟桥三套，扫雷机器人和探地雷达二百多台。"
+      en: "An engineer regiment for mine clearance and roads, two pontoon battalions, a protective works battalion and an unmanned engineering equipment battalion, with three sets of heavy pontoon bridge and more than 200 mine-clearing robots and ground-penetrating radars."
+    notes:
+      zh: "工兵第 1 旅 2017 年 4 月组建，旅部在广西桂林，下面的工兵团多年在云南和广西边境扫雷，中国派往安巴罗的维和工兵也大多从这里选。安巴罗多国维和部队副司令[[per_9em219]]在这里当过参谋长和旅长，2041 年调走；工兵团的副团长[[per_a3gr66]] 2050 年春天去安巴罗任维和工兵分队分队长。2041 年西江特大洪水时，旅里的舟桥营在梧州上下游架了六座浮桥，城里的病人就从桥上转出来。旅长[[per_8fs9j2]]当时是舟桥营的老营长，在现场管拼桥。旅部门口摆着一排拆掉引信的旧地雷，新兵第一课就在那里上。"
+      en: "The 1st Engineer Brigade was formed in April 2017 with its headquarters at Guilin in Guangxi. Its engineer regiment has cleared mines on the Yunnan and Guangxi frontier for many years, and most of the engineers China sends to keep the peace in Ambaro are picked from it. The Deputy Force Commander of the multinational force there, [[per_9em219]], was chief of staff and then commander of the brigade until 2041, and the regiment's deputy commander, [[per_a3gr66]], left for Ambaro in the spring of 2050 to command the peacekeeping engineer detachment. In the great West River flood of 2041 the pontoon battalions laid six floating bridges above and below Wuzhou, over which the city's patients were moved out. The brigade's commander, [[per_8fs9j2]], who had commanded one of those battalions, was on the spot putting the bridges together. A row of old mines with the fuses drawn stands at the headquarters gate, and recruits have their first lesson there."
+
+  - id: mil_fk467x
+    precedence: 156
+    state: "country:CN"
+    parent: mil_00ya7t
+    type: army
+    branch: army
+    number: 77
+    names: {zh: "陆军第 77 集团军", en: "77th Group Army"}
+    aliases: {zh: ["第 77 集团军"], en: ["PLA 77th Group Army"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 48000
+    commander:
+      title: {zh: "军长", en: "Commander"}
+      name: {zh: "邓国柱", en: "Deng Guozhu"}
+    offices:
+      - title: {zh: "陆军第 77 集团军政治委员", en: "Political Commissar of the 77th Group Army"}
+        name: {zh: "代雪松", en: "Dai Xuesong"}
+      - title: {zh: "陆军第 77 集团军参谋长", en: "Chief of Staff of the 77th Group Army"}
+        name: {zh: "余红霞", en: "Yu Hongxia"}
+    motto: {zh: "先把路修通，再把仗打赢", en: "First get the road through, then win the fight"}
+    honours:
+      - {order: ord_jynwm5, years: [2028, 2032], manner: {zh: "集体", en: collective}, note: {zh: "山南雪灾和川西地震救援", en: "the Shannan snow disaster and the west Sichuan earthquake"}}
+    equipment:
+      zh: "六个合成旅（其中两个山地合成旅），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。"
+      en: "Six combined-arms brigades (two of them mountain brigades), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade."
+    notes:
+      zh: "第 77 集团军 2017 年 4 月由原第 13 集团军为主改编，驻四川崇州，归西部战区指挥，川藏线上的机动和增援靠它。它有六个合成旅，每个旅都要练会拆成几股，在不同的山谷里各打各的。2028 年西藏山南大雪，军长[[per_2r49dk]]和副军长[[per_yq2ryy]]带部队在五千米的山口上挖了九天的路，2032 年川西地震时它的车队又最先开到汶川，两次都记了集体一等功。军长[[per_db7m93]]当年是山口上挖雪的连长，口号里的「先把路修通」就是老军长挂在嘴边的话。"
+      en: "The 77th Group Army was formed in April 2017 chiefly from the old 13th Group Army. Based at Chongzhou in Sichuan, it answers to the Western Theatre, which relies on it to move and reinforce along the roads from Sichuan to Tibet. It has six combined-arms brigades, and every one of them has to learn to split up and fight in separate valleys. In the great Shannan snowfall in Tibet in 2028 its commander, [[per_2r49dk]], and his deputy, [[per_yq2ryy]], had their troops dig a road for nine days across a pass at five thousand metres, and in the west Sichuan earthquake of 2032 its convoys were the first to reach Wenchuan; each time it was awarded a collective First-Class Merit. The present commander, [[per_db7m93]], was a company commander digging snow on that pass, and the 'first get the road through' of the motto is what the old commander was always saying."
+
+  - id: mil_18x1jq
+    precedence: 157
+    state: "country:CN"
+    parent: mil_fk467x
+    type: brigade
+    arms: [mountain]
+    number: 149
+    names: {zh: "山地合成第 149 旅", en: "149th Mountain Combined-Arms Brigade"}
+    aliases: {zh: ["陆军山地合成第 149 旅"], en: ["149th Mountain Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6400
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "沙马木呷", en: "Shama Muga"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "卿海波", en: "Qing Haibo"}
+    motto: {zh: "峨眉出发，雪山为家", en: "Out from Emei, at home in the snow mountains"}
+    honours:
+      - {order: ord_jynwm5, years: [2028], manner: {zh: "集体", en: collective}, note: {zh: "山南雪灾救援", en: "the Shannan snow disaster"}}
+    equipment:
+      zh: "四个山地合成营、一个炮兵营、一个防空营、一个工兵营和一个勤务保障营，轻型高机动突击车和全地形车约二百辆，驮载机器人一个连。"
+      en: "Four mountain combined-arms battalions, an artillery battalion, an air-defence battalion, an engineer battalion and a service support battalion, with about 200 light assault and all-terrain vehicles and a company of load-carrying robots."
+    notes:
+      zh: "山地合成第 149 旅的番号来自原第 13 集团军第 149 师，2017 年 4 月改编成旅，驻四川乐山和峨眉。陆军司令员[[per_2r49dk]]当过那个师的营长，陆军副司令员[[per_xj2tj4]]就是他营里的连长。2028 年山南大雪时，全旅在山口上轮班挖雪，推土机坏了就用铁锹。旅里每年冬天从乐山出发，徒步和摩托化交替，翻过折多山走到理塘，一趟二十二天。旅长[[per_g54tss]]是大凉山的彝族人，副旅长[[per_cp0rsz]]管工兵和道路，两人为走哪条路常在地图前争到半夜。"
+      en: "The 149th Mountain Combined-Arms Brigade takes its number from the 149th Division of the old 13th Group Army. It became a brigade in April 2017 and is stationed at Leshan and Emei in Sichuan. The Commander of the Ground Force, [[per_2r49dk]], was a battalion commander in that division, and his deputy today, [[per_xj2tj4]], was a company commander in his battalion. In the great Shannan snowfall of 2028 the whole brigade dug on the pass in shifts, with shovels when the bulldozers broke down. Every winter it sets out from Leshan, by turns on foot and by vehicle, and goes over Zheduo Mountain to Litang, a march of twenty-two days. Its commander, [[per_g54tss]], is a Yi from the Greater Liangshan; the deputy, [[per_cp0rsz]], looks after engineers and roads, and the two often argue over a route in front of the map until midnight."
+
+  - id: mil_s4cqjz
+    precedence: 158
+    state: "country:CN"
+    parent: mil_fk467x
+    type: brigade
+    arms: [mountain]
+    number: 40
+    names: {zh: "山地合成第 40 旅", en: "40th Mountain Combined-Arms Brigade"}
+    aliases: {zh: ["陆军山地合成第 40 旅"], en: ["40th Mountain Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "瞿光明", en: "Qu Guangming"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "唐玉婷", en: "Tang Yuting"}
+    motto: {zh: "大渡河畔，山高我为峰", en: "By the Dadu River, we are the peak above the mountains"}
+    honours:
+      - {order: ord_jynwm5, years: [2032], manner: {zh: "集体", en: collective}, note: {zh: "川西地震救援", en: "the west Sichuan earthquake"}}
+    equipment:
+      zh: "四个山地合成营、一个炮兵营（车载榴弹炮和迫榴炮）、一个防空营、一个工兵营和一个勤务保障营，山地突击车约一百九十辆，运输无人机四十架。"
+      en: "Four mountain combined-arms battalions, an artillery battalion (truck-mounted howitzers and gun-mortars), an air-defence battalion, an engineer battalion and a service support battalion, with about 190 mountain assault vehicles and 40 cargo drones."
+    notes:
+      zh: "山地合成第 40 旅 2017 年 4 月由原第 13 集团军的部队改编，驻四川雅安，营区一年有两百天在下雨。它专练峡谷和索道作战，大渡河两岸有它的攀岩场和过江溜索，每个连都要会用滑轮把一门迫榴炮吊过河。2032 年川西地震时，它从雅安翻夹金山进了小金，比公路抢通早了两天，用溜索往断桥对岸送药。旅长[[per_9beh2v]]当时是营里的副连长，肩上至今有溜索勒出来的疤。副旅长[[per_1txte1]]是汶川的羌族人，地震时还在念军校，后来专挑了这支到过她家乡的部队。"
+      en: "The 40th Mountain Combined-Arms Brigade was formed in April 2017 from units of the old 13th Group Army. It is stationed at Ya'an in Sichuan, where it rains two hundred days a year on the barracks. It specialises in fighting in gorges and by cable: its climbing walls and river zip-lines stand on both banks of the Dadu, and every company must be able to sling a gun-mortar across on pulleys. In the west Sichuan earthquake of 2032 it crossed Jiajin Mountain from Ya'an into Xiaojin two days before the road was reopened and sent medicines over the broken bridges by zip-line. Its commander, [[per_9beh2v]], was then deputy commander of a company, and still has the scar of the cable on his shoulder. The deputy commander, [[per_1txte1]], a Qiang from Wenchuan, was at the military academy at the time and afterwards asked for the unit that had come to her home country."
+
+  - id: mil_qt99d5
+    precedence: 159
+    state: "country:CN"
+    parent: mil_fk467x
+    type: brigade
+    arms: [combined_arms]
+    number: 139
+    names: {zh: "中型合成第 139 旅", en: "139th Medium Combined-Arms Brigade"}
+    aliases: {zh: ["陆军中型合成第 139 旅"], en: ["139th Medium Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6000
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "苟志远", en: "Gou Zhiyuan"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "宋佳慧", en: "Song Jiahui"}
+    motto: {zh: "车轮滚滚，朝发夕至", en: "Wheels rolling: off at dawn, there by dusk"}
+    honours:
+      - {order: ord_2dgk7m, years: [2045], manner: {zh: "集体", en: collective}, note: {zh: "甘南地震救援", en: "the Gannan earthquake"}}
+    equipment:
+      zh: "四个中型合成营、一个炮兵营、一个防空营、一个工兵营、一个无人作战营和一个勤务保障营，八轮步兵战车和突击车约二百一十辆，地面无人车六十辆。"
+      en: "Four medium combined-arms battalions, an artillery battalion, an air-defence battalion, an engineer battalion, an unmanned combat battalion and a service support battalion, with about 210 eight-wheeled infantry fighting vehicles and assault guns and 60 unmanned ground vehicles."
+    notes:
+      zh: "中型合成第 139 旅 2017 年 4 月组建，驻成都平原西边的邛崃，是第 77 集团军唯一的轮式旅，集团军要先派人出去时多半点它的名。从邛崃到昌都一千一百公里的川藏线，它的车队四十个小时能走完，沿途哪个弯会塌方，驾驶员都有自己的本子记着。2045 年甘南地震，它派出两个营从九寨沟方向翻山进去，给三个乡开了路。旅长[[per_b057z5]]是汽车连长出身，副旅长[[per_0qs6we]]带出了旅里的无人作战营，如今车队最前面探路的常常是没有人的车。"
+      en: "The 139th Medium Combined-Arms Brigade was formed in April 2017. Stationed at Qionglai on the western edge of the Chengdu Plain, it is the only wheeled brigade of the 77th Group Army and usually the first name called when someone has to go ahead. Its columns can cover the 1,100 kilometres of the Sichuan–Tibet road from Qionglai to Chamdo in forty hours, and every driver keeps his own notebook of which bends slide. In the Gannan earthquake of 2045 it sent two battalions over the mountains from the Jiuzhaigou side and opened the road to three townships. Its commander, [[per_b057z5]], began in a transport company; the deputy commander, [[per_0qs6we]], built up its unmanned combat battalion, and today the vehicle feeling out the road at the head of the column often has nobody in it."
+
+  - id: mil_he119j
+    precedence: 160
+    state: "country:CN"
+    parent: mil_00ya7t
+    type: air_command
+    branch: air_force
+    arms: [air]
+    names: {zh: "西部战区空军", en: "Western Theatre Air Force"}
+    aliases: {zh: ["中国人民解放军西部战区空军"], en: ["Western Theatre Command Air Force"]}
+    founded: "2016.02"
+    hq_in: "country:CN"
+    strength: 55000
+    commander:
+      title: {zh: "西部战区空军司令员", en: "Commander of the Western Theatre Air Force"}
+      name: {zh: "裴国良", en: "Pei Guoliang"}
+    offices:
+      - title: {zh: "西部战区空军政治委员", en: "Political Commissar of the Western Theatre Air Force"}
+        name: {zh: "冉崇德", en: "Ran Chongde"}
+      - title: {zh: "西部战区空军参谋长", en: "Chief of Staff of the Western Theatre Air Force"}
+        name: {zh: "姬慧芳", en: "Ji Huifang"}
+    uniform:
+      zh: "深蓝灰色常服，帽徽为八一五星加银色双翼，领花是金色翅膀和五星，飞行员左胸佩飞行等级章；飞行时穿橄榄色抗荷服和头盔。"
+      en: "A deep blue-grey service uniform; the cap badge sets the August 1 star between silver wings, the collar badges are gold wings and a star, and pilots wear their flying grade badge on the left breast; in the air, olive anti-g suits and helmets."
+      prompt: "a deep blue-grey PLA Air Force officer's service uniform, a peaked cap with a red star between silver wings, gold wing collar badges, pilot's badge on the left breast, shoulder boards with gold stars, ribbon bars"
+    motto: {zh: "世界屋脊，雄鹰翱翔", en: "Eagles over the roof of the world"}
+    equipment:
+      zh: "乌鲁木齐、拉萨和兰州三个基地的歼击航空兵旅、地空导弹旅和雷达旅，一个运输航空兵旅、直属的无人机部队和直升机搜救部队，高原机场十一座，雷达站近百个。"
+      en: "The fighter, surface-to-air missile and radar brigades of the Urumqi, Lhasa and Lanzhou bases; a transport brigade; drone units and helicopter rescue units held directly; eleven high-altitude airfields and nearly a hundred radar stations."
+    notes:
+      zh: "西部战区空军 2016 年 2 月由原兰州军区空军和成都军区空军的大部合编，机关在成都，看着全国将近一半的天空。它的机场有的在海平面以下的吐鲁番边上，有的在四千多米的高原，同一架飞机一天之内可能两头都要落。战区副司令员[[per_v94dr4]]在 2033 年到 2041 年任司令员，八年里把高原机场从六座修到十一座，跑道都加长到四千五百米以上，他写的高原起降规程仍是教材。空军政治委员[[per_sz2q95]]也在这里当过政治工作部主任。现任司令员[[per_xgfn49]]接着修的是机库和氧气管，他说飞机和人都要能在上面过冬才算数。"
+      en: "The Western Theatre Air Force was put together in February 2016 from most of the old Lanzhou and Chengdu Military Region Air Forces. From its headquarters in Chengdu it watches almost half the country's sky. One of its airfields lies beside the Turpan depression, below sea level, and others stand above four thousand metres, and the same aircraft may have to land at both in a day. The theatre's Deputy Commander, [[per_v94dr4]], commanded it from 2033 to 2041; in those eight years he took its high-altitude airfields from six to eleven, all with runways of more than 4,500 metres, and the procedures he wrote are still taught. The Political Commissar of the Air Force, [[per_sz2q95]], was once director of its political work department. The present commander, [[per_xgfn49]], has gone on to build the hangars and oxygen pipes: a field only counts, he says, when aircraft and people can both spend the winter there."
+
+  - id: mil_cngzf7
+    precedence: 161
+    state: "country:CN"
+    parent: mil_he119j
+    type: air_command
+    arms: [air]
+    names: {zh: "西部战区空军乌鲁木齐基地", en: "Urumqi Base of the Western Theatre Air Force"}
+    aliases: {zh: ["空军乌鲁木齐基地"], en: ["Urumqi Air Base Command"]}
+    founded: "2017.05"
+    hq_in: "country:CN"
+    strength: 16500
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "董卫疆", en: "Dong Weijiang"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "米热古丽·艾山", en: "Mihrigul Hesen"}
+    motto: {zh: "天山南北，一声令下", en: "North and south of the Tianshan, at a single order"}
+    honours:
+      - {order: ord_2dgk7m, years: [2036], manner: {zh: "集体", en: collective}, note: {zh: "阿勒泰雪灾救援", en: "the Altay snow disaster"}}
+    equipment:
+      zh: "歼击航空兵第 109、第 110、第 111 旅，两个地空导弹旅、一个雷达旅和一个远程无人机团，以及昌吉、乌鲁木齐、库尔勒、喀什、和田等处的场站。"
+      en: "The 109th, 110th and 111th Fighter Brigades, two surface-to-air missile brigades, a radar brigade and a long-range drone regiment, with airfield stations at Changji, Urumqi, Korla, Kashgar, Hotan and elsewhere."
+    notes:
+      zh: "乌鲁木齐基地 2017 年组建，管新疆的防空，是西部战区空军最大的基地，最东和最西的两个场站隔着一千九百公里。塔克拉玛干的沙尘一起，南疆的机场能连着三天看不见跑道头，机务兵给进气道缝了棉布罩子，每次飞行前后各换一次。2036 年冬天阿勒泰雪大断路，它的运输直升机往牧区送了四十天草料。司令员[[per_b7ckrz]]是阿拉尔兵团棉农的儿子，在库尔勒的第 111 旅从飞行员飞到旅长。副司令员[[per_t0mpy2]]是管制员出身，南疆三个军民合用机场的航路由她和民航一起排。"
+      en: "The Urumqi Base was formed in 2017 to defend the air over Xinjiang. It is the largest base of the Western Theatre Air Force, and its easternmost and westernmost stations are 1,900 kilometres apart. When the dust rises off the Taklamakan the airfields of southern Xinjiang may not see the end of the runway for three days running, and the ground crews have sewn cotton covers for the air intakes, changed before and after every flight. When deep snow cut the roads of Altay in the winter of 2036 its helicopters carried fodder to the pastures for forty days. Its commander, [[per_b7ckrz]], the son of cotton growers of the Production and Construction Corps at Aral, rose from pilot to commander of the 111th Brigade at Korla. The deputy commander, [[per_t0mpy2]], began as an air traffic controller and works out the routes of southern Xinjiang's three shared airfields with the civil aviation authorities."
+
+  - id: mil_x1g04w
+    precedence: 162
+    state: "country:CN"
+    parent: mil_he119j
+    type: air_command
+    arms: [air]
+    names: {zh: "西部战区空军拉萨基地", en: "Lhasa Base of the Western Theatre Air Force"}
+    aliases: {zh: ["空军拉萨基地"], en: ["Lhasa Air Base Command"]}
+    founded: "2017.05"
+    hq_in: "country:CN"
+    strength: 13000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "窦正义", en: "Dou Zhengyi"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "边巴旺久", en: "Penpa Wangchuk"}
+    motto: {zh: "缺氧不缺精神，海拔高斗志更高", en: "Short of oxygen, never of spirit; high above the sea, and higher still in heart"}
+    equipment:
+      zh: "一个常驻的歼击航空兵旅和轮换进驻的两个大队，一个地空导弹旅、一个高原雷达旅、一个直升机搜救大队，贡嘎、日喀则、林芝等五个场站，跑道长四千五百米以上，机库恒温供氧。"
+      en: "A resident fighter brigade and two squadrons deployed in rotation, a surface-to-air missile brigade, a high-altitude radar brigade, a helicopter rescue group and five airfield stations at Gonggar, Shigatse, Nyingchi and elsewhere, with runways of more than 4,500 metres and heated hangars supplied with oxygen."
+    notes:
+      zh: "拉萨基地 2017 年组建，是全军海拔最高的航空基地，五个场站没有一个低于两千九百米，日喀则的跑道在三千七百八十米。空气稀薄，战斗机带满油挂满弹就离不了地，要先轻装起飞，再到空中加油。岗巴的雷达站在五千米以上，每班哨兵住四十天就下来换氧。战区副司令员[[per_v94dr4]]当年在这里定下的规矩，至今写在每个塔台的墙上：起飞前先看气压，再看风。司令员[[per_8w56g6]]是第一个在日喀则过完整个冬天的旅长，副司令员[[per_garnak]]是日喀则本地人，带雷达兵上过这里的每一座山头。"
+      en: "The Lhasa Base was formed in 2017 and is the highest air base in the forces: none of its five stations lies below 2,900 metres, and the runway at Shigatse is at 3,780. In air so thin a fighter cannot leave the ground with full tanks and full racks; it takes off light and refuels in the air. The radar station at Gamba is above five thousand metres, and its sentries come down to breathe after forty days. The rule that the theatre's Deputy Commander, [[per_v94dr4]], laid down when he flew here is still painted on the wall of every tower: before take-off look at the pressure, then at the wind. Its commander, [[per_8w56g6]], was the first brigade commander to spend a whole winter at Shigatse; the deputy commander, [[per_garnak]], was born there and has climbed every one of the base's hilltops with his radar crews."
+
+  - id: mil_c1r7vr
+    precedence: 163
+    state: "country:CN"
+    parent: mil_he119j
+    type: brigade
+    arms: [air]
+    number: 10
+    names: {zh: "西部战区空军运输航空兵第 10 旅", en: "10th Transport Brigade of the Western Theatre Air Force"}
+    aliases: {zh: ["运输航空兵第 10 旅"], en: ["10th Transport Brigade"]}
+    founded: "2017.05"
+    hq_in: "country:CN"
+    strength: 4200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "雍建军", en: "Yong Jianjun"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "焦长河", en: "Jiao Changhe"}
+    motto: {zh: "哪里有难，哪里落地", en: "Wherever there is trouble, we land"}
+    honours:
+      - {order: ord_jynwm5, years: [2032], manner: {zh: "集体", en: collective}, note: {zh: "川西地震救援", en: "the west Sichuan earthquake"}}
+    equipment:
+      zh: "运-20 大型运输机两个大队、运-9 中型运输机一个大队、一个大型运输无人机中队和一个空投装载连，驻四川邛崃。"
+      en: "Two squadrons of Y-20 heavy transports, a squadron of Y-9 medium transports, a flight of heavy cargo drones and an air-drop loading company, based at Qionglai in Sichuan."
+    notes:
+      zh: "运输航空兵第 10 旅 2017 年由原运输航空兵第 4 师的一个团扩编，驻四川邛崃，是进藏空运的主力，成都到拉萨、昌都邦达的航线一年飞三千多架次。2032 年川西地震时，空降兵第一批伞兵跳进茂县，之后二十天里的帐篷、血浆和发电机大多是它投下去的。2045 年甘南地震和 2046 年玛沁地震，它都在天亮以前起飞。旅长[[per_sjb249]]在川西地震时是副驾驶，一天进山五趟。副旅长[[per_1ad212]]管机务和装载，他定的规矩是药品箱永远放在最靠舱门的地方。"
+      en: "The 10th Transport Brigade was built up in 2017 from a regiment of the old 4th Transport Division. Based at Qionglai in Sichuan, it carries most of the air traffic into Tibet, flying more than three thousand sorties a year from Chengdu to Lhasa and to Bangda near Chamdo. After the first paratroopers had jumped into Maoxian in the west Sichuan earthquake of 2032, most of the tents, blood plasma and generators of the next twenty days were dropped by this brigade. For the Gannan earthquake of 2045 and the Maqên earthquake of 2046 it was off the ground before daylight. Its commander, [[per_sjb249]], was a co-pilot in the west Sichuan earthquake and went into the mountains five times a day. The deputy commander, [[per_1ad212]], runs maintenance and loading, and it is his rule that the medicine chests always go nearest the door."
+
+  - id: mil_j7rdrd
+    precedence: 164
+    state: "country:CN"
+    parent: mil_00ya7t
+    type: command
+    branch: army
+    names: {zh: "西部战区陆军", en: "Western Theatre Ground Force"}
+    aliases: {zh: ["中国人民解放军西部战区陆军"], en: ["Western Theatre Command Ground Force"]}
+    founded: "2016.02"
+    hq_in: "country:CN"
+    strength: 25000
+    commander:
+      title: {zh: "西部战区陆军司令员", en: "Commander of the Western Theatre Ground Force"}
+      name: {zh: "靳长林", en: "Jin Changlin"}
+    offices:
+      - title: {zh: "西部战区陆军政治委员", en: "Political Commissar of the Western Theatre Ground Force"}
+        name: {zh: "伍振华", en: "Wu Zhenhua"}
+      - title: {zh: "西部战区陆军参谋长", en: "Chief of Staff of the Western Theatre Ground Force"}
+        name: {zh: "居来提·库尔班", en: "Juret Qurban"}
+    motto: {zh: "路通、电通、氧气通", en: "Get the road through, the power through, the oxygen through"}
+    equipment:
+      zh: "直属的远程火箭炮旅、高原勤务支援旅、一个高原陆航旅、一个信息保障旅和一个情报侦察旅，以及青铜峡等地的合同战术训练基地。"
+      en: "A long-range rocket artillery brigade, a high-altitude service support brigade, a high-altitude army aviation brigade, an information support brigade and an intelligence and reconnaissance brigade, all held directly, with combined-arms training bases at Qingtongxia and elsewhere."
+    notes:
+      zh: "西部战区陆军 2016 年 2 月成立，机关在兰州，管西部战区陆军部队的训练、管理和建设，第 76、第 77 集团军打仗听战区指挥，新疆、西藏两个军区由陆军直接领导。留在它手里的是谁都离不开的几样：远程火力、直升机、通信和高原后勤。2031 年到 2036 年，[[per_2r49dk]]先后任它的参谋长和司令员，给高原边防哨所全部接通了光纤和制氧设备，战区参谋长[[per_yq2ryy]]接着当了五年参谋长。现任司令员[[per_0m81a4]]要求机关干部每人每年到海拔四千五百米以上的哨所住满十五天，自己从来没有少过一天。"
+      en: "The Western Theatre Ground Force was set up in February 2016. From its headquarters in Lanzhou it trains, administers and equips the theatre's army units; the 76th and 77th Group Armies take their operational orders from the theatre, and the Xinjiang and Tibet military districts are led directly by the Ground Force. What stays in its own hands is what none of them can do without: long-range fire, helicopters, communications and high-altitude logistics. Between 2031 and 2036 [[per_2r49dk]] was its chief of staff and then its commander and had fibre and oxygen plants run to every high border post, and the theatre's present chief of staff, [[per_yq2ryy]], was chief of staff here for the five years after that. The present commander, [[per_0m81a4]], requires every officer of the headquarters to spend fifteen days a year at a post above 4,500 metres, and has never been a day short himself."
+
+  - id: mil_5xh5af
+    precedence: 165
+    state: "country:CN"
+    parent: mil_j7rdrd
+    type: brigade
+    arms: [artillery, missile]
+    number: 1
+    names: {zh: "西部战区陆军远程火箭炮第 1 旅", en: "1st Long-Range Rocket Artillery Brigade of the Western Theatre Ground Force"}
+    aliases: {zh: ["远程火箭炮第 1 旅"], en: ["Western Theatre Rocket Artillery Brigade"]}
+    founded: "2034.06"
+    hq_in: "country:CN"
+    strength: 6200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "戴立新", en: "Dai Lixin"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "闻雪莹", en: "Wen Xueying"}
+    motto: {zh: "一箭千里，分毫不差", en: "A thousand li in one flight, and not a hair off"}
+    equipment:
+      zh: "六个远程火箭炮营，箱式发射的 300 毫米和 370 毫米制导火箭炮七十二门，一个目标侦察营（校射无人机和气象分队）、一个保障营。"
+      en: "Six long-range rocket artillery battalions with 72 box-launched 300 mm and 370 mm guided rocket launchers, a target acquisition battalion with spotting drones and weather sections, and a support battalion."
+    notes:
+      zh: "远程火箭炮第 1 旅 2034 年 6 月由几个集团军炮兵旅抽出的火箭炮营组建，旅部在宁夏青铜峡，是西部战区陆军直接掌握的远程火力。高原上空气稀，火箭弹会飞得比射表远，旅里头三年什么都没干，只在柴达木和阿里一发一发地打，重新编了一套四千五百米以上的射表，如今全军炮兵都用它。发射车装上平板火车，两天能从银川平原开到格尔木。旅长[[per_2ff8cm]]是编射表的主笔，副旅长[[per_wr1fp2]]带的气象分队每次射击前要放十二个探空气球，差一个也不许开火。"
+      en: "The 1st Long-Range Rocket Artillery Brigade was formed in June 2034 from rocket battalions taken out of the artillery brigades of several group armies. With its headquarters at Qingtongxia in Ningxia, it is the long-range fire the Western Theatre Ground Force keeps in its own hands. In thin plateau air a rocket flies further than its firing table says, and for its first three years the brigade did nothing but fire round after round in the Qaidam and in Ngari, until it had compiled a new set of tables for altitudes above 4,500 metres, now used by artillery throughout the army. Loaded on flat wagons, its launchers can be moved from the Yinchuan plain to Golmud in two days. Its commander, [[per_2ff8cm]], was the chief author of the tables; the weather sections built up by the deputy commander, [[per_wr1fp2]], release twelve sounding balloons before every shoot, and nobody fires if one is missing."
+
+  - id: mil_yhtgr9
+    precedence: 166
+    state: "country:CN"
+    parent: mil_j7rdrd
+    type: brigade
+    arms: [mountain]
+    names: {zh: "西部战区陆军高原勤务支援旅", en: "High-Altitude Service Support Brigade of the Western Theatre Ground Force"}
+    aliases: {zh: ["西部战区高原勤务支援旅"], en: ["Western Theatre High-Altitude Support Brigade"]}
+    founded: "2032.09"
+    hq_in: "country:CN"
+    strength: 8200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "喇文强", en: "La Wenqiang"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "德吉拉姆", en: "Dekyi Lhamo"}
+    motto: {zh: "最高的哨所，最热的饭", en: "The highest posts, the hottest meals"}
+    honours:
+      - {order: ord_2dgk7m, years: [2036], manner: {zh: "集体", en: collective}, note: {zh: "高原哨所通光通氧工程", en: "fibre and oxygen for the high posts"}}
+    equipment:
+      zh: "四个高原运输营、两个运输无人机营、一个道路抢修营、一个供氧供暖保障营和两所高原医疗站，重型牵引车六百多辆，运输无人机二百四十架。"
+      en: "Four high-altitude transport battalions, two cargo drone battalions, a road repair battalion, an oxygen and heating battalion and two high-altitude medical stations, with more than 600 heavy tractors and 240 cargo drones."
+    notes:
+      zh: "高原勤务支援旅 2032 年 9 月组建，旅部在甘肃临夏，专管高原哨所最后一百公里的事：路、电、氧气、暖气、信件和病人。联勤保障部队把物资送到兵站，从兵站往上就是它的活。[[per_2r49dk]]在西部战区陆军主持给哨所通光纤和制氧设备，具体拉线装机的就是这支部队，四年里牺牲了三个人，名字刻在旅部的院子里。冬天封山以后，它的无人机每周往哨所飞两趟，除了菜和药，每次必带的是家信。旅长[[per_aq8hb7]]修了半辈子车，副旅长[[per_e0be3r]]是高原医学出身，每个哨兵下山都要先过她定的体检。"
+      en: "The High-Altitude Service Support Brigade was formed in September 2032 with its headquarters at Linxia in Gansu, to look after the last hundred kilometres to the high posts: roads, power, oxygen, heating, letters and the sick. The Joint Logistic Support Force brings supplies as far as the depots; from there upwards the work is the brigade's. When [[per_2r49dk]], at the Western Theatre Ground Force, had fibre and oxygen plants put into the posts, these were the soldiers who laid the cable and installed the machines; three of them died in the four years it took, and their names are cut in stone in the headquarters courtyard. After the snow closes the passes its drones fly to each post twice a week, and besides vegetables and medicine there is always the mail. Its commander, [[per_aq8hb7]], has mended vehicles half his life; the deputy commander, [[per_e0be3r]], is a specialist in mountain medicine, and no sentry goes down without passing the examination she laid down."

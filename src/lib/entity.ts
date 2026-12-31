@@ -1,5 +1,5 @@
 import type { Entity, Lang } from "./types";
-import { displayName } from "./i18n";
+import { displayName, nameIn } from "./read";
 
 const channels = (color: string) => {
   const m = /^#([0-9a-f]{3}|[0-9a-f]{6})$/i.exec(color);
@@ -38,7 +38,8 @@ export function accentMark(accent: string, theme: "light" | "dark"): string {
 /** A wonder's own name: on a line, that of the structure it is. */
 export function wonderName(e: Entity, lang: Lang): string {
   const s = e.kind === "route" ? e.wonder?.structure : undefined;
-  return (e.kind === "route" && s && e.structures?.[s]?.names[lang]) || displayName(e, lang);
+  const structure = e.kind === "route" && s ? e.structures?.[s] : undefined;
+  return structure ? nameIn(structure, lang) : displayName(e, lang);
 }
 
 /** Chainage in the GB style, e.g. 12.4 km -> "K12+400". */

@@ -338,7 +338,7 @@ def card_errors(card: dict, person: dict, person_roles: list[dict], entities: di
 
 
 def party_errors(world, entities: dict) -> list[str]:
-    """M314: a person's party is a field (registered in atlas/facts.py; both builds stop on it). The party line is
+    """M314: a person's party is a field (a row of atlas/checks.py; every build stops on it). The party line is
     words, and links parties for many reasons (one they belong to, one they left, one they may not join, one that
     backed them); `member_of` says which of those are theirs, the one they are known by first, and the site reads
     that alone (src/lib/read partyOf).
@@ -475,7 +475,7 @@ def seat_errors(world, entities: dict) -> list[str]:
     - card and listed: the holder is in the registry (run python pipeline/tools/people.py freeze).
     - card: the holder has a person card, and the seat carries its id. A withheld name and a pair of co-chairs
       under one name are no person and are left out.
-    Both builds stop on any of these and --lint lists them (build.py hold_to_schema)."""
+    A build stops on any of these and --lint lists them (a row of atlas/checks.py)."""
     by_en = {p["en"]: p["id"] for p in world.people}
     out: dict[str, None] = {}
     for e in entities.values():

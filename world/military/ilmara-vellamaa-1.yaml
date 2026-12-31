@@ -2,9 +2,10 @@
 # under the Joint General Staff and the Joint Fleet, 30 cards. A force belongs to the state its headquarters is in, so the
 # Union's forces form several trees; the texts name the forces in the other states they answer to or work with. One rank
 # ladder (land and sea) and one uniform for the whole Union, from docs/regions/ilmara-design-forces.md; the Marine Corps,
-# under the fleet, uses the land ladder. Written by scratch/ilmara/fv1/gen.py.
+# under the fleet, uses the land ladder.
 forces:
   - id: mil_161dbn
+    precedence: 1
     state: div_jxthx2
     type: command
     branch: joint
@@ -70,6 +71,7 @@ forces:
       en: "The Joint General Staff was set up in 2019 under the Treaty of Sinilahe. It answers to the Council of the Union, and its budget is run by [[bld_2jyyzx]]. It commands all 105,000 men and women of the joint forces: in the kingdom [[mil_0kpg89]], [[mil_smfhnc]] and [[mil_jffr7v]]; in the republic [[mil_8xne93]], [[mil_1g6tyk]] and [[mil_3d0wqj]]; in the grand duchy [[mil_awret1]] and [[mil_014mn9]]; in Revon [[mil_1n61xm]] and [[mil_pjfpha]]. Its chief is appointed by a unanimous Council for four years, never twice running from the same state, and the two deputies must come from two of the others. Every January the Staff publishes a table of its officers by nationality, and if one state has two too many, a member of parliament writes the next day. It also gives out the numbers. Brigades, wings and fleets are counted in one run across the Union; battalions, squadrons and flotillas have two figures, the first being the parent's number and the second their place in it, so the 4th Brigade has the 41st and 42nd Battalions. Only the submarine flotillas have one figure. The states' own guards, coast guards and reserves are outside its command and pass to it only in war, if the Council is unanimous. In 2050 it is quietly drafting another paper: what becomes of the contracts of some 4,000 volunteers from Revon if Revon votes to leave in 2051."
 
   - id: mil_0bqn23
+    precedence: 2
     state: div_jxthx2
     parent: mil_161dbn
     type: command
@@ -97,6 +99,7 @@ forces:
       en: "Joint Operations is the one part of the General Staff that is manned round the clock. In ordinary times it co-ordinates exercises, search and rescue and the air picture; when something happens, it turns the Council's decision into orders. The order that kept [[mil_0kpg89]] and [[mil_1g6tyk]] in harbour through the nine days of the Cod Winter in November 2047 went out from here, and the parliament has since called for that page of the watch log three times. People overseas are its charge as well: the contingent of about 400 in the Ambaro trust territory and the 150 or so observers on the Lower Valley ceasefire line, whose field hospital is supplied by [[mil_pjfpha]]. More than a hundred of its 900 posts are held by civilian forecasters, lawyers and interpreters."
 
   - id: mil_dxsnbs
+    precedence: 3
     state: div_jxthx2
     parent: mil_161dbn
     type: other
@@ -125,6 +128,7 @@ forces:
       en: "The Intelligence Service watches the outside world for the General Staff: the armies of Ranova, ships in the North Pacific, threats to the undersea cables. An annex to the treaty forbids it to collect inside the four member states or to open files on their citizens, and a panel of five from the Union Parliament comes each quarter to look in the cabinets. Half its underwater recordings come from [[poi_g9h93y]] in Sinilahe, where the staff insist on sending the whales as well. Under the neutrality protocol its analysts from Revon do not touch plans for operations off the island, so the corridor is divided in two, and the door between carries a sign-up sheet for a ski race. A third of its {{force.strength}} people are linguists, and speakers of Ranova's regional dialects are the ones it can never find enough of."
 
   - id: mil_nspkpq
+    precedence: 4
     state: div_jxthx2
     parent: mil_161dbn
     type: command
@@ -155,6 +159,7 @@ forces:
       en: "Logistics sits at Rajalinn, on the border of two states. Vellamaa and Stroomland both wanted it, and in the end the depot was built in the woods less than twenty kilometres from the frontier, with half the contracts for each side's builders. It supplies all the joint forces with food, fuel, ammunition, spare parts and clothing; the uniform comes in 730 sizes and the boots from four factories, one in each state, in turn. Its three regiments look after the east-west trunk route, the southern ports and the inland works. The old national forces used different screw threads, and bringing the spares to one standard took eleven years; the last crate of old bolts went to a museum in 2031. When the 2049 budget was five months late it got by on a handwritten list of priorities, with the medicines of [[mil_pjfpha]] at the top."
 
   - id: mil_2bsqqw
+    precedence: 5
     state: div_jxthx2
     parent: mil_nspkpq
     type: regiment
@@ -182,6 +187,7 @@ forces:
       en: "The 1st Logistics Regiment runs the Central Depot and the east-west trunk route: every day its convoys leave Rajalinn eastwards for [[mil_8xne93]] at Steenborg and westwards over the Kuura Mountains to the sea. Its {{force.strength}} people live on both sides of the frontier, and some come over from the republic by bicycle for morning roll-call. On the mountain stretch in winter an unmanned vehicle leads and the first driver sits in the third lorry, watching a screen. Rajalinn has only one complaint about it: the military train always takes the level crossing in the morning rush."
 
   - id: mil_be54ge
+    precedence: 6
     state: div_jxthx2
     parent: mil_nspkpq
     type: regiment
@@ -210,6 +216,7 @@ forces:
       en: "The 2nd Logistics Regiment has a row of warehouses beside the container port in Lounasatam's South Harbour, and everything the joint forces receive by sea comes here first. The contingent in Ambaro travels by air, but its vehicles and water are loaded here; out of more than 800 containers none has gone astray, only one crate of snow boots, which should never have been sent. It also forwards spare parts to [[mil_awret1]] and [[mil_014mn9]] in the grand duchy. Each September its handlers race the dockers' union at stacking containers, and the losers pay for grilled herring."
 
   - id: mil_yxe274
+    precedence: 7
     state: div_jxthx2
     parent: mil_nspkpq
     type: regiment
@@ -238,6 +245,7 @@ forces:
       en: "The 3rd Logistics Regiment is in the Iron Square District of Kolmikosk, its stores on a railway siding next door to the special steelworks. It repairs armoured vehicles for [[mil_smfhnc]] and [[mil_8xne93]] and stocks the mountain passes before the snow. The joint forces' unmanned transport battalion is here, with instructors hired away from forestry companies, who know best how a machine finds its own way through mud. Young people from the works district queue to train as its mechanics, and after an eight-year contract the local factories fight over them."
 
   - id: mil_kd66w7
+    precedence: 8
     state: div_jxthx2
     parent: mil_161dbn
     type: other
@@ -267,6 +275,7 @@ forces:
       en: "The Academy opened in 2020, when it absorbed the Royal Army School, in a former lung sanatorium in the woods west of the city, and trains officers for the army, air, cyber and space forces; naval officers go to [[poi_kyvgwg]] at Sinilahe. The course lasts four years, though the first two classes were let out after three because the forces were short of officers. It takes 150 cadets a year, places being shared among the four states by population. Revon has had its share only since it joined in 2027, yet the present commandant comes from there. One compulsory course is called Our Common Defeats: teachers from each state lecture on the battles their own side lost, and in the week on the Dike War cadets from the kingdom and the republic must each write their paper from the other's position. Caps are not thrown at graduation, because nineteen of the first year's caught in the lime trees and two are still up there."
 
   - id: mil_0kpg89
+    precedence: 9
     state: div_jxthx2
     type: fleet
     branch: navy
@@ -325,6 +334,7 @@ forces:
       en: "The Joint Fleet is the Union's largest force. It was formed in 2019 out of the navies of Vellamaa, Stroomland and Valkenoord, and its headquarters stands behind the old battery at Sinilahe. It guards 3,000 kilometres of coast, the offshore wind farms and the undersea cables, and holds a yearly exercise with the Americans in the Pacific. [[mil_1g6tyk]] at Roodeklif takes its operational orders from here, although it is listed among the forces in the republic and kept by the bases there. Kings and presidents are left out of the ships' names: the destroyers are North Wind, East Wind, South Wind and West Wind, the frigates carry the names of lighthouses and capes, two from each state, and the submarines those of fish. When the coast guards of Vellamaa and Stroomland faced each other outside the Kari Strait for nine days in November 2047, the fleet was ordered to keep every ship in harbour, and sailors from both states went on eating at the same tables. How to share the building orders among the states is argued over every year, though six or seven ships in ten are still launched up the coast at Raudasatam."
 
   - id: mil_hgstee
+    precedence: 10
     state: div_jxthx2
     parent: mil_0kpg89
     type: fleet
@@ -357,6 +367,7 @@ forces:
       en: "The 1st Fleet holds the west coast from Sinilahe south to the sea boundary with the grand duchy, and its main strength lies in the Blue Harbour District. Long voyages are its business: the summer exercise with the Americans in the North Pacific, a visit to California every other year, and in 2022 the first peacekeepers for Ambaro. Its two drone carriers, Midsummer and Tide, were built as helicopter carriers, one by Vellamaa and one by Stroomland; since conversion their decks are the same length, but the old hands from each side still say theirs is the faster. The twelve large unmanned vessels usually go with the frigates to watch the cables. Fishermen complained at first that they never waved, so the makers added a lamp that blinks."
 
   - id: mil_r7qy2s
+    precedence: 11
     state: div_jxthx2
     parent: mil_hgstee
     type: flotilla
@@ -385,6 +396,7 @@ forces:
       en: "The 11th Destroyer Flotilla has the heaviest ships in the fleet; it takes four tugs to turn one of the carriers, and the children of the port treat the day as a holiday. Crews of the four destroyers are mixed and the captains' nationality rotates every three years. The rules forgot the cooks, so for ten years South Wind has had one from the grand duchy and the other ships find excuses to come alongside. The flotilla's air defence missiles are linked to the land radars of [[mil_1n61xm]], and in exercises the ships can see target drones far inland. When the 2049 budget came late, East Wind lost forty days at sea and her crew mended the railings along the whole breakwater for the city."
 
   - id: mil_scgtea
+    precedence: 12
     state: div_jxthx2
     parent: mil_hgstee
     type: flotilla
@@ -413,6 +425,7 @@ forces:
       en: "The 12th Frigate Flotilla has at least one ship at sea every day, roughly along the cables that run out from Merinem. In 2033 a drifting ship dragging her anchor cut two of them in one night and the western half of the island was offline for eleven hours; since then the flotilla has had a cable chart that nobody may borrow. A frigate goes out for six weeks and two crews take turns, so half the flats in the family quarters are always packing. Two frigates waited five months in dock for parts in 2049, and the crew of Roodeklif repainted the whole ship themselves."
 
   - id: mil_0356bb
+    precedence: 13
     state: div_jxthx2
     parent: mil_hgstee
     type: flotilla
@@ -441,6 +454,7 @@ forces:
       en: "The 13th Replenishment Flotilla lies in Anchor Bay at Raudasatam, for the sake of the port's tank farm, vegetable market and repair yards. Headquarters calls that efficiency; the flotilla says it is to keep a distance from Sinilahe. A full replenishment ship carries 10,000 tonnes of fuel and frozen food for 2,000 people for forty days, and can refuel two destroyers at once in heavy weather. After the siege of Ambaro, Vloet twice carried medicines and water purifiers for [[mil_pjfpha]]. The crane drivers can tell the three ships by their sirens, and the deepest note is Long Lake's."
 
   - id: mil_wwz9kf
+    precedence: 14
     state: div_jxthx2
     parent: mil_0kpg89
     type: fleet
@@ -473,6 +487,7 @@ forces:
       en: "The 2nd Fleet looks after the sea north of Sinilahe, from Raudasatam to the boundary with Revon. It listens for submarines, guards the northern sea route and breaks ice. It may not base ships in Revon's own harbours and goes in only by invitation when Pohisatam freezes; each time the canton sends a written one. Hyljerand's harbour never freezes, which is why the old quays were built here in the 1930s. Sailors and their families are more than a tenth of the town, so the fleet moves its night flying away from examination weeks and runs the winter film week with the city hall. Its acoustic data also goes to [[mil_1g6tyk]], and whether the two coasts have heard one whale or two submarines can take a day's argument."
 
   - id: mil_b14wrj
+    precedence: 15
     state: div_jxthx2
     parent: mil_wwz9kf
     type: flotilla
@@ -501,6 +516,7 @@ forces:
       en: "The 21st Frigate Flotilla keeps watch at the entrance to the northern sea route, and nine cargo ships in ten sight it before they sight land. Its frigates have bows four centimetres thicker than those of the 12th Flotilla and guards on their rudders, and in winter the ice on the bridge wings is knocked off with wooden mallets. In 2041 a bulk carrier lost power and drifted off the seal skerries; Seal Skerry towed her for thirty-one hours in nine-metre seas and all twenty-two of her crew came ashore. The flotilla's ice hockey team has won the fleet cup four years running, and the 11th Flotilla has asked to see the goalkeeper's contract."
 
   - id: mil_f3r2r0
+    precedence: 16
     state: div_jxthx2
     parent: mil_wwz9kf
     type: flotilla
@@ -530,6 +546,7 @@ forces:
       en: "The 22nd is the quietest unit in the fleet: no hard soles on board the surveillance ships, and wooden spoons in the galley. It creeps across the northern waters towing listening cables two kilometres long, compares what it hears with the archive of [[poi_g9h93y]] in Sinilahe, and then decides whether to call a helicopter. A real foreign submarine is heard only a few times a year; mostly it is cracking ice, earthquakes and fin whales. Since 2038 it has worked with the institute to give shipping lines the position of whale herds, cargo ships go round them, and collisions have halved. Many of its former sonar operators now work in recording studios and for makers of hearing aids."
 
   - id: mil_ctz41a
+    precedence: 17
     state: div_jxthx2
     parent: mil_wwz9kf
     type: flotilla
@@ -557,6 +574,7 @@ forces:
       en: "The grey icebreakers of the 23rd Flotilla share a basin with the trawlers in Kalavuon's Fish Harbour District, next to the command building of [[mil_z4wp9j]]. From December to April they keep a channel forty metres wide open along the north coast, so that Pohisatam and Jäänem in Revon do not run short. At six every morning the ice office issues a chart that is read by fishermen, by cargo ships and by the school buses of Revon. The neutrality protocol allows citizens of Revon to take part in icebreaking, which counts as civil work, so there are more of them here than in the fleet's other units. In summer the three ships take turns in dock while the rest tow icebergs and mend buoys."
 
   - id: mil_vwk9jg
+    precedence: 18
     state: div_jxthx2
     parent: mil_0kpg89
     type: flotilla
@@ -585,6 +603,7 @@ forces:
       en: "The Submarine Force lives in a harbour cut into the rock among the skerries north-west of Raudasatam; from the sea all one sees is a concrete door. Its six boats watch the cables, the mining grounds and the sea lanes, and even families learn a sailing date only a week ahead. On board, two people take turns in one berth. In 2034 the parliament of Stroomland spent a whole afternoon on whether that was decent, and the berths were given curtains. A trawl sometimes catches on a submarine, and since 2043 the force has paid for the net by the length of the tear, no questions asked. In the county they call it the whale fee. The submarine school has an escape tower twenty metres deep, and in spring secondary pupils may try it; the waiting list is two years long."
 
   - id: mil_vayg60
+    precedence: 19
     state: div_jxthx2
     parent: mil_vwk9jg
     type: flotilla
@@ -614,6 +633,7 @@ forces:
       en: "The 1st Submarine Flotilla has four boats, and all year round keeps one at sea and one at short notice. Pike, launched in 2029, is the oldest; her periscope handles wear woollen covers first knitted by the wife of her first captain, renewed three times since in the same pattern. Crews do not talk about their patrols, so in the pubs people only ask them what they ate. Once a year the flotilla plays hide and seek with [[mil_f3r2r0]], and the loser hangs the other's flag in its own mess for a month."
 
   - id: mil_q31cf6
+    precedence: 20
     state: div_jxthx2
     parent: mil_vwk9jg
     type: flotilla
@@ -642,6 +662,7 @@ forces:
       en: "The 2nd Submarine Flotilla was formed in 2031 around its unmanned craft, and the torpedo rooms of its two boats were turned into hangars for machines. An unmanned submersible can stay on the seabed for ninety days. They inspect the cables, and once counted cod for the Union Fisheries Agency; the total was lower than the fishermen's and higher than the scientists'. The rescue ship Echo is linked to the coast rescue stations of the kingdom and the grand duchy, and in 2044 she brought seven people out of a sunken mining barge. The flotilla has as many engineers as officers, and who speaks first at meetings is decided by tossing a coin."
 
   - id: mil_qsw57k
+    precedence: 21
     state: div_jxthx2
     parent: mil_0kpg89
     type: air_command
@@ -670,6 +691,7 @@ forces:
       en: "Naval Aviation has its headquarters at the naval air station east of Merinem and two wings, patrol aircraft in the south and helicopters in the north. Its pilots begin in the same school as those of [[mil_awret1]] and then part company, one side thinking the other flies too low, the other that its critics have never seen a wave. It takes part in about 300 sea rescues a year, and its winchmen are better known than its pilots. In the holiday season its aircraft must keep 200 metres higher over the beaches of Liivrand, under an agreement signed with the hotel keepers' association."
 
   - id: mil_a58hfg
+    precedence: 22
     state: div_jxthx2
     parent: mil_qsw57k
     type: regiment
@@ -699,6 +721,7 @@ forces:
       en: "The 1st Naval Air Wing flies from Merinem. Its patrol aircraft go out as far as 2,000 kilometres on trips of fourteen hours, and the oven on board is the best cared-for equipment in the wing. When ships were confined to harbour in the Cod Winter, its drones were the only eyes the Union allowed over the Kari Strait; every two hours the same pictures went to the Council and to both governments. The wing also looks for illegal trawling for the Fisheries Agency and flies into winter storms for the weather service. Salt spray is hard on aircraft, so the Maintenance Group rinses all ten of them with fresh water every day, and the water has grown a very good lawn."
 
   - id: mil_448qyc
+    precedence: 23
     state: div_jxthx2
     parent: mil_qsw57k
     type: regiment
@@ -728,6 +751,7 @@ forces:
       en: "The 2nd Naval Air Wing is at Hyljerand; half its helicopters go to sea with the frigates and the other half wait to rescue people. In winter crews practise coming down on an icy, rolling platform by hauling cable, and the instructors say the pass mark is still being able to hold a cup of coffee afterwards. The Rescue Squadron's telephone rang 204 times in 2049; the longest flight went to the edge of the ice to fetch a weather observer with appendicitis. Night noise has brought many complaints, and the flying timetable now hangs at the doors of the schools, the church and the supermarket."
 
   - id: mil_pmv5yc
+    precedence: 24
     state: div_jxthx2
     parent: mil_0kpg89
     type: brigade
@@ -779,6 +803,7 @@ forces:
       en: "The Marine Corps belongs to the fleet but wears the army's green and uses the land ranks, and each side takes it for one of the other's. Its three regiments are at Vanasatam, Lohikosk and Karisaar, and each has its own kind of water: sandy bays, fjords and the outer skerries. Defending the outer islands is the task the treaty gives it. What it does most is disaster relief; after the fjord landslides of 2036 and 2045 the marines' boats were the first to arrive. The peacekeeping company for Ambaro is drawn from the 2nd Regiment, with a platoon each from [[mil_smfhnc]] and [[mil_8xne93]] on every rotation. On the last day of training recruits run in full kit from the boardwalk to the salt warehouses, while the fishwives of Vanasatam line the way and call out the time."
 
   - id: mil_mn4va8
+    precedence: 25
     state: div_jxthx2
     parent: mil_pmv5yc
     type: regiment
@@ -808,6 +833,7 @@ forces:
       en: "The 1st Marine Regiment shares the camp in Mustekalju County with the Corps headquarters, and its assault boats often run up the beach at dawn. It trains the recruits of the whole Corps, two courses a year of 360 each, of whom about sixty go home halfway. It also shares the sea with a fishing village, under rules written on the wall of a small tavern: no landings on days when the pots go down, no fishing on days when the ranges are live. In exercises it usually meets [[mil_6c69qc]] from Jäälaks; the mountain troops win uphill and the marines win going down."
 
   - id: mil_1t0aa2
+    precedence: 26
     state: div_jxthx2
     parent: mil_pmv5yc
     type: regiment
@@ -838,6 +864,7 @@ forces:
       en: "The 2nd Marine Regiment, in Lohikosk's Lower Harbour, was the first of the joint forces to serve off the island. In 2022, the year after the siege of Ambaro ended, its 1st Company landed on Ranova with water purifiers and mine-detection dogs. It has rotated every six months since, and two thirds of the regiment have been at least once. There it stands guard, escorts convoys and mends school roofs. It has never fought a battle but has lost two people, one to a mine and one in a road accident, and their names are cut into the stone of the boat quay. The neutrality protocol lets citizens of Revon go abroad only for humanitarian and observer work, so those with the peacekeeping company are all medics, sent by [[mil_pjfpha]]. In the week of the salmon run the quay is closed, and the regiment practises its swimming strokes on the parade ground before a large audience."
 
   - id: mil_rystvy
+    precedence: 27
     state: div_jxthx2
     parent: mil_pmv5yc
     type: regiment
@@ -866,6 +893,7 @@ forces:
       en: "The 3rd Marine Regiment guards the Kari Isles. Its barracks are at the south end of the harbour at Karisaar, and its nine observation posts are out on the skerries, relieved every two weeks, or three when it blows. When it was formed in 2023 the islanders feared it would buy up all the fresh fish; instead its people have repaired more than twenty empty houses. The waters of the Cod Winter stand-off were in plain view of the westernmost post. The sentries had orders to write everything down and transmit nothing, and those logbooks are now in the Union Archives. On winter nights, with little else to do, the young marines teach the old people to use new telephones, and the old people teach them to read clouds."
 
   - id: mil_n10vbc
+    precedence: 28
     state: div_jxthx2
     parent: mil_0kpg89
     type: command
@@ -895,6 +923,7 @@ forces:
       en: "Fleet Bases looks after everything in the naval ports except the ships: quays, tank farms, tugs, housing, primary schools and bakeries. It has a garrison at Sinilahe and another at Raudasatam and only an office at Hyljerand; the port of Roodeklif is run by [[mil_1g6tyk]] itself. Allocating its 11,000 homes is the duty that makes it most enemies. The waiting list is public, and admirals wait like everyone else. With each of four harbour towns it has signed a neighbourhood agreement on noise, water, seal pups and torn nets. In the five months when the 2049 budget was late it paid for the schools' heating first and laid up half the tugs."
 
   - id: mil_s9j0qj
+    precedence: 29
     state: div_jxthx2
     parent: mil_n10vbc
     type: garrison
@@ -921,6 +950,7 @@ forces:
       en: "The Sinilahe Base Garrison has {{force.strength}} people to guard five kilometres of waterfront, the old battery and the fleet headquarters, and mans the gates of the Blue Harbour District. Its fire brigade also turns out for the city. On the night the rope store burned in 2039 the couplings of the two brigades' hoses did not fit, and by the next day they had agreed on one. On every hour a blank is fired from the battery, with the garrison's youngest sailor pulling the lanyard. During the Cod Winter fishermen tipped a lorry-load of fish heads at the gate; the guard picked them up and made soup, and the garrison still eats it once every November."
 
   - id: mil_we4p7d
+    precedence: 30
     state: div_jxthx2
     parent: mil_n10vbc
     type: garrison

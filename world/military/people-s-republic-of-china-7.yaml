@@ -1,0 +1,489 @@
+# Armed forces (M292): People's Republic of China (country:CN), seventh file of subunits, laid over
+# world/military/people-s-republic-of-china-10.yaml (read that file first). This part: the 78th and 79th Group Armies, the
+# Northern Theatre Air Force and the Northern Theatre Ground Force (its headquarters and directly held border, coastal,
+# reconnaissance and training troops; the group armies answer to the theatre and are not counted in it), all under the
+# Northern Theatre Command, and the Tibet Military District under the Ground Force, each with two or three subunits.
+# Each group army has six combined-arms brigades, three of them on cards. Real
+# institutions and unit designations, fictional people. Mainland forces take the state as headquarters and draw no
+# zone. Commanders' and staff cards: world/people/cards/people-s-republic-of-china-9.yaml.
+forces:
+  - id: mil_7n7rj8
+    precedence: 167
+    state: "country:CN"
+    parent: mil_kmb0ge
+    type: army
+    branch: army
+    number: 78
+    names: {zh: "陆军第 78 集团军", en: "78th Group Army"}
+    aliases: {zh: ["第 78 集团军"], en: ["PLA 78th Group Army"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 46000
+    commander:
+      title: {zh: "军长", en: "Commander"}
+      name: {zh: "沈北雁", en: "Shen Beiyan"}
+    offices:
+      - title: {zh: "陆军第 78 集团军政治委员", en: "Political Commissar of the 78th Group Army"}
+        name: {zh: "朝鲁", en: "Chaolu"}
+      - title: {zh: "陆军第 78 集团军参谋长", en: "Chief of Staff of the 78th Group Army"}
+        name: {zh: "黎向暖", en: "Li Xiangnuan"}
+    motto: {zh: "零下四十度，枪照样响", en: "At forty below, the guns still fire"}
+    equipment:
+      zh: "六个合成旅（重型、中型和寒区轻装都有，第 8、第 48、第 115 旅在内），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。车辆按零下四十五度的标准加装预热装置。"
+      en: "Six combined-arms brigades, heavy, medium and light cold-weather, among them the 8th, 48th and 115th; an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade. Its vehicles carry pre-heaters built for minus forty-five degrees."
+    notes:
+      zh: "第 78 集团军 2017 年 4 月由原第 16 集团军为主改编，军部在黑龙江哈尔滨，归北部战区指挥，防务重点在松花江、嫩江两岸和大小兴安岭。陆军参谋长[[per_mfx6s5]]当军长时把冬训搬到零下三十度的大兴安岭，此后每年一月全军都要在林子里住满三十天，不许进民房。2044 年起它给合成旅配地面无人战车，头一个营放在合成第 8 旅，先在雪地和泥地里各试了一年。战区司令员[[per_pf91gw]]和参谋长[[per_vyymeg]]都在这里当过旅长。每年秋收，各旅轮流派车帮北大荒的农场抢运粮食，换回来的新米够军部食堂吃到开春。"
+      en: "The 78th Group Army was formed in April 2017 chiefly from the old 16th Group Army. Its headquarters is at Harbin in Heilongjiang, it answers to the Northern Theatre, and its main concern is the country along the Songhua and Nen rivers and the Greater and Lesser Khingan. When the present Chief of Staff of the Ground Force, [[per_mfx6s5]], commanded it she moved winter training to the Greater Khingan at minus thirty degrees, and every January since then the whole army has spent thirty days in the forest, forbidden to shelter in civilian houses. Since 2044 it has been giving its combined-arms brigades unmanned ground vehicles; the first battalion went to the 8th Brigade, which tried them for a year in snow and a year in mud. The theatre's commander, [[per_pf91gw]], and its chief of staff, [[per_vyymeg]], both commanded brigades here. At harvest time the brigades take turns lending trucks to the farms of the Great Northern Wilderness, and the new rice they are given in return lasts the headquarters canteen until spring."
+
+  - id: mil_a33ce6
+    precedence: 168
+    state: "country:CN"
+    parent: mil_7n7rj8
+    type: brigade
+    arms: [combined_arms]
+    number: 8
+    charge: shield_sword
+    names: {zh: "陆军第 78 集团军合成第 8 旅", en: "8th Combined-Arms Brigade, 78th Group Army"}
+    aliases: {zh: ["第 78 集团军合成第 8 旅", "合成第 8 旅", "第 8 合成旅"], en: ["PLA 8th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "车在民", en: "Che Zaimin"}
+    offices:
+      - title: {zh: "合成第 8 旅政治委员", en: "Political Commissar of the 8th Combined-Arms Brigade"}
+        name: {zh: "贺兰心", en: "He Lanxin"}
+    motto: {zh: "黑土地上的铁犁", en: "An iron plough on the black earth"}
+    equipment:
+      zh: "四个重型合成营、一个炮兵营、一个防空营、一个地面无人战车营、一个侦察营和一个支援保障营，主战坦克约一百二十辆、步兵战车约一百五十辆，另有一座能同时停放一个营的保温车库。"
+      en: "Four heavy combined-arms battalions and an artillery, an air-defence, an unmanned ground vehicle, a reconnaissance and a support battalion, with some 120 main battle tanks and 150 infantry fighting vehicles, and a heated garage that takes a whole battalion at once."
+    notes:
+      zh: "合成第 8 旅 2017 年 4 月由原第 16 集团军的一个装甲旅改编，驻哈尔滨以北的松嫩平原，是第 78 集团军的头号重型旅。平原春天翻浆，坦克一下道就陷，旅里因此练出一套走田埂和冻土边的办法，编成了全军的《泥泞地驾驶教范》。2044 年它接收了集团军的第一个地面无人战车营，如今无人车走在前头探路，陷了也不心疼。军长[[per_wngbnx]]从这里的坦克排长做到旅长。旅里有个规矩：开春压坏了农民的地，当天由营长带钱上门，不等人家来找。"
+      en: "The 8th Combined-Arms Brigade was formed in April 2017 from an armoured brigade of the old 16th Group Army. Stationed on the Songnen plain north of Harbin, it is the 78th Group Army's leading heavy brigade. When the plain thaws in spring a tank sinks as soon as it leaves the road, so the brigade worked out its own way of driving along field banks and the edge of the frost, which became the Ground Force's manual for driving in mud. In 2044 it took over the group army's first battalion of unmanned ground vehicles, which now go ahead to try the ground, and nobody grieves if one sinks. The army commander, [[per_wngbnx]], rose here from tank platoon leader to brigade commander. The brigade has a rule: when its tracks spoil a farmer's field in spring, the battalion commander calls with the money the same day, without waiting to be asked."
+
+  - id: mil_zeb71b
+    precedence: 169
+    state: "country:CN"
+    parent: mil_7n7rj8
+    type: brigade
+    arms: [combined_arms]
+    number: 48
+    charge: oak
+    names: {zh: "陆军第 78 集团军合成第 48 旅", en: "48th Combined-Arms Brigade, 78th Group Army"}
+    aliases: {zh: ["第 78 集团军合成第 48 旅", "合成第 48 旅", "第 48 合成旅"], en: ["PLA 48th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 5900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "莫日根", en: "Morigen"}
+    offices:
+      - title: {zh: "合成第 48 旅副旅长", en: "Deputy Commander of the 48th Combined-Arms Brigade"}
+        name: {zh: "邱石磊", en: "Qiu Shilei"}
+    motto: {zh: "林子认得我们", en: "The forest knows us"}
+    equipment:
+      zh: "四个合成营（其中两个滑雪轻装营）、一个炮兵营、一个防空营、一个无人机营、一个侦察营和一个支援保障营，装备双节全地形车、轻型步兵战车、车载迫击炮、雪橇和四千副滑雪板。"
+      en: "Four combined-arms battalions, two of them light ski battalions, and an artillery, an air-defence, a drone, a reconnaissance and a support battalion, with articulated all-terrain vehicles, light infantry fighting vehicles, vehicle-mounted mortars, sledges and four thousand pairs of skis."
+    notes:
+      zh: "合成第 48 旅 2017 年 4 月由原第 16 集团军的一个摩步旅改编，驻黑龙江牡丹江，专练森林和严寒条件下的作战，是全军滑雪分队最多的旅。2030 年代中期集团军把冬训搬到大兴安岭时，先遣队就是它派的，三个连在雪里开出了第一片营地。旅里的侦察营向鄂伦春猎人学看雪上的脚印，请来的老猎人每年给新兵讲一课。森林防火期内它有两个营随时待命，2039 年春天在大兴安岭北麓连续扑火十一天。每个冬天都有一个连队轮到北维京岛马斯林山的雪谷营区驻训。"
+      en: "The 48th Combined-Arms Brigade was formed in April 2017 from a motorised infantry brigade of the old 16th Group Army. Stationed at Mudanjiang in Heilongjiang, it trains for war in forest and extreme cold and has more ski units than any other brigade. When the group army moved its winter training to the Greater Khingan in the mid-2030s this brigade sent the advance party, three companies that opened the first camp in the snow. Its reconnaissance battalion learned to read tracks from Oroqen hunters, and an old hunter still comes each year to give the recruits a lesson. In the fire season two battalions stand ready at all times, and in the spring of 2039 they fought a forest fire on the northern slopes of the Greater Khingan for eleven days without a break. Every winter one company takes its turn at the Snow Valley Garrison at Maslin Mountain on North Viking Island."
+
+  - id: mil_4drywk
+    precedence: 170
+    state: "country:CN"
+    parent: mil_7n7rj8
+    type: brigade
+    arms: [combined_arms]
+    number: 115
+    charge: swords
+    names: {zh: "陆军第 78 集团军合成第 115 旅", en: "115th Combined-Arms Brigade, 78th Group Army"}
+    aliases: {zh: ["第 78 集团军合成第 115 旅", "合成第 115 旅", "第 115 合成旅"], en: ["PLA 115th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6000
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "温立夏", en: "Wen Lixia"}
+    offices:
+      - title: {zh: "合成第 115 旅政治委员", en: "Political Commissar of the 115th Combined-Arms Brigade"}
+        name: {zh: "盛怀远", en: "Sheng Huaiyuan"}
+    motto: {zh: "轮子转起来，就是战场", en: "Where our wheels turn, there is the battlefield"}
+    equipment:
+      zh: "四个中型合成营、一个炮兵营、一个防空营、一个无人机营、一个侦察营和一个支援保障营，轮式突击车约一百一十辆、轮式步兵战车约二百辆，全旅可以一昼夜沿高速公路机动八百公里。"
+      en: "Four medium combined-arms battalions and an artillery, an air-defence, a drone, a reconnaissance and a support battalion, with some 110 wheeled assault guns and 200 wheeled infantry fighting vehicles; the whole brigade can move eight hundred kilometres by motorway in a day and a night."
+    notes:
+      zh: "合成第 115 旅 2017 年 4 月由原第 16 集团军的一个摩步师缩编而成，驻吉林长春，是第 78 集团军的轮式快反旅。它的突击车和步战车有一半是长春本地工厂生产的，厂里的技师常年住在营区，车坏了不用返厂。2042 年夏天松花江上游涨水，旅里一夜开到吉林市，在江堤上守了十六天。集团军参谋长[[per_93rgay]]在这里当过营长、参谋长和旅长，旅里的无人机营是她一手建起来的。旅长[[per_m9ah39]]接手后，把全旅从接到命令到车队出门的时间压到了四十分钟。"
+      en: "The 115th Combined-Arms Brigade was cut down in April 2017 from a motorised infantry division of the old 16th Group Army. Stationed at Changchun in Jilin, it is the 78th Group Army's wheeled rapid-reaction brigade. Half of its assault guns and fighting vehicles are built in Changchun itself, and technicians from the works live in the barracks all year, so that a broken vehicle need not go back to the factory. When the upper Songhua flooded in the summer of 2042 the brigade drove to Jilin City in a single night and held the embankment for sixteen days. The group army's Chief of Staff, [[per_93rgay]], was a battalion commander, chief of staff and brigade commander here and built its drone battalion from nothing. Since [[per_m9ah39]] took over, the time from the order to the first vehicle out of the gate has been cut to forty minutes."
+
+  - id: mil_s0xefm
+    precedence: 171
+    state: "country:CN"
+    parent: mil_kmb0ge
+    type: army
+    branch: army
+    number: 79
+    names: {zh: "陆军第 79 集团军", en: "79th Group Army"}
+    aliases: {zh: ["第 79 集团军"], en: ["PLA 79th Group Army"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 50000
+    commander:
+      title: {zh: "军长", en: "Commander"}
+      name: {zh: "冉克定", en: "Ran Keding"}
+    offices:
+      - title: {zh: "陆军第 79 集团军政治委员", en: "Political Commissar of the 79th Group Army"}
+        name: {zh: "佟玉麟", en: "Tong Yulin"}
+      - title: {zh: "陆军第 79 集团军参谋长", en: "Chief of Staff of the 79th Group Army"}
+        name: {zh: "谷雨生", en: "Gu Yusheng"}
+    motto: {zh: "辽水之滨，召之即战", en: "On the banks of the Liao, ready at the call"}
+    equipment:
+      zh: "六个合成旅（重型为主，第 116、第 190、第 200 旅在内），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅，远程火箭炮的数量在各集团军中居前。"
+      en: "Six combined-arms brigades, mostly heavy, among them the 116th, 190th and 200th; an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade, with more long-range rocket artillery than most group armies."
+    notes:
+      zh: "第 79 集团军 2017 年 4 月由原第 39 集团军为主改编，军部在辽宁辽阳，归北部战区指挥，是东北方向的重装突击力量。战区司令员[[per_pf91gw]]2027 年到 2032 年任军长，当时的政治委员[[per_pbx8tb]]和副军长[[per_vyymeg]]如今都在战区班子里，军里的老兵说战区开会像第 79 集团军的老班子碰头。它离重工业城市近，坦克大修和火炮换管都在鞍山、沈阳的工厂里做，几个旅因此能整营换装而不停训。军里每年办一次「辽阳炮赛」，各旅的炮手当众比拆装炮闩，冠军的名字刻在军部门前的一根旧炮管上。"
+      en: "The 79th Group Army was formed in April 2017 chiefly from the old 39th Group Army. Its headquarters is at Liaoyang in Liaoning, it answers to the Northern Theatre, and it is the heavy striking force of the north-east. The theatre commander, [[per_pf91gw]], commanded it from 2027 to 2032; his political commissar [[per_pbx8tb]] and deputy commander [[per_vyymeg]] now sit beside him in the theatre's leadership, and the army's old soldiers say a theatre meeting is a reunion of the 79th's staff. The cities of heavy industry are close by, tanks are overhauled and gun barrels changed in the works of Anshan and Shenyang, and a brigade can re-equip a whole battalion without breaking off training. Every year the army holds the Liaoyang Gun Contest, where gunners strip and assemble breech blocks before a crowd, and the winner's name is engraved on an old barrel outside headquarters."
+
+  - id: mil_wt3eq1
+    precedence: 172
+    state: "country:CN"
+    parent: mil_s0xefm
+    type: brigade
+    arms: [combined_arms]
+    number: 116
+    charge: oak
+    names: {zh: "陆军第 79 集团军合成第 116 旅", en: "116th Combined-Arms Brigade, 79th Group Army"}
+    aliases: {zh: ["第 79 集团军合成第 116 旅", "合成第 116 旅", "第 116 合成旅"], en: ["PLA 116th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "项南屏", en: "Xiang Nanping"}
+    offices:
+      - title: {zh: "合成第 116 旅政治委员", en: "Political Commissar of the 116th Combined-Arms Brigade"}
+        name: {zh: "褚丽君", en: "Chu Lijun"}
+    motto: {zh: "第一炮就要命中", en: "Hit with the first round"}
+    equipment:
+      zh: "四个重型合成营、一个重炮营、一个火箭炮营、一个防空营、一个无人机营、一个侦察营和一个支援保障营，主战坦克约一百四十辆、步兵战车约一百五十辆。"
+      en: "Four heavy combined-arms battalions and a heavy artillery, a rocket artillery, an air-defence, a drone, a reconnaissance and a support battalion, with some 140 main battle tanks and 150 infantry fighting vehicles."
+    notes:
+      zh: "合成第 116 旅 2017 年 4 月由原第 39 集团军的一个机步师改编，驻辽宁海城，是全军坦克最多的合成旅之一。陆军参谋长[[per_mfx6s5]]年轻时在这个旅当坦克排长、营长和旅长，2019 年带车组拿下全军坦克两项比武第一名，那辆坦克的炮塔如今摆在旅史馆门口。旅里的炮长要在实弹射击中连续三次首发命中才能戴金色臂标，全旅戴着的不过四十来人。海城是老地震区，旅里的工兵连每年和市里合练一次抢险，营区的房子都按九度设防。"
+      en: "The 116th Combined-Arms Brigade was formed in April 2017 from a mechanised infantry division of the old 39th Group Army. Stationed at Haicheng in Liaoning, it has more tanks than almost any other combined-arms brigade. The Chief of Staff of the Ground Force, [[per_mfx6s5]], was a tank platoon leader, battalion commander and brigade commander here, and in 2019 took first place with her crew in the army-wide two-event tank contest; the turret of that tank now stands at the door of the brigade history hall. A gunner earns the gold sleeve badge only by hitting with the first round three times running in live firing, and barely forty people in the brigade wear it. Haicheng is old earthquake country: the engineers rehearse rescue work with the city every year, and the barracks are built to withstand intensity nine."
+
+  - id: mil_qg6n5x
+    precedence: 173
+    state: "country:CN"
+    parent: mil_s0xefm
+    type: brigade
+    arms: [combined_arms]
+    number: 190
+    charge: shield_sword
+    names: {zh: "陆军第 79 集团军合成第 190 旅", en: "190th Combined-Arms Brigade, 79th Group Army"}
+    aliases: {zh: ["第 79 集团军合成第 190 旅", "合成第 190 旅", "第 190 合成旅"], en: ["PLA 190th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6100
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "富明远", en: "Fu Mingyuan"}
+    offices:
+      - title: {zh: "合成第 190 旅副旅长", en: "Deputy Commander of the 190th Combined-Arms Brigade"}
+        name: {zh: "牟大海", en: "Mou Dahai"}
+    motto: {zh: "山再高，也有炮位", en: "However high the hill, there is room for a gun"}
+    equipment:
+      zh: "两个中型合成营、两个山地轻装营、一个炮兵营、一个防空营、一个无人机营、一个侦察营和一个支援保障营，装备轮式步兵战车、车载榴弹炮、山地突击车和重型运输无人机。"
+      en: "Two medium combined-arms battalions, two light mountain battalions, and an artillery, an air-defence, a drone, a reconnaissance and a support battalion, with wheeled infantry fighting vehicles, truck-mounted howitzers, mountain assault vehicles and heavy cargo drones."
+    notes:
+      zh: "合成第 190 旅 2017 年 4 月由原第 39 集团军的一个机步旅改编，驻辽宁本溪，负责辽东的山地方向。长白山余脉一直伸到营区后墙，旅里的炮兵练的是在半山腰开炮位，牵引车上不去的地方用重型无人机吊运炮弹。军长[[per_9er187]]是酉阳山里人，在这个旅从排长当到旅长，山地轻装营就是他组建的。2036 年浑江上游山洪冲断公路，两个营背着给养走了三十公里，把八百多名学生和村民接下了山。旅里的早操不跑操场，跑营区后面的八百级石阶。"
+      en: "The 190th Combined-Arms Brigade was formed in April 2017 from a mechanised infantry brigade of the old 39th Group Army. Stationed at Benxi in Liaoning, it looks after the hill country of eastern Liaoning. The last spurs of the Changbai Mountains run down to the back wall of its barracks; its gunners practise cutting emplacements halfway up a hillside, and where no tractor can climb, heavy drones lift the shells. The army commander, [[per_9er187]], a man from the hills of Youyang, rose here from platoon leader to brigade commander and formed its light mountain battalions. In 2036, when a flash flood on the upper Hun River cut the road, two battalions walked thirty kilometres with supplies on their backs and brought more than eight hundred pupils and villagers down. Morning exercise is not on the parade ground but on the eight hundred stone steps behind the barracks."
+
+  - id: mil_7g49m2
+    precedence: 174
+    state: "country:CN"
+    parent: mil_s0xefm
+    type: brigade
+    arms: [combined_arms]
+    number: 200
+    charge: swords
+    names: {zh: "陆军第 79 集团军合成第 200 旅", en: "200th Combined-Arms Brigade, 79th Group Army"}
+    aliases: {zh: ["第 79 集团军合成第 200 旅", "合成第 200 旅", "第 200 合成旅"], en: ["PLA 200th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "计春生", en: "Ji Chunsheng"}
+    offices:
+      - title: {zh: "合成第 200 旅参谋长", en: "Chief of Staff of the 200th Combined-Arms Brigade"}
+        name: {zh: "宁小满", en: "Ning Xiaoman"}
+    motto: {zh: "一夜出关，一夜入关", en: "Out through the pass in a night, back in a night"}
+    equipment:
+      zh: "四个重型合成营、一个炮兵营、一个防空营、一个无人机营、一个侦察营、一个舟桥营和一个支援保障营，主战坦克约一百二十辆；营区内有自己的铁路专用线和装载站台。"
+      en: "Four heavy combined-arms battalions and an artillery, an air-defence, a drone, a reconnaissance, a pontoon bridge and a support battalion, with some 120 main battle tanks; the barracks have a railway siding and loading platforms of their own."
+    notes:
+      zh: "合成第 200 旅 2017 年 4 月由原第 39 集团军的一个装甲旅改编，驻辽宁锦州，扼着辽西走廊，任务是随时经铁路增援华北或东北。旅里最看重铁路装载，营区的专用线能同时停三列军列，一个重型营从进站到捆扎完毕只用五十二分钟，纪录保持了六年。2045 年起它又添了一个舟桥营，每年春天在大凌河上架一次浮桥。旅长[[per_97wfsk]]的父亲是锦州站的调车员，参谋长[[per_aha3db]]学的就是铁路运输，两人为装载方案争起来，常常拉着老调车员来评理。"
+      en: "The 200th Combined-Arms Brigade was formed in April 2017 from an armoured brigade of the old 39th Group Army. Stationed at Jinzhou in Liaoning, it sits on the Liaoxi Corridor, ready to go by rail to north China or the north-east at any time. Loading trains is what it prides itself on: its siding holds three military trains at once, and a heavy battalion takes fifty-two minutes from entering the station to the last lashing, a record that has stood for six years. In 2045 it gained a pontoon battalion, which bridges the Daling River every spring. The father of the commander, [[per_97wfsk]], was a shunter at Jinzhou station, and the chief of staff, [[per_aha3db]], studied railway transport; when the two disagree over a loading plan they often fetch the old shunter to settle it."
+
+  - id: mil_bhnsxc
+    precedence: 175
+    state: "country:CN"
+    parent: mil_kmb0ge
+    type: air_command
+    branch: air_force
+    arms: [air]
+    names: {zh: "北部战区空军", en: "Northern Theatre Air Force"}
+    aliases: {zh: ["中国人民解放军北部战区空军"], en: ["PLA Northern Theatre Air Force", "Northern Theatre Command Air Force"]}
+    founded: "2016.02"
+    hq_in: "country:CN"
+    strength: 45000
+    commander:
+      title: {zh: "北部战区空军司令员", en: "Commander of the Northern Theatre Air Force"}
+      name: {zh: "鲁承宇", en: "Lu Chengyu"}
+    offices:
+      - title: {zh: "北部战区空军政治委员", en: "Political Commissar of the Northern Theatre Air Force"}
+        name: {zh: "金美善", en: "Jin Meishan"}
+      - title: {zh: "北部战区空军参谋长", en: "Chief of Staff of the Northern Theatre Air Force"}
+        name: {zh: "祝凌川", en: "Zhu Lingchuan"}
+    motto: {zh: "北天有我", en: "The northern sky is ours to keep"}
+    uniform:
+      zh: "空军深蓝灰色常服，帽徽为八一五星加银色双翼，领花是金色翅膀和五星；冬季外加深蓝灰呢大衣和栽绒帽，佩北部战区空军臂章，飞行员左胸佩飞行等级章。"
+      en: "The Air Force's deep blue-grey service uniform, with the August 1 star between silver wings on the cap and gold wing-and-star collar badges; in winter a deep blue-grey greatcoat and pile cap, with the Northern Theatre Air Force sleeve patch, and the flying grade badge on pilots' left breasts."
+      prompt: "a deep blue-grey PLA Air Force officer's service uniform, a peaked cap with a red star between silver wings, gold wing collar badges, shoulder boards with gold stars, ribbon bars, a snowy northern airfield behind"
+    equipment:
+      zh: "大连和济南两个航空兵基地下辖的歼击航空兵旅、歼击轰炸航空兵旅和无人作战飞机大队，两个地空导弹旅，一个雷达旅，一个运输搜救旅，以及分布在东北和山东的二十多个机场。"
+      en: "The fighter brigades, fighter-bomber brigades and combat drone groups of the Dalian and Jinan air bases, two surface-to-air missile brigades, a radar brigade, a transport and search-and-rescue brigade, and more than twenty airfields across the north-east and Shandong."
+    notes:
+      zh: "北部战区空军 2016 年 2 月由原沈阳军区空军为主、并入济南军区空军一部组建，机关在沈阳，归北部战区指挥，守着从漠河到青岛的天空。它冬天要管机场除雪，春天要防渤海的平流雾，飞行员的寒区起降和仪表进场成绩在各战区空军里一直排在前面。空军副司令员[[per_dq2eyv]]2029 年到 2034 年在这里当参谋长，定下了「雪停两小时，跑道必开」的规矩，机场站的除雪车队至今按秒表考核。2040 年代各航空兵旅都配了无人僚机，老机场的机库也跟着加长。沈阳的飞机厂和它只隔一条马路，试飞员和部队飞行员常在同一家面馆吃早饭。"
+      en: "The Northern Theatre Air Force was formed in February 2016 chiefly from the old Shenyang Military Region Air Force with part of that of Jinan. Its headquarters is in Shenyang, it answers to the Northern Theatre, and it keeps the sky from Mohe to Qingdao. In winter it has runways to clear of snow and in spring the sea fog of the Bohai to contend with, and its pilots have long been near the top of the theatre air forces in cold-weather landings and instrument approaches. The Deputy Commander of the Air Force, [[per_dq2eyv]], was chief of staff here from 2029 to 2034 and laid down the rule that a runway must be open two hours after the snow stops; the snow-plough teams are still tested with a stopwatch. In the 2040s every aviation brigade received drone wingmen, and the hangars of the old airfields were lengthened to match. The Shenyang aircraft works is just across the road, and test pilots and service pilots often breakfast at the same noodle shop."
+
+  - id: mil_dv4nhq
+    precedence: 176
+    state: "country:CN"
+    parent: mil_bhnsxc
+    type: air_command
+    arms: [air]
+    names: {zh: "北部战区空军大连基地", en: "Dalian Base of the Northern Theatre Air Force"}
+    aliases: {zh: ["空军大连基地"], en: ["PLA Air Force Dalian Base"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 11500
+    commander:
+      title: {zh: "北部战区空军大连基地司令员", en: "Commander of the Dalian Base of the Northern Theatre Air Force"}
+      name: {zh: "曲啸海", en: "Qu Xiaohai"}
+    offices:
+      - title: {zh: "北部战区空军大连基地政治委员", en: "Political Commissar of the Dalian Base of the Northern Theatre Air Force"}
+        name: {zh: "凌采薇", en: "Ling Caiwei"}
+    motto: {zh: "雾里也能找到家", en: "We find our way home even in fog"}
+    equipment:
+      zh: "四个歼击航空兵旅（两个装备隐身战斗机）、一个无人作战飞机大队和七个机场场站，每个场站都配除雪车队和移动式着陆引导雷达。"
+      en: "Four fighter brigades, two of them flying stealth fighters, a combat drone group and seven airfield stations, each with its snow-plough team and mobile landing radar."
+    notes:
+      zh: "大连基地 2017 年 4 月空军撤师改旅时定型，管着辽宁和吉林的几个歼击航空兵旅，守渤海海峡以北的天空，是北部战区空军战斗机最多的基地。辽东半岛春天的平流雾说来就来，半小时能把跑道吞掉，基地的飞行员每人都要在模拟机上飞够六十次浓雾备降。2041 年起每个双机编队配两架无人僚机，僚机先降，用自己的灯给后面的飞机照路。战区空军司令员[[per_85m4kv]]2030 年起在这里当过三年司令员，雾天训练大纲就是那时写成的。基地机关的院子里有一棵老槐树，新飞行员第一次单飞回来要给它浇一桶水。"
+      en: "The Dalian Base took its present form in April 2017 when the Air Force turned its divisions into brigades. It runs the fighter brigades of Liaoning and Jilin, guards the sky north of the Bohai Strait and has more fighters than any other base of the Northern Theatre Air Force. Spring sea fog on the Liaodong peninsula comes without warning and can swallow a runway in half an hour, so every pilot must fly sixty diversions in thick fog on the simulator. Since 2041 each pair of fighters has had two drone wingmen, which land first and light the way with their own lamps. The theatre air force commander, [[per_85m4kv]], commanded the base for three years from 2030, and its fog training syllabus was written then. In the headquarters yard stands an old locust tree; a new pilot back from a first solo flight waters it with a full bucket."
+
+  - id: mil_wq4zy1
+    precedence: 177
+    state: "country:CN"
+    parent: mil_bhnsxc
+    type: air_command
+    arms: [air]
+    names: {zh: "北部战区空军济南基地", en: "Jinan Base of the Northern Theatre Air Force"}
+    aliases: {zh: ["空军济南基地"], en: ["PLA Air Force Jinan Base"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 9600
+    commander:
+      title: {zh: "北部战区空军济南基地司令员", en: "Commander of the Jinan Base of the Northern Theatre Air Force"}
+      name: {zh: "岳峙", en: "Yue Zhi"}
+    offices:
+      - title: {zh: "北部战区空军济南基地副司令员", en: "Deputy Commander of the Jinan Base of the Northern Theatre Air Force"}
+        name: {zh: "葛天翼", en: "Ge Tianyi"}
+    motto: {zh: "泉城起飞，黄海归航", en: "Up from the City of Springs, home over the Yellow Sea"}
+    equipment:
+      zh: "两个歼击航空兵旅、一个歼击轰炸航空兵旅、一个无人侦察机大队和六个机场场站，另有两段可供战斗机起降的高速公路跑道。"
+      en: "Two fighter brigades, a fighter-bomber brigade, a reconnaissance drone group and six airfield stations, together with two stretches of motorway from which fighters can fly."
+    notes:
+      zh: "济南基地 2017 年 4 月由原济南军区空军的部队改编，管着山东境内的航空兵旅和机场，负责黄海西岸的防空和对海支援，常与青岛的北部战区海军一起训练。它最有名的是公路跑道：山东平原上有两段高速公路拆掉隔离带就能起降战斗机，每年秋天封路演练一次，沿线收费站的人都认得几位飞行员。副司令员[[per_dvf689]]是第一个在夜间把战斗机降在公路上的人。2043 年起基地的无人侦察机大队给渔政部门代看休渔区，一个夏天能找出上百条偷捕的船。基地的水房用的是泉水，机务们说泡茶比别处好喝。"
+      en: "The Jinan Base was formed in April 2017 from units of the old Jinan Military Region Air Force. It runs the aviation brigades and airfields in Shandong, handles air defence and support at sea along the western shore of the Yellow Sea, and often trains with the Northern Theatre Navy at Qingdao. It is best known for its road runways: on the Shandong plain are two stretches of motorway where fighters can land once the central barrier is lifted out, and every autumn the road is closed for a rehearsal, so that the staff of the toll stations know several pilots by sight. The deputy commander, [[per_dvf689]], was the first to land a fighter on the motorway at night. Since 2043 the base's reconnaissance drones have watched the closed fishing grounds for the fisheries service, finding over a hundred poaching boats in a summer. The base draws its water from a spring, and the ground crews say no other airfield makes better tea."
+
+  - id: mil_h5by6n
+    precedence: 178
+    state: "country:CN"
+    parent: mil_bhnsxc
+    type: brigade
+    arms: [air_defence, air]
+    names: {zh: "北部战区空军雷达旅", en: "Radar Brigade of the Northern Theatre Air Force"}
+    founded: "2017.05"
+    hq_in: "country:CN"
+    strength: 4300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "殷静姝", en: "Yin Jingshu"}
+    offices:
+      - title: {zh: "北部战区空军雷达旅政治委员", en: "Political Commissar of the Radar Brigade of the Northern Theatre Air Force"}
+        name: {zh: "麻守田", en: "Ma Shoutian"}
+    motto: {zh: "天不睡，我不眠", en: "While the sky is awake, so are we"}
+    equipment:
+      zh: "三十八个雷达站，固定式远程预警雷达、反隐身米波雷达和车载机动雷达，以及由各站数据合成的一张空情图；偏远站配风光互补电源和补给无人机。"
+      en: "Thirty-eight radar stations with fixed long-range early-warning radars, metre-wave radars against stealth aircraft and vehicle-mounted mobile radars, whose data are merged into a single air picture; remote stations have wind and solar power and supply drones."
+    notes:
+      zh: "北部战区空军雷达旅 2017 年 5 月由原沈阳、济南两个军区空军的雷达部队合编而成，旅部在沈阳，三十八个站散布在大兴安岭的山顶、长白山林区和黄海的小岛上。最北的站冬天最冷到过零下五十度，值班员出门巡天线，两人之间要拴一根绳子。2035 年起各站的数据由旅里统一合成一张图，民航也接了进来，长白山林区的护林飞机丢了联络，常由它帮着找。站里的人多半一待就是几年，旅里给每个站配了一间小厨房，过年时全旅连线，每个站端出一道自己的菜。旅长[[per_jj4q7s]]要求机关干部每年到最远的站住满二十天。"
+      en: "The Radar Brigade of the Northern Theatre Air Force was formed in May 2017 from the radar troops of the old Shenyang and Jinan regional air forces. Its headquarters is in Shenyang, and its thirty-eight stations are scattered over the hilltops of the Greater Khingan, the Changbai forests and small islands in the Yellow Sea. At the northernmost it has been as cold as minus fifty, and the crew who go out to check the aerials tie themselves together in pairs. Since 2035 the brigade has merged all the stations' data into one picture, to which civil aviation is also joined, and when a forestry aircraft over the Changbai Mountains loses contact it is often the brigade that finds it. Most people stay at a station for years, so each one has a small kitchen of its own, and at the Spring Festival the whole brigade links up by video and every station shows a dish. The commander, [[per_jj4q7s]], has every staff officer spend twenty days a year at the most remote stations."
+
+  - id: mil_r9p23p
+    precedence: 179
+    state: "country:CN"
+    parent: mil_kmb0ge
+    type: command
+    branch: army
+    names: {zh: "北部战区陆军", en: "Northern Theatre Ground Force"}
+    aliases: {zh: ["中国人民解放军北部战区陆军"], en: ["PLA Northern Theatre Ground Force", "Northern Theatre Army"]}
+    founded: "2016.02"
+    hq_in: "country:CN"
+    strength: 20000
+    commander:
+      title: {zh: "北部战区陆军司令员", en: "Commander of the Northern Theatre Ground Force"}
+      name: {zh: "霍北辰", en: "Huo Beichen"}
+    offices:
+      - title: {zh: "北部战区陆军政治委员", en: "Political Commissar of the Northern Theatre Ground Force"}
+        name: {zh: "蒋敬亭", en: "Jiang Jingting"}
+      - title: {zh: "北部战区陆军参谋长", en: "Chief of Staff of the Northern Theatre Ground Force"}
+        name: {zh: "祖清扬", en: "Zu Qingyang"}
+    motto: {zh: "守好界江，看好海岛", en: "Keep the border rivers; watch the islands"}
+    equipment:
+      zh: "机关和直属部队：黑龙江、吉林和内蒙古东部的边防旅，长山和胶东的海防旅，一个情报侦察旅、一个信息保障旅、一个综合训练基地和预备役部队的管理机构；三个集团军由战区直接指挥，不计入它的员额。"
+      en: "Its headquarters and directly held troops: the border brigades of Heilongjiang, Jilin and eastern Inner Mongolia, the coastal defence brigades of Changshan and eastern Shandong, an intelligence and reconnaissance brigade, a signals support brigade, a combined training base and the offices that run the reserves. The three group armies are commanded directly by the theatre and are not counted in its strength."
+    notes:
+      zh: "北部战区陆军 2016 年 2 月组建，机关在山东济南，负责战区内陆军部队的建设、训练和管理。第 78、第 79、第 80 集团军打仗时听战区指挥，它自己手里直接握着的是边防、海防、侦察和训练部队，约两万人。界江上的边防旅守着几千公里的河岸，海防旅分散在渤海海峡和黄海的岛上，两头相距一千多公里，司令员一年有半年在路上。国防部长[[per_1mf8yz]]和战区司令员[[per_pf91gw]]先后在这里当过司令员。机关每年在济南办一次边海防连长集训，让守江的和守岛的住同一间宿舍，互相学一个月。"
+      en: "The Northern Theatre Ground Force was formed in February 2016. Its headquarters is at Jinan in Shandong, and it raises, trains and administers the army units in the theatre. In operations the 78th, 79th and 80th Group Armies answer to the theatre; what it holds in its own hands are the border, coastal defence, reconnaissance and training troops, some twenty thousand people. The border brigades keep thousands of kilometres of river bank and the coastal defence brigades are spread over the islands of the Bohai Strait and the Yellow Sea, more than a thousand kilometres away, so its commander spends half the year on the road. The Minister of National Defence, [[per_1mf8yz]], and the theatre commander, [[per_pf91gw]], both commanded it in turn. Every year it holds a course at Jinan for border and coastal company commanders, putting those who watch a river and those who watch an island in the same dormitory to learn from one another for a month."
+
+  - id: mil_bav8vw
+    precedence: 180
+    state: "country:CN"
+    parent: mil_r9p23p
+    type: brigade
+    arms: [border]
+    names: {zh: "北部战区陆军黑龙江边防旅", en: "Heilongjiang Border Defence Brigade of the Northern Theatre Ground Force"}
+    aliases: {zh: ["黑龙江边防旅"], en: ["PLA Heilongjiang Border Defence Brigade"]}
+    founded: "2017.09"
+    hq_in: "country:CN"
+    strength: 6300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "尤江龙", en: "You Jianglong"}
+    offices:
+      - title: {zh: "黑龙江边防旅政治委员", en: "Political Commissar of the Heilongjiang Border Defence Brigade"}
+        name: {zh: "骆长庚", en: "Luo Changgeng"}
+    motto: {zh: "江封了，路就开了", en: "When the river freezes, the road opens"}
+    equipment:
+      zh: "六个边防营、一个江上巡逻艇大队、一个骑兵连、一个无人机连和一个冰上机动连，巡逻艇四十多艘、气垫船十二艘、雪地摩托二百多辆，沿江设哨所七十余处。"
+      en: "Six border battalions, a river patrol boat group, a cavalry company, a drone company and an ice mobility company, with more than forty patrol boats, twelve hovercraft, over two hundred snowmobiles and some seventy posts along the river."
+    notes:
+      zh: "黑龙江边防旅 2017 年 9 月由沿江的几个边防团合编而成，旅部在黑河，守着漠河到抚远的界江。夏天它靠巡逻艇，冬天江面结冰一米多厚，汽车和雪地摩托直接在冰上走，一年里最难的是开江和封江那两个二十来天，船下不去，车也上不来，哨所全靠无人机送菜送药。旅里还留着一个骑兵连，沼泽地和塔头甸子里马比车管用。2044 年春天冰坝堵江，旅里和地方水利部门一起炸冰排险，保住了下游两个镇。旅长[[per_z5cnma]]是江边的赫哲族渔民子弟，每年开江前他都要亲自下冰面听一次冰声。"
+      en: "The Heilongjiang Border Defence Brigade was formed in September 2017 by merging the border regiments along the river. Its headquarters is at Heihe, and it keeps the border river from Mohe to Fuyuan. In summer it relies on patrol boats; in winter the ice is more than a metre thick and lorries and snowmobiles drive straight along it. The hardest times are the three weeks or so of break-up and of freeze-up, when boats cannot be launched and vehicles cannot cross, and the posts depend on drones for vegetables and medicine. It still keeps a cavalry company, since in the tussock marshes a horse is worth more than a car. In the spring of 2044, when an ice dam blocked the river, the brigade and the local water authority blew it up and saved two towns downstream. The commander, [[per_z5cnma]], comes from a Hezhen fishing family on the river, and before every break-up goes out on the ice himself to listen to it."
+
+  - id: mil_33pgsc
+    precedence: 181
+    state: "country:CN"
+    parent: mil_r9p23p
+    type: brigade
+    arms: [coastal_defence, coastal]
+    names: {zh: "北部战区陆军长山海防旅", en: "Changshan Coastal Defence Brigade of the Northern Theatre Ground Force"}
+    aliases: {zh: ["长山海防旅"], en: ["PLA Changshan Coastal Defence Brigade"]}
+    founded: "2017.09"
+    hq_in: "country:CN"
+    strength: 5200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "于泊舟", en: "Yu Bozhou"}
+    offices:
+      - title: {zh: "长山海防旅副旅长", en: "Deputy Commander of the Changshan Coastal Defence Brigade"}
+        name: {zh: "丛海平", en: "Cong Haiping"}
+    motto: {zh: "岛小，心不小", en: "A small island, not a small heart"}
+    equipment:
+      zh: "四个海防营、一个岸炮火箭炮营、一个防空营、一个船艇大队和一个观通大队，岸舰导弹、远程火箭炮、小型登陆艇和无人艇，分驻二十一个岛。"
+      en: "Four coastal defence battalions, a coastal gun and rocket artillery battalion, an air-defence battalion, a boat group and an observation and signals group, with coastal missiles, long-range rocket artillery, small landing craft and unmanned boats, spread over twenty-one islands."
+    notes:
+      zh: "长山海防旅 2017 年 9 月由守岛部队合编而成，旅部在辽宁长海县的大长山岛，分驻黄海北部的二十一个岛，看着进渤海的水道。岛上缺淡水，老兵留下过「一盆水洗三遍」的习惯，2033 年各岛装上海水淡化机后才慢慢改掉，旅史馆里还摆着当年量水用的铁皮桶。冬天一刮北风就停航，最长一次二十三天，岛上的连队自己养猪、种菜、磨豆腐。旅里的船艇大队兼着急救，夜里送渔村的产妇和病人去大连，十几年里有三十七个孩子是在它的船上出生的。旅长[[per_dy3rrw]]就是獐子岛人，儿时坐过部队的船去县城看病。"
+      en: "The Changshan Coastal Defence Brigade was formed in September 2017 by merging the island garrisons. Its headquarters is on Dachangshan Island in Changhai County, Liaoning, and its people are spread over twenty-one islands in the northern Yellow Sea, watching the way into the Bohai. Fresh water was so short that the old soldiers used one basin three times over, a habit that faded only after desalination plants reached the islands in 2033; the tin pails once used to measure out water are kept in the brigade history hall. In winter a north wind stops all sailings, once for twenty-three days, and the companies raise pigs, grow vegetables and make their own bean curd. The boat group doubles as an ambulance, taking patients and women in labour from the fishing villages to Dalian at night, and in fifteen years thirty-seven children have been born on its boats. The commander, [[per_dy3rrw]], is a Zhangzi Island man who as a child was taken to hospital in an army boat."
+
+  - id: mil_dbzk8t
+    precedence: 182
+    state: "country:CN"
+    parent: mil_n0wcyh
+    type: district
+    names: {zh: "西藏军区", en: "Tibet Military District"}
+    aliases: {zh: ["中国人民解放军西藏军区"], en: ["PLA Tibet Military District"]}
+    founded: "1952.02"
+    hq_in: "country:CN"
+    strength: 40000
+    commander:
+      title: {zh: "西藏军区司令员", en: "Commander of the Tibet Military District"}
+      name: {zh: "雷启山", en: "Lei Qishan"}
+    offices:
+      - title: {zh: "西藏军区政治委员", en: "Political Commissar of the Tibet Military District"}
+        name: {zh: "平措曲扎", en: "Phuntsok Choedrak"}
+      - title: {zh: "西藏军区参谋长", en: "Chief of Staff of the Tibet Military District"}
+        name: {zh: "韦一舟", en: "Wei Yizhou"}
+    motto: {zh: "缺氧不缺精神，海拔高标准更高", en: "Short of oxygen, never of spirit; the higher the ground, the higher the standard"}
+    uniform:
+      zh: "陆军松枝绿常服，冬季加长款防寒大衣和带护耳的皮帽；边防连队穿高原迷彩和雪地罩衣，戴防雪盲护目镜，礼仪场合的藏族官兵可在常服外佩哈达。"
+      en: "The Ground Force's pine-green service uniform, with a long cold-weather greatcoat and an ear-flapped fur hat in winter; border companies wear high-altitude camouflage, snow smocks and goggles against snow blindness, and on ceremonial occasions Tibetan soldiers may wear a khata over the uniform."
+      prompt: "a pine-green PLA Ground Force service uniform under a long winter greatcoat with an ear-flapped fur hat bearing the red star badge, shoulder boards with gold stars, a high Himalayan plateau behind"
+    equipment:
+      zh: "一个高原机步师和一个高原合成旅，山南、日喀则、林芝、那曲、昌都五个军分区的边防团，高原陆航旅、高原炮兵旅和无人运输分队，所有哨所都有制氧机和光纤。"
+      en: "A high-altitude mechanised infantry division and a high-altitude combined-arms brigade, the border regiments of the five sub-districts of Shannan, Shigatse, Nyingchi, Nagqu and Qamdo, a high-altitude army aviation brigade, a high-altitude artillery brigade and cargo drone units; every post has an oxygen generator and an optical-fibre link."
+    notes:
+      zh: "西藏军区 1952 年 2 月在拉萨成立，现由陆军直接领导，作战上听西部战区指挥，和新疆军区一样保留了师的编制。它守着喜马拉雅山北坡的漫长边境，有人常驻的哨所一半在海拔四千五百米以上，新兵上哨前要在拉萨和林芝分两步适应一个月。2028 年山南大雪之后，它把每条上哨的路都配了推土机和备用油料；如今的陆军副司令员[[per_xj2tj4]]和陆军政治工作部主任[[per_khgjcd]]曾在这里搭档六年，给每个边防连修了家属来队房。第 76 集团军军长[[per_b3v4zp]]也在这里当过参谋长。军区在拉萨有一片苗圃，专门试种能在哨所活下来的树，退伍的人走时可以带走一株。"
+      en: "The Tibet Military District was set up at Lhasa in February 1952. It is now led directly by the Ground Force and answers to the Western Theatre for operations, and like the Xinjiang Military District it has kept the division. It holds the long border on the northern slope of the Himalayas; half of its permanently manned posts stand above 4,500 metres, and recruits spend a month getting used to the height in two stages, at Lhasa and Nyingchi, before they go up. After the great snow at Shannan in 2028 it stationed bulldozers and reserve fuel on every road to the posts. The present Deputy Commander of the Ground Force, [[per_xj2tj4]], and the Director of its Political Work Department, [[per_khgjcd]], ran the district together for six years and built family quarters for every border company; the commander of the 76th Group Army, [[per_b3v4zp]], was once its chief of staff. In Lhasa the district keeps a nursery where it tries out trees that might survive at the posts, and anyone leaving the service may take a sapling home."
+
+  - id: mil_s9ftza
+    precedence: 183
+    state: "country:CN"
+    parent: mil_dbzk8t
+    type: division
+    arms: [mountain, mechanised, infantry]
+    number: 52
+    names: {zh: "高原机械化步兵第 52 师", en: "52nd High-Altitude Mechanised Infantry Division"}
+    aliases: {zh: ["西藏军区高原机械化步兵第 52 师", "高原机步第 52 师"], en: ["PLA 52nd High-Altitude Mechanised Infantry Division"]}
+    founded: "1950.01"
+    hq_in: "country:CN"
+    strength: 13500
+    commander:
+      title: {zh: "师长", en: "Division Commander"}
+      name: {zh: "罗布坚才", en: "Norbu Gyaltse"}
+    offices:
+      - title: {zh: "高原机械化步兵第 52 师政治委员", en: "Political Commissar of the 52nd High-Altitude Mechanised Infantry Division"}
+        name: {zh: "舒映雪", en: "Shu Yingxue"}
+    motto: {zh: "一步一步走上来的", en: "We walked up here, step by step"}
+    equipment:
+      zh: "三个高原机步团、一个装甲团、一个炮兵团、一个防空营和一个无人运输营，步兵战车约二百四十辆、轻型坦克约九十辆，发动机都装了高原增压器，每车配一套制氧机。"
+      en: "Three high-altitude mechanised infantry regiments, an armoured regiment, an artillery regiment, an air-defence battalion and a cargo drone battalion, with some 240 infantry fighting vehicles and 90 light tanks, all with high-altitude superchargers and an oxygen generator in every vehicle."
+    notes:
+      zh: "高原机械化步兵第 52 师 1950 年 1 月为进藏组建，当年靠两条腿和牦牛队翻过雀儿山，师歌里还唱着「一步一步走上来」。改革以后它改成了旅，2040 年军区把两个高原合成旅合编成师，恢复了第 52 师的番号和现在的名称。师部在林芝，主力驻尼洋河谷，海拔三千米，出了河谷就是五千米的山口，全师每年要整建制翻越一次米拉山，从河谷的雨一直走进山顶的雪。师里的轻型坦克第一年上山时三分之一趴了窝，如今故障率不到百分之二。每个新兵到师里的第一天领到的不是枪，是一根刻着自己名字的木棍，上山时用。"
+      en: "The 52nd High-Altitude Mechanised Infantry Division was raised in January 1950 for the march into Tibet; it crossed the Chola Mountain on foot with trains of yaks, and its song still says 'we walked up here, step by step'. After the reforms it was turned into brigades, until in 2040 the district merged two high-altitude combined-arms brigades into a division again and restored the number 52 with the present name. Its headquarters is at Nyingchi and most of it lies in the Nyang valley at three thousand metres, with passes of five thousand just beyond; once a year the whole division crosses the Mila Mountain, starting in the rain of the valley and ending in the snow at the top. In their first year here a third of its light tanks broke down on the climb; now fewer than two in a hundred do. What a recruit is issued on the first day is not a rifle but a walking stick carved with their own name."
+
+  - id: mil_4jnxwk
+    precedence: 184
+    state: "country:CN"
+    parent: mil_dbzk8t
+    type: district
+    names: {zh: "西藏军区山南军分区", en: "Shannan Military Sub-District of the Tibet Military District"}
+    aliases: {zh: ["山南军分区"], en: ["PLA Shannan Military Sub-District"]}
+    founded: "1960.05"
+    hq_in: "country:CN"
+    strength: 9800
+    commander:
+      title: {zh: "山南军分区司令员", en: "Commander of the Shannan Military Sub-District"}
+      name: {zh: "白玛旺杰", en: "Pema Wangje"}
+    offices:
+      - title: {zh: "山南军分区政治委员", en: "Political Commissar of the Shannan Military Sub-District"}
+        name: {zh: "龙在渊", en: "Long Zaiyuan"}
+    motto: {zh: "家是玉麦，国是中国", en: "Our home is Yumai, our country is China"}
+    equipment:
+      zh: "四个边防团、一个高原炮兵营、一个工兵筑路营、一个无人运输连和一个军犬军马队，哨所五十多处，最高的在海拔五千三百米；配推土机、雪地车和直升机起降场。"
+      en: "Four border regiments, a high-altitude artillery battalion, a road-building engineer battalion, a cargo drone company and a dog and horse unit, with more than fifty posts, the highest at 5,300 metres; it has bulldozers, snow vehicles and helicopter landing grounds."
+    notes:
+      zh: "山南军分区 1960 年 5 月组建，机关在西藏山南市乃东区，四个边防团守着隆子、错那、洛扎、浪卡子的边境。这里的山口一边是荒原，一边是原始森林，巡逻队上午还在雪里，下午就钻进了雨林和蚂蟥堆。2028 年冬天的大雪封了五千米的山口九天，牧民和车队困在里面，此后军分区把筑路营扩编了一倍，每年十月前在山口储足半年的柴油。第 76 集团军军长[[per_b3v4zp]]和西部战区政治工作部主任[[per_hy505x]]年轻时在这里的同一个边防团待过六年。军分区和边境的牧民认亲，每个连队包一个村，村里的孩子考上大学，连里给送一只行李箱。"
+      en: "The Shannan Military Sub-District was formed in May 1960. Its headquarters is in Nêdong District, Shannan, Tibet, and its four border regiments hold the frontier at Lhünzê, Cona, Lhozhag and Nagarzê. One side of the passes here is bare upland and the other primeval forest, and a patrol that starts the morning in snow may be among leeches in the rainforest by afternoon. The great snow of the winter of 2028 closed the five-thousand-metre passes for nine days with herders and lorries trapped inside; since then the sub-district has doubled its road-building battalion and stocks half a year's diesel at the passes before October. The commander of the 76th Group Army, [[per_b3v4zp]], and the Director of the Political Work Department of the Western Theatre, [[per_hy505x]], spent six years here in the same border regiment when young. Each company is paired with a village on the border, and when a child there wins a place at university the company gives them a suitcase."

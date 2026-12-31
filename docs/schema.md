@@ -63,7 +63,7 @@ head:
 | `listed` | 担任者在人物登记表里，但这个席位不给名片（政党的一般干部、副市长） |
 | `named` | 只有名字：不进登记表，不建名片，不连链接（企业的 `chief`）；这种席位的 `name` 类型是 `text`，不能带编号 |
 
-是否登记、是否要名片由这一栏决定，不看键名。构建按这一栏把关（`people.seat_errors`，在 `build.py` 的 `hold_to_schema` 里，`--text` 和完整构建遇到就停，`--lint` 列出，`verify.py` 再查）：`named` 的名字如果是登记表里的人，报错；`card`、`listed` 的担任者不在登记表里，报错；`card` 的担任者还没有人物名片，或席位上没带编号，报错。席位没有自己的头衔时，定义可以给一个通用的（`title_default`，如「反对党领袖」），由构建写进名片，网站只读 `title` 一个字段。`pipeline/atlas/people.py` 和网站的 `src/lib/read/seats.ts` 都按 `seats` 找人，不再满名片找叫 `name` 的键。定义里任何写 `Holder` 的地方没有列进 `seats`，`--check` 报错。网站画席位只用 `src/components/Seat.tsx`（`seatRow`、`PersonName`）。
+是否登记、是否要名片由这一栏决定，不看键名。构建按这一栏把关（`people.seat_errors`，登记在 `atlas/checks.py`，`--text` 和完整构建遇到就停，`--lint` 列出，`verify.py` 再查）：`named` 的名字如果是登记表里的人，报错；`card`、`listed` 的担任者不在登记表里，报错；`card` 的担任者还没有人物名片，或席位上没带编号，报错。席位没有自己的头衔时，定义可以给一个通用的（`title_default`，如「反对党领袖」），由构建写进名片，网站只读 `title` 一个字段。`pipeline/atlas/people.py` 和网站的 `src/lib/read/seats.ts` 都按 `seats` 找人，不再满名片找叫 `name` 的键。定义里任何写 `Holder` 的地方没有列进 `seats`，`--check` 报错。网站画席位只用 `src/components/Seat.tsx`（`seatRow`、`PersonName`）。
 
 部长一行以部门为题（`ministry`），法官是法院之下的一串 `Holder`（没有各自的头衔），席位里用 `title` 一栏写明。
 
@@ -95,7 +95,7 @@ head:
 
 - 数字只出数字，单位照常写在正文里：`全长约 {{stats.length_km~10}} 公里`。`~` 后面是取整的步长（`1000`、`10`、`1`、`0.1`……），小数位数随步长；不写就是字段原值。中文不加千位分隔，英文加。
 - 路径是那张名片上的字段，必须是数字或 `{zh, en}` 文字。写错路径、编号或记号的格式，`build.py --check` 报错并指出名片、字段和记号（对每一种名片都查）；构建时字段不存在（这条线没有隧道），构建停下。任何名片上都不会留下 `{{`（构建、`verify.py`、`npm run test:site` 都查）。
-- 记号在两种构建的同一处填入：所有名片都建好、各自的归属算定之后，核对事实和写文件之前。
+- 记号在名片阶段的同一步填入（`cardstage.py` 的 `figures-in-text`）：所有名片都建好、各自的归属算定之后，核对事实和写文件之前。生成的地铁线也一样（M316：它在 `world/generator/<地区>.yaml` 里的记录是它正文的源记录，可以写记号和 `records`）。
 
 **纪录是字段。** 持有纪录的名片写：
 
@@ -141,6 +141,7 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 | 街名的语言 `street_names: {people, words}` | 国家记录 | 生成器 `streets.nation_naming` 点名的国家 | `World.street_naming` | — |
 | 番号怎样排、公路编号里不连排的 | `world/registry/numbering.yaml`（`system`、`absent`；`roads`） | 有话要说的国家 | `military.numbering`、`traits.road_refs` | — |
 | 军衔序列：军官 `ranks`、士官级 `enlisted_ranks` | 该国武装力量或军种的部队记录（`world/military/`） | 有部队的国家要有 `ranks`；有人写 `rank_standing: enlisted` 的国家要有 `enlisted_ranks` | `military.rank_errors` | — |
+| 人物和部队的文件名词干 | `world/registry/files.yaml` | 有人物名片或部队的每个国家和领地 | `filing.py`（`World.file_stems`） | — |
 | 车牌 | `world/registry/plates.yaml` | 地图上的每个国家 | `plates.py` | `LicencePlate` |
 | 旗帜体系（色板、比例；`real_models`、`place_flags`） | `world/registry/flag-system.yaml` | 每个国家级单位都有一条；每条的编号必须是存在的国家、行政区或阵营；有旗记录写了 `real_model: <国家>` 时那个国家必须有 `real_models: true` | `flagcheck.py` | — |
 | 取名（`langs` 各语言的比例、层 `state_layer` / `layers` / `clans`、`double_surname`） | `world/names/profiles.yaml` | 地图上的每个国家；`langs` 必写；`langs` 里有双姓语言（现在是西语）的必写 `double_surname`（都用双姓写 1） | `naming.py` | — |
@@ -180,5 +181,5 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 
 1. 新建 `schema/kinds/<kind>.json`：`name`、`type`（字段和枚举）、`belongs`、`pictures`、`fields`、`seats`；类型的枚举写进 `enums.json`。
 2. `npm run gen`，然后 `tsc` 会指出必须改的地方（2026-12-30 演练的结果，共六处）：`src/lib/read/names.ts`（它的类型名用哪张表）；`src/components/InfoCard.tsx` 两处（名片顶部的数字、名片正文各节，后者用 `assertNever` 收尾，没写这种名片的正文编译不过）；`src/components/SearchBox.tsx` 三处（探索栏分组的标题、分组放进哪个大类、这个分组的列表）。
-3. 管线里写生成这种名片的模块（参照 `orders.py`、`conflicts.py`），在 `build.py` 的两条路径里调用；归属规则自动生效（`belong.py` 读 `belongs`）。
+3. 管线里写生成这种名片的模块（参照 `orders.py`、`conflicts.py`），在 `pipeline/atlas/cardstage.py` 登记成一步（`@step("cards", reads=…, writes=("cards", "kind:<kind>"))`；M316 起只有一条流水线，登记一次，完整构建、`--text`、`--lint` 都会跑到）；它的检查在 `atlas/checks.py` 加一行；归属规则自动生效（`belong.py` 读 `belongs`）。
 4. 源文件的记录不是名片本身时，在定义里写 `source`；加载和检查接进 `world.py` 的 `_source_key_errors`。

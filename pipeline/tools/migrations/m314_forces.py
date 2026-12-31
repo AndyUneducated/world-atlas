@@ -21,6 +21,7 @@ how the rewritten insignia step was shown to draw the same 1,527 badges before t
 
     .venv/bin/python pipeline/tools/migrations/m314_forces.py            # report
     .venv/bin/python pipeline/tools/migrations/m314_forces.py --write
+        [--before FILE]   # the built entities.json to take the states' names and unions from (default: the last build's)
 
 On migrated sources (the registry has no `also` and no pattern keys) it reports 0 edits.
 """
@@ -40,6 +41,7 @@ DRAWN = json.loads(Path(__file__).with_name("m314_forces_drawn.json").read_text(
 HAND = json.loads(Path(__file__).with_name("m314_forces_by_hand.json").read_text(encoding="utf-8"))
 REGISTRY = lib.WORLD / "registry" / "insignia.yaml"
 NUMBERING = lib.WORLD / "registry" / "numbering.yaml"
+BUILT = lib.ROOT / "public" / "data" / "entities.json"
 AS_GUESSED = "--as-guessed" in sys.argv
 
 # ------------------------------------------------------------------ the old reading (atlas/insignia.py before M314)
@@ -737,7 +739,12 @@ def main() -> None:
         print("0 edits to make: the registry is keyed by fields")
         return
     fs = Forces()
-    built = json.loads((lib.ROOT / "scratch" / "m314" / "entities-before.json").read_text(encoding="utf-8"))
+    before = lib.option("--before", BUILT)
+    if not before.is_file():
+        sys.exit(f"{before}: no such file; the names and unions of the states are read from a build")
+    if before == BUILT:
+        print("no snapshot given (--before): the names and unions of the states are those of the last build")
+    built = json.loads(before.read_text(encoding="utf-8"))
     built = built.get("entities", built)
     blocs = {k: (e.get("nation") or {}).get("bloc") for k, e in built.items() if e.get("kind") == "division" and (e.get("nation") or {}).get("bloc")}
     names = {k: e["names"]["zh"] for k, e in built.items() if e.get("kind") == "division"} | {f["id"]: f["names"]["zh"] for f in fs.all}

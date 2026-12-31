@@ -45,7 +45,7 @@ import {
   OfficesHeldSection,
   OrgansSection,
 } from "./PartyOrg";
-import { accentColor, formatNumber, formatQuantity, hasFlag, isA, ownState, parentOf, partyUnitWords, stateOf, unitWords, type UnitWord } from "../lib/read";
+import { accentColor, formatNumber, formatQuantity, hasFlag, isA, nameIn, ownState, parentOf, partyUnitWords, stateOf, unitWords, type Named, type UnitWord } from "../lib/read";
 import { useAccent } from "./EntityMark";
 
 const COUNCILS_SHOWN = 6;
@@ -176,8 +176,8 @@ export function PartiesSection({
     });
   } else {
     rows = groups.map((g) => ({
-      key: g.names.en,
-      name: g.names[lang],
+      key: nameIn(g, "en"),
+      name: nameIn(g, lang),
       color: g.color,
       seats: g.seats,
     }));
@@ -272,7 +272,7 @@ function FixedChamberView({
   return (
     <>
       <BodyName
-        name={leg.names[lang]}
+        name={nameIn(leg, lang)}
         sub={[
           "basis" in leg && CHAMBER_BASIS[leg.basis][lang],
           `${leg.seats} ${t("seatsUnit", lang)}`,
@@ -292,7 +292,7 @@ function FixedChamberView({
                 style={{ background: g.color }}
               />
               <span className="min-w-0 break-words leading-snug text-ink">
-                {g.names[lang]}
+                {nameIn(g, lang)}
               </span>
               <span className="text-ink tabular-nums">{g.seats}</span>
               <span className="text-right text-faint tabular-nums">
@@ -303,7 +303,7 @@ function FixedChamberView({
           const row =
             "grid w-full grid-cols-[auto_1fr_auto_2.75rem] items-center gap-2 rounded-lg px-2 py-1 text-left text-[12.5px]";
           return (
-            <li key={g.names.en}>
+            <li key={nameIn(g, "en")}>
               {g.party ? (
                 <button
                   onClick={() => select(g.party!)}
@@ -345,7 +345,7 @@ function FurtherChambers({
   return (
     <>
       {(chambers ?? []).map((c) => (
-        <div key={c.names.en} className="mt-5">
+        <div key={nameIn(c, "en")} className="mt-5">
           <FixedChamberView leg={c} lang={lang} />
         </div>
       ))}
@@ -724,7 +724,7 @@ export function CourtBody({
   return (
     <>
       <BodyName
-        name={court.names[lang]}
+        name={nameIn(court, lang)}
         sub={
           lang === "zh"
             ? `法官 ${court.judges.length + 1} 人`
@@ -740,7 +740,7 @@ export function CourtBody({
                 [
                   t("judges", lang),
                   <span className="leading-relaxed text-ink">
-                    <PersonList names={court.judges} lang={lang} />
+                    <PersonList people={court.judges} lang={lang} />
                   </span>,
                 ] as [string, ReactNode],
               ]
@@ -852,7 +852,7 @@ export function OfficeRows({
       rows={list.map(
         (a) =>
           [
-            a.names[lang],
+            nameIn(a, lang),
             <span className="text-ink">
               <span className="text-muted">{a.title[lang]}</span> <PersonName name={a.name} lang={lang} />
             </span>,
@@ -908,7 +908,7 @@ export function LegislatureSection({
       </Branch>
       <Branch label={t("legislature", lang)}>
         <BodyName
-          name={L.names[lang]}
+          name={nameIn(L, lang)}
           sub={`${ELECTORAL_SYSTEM[L.system][lang]} · ${L.seats} ${t("seatsUnit", lang)}`}
         />
         <ChamberView
@@ -947,7 +947,7 @@ export function LegislatureSection({
         {L.upper && (
           <div className="mt-5">
             <BodyName
-              name={L.upper.names[lang]}
+              name={nameIn(L.upper, lang)}
               sub={`${ELECTORAL_SYSTEM[L.system][lang]} · ${L.upper.seats} ${t("seatsUnit", lang)}`}
             />
             <ChamberView
@@ -1013,7 +1013,7 @@ export function CouncilSection({
         </Branch>
         <Branch label={t("cityBody", lang)}>
           <BodyName
-            name={c.names[lang]}
+            name={nameIn(c, lang)}
             sub={c.basis?.[lang] ?? t("appointedBody", lang)}
           />
           {c.notes && (
@@ -1040,7 +1040,7 @@ export function CouncilSection({
       </Branch>
       <Branch label={t("legislature", lang)}>
         <BodyName
-          name={c.names[lang]}
+          name={nameIn(c, lang)}
           sub={`${c.seats} ${t("seatsUnit", lang)}`}
         />
         {c.notes && (
@@ -1087,7 +1087,7 @@ export function ElectionSection({
       <Section title={t("politicsTitle", lang)}>
         <Rows
           rows={[
-            [city.council.names[lang], <EntityLink key="city" data={data} id={city.id} lang={lang} />],
+            [nameIn(city.council, lang), <EntityLink key="city" data={data} id={city.id} lang={lang} />],
             seatRow(city.council.head, lang),
           ]}
         />
@@ -1201,7 +1201,7 @@ function SeatRow({
   of,
   vote,
   upper,
-  label,
+  chamber: further,
   lang,
 }: {
   party: CardOf<"party">;
@@ -1210,7 +1210,7 @@ function SeatRow({
   of: number;
   vote?: number;
   upper?: boolean;
-  label?: Localized;
+  chamber?: Named;
   lang: Lang;
 }) {
   const color = useAccent(party);
@@ -1236,10 +1236,10 @@ function SeatRow({
           <span className="flex min-w-0 flex-1 flex-wrap items-center gap-x-2 gap-y-0.5 leading-snug">
             <span className="text-ink">
               {shortName(at, lang)}
-              {(label || (upper && seating)) && (
+              {(further || (upper && seating)) && (
                 <span className="text-muted">
                   {" "}
-                  · {(label ?? seating!.names)[lang]}
+                  · {nameIn(further ?? seating!, lang)}
                 </span>
               )}
             </span>
@@ -1622,14 +1622,14 @@ export function PartySections({
           <ul className="space-y-3">
             {entity.factions.map((f) => (
               <li
-                key={f.names.en}
+                key={nameIn(f, "en")}
                 className="border-l-2 pl-3"
                 style={{
                   borderColor: `color-mix(in srgb, ${color} 55%, transparent)`,
                 }}
               >
                 <p className="text-[13px] font-semibold text-ink">
-                  {f.names[lang]}
+                  {nameIn(f, lang)}
                 </p>
                 <p className="mt-0.5 text-[12.5px] leading-relaxed text-muted">
                   <LinkedText text={f.notes[lang]} lang={lang} />
@@ -1687,7 +1687,7 @@ export function PartySections({
                       at={at}
                       seats={s.seats}
                       of={s.of}
-                      label={further[s.chamber!]?.names}
+                      chamber={further[s.chamber!]}
                       lang={lang}
                     />
                   ));
@@ -1703,7 +1703,7 @@ export function PartySections({
                           at={at}
                           seats={s.seats}
                           of={s.of}
-                          label={further.length ? fixed?.names : undefined}
+                          chamber={further.length ? fixed : undefined}
                           lang={lang}
                         />
                       )}
@@ -1917,11 +1917,11 @@ function LeadershipSection({
   lang: Lang;
 }) {
   const [open, setOpen] = useCardOpen("leadership");
-  const rows: { title: Localized; names: Localized[] }[] = [];
+  const rows: { title: Localized; people: Localized[] }[] = [];
   for (const p of posts) {
     const last = rows[rows.length - 1];
-    if (last && last.title.en === p.title.en) last.names.push(p.name);
-    else rows.push({ title: p.title, names: [p.name] });
+    if (last && last.title.en === p.title.en) last.people.push(p.name);
+    else rows.push({ title: p.title, people: [p.name] });
   }
   const shown = open ? rows : rows.slice(0, LEADERSHIP_SHOWN);
   return (
@@ -1934,12 +1934,12 @@ function LeadershipSection({
           >
             <span className="leading-snug text-muted">
               {r.title[lang]}
-              {r.names.length > 1 && (
-                <span className="text-faint tabular-nums">{` · ${r.names.length}`}</span>
+              {r.people.length > 1 && (
+                <span className="text-faint tabular-nums">{` · ${r.people.length}`}</span>
               )}
             </span>
             <span className="leading-snug text-ink">
-              {r.names.map((n, i) => (
+              {r.people.map((n, i) => (
                 <span key={i}>
                   {i > 0 && (lang === "zh" ? "、" : ", ")}
                   <PersonName name={n} lang={lang} />

@@ -1,0 +1,156 @@
+"""The checks every command runs: one table (M316, atlas/pipeline.py).
+
+A row is a check, registered once, with what it needs. `--check` runs the rows that need only the sources; `--lint`,
+`--text` and a full build those that need the sources and the cards, before anything is written; verify.py every row,
+its own (needs: output, registered in verify.py) included, on the files as written. So a check cannot be in one
+command and missing from another, and none is called from two places.
+
+Each check lives in the module of what it checks; this module only lists them. Add a row when a new rule gets its
+check (docs/engineering.md: every fault class fixed leaves a check that fails the build). Known debt is set aside by
+atlas/debt.py and nowhere else.
+
+Until M316 the sources' checks stood in World.validate and (for --lint only) lint.source_errors, the fact checks in
+facts.py, and the card checks were called from both bodies of build.py and again, wrapped, from verify.py."""
+from __future__ import annotations
+
+import json
+
+from . import belong, debt, figures, insignia, linux, lint, military, numerics, orders, people, pictures, pipeline, schema, traits
+from .cardstage import SOURCE_KEYS_REWRITTEN, slim
+from .pipeline import Have, check
+from .world import TEXT_KEYS
+
+SOURCES, CARDS = ("sources",), ("sources", "cards")
+# the kinds of card the map stage makes (the others are made by the cards stage from source records of their own)
+MAP_KINDS = ("division", "natural", "route", "place")
+
+
+# ---- the sources ------------------------------------------------------------------------------------------------------
+
+@check("the sources hold together", *SOURCES)
+def _sources(h: Have) -> list[str]:
+    return h.world.validate()
+
+
+@check("the pipeline's steps and checks hold together (M316)", *SOURCES)
+def _pipeline(h: Have) -> list[str]:
+    return pipeline.definition_errors()
+
+
+@check("the map's arithmetic is the same on every machine of one kind (M316)", *SOURCES)
+def _numerics(h: Have) -> list[str]:
+    return numerics.errors()
+
+
+@check("the record of the Linux build is there, and is a Linux build's (M316)", *SOURCES)
+def _linux_record(h: Have) -> list[str]:
+    return linux.form_errors()
+
+
+@check("a region has what it needs to be built", *SOURCES)
+def _regions(h: Have) -> list[str]:
+    return lint.source_errors(h.world)
+
+
+@check("the lists of known debt are in order (M314)", *SOURCES)
+def _debt(h: Have) -> list[str]:
+    return debt.file_errors()
+
+
+@check("known debt only shrinks (M314)", *SOURCES, holds="publish")
+def _ratchet(h: Have) -> list[str]:
+    return debt.ratchet_errors()
+
+
+# ---- the cards --------------------------------------------------------------------------------------------------------
+
+def source_key_errors(base: dict, cards: dict, world) -> list[str]:
+    """M312: every key of a source record is in the built card as the source has it, its text's {{tokens}} filled as
+    the build fills them. A key the cards stage does not carry (a new field of a registry country, say) would be
+    missing from the data, and a reader would meet a card without it. Reported once per key, with how many cards
+    and the first of them."""
+    off: dict[str, list[str]] = {}
+    for eid, src in base.items():
+        built = cards.get(eid)
+        if built is None:
+            continue
+        for k, v in slim(src).items():
+            if k in SOURCE_KEYS_REWRITTEN:
+                continue
+            v = figures.filled(v, eid, cards, world)
+            if k not in built or json.dumps(built[k], sort_keys=True, default=str) != json.dumps(v, sort_keys=True, default=str):
+                off.setdefault(k, []).append(eid)
+    return [f"source key {k!r} is not in the built data as the sources have it on {len(ids)} cards (first: {ids[0]}): a full build is "
+            f"needed (it is no text key: atlas/world.py TEXT_KEYS), or a step rewrites it" for k, ids in sorted(off.items())]
+
+
+def text_key_errors(base: dict, cards: dict) -> list[str]:
+    """A text key (atlas/world.py TEXT_KEYS) is the sources' alone: the map is built without them, and no step may
+    write one onto a card whose source does not state it."""
+    off: dict[str, list[str]] = {}
+    for eid, src in base.items():
+        for k in TEXT_KEYS:
+            if k in cards.get(eid, {}) and k not in src:
+                off.setdefault(k, []).append(eid)
+    return [f"text key {k!r} is on {len(ids)} cards whose sources do not state it (first: {ids[0]}): a step of the build writes it; "
+            f"it is no text key (atlas/world.py TEXT_KEYS), or the step must not write it" for k, ids in sorted(off.items())]
+
+
+@check("every card says where it belongs, one way, and every link has its card (M312)", *CARDS)
+def _contract(h: Have) -> list[str]:
+    return belong.contract_errors(h.world, h.cards)
+
+
+@check("a source names only generated cards the Linux build has (M316)", *CARDS)
+def _linux_references(h: Have) -> list[str]:
+    return linux.reference_errors(h.world, {eid for eid in h.cards if eid not in h.base and h.cards[eid].get("kind") in MAP_KINDS})
+
+
+@check("every source key is in the built data as the sources have it (M312)", *CARDS)
+def _source_keys(h: Have) -> list[str]:
+    return source_key_errors(h.base, h.cards, h.world)
+
+
+@check("a text key is the sources' alone (M315)", *CARDS)
+def _text_keys(h: Have) -> list[str]:
+    return text_key_errors(h.base, h.cards)
+
+
+@check("every card is as its kind's definition says (M313)", *CARDS)
+def _schema(h: Have) -> list[str]:
+    return schema.card_errors({eid: slim(e) for eid, e in h.cards.items()})
+
+
+@check("each seat's holder is what the seat says: a card, a registered person, a name (M313)", *CARDS)
+def _seats(h: Have) -> list[str]:
+    return people.seat_errors(h.world, h.cards)
+
+
+@check("a rank is one of its state's ladder (M229)", *CARDS)
+def _ranks(h: Have) -> list[str]:
+    return military.rank_errors(h.world, h.cards)
+
+
+# M314: facts are fields. A force's arm, number and echelon, a person's honours and party, a record a card claims and a
+# figure its text quotes are fields; names and prose are not read for them.
+for _name, _fn in (
+    ("each honour is a record its order bears out (M314)", orders.honour_errors),
+    ("a person's party is a field, tied to their party line (M314)", people.party_errors),
+    ("a force's name agrees with its number and echelon (M314)", military.name_errors),
+    ("a state's forces are numbered as its numbering says (M314)", military.numbering_errors),
+    ("the forces under a force are not stronger than it (M314)", military.strength_errors),
+    ("the insignia registry is keyed by branch, arm and id (M314)", insignia.registry_errors),
+    ("a record a card claims holds (M314)", figures.record_errors),
+    ("a figure card text quotes is a token (M314)", figures.quote_errors),
+    ("a record card text claims is a token (M314)", figures.claim_errors),
+    ("no token is left unfilled (M314)", figures.unfilled_errors),
+    ("a road is of a class its state's road system names; a station serves what its lines are (M315)", traits.card_errors),
+):
+    check(_name, *CARDS)(lambda h, fn=_fn: fn(h.world, h.cards))
+
+
+# The picture files are committed apart from the cards: a stale picture does not stop the data being written (the tool
+# that redraws it reads the built cards), it stops them being published.
+@check("every picture has its recipe and is what its card says (M316)", "sources", "pictures", "cards", holds="publish")
+def _pictures(h: Have) -> list[str]:
+    return pictures.errors(h.world, h.cards)

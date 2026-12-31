@@ -79,11 +79,15 @@
   }
  ],
  "source": {
-  "$doc": "A force's record (world/military/*.yaml).",
+  "$doc": "A force's record (world/military/<stem>-<n>.yaml, by its state: atlas/filing.py).",
   "$extends": "@ForceFacts",
   "id": "str",
   "state": "id:division",
   "parent?": "id:force",
+  "precedence": {
+   "$doc": "Its place in its state's order of precedence: a positive integer, unique among the state's forces. The forces under a force and the forces at a place are listed in this order (M316; until then, in the order of the files).",
+   "$type": "int"
+  },
   "type": "#force_type",
   "branch?": {
    "$doc": "The service it belongs to, where neither its type nor the force above it gives the right one; a service (type: service) always states it.",

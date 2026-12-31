@@ -577,8 +577,20 @@
   `look` 写明肤色时不再说国家的长相；`look` 写明头发时只用 `base`。
   任何国家的名片只要自己写明面相（「Northern European features」这类），就不再说国家的长相（M286）。画完要按名片核对肤色和发色，不能只看性别。
 
+**改了名片，肖像就可能过期（M316）**：每张肖像有一条配方（`world/registry/pictures/portraits.yaml`，`portraits.py make` 画图时写），记着它依据的每一项。
+出生或去世年份、性别、族裔、`look`、军衔、神职、信仰、所属国家改了，或者 `looks.yaml` 里本国的长相和服装、所在部队的制服、职务改了，`build.py --lint` 就会报这张肖像过期，写明是哪几项。处理有两种：
+
+```sh
+.venv/bin/python pipeline/tools/portraits.py make per_xxxxxx                      # 重画（在画图的那台 Mac 上；点名才会重画过期的）
+.venv/bin/python pipeline/tools/pictures.py accept per_xxxxxx --because "……"      # 看过图，仍然对：写明理由
+```
+
+提交时把图和配方文件一起提交。不要直接替换图片文件：配方记着文件的摘要，对不上会报错。`pictures.py status` 看各类图的总数，`pictures.py stale` 列出过期的。
+
 ## 六、写名片的通用规则
 
+- **正文的长度、语气，履历条数，`look` 怎样写得人人不同**：见 [writing.md](writing.md) 第一、三节。
+- **写进哪个文件（M316）**：`python pipeline/new_card.py person <国家编号> [张数]` 给出，不自己起文件名。文件是 `world/people/cards/<词干>-<序号>.yaml`，由名片的 `state` 决定（词干登记在 `world/registry/files.yaml`），一个文件只放一个国家的人，最多 120 张；新名片写进序号最大的文件，满了开下一个。同一批写了几个国家的人，按各人的 `state` 分开放。名片归档以后不再搬动。
 - **职务（`posts`，M311）**：一个人现在任什么、曾任什么，只写在本人的名片上，每条写明：`body`（这个职务所在机构的名片编号：部队、组织、政党、联盟，没有自己名片的机关写所属的国家、领地或城市）、中英文职务名、`since`，已卸任的加 `until`。现任的排在前，第一条是主要职务。
   人名后面显示的那一行（名片标题、勋章持有者名单、探索栏、搜索）就是第一条现任职务；没有现任职务的，是第一条曾任职务，前面加「前」。这一行由构建算出（`post`），网站只通过 `personPost` 读它。
   别的名片点名某人任某职时（国家名片上的部长，部队名片上的司令），构建按编号核对：此人必须有一条职务的 `body` 就是那张名片，或在它之下；那张名片写的头衔必须出现在这条职务的文字里。

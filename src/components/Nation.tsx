@@ -46,7 +46,7 @@ import type {
 } from "../lib/types";
 import { useAtlas } from "../store";
 import { PersonName, seatRow } from "./Seat";
-import { accentColor, emblemsAs, extentOf, formatDate, formatPopulation, formatQuantity, hasFlag, isA, landName, offMap, regionOf, regionsOf, stateOf } from "../lib/read";
+import { accentColor, emblemsAs, extentOf, formatDate, formatPopulation, formatQuantity, hasFlag, isA, landName, nameIn, offMap, regionOf, regionsOf, stateOf } from "../lib/read";
 
 /** A card that carries a state's facts (`nation`, `government`, `capital`, `economy` …): a division, or a bloc that is a
  * union of states (M278). */
@@ -296,7 +296,7 @@ function GovernmentSection({
           ) : (
             <>
               <BodyName
-                name={ex.names[lang]}
+                name={nameIn(ex, lang)}
                 sub={
                   ex.ministers.length
                     ? lang === "zh"
@@ -477,14 +477,14 @@ function ArmedForces({
             m.forces.length ? (
               <span key="f" className="flex flex-col gap-1.5">
                 {m.forces.map((f) => (
-                  <span key={f.names.en} className="flex flex-col gap-1">
+                  <span key={nameIn(f, "en")} className="flex flex-col gap-1">
                     <span className="font-medium text-ink">
-                      {links[f.names.zh] ? (
-                        <button onClick={() => select(links[f.names.zh])} className={`text-left ${LINK}`}>
-                          {f.names[lang]}
+                      {links[nameIn(f, "zh")] ? (
+                        <button onClick={() => select(links[nameIn(f, "zh")])} className={`text-left ${LINK}`}>
+                          {nameIn(f, lang)}
                         </button>
                       ) : (
-                        f.names[lang]
+                        nameIn(f, lang)
                       )}
                     </span>
                     <span className="flex flex-wrap gap-1">
@@ -515,7 +515,7 @@ function ArmedForces({
 function forceLinks(data: AtlasData, owner: StateCard): Record<string, string> {
   const out: Record<string, string> = {};
   const states = new Set(owner.kind === "bloc" ? owner.member_nations : [owner.id]);
-  for (const e of Object.values(data.entities)) if (e.kind === "force" && states.has(stateOf(data, e)?.id ?? "") && !e.force.parent) out[e.names.zh] = e.id;
+  for (const e of Object.values(data.entities)) if (e.kind === "force" && states.has(stateOf(data, e)?.id ?? "") && !e.force.parent) out[displayName(e, "zh")] = e.id;
   return out;
 }
 
@@ -533,8 +533,8 @@ function UnionSections({ data, entity, lang }: { data: AtlasData; entity: CardOf
         <Section title={t("unionInstitutions", lang)}>
           <ul className="space-y-2.5">
             {entity.institutions.map((x) => (
-              <li key={x.names.en} className="text-[13px] leading-snug">
-                <span className="font-medium text-ink">{x.names[lang]}</span>
+              <li key={nameIn(x, "en")} className="text-[13px] leading-snug">
+                <span className="font-medium text-ink">{nameIn(x, lang)}</span>
                 {x.seat && (
                   <span className="text-muted">
                     {" · "}
@@ -551,9 +551,9 @@ function UnionSections({ data, entity, lang }: { data: AtlasData; entity: CardOf
         <Section title={t("unionTreaties", lang)}>
           <ul className="space-y-2.5">
             {entity.treaties.map((x) => (
-              <li key={x.names.en} className="text-[13px] leading-snug">
+              <li key={nameIn(x, "en")} className="text-[13px] leading-snug">
                 <span className="mr-2 text-muted tabular-nums">{formatDate(x.year, lang, "figures")}</span>
-                <span className="font-medium text-ink">{x.names[lang]}</span>
+                <span className="font-medium text-ink">{nameIn(x, lang)}</span>
                 {notes(x)}
               </li>
             ))}
@@ -564,8 +564,8 @@ function UnionSections({ data, entity, lang }: { data: AtlasData; entity: CardOf
         <Section title={t("unionOptOuts", lang)}>
           <ul className="space-y-2.5">
             {entity.opt_outs.map((x) => (
-              <li key={x.names.en} className="text-[13px] leading-snug">
-                <EntityLink data={data} id={x.state} lang={lang} /> <span className="font-medium text-ink">{x.names[lang]}</span>
+              <li key={nameIn(x, "en")} className="text-[13px] leading-snug">
+                <EntityLink data={data} id={x.state} lang={lang} /> <span className="font-medium text-ink">{nameIn(x, lang)}</span>
                 {notes(x)}
               </li>
             ))}
@@ -584,17 +584,17 @@ function WarsSection({ facts, lang }: { facts: NationFacts; lang: Lang }) {
       <ul className="space-y-2">
         {facts.wars.map((w) => (
           <li
-            key={w.names.en}
+            key={nameIn(w, "en")}
             className="rounded-xl border border-line px-3 py-2"
           >
             <div className="flex items-start gap-2">
               <span className="flex-1 text-[13px] font-medium text-ink">
                 {w.conflict ? (
                   <button onClick={() => select(w.conflict!)} className={`text-left ${LINK}`}>
-                    {w.names[lang]}
+                    {nameIn(w, lang)}
                   </button>
                 ) : (
-                  w.names[lang]
+                  nameIn(w, lang)
                 )}
               </span>
               <WarStatusTag status={w.status} lang={lang} />
@@ -665,7 +665,7 @@ function ReligionSection({
   const parts = [...religion]
     .sort((a, b) => b.share - a.share)
     .map((p, i) => ({
-      label: p.names[lang],
+      label: nameIn(p, lang),
       value: p.share,
       color:
         p.color ??

@@ -291,7 +291,7 @@ def annotate(world, entities: dict) -> list[str]:
             body["union"] = union
         body["level"] = level(fid) or 0
         body["parent"] = f.get("parent")
-        body["children"] = sorted(kids.get(fid, []), key=lambda k: list(by_id).index(k))
+        body["children"] = sorted(kids.get(fid, []), key=lambda k: precedence(by_id[k]))  # M316: the stated order, not the files'
         e = {"id": fid, "kind": "force", "subtype": f.get("type"), "status": "canon", "names": f["names"],
              "state": st["id"], "ancestors": [st["id"], *(st.get("ancestors") or [])],
              "notes": f.get("notes"), "force": body}
@@ -305,14 +305,34 @@ def annotate(world, entities: dict) -> list[str]:
         elif hq.get("bbox"):
             e["bbox"] = hq["bbox"]
         entities[fid] = e
-    # each place a force garrisons names it; each state lists its armed forces
-    for fid, f in by_id.items():
+    # each place a force garrisons names it, the forces in their state's order of precedence
+    for fid, f in sorted(by_id.items(), key=lambda kv: precedence(kv[1])):
         if fid not in entities:
             continue
         for g in f.get("garrisons") or []:
             if (entities.get(g) or {}).get("kind") == "place":
                 entities[g].setdefault("garrisons", []).append(fid)
     return errors
+
+
+def precedence(f: dict) -> tuple:
+    """Where a force stands in a list of forces (M316): by state, then by its place in the state's order of
+    precedence (`precedence` on its record). The forces under a force and the forces at a place are listed so; until
+    M316 they stood in the order of the source files' names."""
+    return (str(f.get("state")), f["precedence"], f["id"])
+
+
+def source_errors(world) -> list[str]:
+    """M316: every force states its place in its state's order of precedence, and no two of a state the same one. (The
+    record's shape, schema/kinds/force.json `source`, already requires the field.)"""
+    out, taken = [], {}
+    for f in world.forces:
+        n = f.get("precedence")
+        if not isinstance(n, int) or isinstance(n, bool) or n < 1:
+            out.append(f"{f.get('id')}: precedence is a positive whole number, its place among its state's forces (pipeline/new_card.py gives the next)")
+        elif (other := taken.setdefault((f.get("state"), n), f.get("id"))) != f.get("id"):
+            out.append(f"{f.get('id')}: precedence {n} is {other}'s in the same state: each force of a state has its own")
+    return out
 
 
 def world_now() -> int:
@@ -339,22 +359,20 @@ def zone_branch(entities: dict, e: dict) -> str:
     return TYPE[e["subtype"]].get("zone") or BRANCH[e["force"]["branch"]].get("zone") or "land"
 
 
-def write_zones(entities: dict, out: Path) -> int:
-    """zones.geojson: each force's defence zone as one area, the union of its divisions' shapes in divisions.geojson,
-    with its tier, service and echelon mark (M240, M241). Outer tiers come first, so inner ones draw over them.
-    Returns how many zones were written."""
+def write_zones(entities: dict, out: Path, divisions: list[dict]) -> int:
+    """zones.geojson: each force's defence zone as one area, the union of its divisions' shapes (`divisions`: the
+    features of divisions.geojson), with its tier, service and echelon mark (M240, M241). Outer tiers come first, so
+    inner ones draw over them; within a tier, in the order of the forces' ids. Returns how many zones were written."""
     from shapely.geometry import mapping, shape  # noqa: PLC0415
     from shapely.ops import unary_union  # noqa: PLC0415
 
-    src = out / "divisions.geojson"
     shapes: dict[str, object] = {}
-    if src.exists():
-        for feat in json.loads(src.read_text(encoding="utf-8"))["features"]:
-            pid = (feat.get("properties") or {}).get("id")
-            if pid and feat.get("geometry"):
-                shapes.setdefault(pid, []).append(shape(feat["geometry"]))
+    for feat in divisions:
+        pid = (feat.get("properties") or {}).get("id")
+        if pid and feat.get("geometry"):
+            shapes.setdefault(pid, []).append(shape(feat["geometry"]))
     feats = []
-    for e in entities.values():
+    for _, e in sorted(entities.items()):
         if e.get("kind") != "force" or not (e["force"].get("zone")):
             continue
         parts = [g.buffer(0) for d in e["force"]["zone"] for g in shapes.get(d, [])]

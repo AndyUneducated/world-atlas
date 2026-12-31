@@ -1,0 +1,153 @@
+# Armed forces (M292): Republic of Trivale (div_wnxb26), laid over world/military/republic-of-trivale-3.yaml (read that
+# file first): the three mountain infantry battalions of the 1st Mountain Infantry Brigade (the 2nd Brigade has a 3rd
+# battalion of its own, at Salambar, which is a different unit) and two units of the Border and Coast Guard, the
+# mountain crossings section its commandants once headed and the mountain patrol unit with the search dogs.
+# Cards: world/people/cards/republic-of-trivale-2.yaml.
+forces:
+  - id: mil_bmyw87
+    precedence: 1
+    state: div_wnxb26
+    parent: mil_14nb1y
+    type: battalion
+    arms: [mountain, infantry]
+    number: 1
+    names: {zh: "第 1 山地步兵旅第 1 山地步兵营", en: "1st Mountain Infantry Battalion, 1st Mountain Infantry Brigade"}
+    aliases: {zh: ["国防军第 1 山地步兵营", "谷口营"], en: ["Trivale 1st Mountain Infantry Battalion", "Valley Mouth Battalion"]}
+    founded: "1940.06"
+    hq: poi_5h8rww
+    garrisons: [poi_5h8rww]
+    strength: 920
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "亚松·多利泽", en: "Iason Dolidze"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "扎希德·阿夫迪奇", en: "Zahid Avdich"}
+    motto: {zh: "最后一个下山", en: "Last down the hill"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "步枪、机枪、便携式反坦克武器和六十毫米迫击炮，十四辆轻型装甲车；上停火线时迫击炮留在营地，由国际观察团贴封条。"
+      en: "Rifles, machine guns, portable anti-tank weapons and 60 mm mortars, with fourteen light armoured vehicles; when it goes up to the ceasefire line the mortars stay in camp under the observer mission's seals."
+    notes:
+      zh: "第 1 山地步兵营 1940 年由中谷的猎户和牧人编成，兵多半来自奥乔拉、萨古里和纳皮拉三县，营里的口令至今用三种话喊一遍。2020 年谷地战争中，它在奥乔拉谷口掩护北口的守军撤回，最后一个连等到第九天夜里才下山，连长就是后来当营长的[[per_75ex7g]]。它和旅里另外两个营每两周轮流上停火线，回营后先交日志再睡觉。奥乔拉县有四个村子划进了禁区，营里三十多名士兵的老家就在里面，每年停火纪念日，观察团准许他们隔着白桩给祖坟点一次火。"
+      en: "The 1st Mountain Infantry Battalion was formed in 1940 from hunters and herdsmen of the middle valley; most of its soldiers still come from Ochora, Saguri and Napira counties, and its words of command are given once in each of three languages. In the Valley War of 2020 it covered the withdrawal of the northern road's defenders at the mouth of the Ochora valley. The last company came down on the ninth night, under [[per_75ex7g]], who later commanded the battalion. It takes its turn on the ceasefire line with the brigade's other two battalions, two weeks at a time, and on coming back hands in the log before it sleeps. Four villages of Ochora County lie in the restricted zone, and more than thirty of its soldiers come from them; on each anniversary of the ceasefire the observers allow them to light a fire for their family graves across the white stakes."
+
+  - id: mil_4ha53p
+    precedence: 2
+    state: div_wnxb26
+    parent: mil_14nb1y
+    type: battalion
+    arms: [mountain, infantry]
+    number: 2
+    names: {zh: "第 1 山地步兵旅第 2 山地步兵营", en: "2nd Mountain Infantry Battalion, 1st Mountain Infantry Brigade"}
+    aliases: {zh: ["国防军第 2 山地步兵营", "九天营"], en: ["Trivale 2nd Mountain Infantry Battalion", "Nine Days Battalion"]}
+    founded: "1940.06"
+    hq: poi_5h8rww
+    garrisons: [poi_5h8rww]
+    strength: 930
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "斯列奇科·莫斯托夫斯基", en: "Srechko Mostovski"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "阿努基·尼卡巴泽", en: "Anuki Nikabadze"}
+    motto: {zh: "第九天还在", en: "Still there on the ninth day"}
+    titles:
+      - {zh: "九天营（2020 年谷地战争中守住下谷北口公路九天）", en: "The Nine Days Battalion (for holding the road at the northern mouth of the Lower Valley for nine days in the Valley War of 2020)"}
+    honours:
+      - {order: ord_vjjh5p, years: [2021], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "表彰谷地战争中守住下谷北口公路", en: "for holding the road at the northern mouth of the Lower Valley in the Valley War"}}
+    equipment:
+      zh: "步枪、机枪、便携式反坦克武器和六十毫米迫击炮，十四辆轻型装甲车，营门口立着一辆 2020 年被打穿的旧装甲车。"
+      en: "Rifles, machine guns, portable anti-tank weapons and 60 mm mortars, with fourteen light armoured vehicles; an old vehicle shot through in 2020 stands at its gate."
+    notes:
+      zh: "第 2 山地步兵营在 2020 年谷地战争中守下谷北口的公路，四百六十人守了九天，阵亡六十一人，让下谷的十几万人有时间走过桥去，旅的外号「北口旅」就是它挣来的。当时的第 3 连连长[[per_hc7rfr]]后来当过营长，现在是国防部长，旅长[[per_7xeft0]]当年是那个连的排长，也当过营长。每年十一月，营里从公路的一号里程碑走到九号里程碑，每到一处念六七个名字，三个共同体的神职人员轮流祷告。新兵入营第一课是听老兵讲第九天早上为什么没有吃早饭：粮食头天夜里都给了过桥的孩子。"
+      en: "The 2nd Mountain Infantry Battalion held the road at the northern mouth of the Lower Valley in the Valley War of 2020: four hundred and sixty people for nine days, with sixty-one killed, while well over a hundred thousand people of the Lower Valley got across the bridge. The brigade's nickname, the Northern Mouth Brigade, was earned here. The commander of its 3rd Company then, [[per_hc7rfr]], later commanded the battalion and is now Minister of Defence; the brigade commander, [[per_7xeft0]], was a platoon leader in that company and has commanded the battalion too. Every November it walks the road from the first milestone to the ninth, reading out six or seven names at each, with the clergy of the three communities praying in turn. The first lesson for recruits is why there was no breakfast on the ninth morning: the food had gone the night before to the children crossing the bridge."
+
+  - id: mil_v2vjxy
+    precedence: 3
+    state: div_wnxb26
+    parent: mil_14nb1y
+    type: battalion
+    arms: [mountain, infantry]
+    number: 3
+    names: {zh: "第 1 山地步兵旅第 3 山地步兵营", en: "3rd Mountain Infantry Battalion, 1st Mountain Infantry Brigade"}
+    aliases: {zh: ["停火线第 3 山地步兵营", "白桩营"], en: ["Meduri 3rd Mountain Infantry Battalion", "White Stakes Battalion"]}
+    founded: "1940.06"
+    hq: poi_5h8rww
+    garrisons: [poi_5h8rww]
+    strength: 900
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "马希尔·胡塞伊诺维奇", en: "Mahir Huseinovich"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "弗洛里安·拉多瓦诺夫", en: "Florian Radovanov"}
+    motto: {zh: "多数一遍", en: "Count once more"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "步枪、机枪和便携式反坦克武器，十二辆轻型装甲车、三十匹骡马和两套探雷设备。"
+      en: "Rifles, machine guns and portable anti-tank weapons, with twelve light armoured vehicles, thirty mules and horses and two sets of mine detectors."
+    notes:
+      zh: "第 3 山地步兵营和第 2 山地步兵旅驻萨兰巴尔的那个「第 3 营」同号不同营：1940 年两个旅各自从一编到三，后来谁也不肯改号，公文上只好把旅名写全。它的两位前任主官[[per_ncj3cm]]和[[per_zexwcb]]2046 年一起去了[[mil_byb4rs]]，现在的营长是他们的老部下。营里兼管禁区的白桩和雷区警告牌，每年春天雪化以后用骡子驮着新桩上山，把倒了的两百多根换掉，换桩的人只许踩前一个人的脚印。最近十年它在禁区边挖出过三百多枚地雷，没有死一个人，伤了四个。"
+      en: "The 3rd Mountain Infantry Battalion shares its number with the '3rd Battalion' of the 2nd Mountain Infantry Brigade at Salambar, but is a different unit: in 1940 each brigade numbered its battalions from one to three and neither would change afterwards, so official papers have to give the brigade's name in full. Its last commander and deputy, [[per_ncj3cm]] and [[per_zexwcb]], went together to the [[mil_byb4rs]] in 2046, and the present commander served under them. The battalion also keeps the white stakes and mine warnings of the restricted zone. Every spring, when the snow has gone, mules carry new stakes up the hill and two hundred or more that have fallen are replaced, each man treading only in the footprints of the one before. In the last ten years it has dug up over three hundred mines beside the zone, with nobody killed and four hurt."
+
+  - id: mil_yspe1h
+    precedence: 4
+    state: div_wnxb26
+    parent: mil_7bd6mq
+    type: border
+    arms: [coastal, mountain, guard]
+    names: {zh: "边防和海岸警卫队山地口岸处", en: "Mountain Crossings Section, Border and Coast Guard"}
+    aliases: {zh: ["特里瓦莱山地口岸处", "边防山地口岸处"], en: ["Trivale Mountain Crossings Section"]}
+    founded: "1952.04"
+    hq: poi_r8gzah
+    garrisons: [poi_r8gzah, poi_s1c7mg, poi_e6rdzq, poi_x50xhr]
+    strength: 820
+    commander:
+      title: {zh: "处长", en: "Head of Section"}
+      name: {zh: "兹德拉夫卡·布列佐夫", en: "Zdravka Brezov"}
+    offices:
+      - title: {zh: "副处长", en: "Deputy Head of Section"}
+        name: {zh: "克里姆·努基奇", en: "Kerim Nukich"}
+      - title: {zh: "登记官", en: "Registrar"}
+        name: {zh: "佩特列·科奇拉马扎什维利", en: "Petre Kochlamazashvili"}
+    motto: {zh: "先进来，再填表", en: "Come in first, fill in the form after"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "四个口岸的检查通道、X 光机和车底镜，二十六辆巡逻车，三台除雪车，每个口岸一间烧着炉子的值班室。"
+      en: "The inspection lanes, X-ray machines and under-car mirrors of four crossings, twenty-six patrol vehicles, three snow ploughs and, at each crossing, a duty room with a stove kept burning."
+    notes:
+      zh: "山地口岸处管着通往瓦尼亚和卡斯特里亚的四个口岸，[[poi_r8gzah]]、[[poi_s1c7mg]]、[[poi_e6rdzq]]和[[poi_x50xhr]]，八百来人四班倒，全年不关门。现任司令[[per_j9maqr]]和副司令[[per_7rqyxp]]先后当过它的处长，所以警卫队里的人说，要当司令，先得在口岸上冻过。它的登记簿从 1952 年起一本没有丢，存了四千多册，下谷来的难民常靠它找到失散的亲戚。冬天大雪封山时，过不了关的卡车司机都住进值班室，最多的一次挤了一百一十人，三个晚上把口岸的腌菜吃光了。"
+      en: "The Mountain Crossings Section runs the four crossings into Vania and Kastria, the [[poi_r8gzah]], the [[poi_s1c7mg]], the [[poi_e6rdzq]] and the [[poi_x50xhr]], with some eight hundred people in four shifts and never closes. The present commandant, [[per_j9maqr]], and his deputy, [[per_7rqyxp]], were both head of it, so people in the Guard say that to be commandant one must first have been frozen at a crossing. Not one of its registers has been lost since 1952; there are more than four thousand, and refugees from the Lower Valley often find lost relations in them. When snow closes the passes the stranded lorry drivers move into the duty rooms. The most at one time was a hundred and ten, who in three nights ate all the crossing's pickles."
+
+  - id: mil_vmqkxa
+    precedence: 5
+    state: div_wnxb26
+    parent: mil_7bd6mq
+    type: border
+    arms: [coastal, mountain, guard]
+    names: {zh: "边防和海岸警卫队山地巡逻支队", en: "Mountain Patrol Squadron, Border and Coast Guard"}
+    aliases: {zh: ["特里瓦莱山地巡逻支队", "边防搜索犬支队"], en: ["Trivale Mountain Patrol Squadron"]}
+    founded: "1961.10"
+    hq_in: div_5x3x5v
+    strength: 440
+    commander:
+      title: {zh: "支队长", en: "Squadron Commander"}
+      name: {zh: "古拉米·奥尔莫察泽", en: "Gurami Ormotsadze"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Squadron Commander"}
+        name: {zh: "萨内拉·比拉利奇", en: "Sanela Bilalich"}
+      - title: {zh: "搜索犬分队队长", en: "Leader of the Search-Dog Section"}
+        name: {zh: "雅罗波尔克·马托夫", en: "Yaropolk Matov"}
+    motto: {zh: "跟着狗走", en: "Follow the dog"}
+    titles: []
+    honours: []
+    equipment:
+      zh: "步枪和手枪、雪地摩托二十二辆、滑雪板、四十五匹山地马、三十一条搜索犬和九座山口小屋。"
+      en: "Rifles and pistols, twenty-two snowmobiles, skis, forty-five mountain horses, thirty-one search dogs and nine huts on the passes."
+    notes:
+      zh: "山地巡逻支队管四个口岸之间没有公路的山脊，从[[div_5x3x5v]]一直走到[[div_441n67]]，三人一组，每趟六天，夜里睡在九座石头小屋里。抓走私是它的本分，找人却占去一半时间：从托尔卡来的家庭怕被口岸对面的人拦住，冬天常走山脊，2038 年到 2049 年它从雪里带下来一千三百多人，有二十七人没有救活。搜索犬分队是它最有名的一支，[[per_t63914]]带过六年。小屋从不上锁，里面放着柴、毯子和一本登记簿，路过的人不管是谁都可以用，走时写上名字，不想写的可以画一条线。"
+      en: "The Mountain Patrol Squadron covers the roadless ridges between the four crossings, from [[div_5x3x5v]] as far as [[div_441n67]], three to a party and six days to a round, sleeping in nine stone huts. Its business is catching smugglers, but half its time goes on finding people: families from Torka, afraid of being stopped on the far side of a crossing, often take the ridges in winter. Between 2038 and 2049 it brought more than thirteen hundred of them down out of the snow, and twenty-seven could not be saved. The search-dog section, which [[per_t63914]] led for six years, is its best-known part. The huts are never locked. In each are firewood, blankets and a register; any passer-by, whoever it is, may use them and is asked to write a name on leaving, or draw a line if they would rather not."

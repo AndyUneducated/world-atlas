@@ -7,8 +7,8 @@ is the same table for people; src/lib/read/region.ts reads the built side.
 
     errors(world)            build.py --check (World.validate): every state, first-level unit and region has every
                              trait it must have; each fault names the state, the trait and the file to write it in
-    card_errors(world, ents) with the facts (atlas/facts.py): what only the built cards can show
-    region_records(...)      the regions as the site reads them (manifest.json `regions`), written by both builds
+    card_errors(world, ents) a row of atlas/checks.py: what only the built cards can show
+    region_records(...)      the regions as the site reads them (manifest.json `regions`), written by the write stage
 
 Adding a trait: write it on the record, define it in schema/, add its row here and in docs/schema.md."""
 from __future__ import annotations
@@ -276,7 +276,7 @@ def quote_errors(entities: dict, skip: bool = False) -> list[str]:
     """world/quotes.json (the lines the loader shows while the data comes) names cards by id with a copy of each
     card's name: every id is a built card, and the name is the card's name or its short name, in both languages, so
     the copy cannot go stale when a card is renamed or removed. Held on the built cards (some are lines and streets
-    the build makes), by both builds and verify.py."""
+    the build makes), by every build and verify.py."""
     import json  # noqa: PLC0415
     path = ROOT / "world" / "quotes.json"
     out = []

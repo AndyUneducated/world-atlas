@@ -21,12 +21,13 @@ A record is a field: the card that holds it says `records: [{record, scope}]` an
 another card's text names the holder in the token, and the build checks that card holds it. RECORDS below says what
 each record measures and who competes for it.
 
-    fill(entities, world)          both builds, at the same point: after every card exists and each knows where it
+    fill(entities, world)          the cards stage (cardstage.py figures-in-text): after every card exists and each knows where it
                                    belongs, before the cards are held to the facts and written; a token that cannot be
                                    filled stops the build. Tokens work in the text of every kind of card.
     source_errors(world)           build.py --check: token syntax, ids, paths and records on the sources of every kind,
                                    and the regions' and the enumerations' words
-    CHECKS                         atlas/facts.py: records hold and say whose they are; the old way of writing is
+    record_errors, quote_errors, claim_errors, unfilled_errors
+                                   rows of atlas/checks.py: records hold and say whose they are; the old way of writing is
                                    refused (quote_errors and claim_errors say exactly what is detected); no `{{` is left
 """
 from __future__ import annotations
@@ -213,21 +214,15 @@ def sources(world):
     for kind, records in world.records_by_kind():
         for rid, r in records.items():
             yield kind, rid, {k: v for k, v in r.items() if not str(k).startswith("_")}
-
-
-def _waiting() -> frozenset:
-    from . import lint  # noqa: PLC0415  build.py --lint: cards of the sources the last build does not have yet
-    return frozenset(lint.UNBUILT)
+    # M316: a generated metro line's text is written in its generator, which is its source record for text
+    for rid, r in world.generated_text().items():
+        yield "route", rid, r
 
 
 def fill(entities: dict, world) -> list[str]:
-    """Fill every token in every card's text, in place. Returns what could not be filled: the build stops on it.
-    Under --lint a card the last build does not have yet has no figures: its tokens, and tokens naming it, wait."""
-    waiting = _waiting()
+    """Fill every token in every card's text, in place. Returns what could not be filled: the build stops on it."""
     bad: list[str] = []
     for eid, e in entities.items():
-        if eid in waiting:
-            continue
         for k, v in e.items():  # a card's text may be the sources' own object (build.py copy_text): fill a copy, the sources keep their tokens
             if isinstance(v, (dict, list)) and any("{{" in box[key] for box, key, _, _ in texts(v)):
                 e[k] = copy.deepcopy(v)
@@ -243,8 +238,6 @@ def fill(entities: dict, world) -> list[str]:
                 tok = parse(m.group(1), entities.__contains__)
                 if isinstance(tok, str):
                     bad.append(f"{eid} {at}: {m.group(0)}: {tok}")
-                    return m.group(0)
-                if tok.card in waiting:
                     return m.group(0)
                 out, why = _resolve(tok, eid, lang, entities, world)
                 if why:
@@ -442,19 +435,33 @@ RECORDS: dict[str, Record] = {
     "highest_peak": Record("natural", "stats.elevation_m", _sub("peak")),
     "highest_volcano": Record("natural", "stats.elev_max_m", _sub("volcano")),
     "highest_city": Record("division", "stats.elev_center_m", _sub("locality")),
+    "shortest_metro": Record("route", LENGTH, _net("metro"), least=True),
 }
 
 
 class Standing:
     """Who holds what, on the built cards: a record's competitors by kind, each card's regions once."""
 
-    def __init__(self, world, entities: dict, waiting: frozenset = frozenset()):
+    def __init__(self, world, entities: dict):
+        from . import linux  # noqa: PLC0415
         self.world, self.entities = world, entities
+        # M316: a record is measured by the Linux build's figures (world/registry/linux-build.json), so that it is
+        # judged on every machine as the deployed build judges it. A card that has the figure here and none there is
+        # noted (`missing`): the record is older than the map, and record_errors says what to run.
+        self.pinned = linux.pinned()
+        self.missing: set[tuple[str, str]] = set()
         self.by_kind: dict[str, list[dict]] = {}
         self._regions: dict[str, frozenset] = {}
         for e in entities.values():
-            if e.get("kind") in {r.kind for r in RECORDS.values()} and e["id"] not in waiting:
+            if e.get("kind") in {r.kind for r in RECORDS.values()}:
                 self.by_kind.setdefault(e["kind"], []).append(e)
+
+    def measure(self, rec, e: dict):
+        """A card's figure for a record: the Linux build's. None where the card has none on this machine either."""
+        v = self.pinned.get(e["id"], {}).get(rec.figure)
+        if v is None and rec.measure(e) is not None:
+            self.missing.add((e["id"], rec.figure))
+        return v
 
     def regions(self, e: dict) -> frozenset:
         if e["id"] not in self._regions:
@@ -465,15 +472,16 @@ class Standing:
         """Why a card does not hold a record, or None if it does: it competes for it, has the figure, is in one
         region (for a region's record), and no competitor in the scope has a better figure."""
         rec = RECORDS[key]
-        mine = rec.measure(e)
-        if e.get("kind") != rec.kind or not rec.fits(e) or mine is None:
+        if e.get("kind") != rec.kind or not rec.fits(e) or rec.measure(e) is None:
             return f"{key} does not fit it (it does not compete, or has no {rec.figure})"
+        if (mine := self.measure(rec, e)) is None:
+            return None  # the record of the Linux build lacks it: record_errors says so once, for all (`missing`)
         home = self.regions(e)
         if scope == "region" and len(home) != 1:
             return f"{key}@region: the card is in {len(home) or 'no'} region{'s' if len(home) != 1 else ''}, and a region's record is held in one"
         best = None
         for x in self.by_kind.get(rec.kind, ()):
-            if x is e or not rec.fits(x) or (v := rec.measure(x)) is None or not (scope == "world" or home & self.regions(x)):
+            if x is e or not rec.fits(x) or (v := self.measure(rec, x)) is None or not (scope == "world" or home & self.regions(x)):
                 continue
             if (v < mine if rec.least else v > mine) and (best is None or (v < best[0] if rec.least else v > best[0])):
                 best = (v, x)
@@ -482,12 +490,12 @@ class Standing:
     def holder(self, key: str, scope: str, home: frozenset) -> list[dict]:
         """The cards that hold a record in the world, or in a region (the ones `home` shares): one, or several tied."""
         rec = RECORDS[key]
-        pool = [x for x in self.by_kind.get(rec.kind, ()) if rec.fits(x) and rec.measure(x) is not None
+        pool = [x for x in self.by_kind.get(rec.kind, ()) if rec.fits(x) and self.measure(rec, x) is not None
                 and (scope == "world" or len(self.regions(x)) == 1 and home & self.regions(x))]
         if not pool:
             return []
-        top = (min if rec.least else max)(rec.measure(x) for x in pool)
-        return [x for x in pool if rec.measure(x) == top]
+        top = (min if rec.least else max)(self.measure(rec, x) for x in pool)
+        return [x for x in pool if self.measure(rec, x) == top]
 
 
 def record_tokens(r: dict):
@@ -506,12 +514,11 @@ def record_errors(world, entities: dict) -> list[str]:
     - a record token without an id, in the text of any kind of card, is a record that card declares;
     - a record token with an id names a card that holds the record: the build measures it there, whether or not
       that card's own text says so."""
-    waiting = _waiting()
-    standing = Standing(world, entities, waiting)
+    standing = Standing(world, entities)
     bad: list[str] = []
     for kind, rid, src in sources(world):
         e = entities.get(rid)
-        if e is None or rid in waiting:
+        if e is None:
             continue
         name = e["names"]["zh"]
         declared = [(r["record"], r["scope"]) for r in e.get("records") or []]
@@ -522,7 +529,7 @@ def record_errors(world, entities: dict) -> list[str]:
                 if (tok.key, tok.scope) not in declared:
                     bad.append(f"{rid} {name} {at}: {{{{record:{tok.key}@{tok.scope}}}}} is a record the card does not declare (records:); "
                                f"another card's record names its holder: {{{{<id>.record:{tok.key}@{tok.scope}}}}}")
-            elif tok.card in entities and tok.card not in waiting and tok.key in RECORDS:
+            elif tok.card in entities and tok.key in RECORDS:
                 if why := standing.against(entities[tok.card], tok.key, tok.scope):
                     bad.append(f"{rid} {name} {at}: {{{{{tok.card}.record:{tok.key}@{tok.scope}}}}}: {tok.card} {entities[tok.card]['names']['zh']}: {why}")
         for key, scope in dict.fromkeys(declared):
@@ -532,6 +539,12 @@ def record_errors(world, entities: dict) -> list[str]:
                 bad.append(f"{rid} {name}: records: {why}")
             bad += [f"{rid} {name}: declares {key}@{scope} but its {lang} text does not say so: write {{{{record:{key}@{scope}}}}}"
                     for lang in LANGS if (key, scope) not in own[lang]]
+    if standing.missing:
+        gone = sorted(standing.missing)
+        bad.append(f"the record of the Linux build (world/registry/linux-build.json) has no {gone[0][1]} for {gone[0][0]}"
+                   + (f" and {len(gone) - 1} more figures" if len(gone) > 1 else "") + ": the map has changed since it was made, and a "
+                   "record is judged by the Linux build's figures alone. Make the Linux build (npm run data:linux), or push and bring in "
+                   "the record CI uploads (python pipeline/tools/machines.py pull)")
     return bad
 
 
@@ -899,12 +912,11 @@ def quote_errors(world, entities: dict) -> list[str]:
       a length (the name is the build's: {{structures.<kind>.names}}). This one reads the built name;
     - on any kind of record: a force's strength typed as a head-count (headcounts).
     One case is one field of one card, however many times and in whichever language it is typed."""
-    waiting = _waiting()
     failing: dict[str, str] = {}
     strength = strengths(world)
     for kind, rid, src in sources(world):
         e = entities.get(rid)
-        if e is None or rid in waiting:
+        if e is None:
             continue
         name = e["names"]["zh"]
         if kind in ("route", "natural", "division", "place"):
@@ -1013,13 +1025,12 @@ def claim_errors(world, entities: dict) -> list[str]:
     (3) in the `wonder` of a card of a kind that has records (RECORDS): a superlative of what records measure (最长
         最短 最快 最高 最大; longest, shortest, fastest, highest, tallest, largest, biggest) outside a token: such a
         wonder is a record the build can check; a new kind of record is added to schema/enums.json and RECORDS."""
-    waiting = _waiting()
     measured = {r.kind for r in RECORDS.values()}
     speech: dict[frozenset, Speech] = {}
     failing: dict[str, str] = {}
     for kind, rid, src in sources(world):
         e = entities.get(rid)
-        if e is None or rid in waiting:
+        if e is None:
             continue
         home = regions(world, e)
         if home not in speech:
@@ -1044,9 +1055,6 @@ def claim_errors(world, entities: dict) -> list[str]:
 
 def unfilled_errors(world, entities: dict) -> list[str]:
     """No card reaches the site with a token in it."""
-    waiting = _waiting()
-    return [f"{eid} {at}: a {{{{token}}}} was not filled" for eid, e in entities.items() if eid not in waiting
+    return [f"{eid} {at}: a {{{{token}}}} was not filled" for eid, e in entities.items()
             for box, k, at, _ in texts(e) if "{{" in box[k] or "}}" in box[k]]
 
-
-CHECKS = (record_errors, quote_errors, claim_errors, unfilled_errors)

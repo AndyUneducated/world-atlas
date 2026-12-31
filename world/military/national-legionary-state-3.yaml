@@ -1,0 +1,450 @@
+# Armed forces (M229): National Legionary State (div_q7nhd9). A small legionary army of about 9,000 sworn legionaries
+# with every sworn legionary in the reserve for life, organised after the Romanian Legion of the Archangel Michael:
+# nests (巢) of three to thirteen, banners (旗) and battalion banners; no divisions, two infantry battalions
+# ("大队", each the size of a small regiment), a coastal patrol of old boats and the volunteer legion that rotates to
+# Tsimarovo's Southern War. The Iron Guard, the Legion's green-shirted guard and gendarmerie, is listed on the
+# state's card on its own. Ranks: the Legion ladder up to Commander of the Annunciation (the real "Comandant Buna
+# Vestire"), held only by the Commander-in-Chief and the Minister of Legion Defence; the Iron Guard has its own.
+# Real Iron Guard forms (green shirts, cross-straps, triple cross, Roman salute) are allowed (DECISIONS 2026-12-18).
+forces:
+  - id: mil_7pyr3q
+    precedence: 7
+    state: div_q7nhd9
+    type: armed_forces
+    arms: [legionary]
+    names: {zh: 民族军团军, en: National Legionary Army}
+    aliases: {zh: [民族军团军总司令部], en: [National Legionary Army headquarters]}
+    founded: "2018.01"
+    hq: poi_1f33rz
+    garrisons: [poi_1f33rz, poi_wy9gnq, poi_pdbjx6]
+    strength: 9000
+    commander:
+      title: {zh: 总司令, en: Commander-in-Chief}
+      name: {zh: 扎拉拉希·贝拉, en: Zaralahy Bera}
+    offices:
+      - title: {zh: "副总司令", en: "Deputy Commander-in-Chief"}
+        name: {zh: "齐福伊·安德里安皮迪拉沃", en: "Tsifoy Andriampidiravo"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "塔法扎拉·拉哈拉托", en: "Tafazara Raharato"}
+      - title: {zh: "军团精神教导长", en: "Chief Instructor of the Legionary Spirit"}
+        name: {zh: "曼贾韦洛·扎菲乔诺", en: "Manjavelo Zafijono"}
+      - title: {zh: "首席随军司祭", en: "Chief Chaplain"}
+        name: {zh: "通博拉希·兰德里安塔尼", en: "Tombolahy Randriantany"}
+      - title: {zh: "军需总监", en: "Quartermaster-General"}
+        name: {zh: "拉哈特里韦洛·基尼凯利", en: "Lahatrivelo Kinikely"}
+      - title: {zh: "预备役总监", en: "Inspector of the Reserve"}
+        name: {zh: "埃里蒂亚纳·福迪卡", en: "Heritiana Fodyka"}
+      - title: {zh: "参谋部作战科科长", en: "Head of Operations, Army Staff"}
+        name: {zh: "托沃尼艾纳·扎扎凯利", en: "Tovoniaina Zazakely"}
+      - title: {zh: "参谋部情报科科长", en: "Head of Intelligence, Army Staff"}
+        name: {zh: "索阿韦洛·塔法索阿", en: "Soavelo Tafasoa"}
+      - title: {zh: "军纪法庭庭长", en: "President of the Army Discipline Court"}
+        name: {zh: "坎托拉希·拉佩洛", en: "Kantolahy Rapelo"}
+      - title: {zh: "军医处处长", en: "Head of the Medical Service"}
+        name: {zh: "齐基蒂亚娜·基佐贝", en: "Tsikitiana Kizobe"}
+      - title: {zh: "铁卫团联络官", en: "Iron Guard Liaison Officer"}
+        name: {zh: "坦贾基扎拉·拉法西", en: "Tanjakizara Rafasi"}
+      - title: {zh: "总司令副官", en: "Adjutant to the Commander-in-Chief"}
+        name: {zh: "迪尼韦洛·扎托托", en: "Dinivelo Zatoto"}
+    motto: {zh: "为民族而死，民族才能复生", en: "Die for the nation, that the nation may rise again"}
+    titles:
+      - {zh: "复生之军（创团队长兰杰瓦遗言中的称呼，2018 年队长令定为全军称号）", en: "The Army of the Resurrection (from the last words of the founding Captain Zafimainty; made the army's title by the Captain's decree, 2018)"}
+    honours:
+      - {order: ord_7ctg0h, years: [2018], manner: {zh: "集体授予", en: "conferred on the army"}, note: {zh: "在兰杰瓦的灵柩前系于军团军军旗", en: "tied to the army's colour before Ranjeva's coffin"}}
+      - {order: ord_afb5er, years: [2048], manner: {zh: "集体授予", en: "conferred on the army"}}
+    ranks:
+      - {zh: 军团员, en: Legionary}
+      - {zh: 巢长, en: Nest Leader}
+      - {zh: 军团教官, en: Legionary Instructor}
+      - {zh: 旗长, en: Banner Leader}
+      - {zh: 营旗长, en: Battalion Banner Leader}
+      - {zh: 副司令, en: Assistant Commander}
+      - {zh: 军团司令, en: Legionary Commander}
+      - {zh: 佳音司令, en: Commander of the Annunciation}
+    uniform:
+      zh: 深绿色衬衫外穿黑色或深灰色呢上衣，肩章，斜挎一条黑色皮带；左胸一枚黑色铁栅形三重十字徽章，绿色船形帽。军官在宣誓纪念日外披黑色长斗篷。
+      en: A dark green shirt under a black or dark grey wool coat with shoulder boards and a black leather cross-strap; a small black grille-shaped triple-cross badge on the left chest and a green side cap. On oath days officers wear a long black cloak over it.
+      prompt: "a dark green shirt under a black wool military coat with shoulder boards and a black diagonal leather cross-strap, a small black grille-shaped triple cross badge of three upright and three cross bars on the chest, a green side cap, candles and an icon in the background"
+    equipment:
+      zh: 轻步兵武器、八十毫米和一百二十毫米迫击炮、约一百辆加装机枪的改装皮卡，少量从梅纳瓦利经海路走私来的无后坐力炮和便携式防空导弹；海岸巡逻队有六艘旧巡逻艇。
+      en: Light infantry weapons, 80 mm and 120 mm mortars, about a hundred pick-ups mounted with machine guns, and a few recoilless guns and shoulder-fired air-defence missiles smuggled in by sea from Menavaly; the Coastal Patrol has six old patrol boats.
+    notes:
+      zh: "民族军团军是 2018 年 1 月创团队长[[per_wqh5tr]]大殡之后，由大天使兄弟会的武装巢和投奔兄弟会的联合共和国西海岸部队合编而成的，第一任总司令是带着整连人马投奔兄弟会的科班军官[[per_w28kqr]]。现役约九千人，男子十八岁起服二十四个月兵役，凡在地宫中宣过誓的军团员终身编入预备役，所以军团自称「全国皆兵、全民守夜」。军队按兄弟会的旧制编成巢、旗和营旗，最高军衔「佳音司令」全国只有两人。由于圣约同盟的武器禁运，枪炮和燃料几乎都经海路从梅纳瓦利走私而来。总司令[[per_va49kh]]每年殉道者大殡日带全军军官手持蜡烛走在游行队伍的最前面。"
+      en: "The National Legionary Army was formed after the great funeral of the founding Captain, [[per_wqh5tr]], in January 2018, from the Brotherhood of the Archangel's armed nests and the United Republic west-coast troops who had gone over to it; its first commander was the trained officer who brought his whole company over, [[per_w28kqr]]. It has some nine thousand regulars. Men serve twenty-four months from eighteen, and every legionary who has taken the oath in the crypt stays in the reserve for life, so the Legion calls itself 'a nation in arms, a people at vigil'. The army keeps the Brotherhood's old units of nests, banners and battalion banners, and only two men in the country hold its highest rank, Commander of the Annunciation. Under the Covenant League's arms embargo nearly all its guns and fuel are smuggled in by sea from Menavaly. Every Great Funeral Day the Commander-in-Chief, [[per_va49kh]], leads the army's officers at the head of the procession, candles in hand."
+
+  - id: mil_a8p4wa
+    precedence: 8
+    state: div_q7nhd9
+    parent: mil_7pyr3q
+    type: brigade
+    branch: army
+    arms: [legionary, infantry]
+    number: 1
+    names: {zh: 民族军团军步兵第一大队, en: 1st Infantry Battalion of the National Legionary Army}
+    aliases: {zh: [军团步兵第一大队, 兰杰瓦大队], en: [Ranjeva Battalion, Legion 1st Infantry Battalion]}
+    founded: "2018.02"
+    hq: poi_1f33rz
+    zone: [div_v46h67, div_5xwdqz, div_00brxx, div_taqb88]
+    colour: "#2F5D3A"
+    garrisons: [poi_1f33rz, poi_e3bf99, poi_pdbjx6]
+    strength: 3200
+    commander:
+      title: {zh: 营旗长, en: Battalion Banner Leader}
+      name: {zh: 沃拉拉希·措卡梅纳, en: Volalahy Tsokamena}
+    offices:
+      - title: {zh: "副营旗长", en: "Deputy Battalion Banner Leader"}
+        name: {zh: "坦贾基尼艾纳·博特拉卡", en: "Tanjakiniaina Botraka"}
+      - title: {zh: "大队参谋主任", en: "Chief of the Battalion Staff"}
+        name: {zh: "扎卡·通波马西纳", en: "Zaka Tompomasina"}
+      - title: {zh: "大队司祭", en: "Battalion Chaplain"}
+        name: {zh: "马哈翁吉·扎菲西拉", en: "Mahavonjy Zafisira"}
+      - title: {zh: "新兵集训主任", en: "Head of Recruit Training"}
+        name: {zh: "贝马纳纳·塞福尼", en: "Bemanana Sefony"}
+    motto: {zh: "第一个倒下，第一个复生", en: "First to fall, first to rise"}
+    titles:
+      - {zh: "兰杰瓦大队（2018 年队长令授予，大队最早的巢都参加过创团队长阵亡的港口战斗）", en: "The Ranjeva Battalion (by the Captain's decree, 2018; its first nests all fought in the harbour battle in which the founding Captain fell)"}
+    honours:
+      - {order: ord_epze0j, years: [2018], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "追念港口战斗中阵亡的四十一名兄弟", en: "in memory of the forty-one brothers killed in the harbour battle"}}
+      - {order: ord_17bgj7, years: [2030], manner: {zh: "集体授予", en: "conferred on the battalion"}}
+      - {order: ord_r6sd1f, grade: first_class, years: [2044], manner: {zh: "集体授予", en: "conferred on the battalion"}}
+    equipment:
+      zh: 四个步兵旗、一个迫击炮旗和一个改装皮卡机动旗，另管[[div_taqb88]]野战训练场的新兵集训和预备役年度集训。
+      en: Four infantry banners, a mortar banner and a mobile banner of armed pick-ups; it also runs recruit training and the yearly reserve call-ups at the [[div_taqb88]] field training area.
+    notes:
+      zh: "步兵第一大队驻[[div_a1sa6r]]兵营，负责首都、港口和北部的[[div_taqb88]]，是军团军最老也最大的部队，2018 年由[[per_w28kqr]]组建。它的第一个旗以创团队长命名为兰杰瓦旗，现任总司令[[per_va49kh]]当年就是这个旗第三巢的巢长。新兵在[[div_taqb88]]野战训练场受训三个月后，在殉道者地宫宣誓入旗。北门检查站以外的大衡王朝边界由大队的[[mil_8dw6pj]]巡逻，检查站本身归铁卫团。首都的港区[[div_ermaze]]和南面的海岸平原[[div_5chbgf]]不在大队的防区里，归海岸巡逻队。"
+      en: "The 1st Infantry Battalion is based at the [[div_a1sa6r]] Barracks and holds the capital, the port and [[div_taqb88]] in the north. It is the Legionary Army's oldest and largest unit, raised in 2018 by [[per_w28kqr]]. Its first banner is named after the founding Captain, the Ranjeva Banner, and the present Commander-in-Chief, [[per_va49kh]], once led its 3rd Nest. Recruits train for three months at the [[div_taqb88]] field training area and then take their oath into the banner in the Crypt of the Martyrs. Its [[mil_8dw6pj]] patrols the border with the Great Heng Dynasty beyond the north gate; the checkpoint itself belongs to the Iron Guard. The capital's harbour district, [[div_ermaze]], and the coastal plain to the south, [[div_5chbgf]], are not in the battalion's zone but the Coastal Patrol's."
+
+  - id: mil_2aa0mb
+    precedence: 9
+    state: div_q7nhd9
+    parent: mil_7pyr3q
+    type: brigade
+    branch: army
+    arms: [legionary, infantry]
+    number: 2
+    names: {zh: 民族军团军步兵第二大队, en: 2nd Infantry Battalion of the National Legionary Army}
+    aliases: {zh: [军团步兵第二大队, 白石大队], en: [White Stone Battalion, Legion 2nd Infantry Battalion]}
+    founded: "2018.04"
+    hq: poi_qd0wvr
+    zone: [div_69p834]
+    colour: "#7A6A3A"
+    garrisons: [poi_qd0wvr]
+    strength: 2600
+    commander:
+      title: {zh: 营旗长, en: Battalion Banner Leader}
+      name: {zh: 拉沃拉希·法西, en: Ravolahy Fasy}
+    offices:
+      - title: {zh: "副营旗长", en: "Deputy Battalion Banner Leader"}
+        name: {zh: "贝塔尼·莱贝", en: "Betany Laybe"}
+      - title: {zh: "大队参谋主任", en: "Chief of the Battalion Staff"}
+        name: {zh: "安德里·贝法西卡", en: "Andry Befasika"}
+      - title: {zh: "大队司祭", en: "Battalion Chaplain"}
+        name: {zh: "埃里韦洛·拉萨科", en: "Herivelo Rasako"}
+    motto: {zh: "白石之下，没有逃兵", en: "Beneath the white stones lies no deserter"}
+    titles:
+      - {zh: "白石大队（以安葬大队阵亡者的白石墓园命名，2026 年起）", en: "The White Stone Battalion (after the White Stone Cemetery where its dead lie, from 2026)"}
+    honours:
+      - {order: ord_epze0j, years: [2026], manner: {zh: "集体授予", en: "conferred on the battalion"}}
+      - {order: ord_gttjer, years: [2027], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "大队半数的旗参加过南方战争", en: "half its banners had served in the Southern War"}}
+    equipment:
+      zh: 三个步兵旗、一个迫击炮旗和一个侦察巢群，装备以步枪、机枪和迫击炮为主，另有二十多辆改装皮卡。
+      en: Three infantry banners, a mortar banner and a group of reconnaissance nests, armed mainly with rifles, machine guns and mortars, with some twenty armed pick-ups.
+    notes:
+      zh: "步兵第二大队驻[[div_69p834]]兵营，守卫与太阳神国度接壤的南部边界和城外的石灰石采石场、水泥厂。大队阵亡的军团员都葬在城外的白石墓园，2026 年起大队以此为名。它为每一批志愿军团提供最多的兵员，[[per_va49kh]]曾在这里任营旗长七年。南门检查站 2032 年移交铁卫团，此后大队只由[[mil_fdht2w]]巡逻检查站两侧的山地和河谷。"
+      en: "The 2nd Infantry Battalion is based at the [[div_69p834]] Barracks and guards the southern border with the Realm of the Sun God and the limestone quarry and cement works outside the city. Its fallen legionaries are buried in the White Stone Cemetery outside town, after which the battalion has been named since 2026. It sends more men to each volunteer legion than any other unit; [[per_va49kh]] was its battalion banner leader for seven years. The South Gate checkpoint passed to the Iron Guard in 2032, and since then the battalion's [[mil_fdht2w]] patrols only the hills and valleys on either side of it."
+
+  - id: mil_sm27pm
+    precedence: 10
+    state: div_q7nhd9
+    parent: mil_7pyr3q
+    type: coast_guard
+    names: {zh: 海岸巡逻队, en: Coastal Patrol}
+    aliases: {zh: [民族军团军海岸巡逻队, 军团海岸巡逻队], en: [Legionary Coastal Patrol, Coastal Patrol of the National Legionary Army]}
+    founded: "2018.03"
+    hq: poi_f2hc5p
+    zone: [div_ermaze, div_5chbgf]
+    colour: "#2E4E6E"
+    garrisons: [poi_f2hc5p]
+    strength: 450
+    commander:
+      title: {zh: 海岸巡逻队队长, en: Leader of the Coastal Patrol}
+      name: {zh: 马哈西纳·因加希希亚卡, en: Mahasina Ingahihiaka}
+    offices:
+      - title: {zh: "副队长", en: "Deputy Leader"}
+        name: {zh: "埃里韦洛·莫萨梅纳", en: "Herivelo Mosamena"}
+      - title: {zh: "「圣米迦勒号」艇长", en: "Commander of the Saint Michael"}
+        name: {zh: "塔尼哈里·拉佩洛", en: "Tanihary Rapelo"}
+      - title: {zh: "轮机长", en: "Chief Engineer"}
+        name: {zh: "马赫里·塔诺", en: "Mahery Tano"}
+    motto: {zh: "大天使也守着海", en: "The Archangel keeps the sea as well"}
+    honours:
+      - {order: ord_17bgj7, years: [2033], manner: {zh: "集体授予", en: "conferred on the patrol"}, note: {zh: "护送来自梅纳瓦利的燃料船队", en: "for escorting the fuel convoys from Menavaly"}}
+    uniform:
+      zh: 深绿色衬衫外穿藏青色双排扣水手呢上衣，黑色斜挎带，帽徽是三重十字压在一只锚上。
+      en: A dark green shirt under a navy-blue double-breasted reefer jacket with a black cross-strap; the cap badge is a triple cross over an anchor.
+      prompt: "a dark green shirt under a navy-blue double-breasted reefer jacket with a black diagonal cross-strap, a peaked cap with a small triple cross over an anchor badge, a grey harbour with old patrol boats behind"
+    equipment:
+      zh: 六艘联合共和国时代的旧巡逻艇（其中两艘常年待修）、十来艘武装快艇和一座岸上雷达。
+      en: Six old patrol boats from the United Republic's time (two of them always laid up for repairs), a dozen armed fast boats and one shore radar.
+    notes:
+      zh: "海岸巡逻队以[[div_a1sa6r]]海岸巡逻基地为母港，是军团军唯一的海上力量。它的头一艘艇是 2017 年大分裂时联合共和国海军的艇员开过来投奔兄弟会的，改名「圣米迦勒号」，至今仍是旗舰。它最重要的任务是在公海上接应和护送从梅纳瓦利来的燃料和武器船，同时拦截想坐渔船出海逃离的「无誓者」，人权组织记录过被拦回的船上的人遭到拘押。它的防区是母港所在的港区[[div_ermaze]]和首都以南红树林沿岸的[[div_5chbgf]]，出逃的小船常在夜里绕过红树林往南划，巡逻艇就守在沟汊口。巡逻队队长由总司令任命，按军团军的军衔序列授衔。"
+      en: "The Coastal Patrol is based at the [[div_a1sa6r]] Coastal Patrol Base and is the Legionary Army's only force at sea. Its first boat was brought over to the Brotherhood by a United Republic navy crew in the Sundering of 2017, renamed the Saint Michael, and is still its flagship. Its chief task is to meet and escort the ships bringing fuel and arms from Menavaly on the high seas; it also stops 'oathless' people trying to escape by fishing boat, and human rights groups have recorded the detention of those on boats turned back. Its zone is its home harbour district, [[div_ermaze]], and the mangrove coast south of the capital, [[div_5chbgf]], where escape boats slip south round the mangroves at night and its patrol boats wait at the mouths of the creeks. Its leader is appointed by the Commander-in-Chief and holds rank on the Legionary Army's ladder."
+
+  - id: mil_qjq0k5
+    precedence: 11
+    state: div_q7nhd9
+    parent: mil_7pyr3q
+    type: other
+    branch: militia
+    arms: [legionary]
+    names: {zh: 志愿军团, en: Volunteer Legion}
+    aliases: {zh: [民族军团军志愿军团, 南方志愿军团], en: [Volunteer Legion of the National Legionary Army, Southern Volunteer Legion]}
+    founded: "2023.03"
+    hq: poi_e3bf99
+    garrisons: [poi_e3bf99]
+    strength: 1200
+    commander:
+      title: {zh: 志愿军团指挥官, en: Commander of the Volunteer Legion}
+      name: {zh: 马哈西纳·扎拉凯利, en: Mahasina Zarakely}
+    offices:
+      - title: {zh: "副指挥官", en: "Deputy Commander"}
+        name: {zh: "扎拉拉希·马南乔", en: "Zaralahy Mananjo"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "齐雷西·扎菲扎马", en: "Tsiresy Zafizama"}
+      - title: {zh: "铁卫团督察组组长", en: "Head of the Iron Guard Inspection Team"}
+        name: {zh: "埃里韦洛·拉扎马西纳", en: "Herivelo Razamasina"}
+      - title: {zh: "志愿军团司祭", en: "Chaplain of the Volunteer Legion"}
+        name: {zh: "扎卡·塔洛梅纳", en: "Zaka Talomena"}
+    motto: {zh: "我们去南方，是为了回到地宫", en: "We go south to come home to the crypt"}
+    titles:
+      - {zh: "南方的守夜人（守夜教会主教在第一批志愿军团出征时的祝词）", en: "Watchers of the South (from the blessing of the Church of the Vigil's bishop when the first volunteer legion set out)"}
+    honours:
+      - {order: ord_bb2wvt, years: [2041], manner: {zh: "集体授予", en: "conferred on the legion"}, note: {zh: "该称号设立当年首次集体授予", en: "the first collective award in the year the title was created"}}
+      - {order: ord_epze0j, years: [2025], manner: {zh: "集体授予", en: "conferred on the legion"}}
+      - {order: ord_gttjer, years: [2027], manner: {zh: "集体授予", en: "conferred on the legion"}}
+      - {order: ord_7ctg0h, years: [2043], manner: {zh: "集体授予", en: "conferred on the legion"}, note: {zh: "出征二十周年", en: "on the twentieth anniversary of its first departure"}}
+    uniform:
+      zh: 卡其绿色热带野战服，领口翻出深绿色衬衫领，右臂缝黑色三重十字臂章，戴宽边遮阳帽。
+      en: A khaki-green tropical field uniform with the dark green shirt collar worn outside, a black triple-cross patch on the right sleeve and a wide-brimmed bush hat.
+      prompt: "a khaki-green tropical field uniform with a dark green shirt collar worn outside, a black triple cross patch on the sleeve, a wide-brimmed bush hat, dry savanna behind"
+    equipment:
+      zh: 步枪、机枪、迫击炮和改装皮卡，在前线由齐马罗沃国防军补充弹药、燃料和卡车。
+      en: Rifles, machine guns, mortars and armed pick-ups, resupplied at the front with ammunition, fuel and lorries by Tsimarovo's Defence Force.
+    notes:
+      zh: "志愿军团是军团国派往南方战争、支援齐马罗沃的部队，2023 年 3 月第一批由[[per_w28kqr]]率领出征，此后每一年半轮换一次，2027 年停火后又继续轮换到南线冲突中。军团员都是自愿报名，多数来自两个步兵大队和预备役，出征前在[[div_taqb88]]野战训练场集训，在地宫中领受出征祝福。在南方它归齐马罗沃国防军指挥，驻守阿拉齐纳被占牧区的据点；国际调查机构记录的被占牧区的强迫迁徙中，有一部分发生在它驻守的地段。阵亡者的遗体一律运回国内，由国家电台直播葬礼。齐马罗沃的报纸嘲笑它是「拿枪的修士」，它却是全军获得荣誉最多的部队。"
+      en: "The Volunteer Legion is the force the Legionary State sends to the Southern War in support of Tsimarovo. The first legion set out in March 2023 under [[per_w28kqr]], and it has rotated every eighteen months since, carrying on into the Southern Front conflict after the 2027 ceasefire. Its legionaries all volunteer, most of them from the two infantry battalions and the reserve; before leaving they train at the [[div_taqb88]] field training area and receive the blessing for departure in the crypt. In the south it comes under the command of Tsimarovo's Defence Force and holds posts in the occupied Alatsina grazing lands; some of the forced removals documented there by international investigators took place in its sector. Its dead are all brought home, and their funerals are broadcast live on state radio. Tsimarovo's newspapers mock it as 'monks with rifles', yet it holds more honours than any other unit of the army."
+
+  - id: mil_jhmg5z
+    precedence: 12
+    state: div_q7nhd9
+    type: guard
+    names: {zh: 铁卫团, en: Iron Guard}
+    aliases: {zh: [民族军团国铁卫团, 铁卫团总部], en: [Iron Guard of the National Legionary State, Iron Guard headquarters]}
+    founded: "2018.01"
+    hq: poi_dxt3h9
+    garrisons: [poi_dxt3h9]
+    strength: 2400
+    commander:
+      title: {zh: 总指挥, en: Commander}
+      name: {zh: 费诺·洛洛, en: Feno Lolo}
+    offices:
+      - title: {zh: "副总指挥", en: "Deputy Commander"}
+        name: {zh: "坦贾基拉希·马罗沃拉", en: "Tanjakilahy Marovola"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "韦洛蒂亚纳·扎扎凯利", en: "Velotiana Zazakely"}
+      - title: {zh: "宪兵处处长", en: "Head of the Gendarmerie Department"}
+        name: {zh: "齐雷西·帕索卡特拉", en: "Tsiresy Pasokatra"}
+      - title: {zh: "督察长", en: "Inspector of the Guard"}
+        name: {zh: "齐瓦拉·措卡", en: "Tsivala Tsoka"}
+      - title: {zh: "铁卫团司祭", en: "Chaplain of the Iron Guard"}
+        name: {zh: "齐迪索·韦洛卡", en: "Tsidiso Veloka"}
+      - title: {zh: "军需处处长", en: "Head of the Quartermaster Department"}
+        name: {zh: "法南比纳纳·贝拉梅纳", en: "Fanambinana Beramena"}
+    motto: {zh: "军团万岁，队长万岁", en: "Long live the Legion, long live the Captain"}
+    titles:
+      - {zh: "队长之盾（2018 年创团队长下葬时由第二任队长授予）", en: "Shield of the Captain (given by the second Captain at the founding Captain's burial, 2018)"}
+    honours:
+      - {order: ord_7ctg0h, years: [2018], manner: {zh: "集体授予", en: "conferred on the Guard"}}
+      - {order: ord_17bgj7, years: [2040], manner: {zh: "集体授予", en: "conferred on the Guard"}, note: {zh: "现任队长就任当月", en: "in the month the present Captain took office"}}
+      - {order: ord_r6sd1f, grade: golden_chain, years: [2044], manner: {zh: "集体授予", en: "conferred on the Guard"}, note: {zh: "勋章设立后的首授", en: "the first award after the order was created"}}
+      - {order: ord_afb5er, years: [2048], manner: {zh: "集体授予", en: "conferred on the Guard"}}
+    ranks:
+      - {zh: 卫士, en: Guardsman}
+      - {zh: 护旗手, en: Standard-Bearer}
+      - {zh: 卫队巢长, en: Guard Nest Leader}
+      - {zh: 卫队旗长, en: Guard Banner Leader}
+      - {zh: 大队长, en: Detachment Leader}
+      - {zh: 副总指挥, en: Deputy Commander}
+      - {zh: 总指挥, en: Commander}
+    uniform:
+      zh: 深绿色衬衫、黑色呢上衣和马裤、黑色高筒靴，两条黑色斜挎带交叉于胸前，头戴黑色羔皮高帽，帽前一枚银色三重十字。
+      en: A dark green shirt, a black wool tunic and breeches and tall black boots, two black cross-straps crossing on the chest, and a tall black lambskin cap with a silver triple cross on the front.
+      prompt: "a dark green shirt under a black wool tunic with two black leather cross-straps crossing on the chest, a tall black lambskin cap with a small silver triple cross badge, a candlelit stone crypt behind"
+    equipment:
+      zh: 步枪、冲锋枪和手枪，几十辆巡逻车和装甲运兵车，以及边境检查站的誓约证查验设备。
+      en: Rifles, submachine guns and pistols, a few dozen patrol cars and armoured personnel carriers, and the oath-card readers at the border checkpoints.
+    notes:
+      zh: "铁卫团是大天使米迦勒军团的卫队，兼有宪兵的职能，由第二任队长[[per_wa2j8p]]在 2018 年 1 月创团队长大殡之后组建，直属队长，不归军团国防部管。它看守队长府、军团元老院、荣誉法庭和殉道者地宫，守边境检查站和荣誉劳动营，在[[div_a1sa6r]]和[[div_69p834]]各有一个城市大队（首都的一个是[[mil_3bm75r]]）；人权组织记录的任意拘押多由它执行。现任队长[[per_d9z780]]和总指挥[[per_v0fbmb]]都是卫士出身，卫队派因此是军团里最有权势的一派。卫士必须是宣过誓的军团员，每天清晨随队长守夜祈祷。"
+      en: "The Iron Guard is the guard of the Legion of the Archangel Michael and serves also as its gendarmerie. The second Captain, [[per_wa2j8p]], raised it after the founding Captain's great funeral in January 2018; it answers to the Captain alone, not to the Ministry of Legion Defence. It guards the Captain's House, the Legionary Senate, the Court of Honour and the Crypt of the Martyrs, mans the border checkpoints and the honour labour camp, and has a city detachment each in [[div_a1sa6r]] (the [[mil_3bm75r]]) and [[div_69p834]]; most of the arbitrary detentions documented by human rights groups are its work. The present Captain, [[per_d9z780]], and the Commander, [[per_v0fbmb]], both began as guardsmen, which makes the Guard Wing the most powerful faction in the Legion. Every guardsman must be a sworn legionary and keeps the vigil prayer with the Captain each dawn."
+
+  - id: mil_drpt5c
+    precedence: 13
+    state: div_q7nhd9
+    parent: mil_jhmg5z
+    type: guard
+    names: {zh: 队长府警卫队, en: Captain's Residence Guard}
+    aliases: {zh: [铁卫团队长府警卫队], en: [Iron Guard Captain's Residence Guard]}
+    founded: "2018.01"
+    hq: bld_sgzv73
+    garrisons: [bld_sgzv73, bld_2h676g, bld_x74h1k]
+    strength: 600
+    commander:
+      title: {zh: 队长, en: Leader}
+      name: {zh: 齐雷西·拉托迪, en: Tsiresy Ratody}
+    offices:
+      - title: {zh: "副队长", en: "Deputy Leader"}
+        name: {zh: "托沃拉希·扎菲贝沃", en: "Tovolahy Zafibevo"}
+      - title: {zh: "队长随从副官", en: "Aide to the Captain"}
+        name: {zh: "基泰·基利贝", en: "Kitay Kilybe"}
+      - title: {zh: "守夜与仪仗巢巢长", en: "Leader of the Vigil and Ceremonial Nest"}
+        name: {zh: "扎拉马米·拉塔洛", en: "Zaramamy Ratalo"}
+    motto: {zh: "烛火不灭，队长不孤", en: "While the candle burns, the Captain is not alone"}
+    honours:
+      - {order: ord_a5fh61, years: [2030], manner: {zh: "集体授予", en: "conferred on the guard"}, note: {zh: "地宫守夜十二年不曾间断", en: "for twelve years of unbroken vigil in the crypt"}}
+      - {order: ord_r6sd1f, grade: first_class, years: [2045], manner: {zh: "集体授予", en: "conferred on the guard"}}
+    equipment:
+      zh: 两个警卫旗，冲锋枪、狙击步枪和六辆装甲轿车，另有一个仪仗巢负责殉道者葬礼上的护灵。
+      en: Two guard banners with submachine guns, sniper rifles and six armoured cars, and a ceremonial nest that escorts the coffins at martyrs' funerals.
+    notes:
+      zh: "队长府警卫队守卫首都山脊上的[[bld_sgzv73]]，也看守殉道者地宫和荣誉法庭，护卫队长出行。它是兄弟会港区护卫巢的直接继承者：现任队长[[per_d9z780]]大分裂前就是那个巢的巢长。警卫队员轮流在地宫的兰杰瓦灵柩前持烛守夜，自 2018 年以来从未间断。2027 至 2034 年警卫队由[[per_v0fbmb]]指挥，现任队长[[per_p5ctt2]]当时是他的副手。"
+      en: "The Captain's Residence Guard guards the [[bld_sgzv73]] on the capital's ridge, keeps watch over the Crypt of the Martyrs and the Court of Honour, and escorts the Captain when he travels. It is the direct heir of the Brotherhood's harbour guard nest, which the present Captain, [[per_d9z780]], led before the Sundering. Its guardsmen take turns holding candles before Ranjeva's coffin in the crypt, a vigil unbroken since 2018. From 2027 to 2034 it was commanded by [[per_v0fbmb]], with its present leader, [[per_p5ctt2]], as his deputy."
+
+  - id: mil_64qkyn
+    precedence: 14
+    state: div_q7nhd9
+    parent: mil_jhmg5z
+    type: gendarmerie
+    arms: [guard]
+    names: {zh: 铁卫团边门大队, en: Iron Guard Gate Detachment}
+    aliases: {zh: [边门大队], en: [Gate Detachment of the Iron Guard]}
+    founded: "2018.05"
+    hq: poi_3tvdfd
+    garrisons: [poi_3tvdfd, poi_wjcfpk, poi_jyn60d]
+    strength: 700
+    commander:
+      title: {zh: 大队长, en: Detachment Leader}
+      name: {zh: 扎拉拉希·福洛索阿, en: Zaralahy Folosoa}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Detachment Leader"}
+        name: {zh: "托基亚里沃·马纳卡", en: "Tokiarivo Manaka"}
+      - title: {zh: "荣誉劳动营营长", en: "Commandant of the Honour Labour Camp"}
+        name: {zh: "塔法扎拉·安德里安皮迪拉沃", en: "Tafazara Andriampidiravo"}
+      - title: {zh: "北门检查站站长", en: "Head of the North Gate Checkpoint"}
+        name: {zh: "郭敬夫", en: "Guo Jingfu"}
+    motto: {zh: "无誓者不得过门", en: "No one without an oath shall pass the gate"}
+    honours:
+      - {order: ord_17bgj7, years: [2036], manner: {zh: "集体授予", en: "conferred on the detachment"}}
+      - {order: ord_25kbm6, years: [2038], manner: {zh: "集体授予", en: "conferred on the detachment"}, note: {zh: "看守荣誉劳动营", en: "for guarding the honour labour camp"}}
+    equipment:
+      zh: 步枪和手枪、巡逻车、警犬和两座检查站的誓约证查验终端。
+      en: Rifles and pistols, patrol cars, dogs and oath-card terminals at the two checkpoints.
+    notes:
+      zh: "边门大队守北面通往大衡王朝的[[div_taqb88]]北门检查站和南面通往太阳神国度的[[div_69p834]]南门检查站，查验每一名出入境者的誓约证；南门 2032 年才从步兵第二大队移交过来。大队还看守首都的荣誉劳动营。陆路边境大多关闭，拒绝宣誓的青年试图越境出逃，人权组织记录了在检查站被拦下的人遭到拘押，并被荣誉法庭以「背誓罪」审判。大队长由铁卫团总指挥任命。"
+      en: "The Gate Detachment holds the [[div_taqb88]] North Gate checkpoint towards the Great Heng Dynasty and the [[div_69p834]] South Gate checkpoint towards the Realm of the Sun God, checking the oath card of everyone who crosses; the South Gate passed to it from the 2nd Infantry Battalion only in 2032. It also guards the honour labour camp in the capital. Most of the land border is closed, and young people who refuse the oath try to slip across; human rights groups have recorded people stopped at the checkpoints being detained and tried by the Court of Honour for 'oath-breaking'. Its leader is appointed by the Commander of the Iron Guard."
+
+  # M240: the border banners and the Iron Guard's capital detachment
+  - id: mil_8dw6pj
+    precedence: 15
+    state: div_q7nhd9
+    parent: mil_a8p4wa
+    type: battalion
+    arms: [infantry]
+    names: {zh: 步兵第一大队北方旗, en: Northern Banner of the 1st Infantry Battalion}
+    aliases: {zh: [军团北方旗, 北疆旗], en: [Northern Banner of the Legion, Northern Frontier Banner]}
+    founded: "2018.05"
+    hq_in: div_wt9944
+    zone: [div_wt9944]
+    colour: "#4F7D4A"
+    strength: 420
+    commander:
+      title: {zh: 旗长, en: Banner Leader}
+      name: {zh: 坦贾基扎拉·扎扎索阿, en: Tanjakizara Zazasoa}
+    offices:
+      - title: {zh: "副旗长", en: "Deputy Banner Leader"}
+        name: {zh: "通博拉希·扎菲法诺", en: "Tombolahy Zafifano"}
+      - title: {zh: "哨所长", en: "Chief of the Frontier Posts"}
+        name: {zh: "齐雷西·瓦哈", en: "Tsiresy Vaha"}
+    motto: {zh: "北方的山丘上也点着蜡烛", en: "Candles burn on the northern hills too"}
+    honours:
+      - {order: ord_17bgj7, years: [2036], manner: {zh: "集体授予", en: "conferred on the banner"}, note: {zh: "在北疆截住一伙越境走私武器的人", en: "for stopping a gang running arms across the northern frontier"}}
+    equipment:
+      zh: 四个步兵巢群、一个迫击炮巢和六辆改装皮卡，北门检查站两侧山丘上的九座石砌哨所。
+      en: Four groups of infantry nests, a mortar nest and six armed pick-ups, and nine stone posts on the hills either side of the North Gate checkpoint.
+    notes:
+      zh: "北方旗是步兵第一大队守北疆的旗，驻[[div_taqb88]]以北的边境郡[[div_wt9944]]，北面是大衡王朝，东北挨着转轮无边法王国。它在北门检查站两侧的山丘上巡逻，检查站本身和誓约证的查验归铁卫团边门大队；企图从山丘间越境出逃的「无誓者」被它抓住后交给铁卫团，再送荣誉法庭。哨所里每天黄昏点一支蜡烛为殉道者守夜，旗里的军团员说，从大衡那边能看见这一排烛光。每一批志愿军团出征前，北方旗都要抽一个巢南下。"
+      en: "The Northern Banner is the 1st Infantry Battalion's banner on the northern frontier, posted in [[div_wt9944]], the border county north of [[div_taqb88]], with the Great Heng Dynasty to the north and the Kingdom of the Boundless Dharma Wheel to the north-east. It patrols the hills on either side of the North Gate checkpoint, while the checkpoint and the checking of oath cards belong to the Iron Guard's Gate Detachment; 'oathless' people caught slipping across between the hills are handed to the Iron Guard and sent before the Court of Honour. Every evening at dusk each post lights a candle for the martyrs' vigil, and its legionaries say the row of lights can be seen from the Heng side. Before every volunteer legion sets out, the banner sends one nest south."
+
+  - id: mil_fdht2w
+    precedence: 16
+    state: div_q7nhd9
+    parent: mil_2aa0mb
+    type: battalion
+    arms: [infantry]
+    names: {zh: 步兵第二大队南门旗, en: South Gate Banner of the 2nd Infantry Battalion}
+    aliases: {zh: [军团南门旗, 白石大队南门旗], en: [South Gate Banner of the Legion, South Gate Banner of the White Stone Battalion]}
+    founded: "2018.06"
+    hq_in: div_2rx2wa
+    zone: [div_2rx2wa]
+    colour: "#A08A4E"
+    strength: 380
+    commander:
+      title: {zh: 旗长, en: Banner Leader}
+      name: {zh: 齐安德拉纳·马哈沃基, en: Tsiandrana Mahavoky}
+    offices:
+      - title: {zh: "副旗长", en: "Deputy Banner Leader"}
+        name: {zh: "贝马纳纳·扎菲莱福纳", en: "Bemanana Zafilefona"}
+      - title: {zh: "侦察巢巢长", en: "Leader of the Reconnaissance Nest"}
+        name: {zh: "韦洛蒂亚纳·法西", en: "Velotiana Fasy"}
+    motto: {zh: "门关着，山也关着", en: "The gate is shut, and so are the hills"}
+    honours:
+      - {order: ord_epze0j, years: [2026], manner: {zh: "集体授予", en: "conferred on the banner"}, note: {zh: "追念在南方战争中阵亡的南门旗十一名军团员", en: "in memory of the eleven of its legionaries killed in the Southern War"}}
+    equipment:
+      zh: 三个步兵巢群、一个侦察巢和五辆改装皮卡，南门检查站两侧丘陵和河谷里的七座哨所。
+      en: Three groups of infantry nests, a reconnaissance nest and five armed pick-ups, and seven posts in the hills and valleys either side of the South Gate checkpoint.
+    notes:
+      zh: "南门旗是步兵第二大队守南疆的旗，驻[[div_69p834]]以南的边境郡[[div_2rx2wa]]，南面是太阳神国度。2032 年以前南门检查站由它把守，此后移交铁卫团，南门旗只在检查站两侧的丘陵和河谷里巡逻，截住绕过检查站出逃的人。边境另一侧的太阳神国度也关着门，两边的哨兵很少照面。它在南方战争中阵亡过十一名军团员，名字刻在白石墓园门口的一块石碑上；现任大队长[[per_8jhx6t]]在 2026 至 2032 年当过这个旗的旗长。"
+      en: "The South Gate Banner is the 2nd Infantry Battalion's banner on the southern frontier, posted in [[div_2rx2wa]], the border county south of [[div_69p834]], with the Realm of the Sun God beyond. It held the South Gate checkpoint until 2032, when the checkpoint passed to the Iron Guard; since then it patrols only the hills and river valleys on either side, stopping those who try to get round the checkpoint. The Realm of the Sun God keeps its own side shut, and the sentries of the two sides seldom see each other. Eleven of its legionaries were killed in the Southern War, their names carved on a stone at the gate of the White Stone Cemetery; the present battalion commander, [[per_8jhx6t]], led the banner in 2026–2032."
+
+  - id: mil_3bm75r
+    precedence: 17
+    state: div_q7nhd9
+    parent: mil_jhmg5z
+    type: garrison
+    names: {zh: 铁卫团首都大队, en: Iron Guard Capital Detachment}
+    aliases: {zh: [铁卫团安博希马西大队, 首都铁卫大队], en: [Iron Guard Ambohimasy Detachment, Capital Detachment of the Iron Guard]}
+    founded: "2018.02"
+    hq: poi_dxt3h9
+    zone: [div_v46h67, div_ermaze, div_5xwdqz]
+    colour: "#1E3A24"
+    garrisons: [poi_dxt3h9]
+    strength: 520
+    commander:
+      title: {zh: 大队长, en: Detachment Leader}
+      name: {zh: 托乔佐·塔洛托, en: Tojozo Taloto}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Detachment Leader"}
+        name: {zh: "法赫尼纳·安德里亚奈纳瓦托", en: "Fahenina Andrianainavato"}
+      - title: {zh: "港区旗旗长", en: "Leader of the Harbour Banner"}
+        name: {zh: "扎卡·拉法西", en: "Zaka Rafasi"}
+      - title: {zh: "誓约证查验主任", en: "Head of Oath-Card Checks"}
+        name: {zh: "扎拉尼艾娜·福迪瓦维", en: "Zaraniaina Fodivavy"}
+    motto: {zh: "殡仪大道上没有一个无誓者", en: "No one without an oath on the Funeral Avenue"}
+    honours:
+      - {order: ord_17bgj7, years: [2040], manner: {zh: "集体授予", en: "conferred on the detachment"}, note: {zh: "现任队长就任当月", en: "in the month the present Captain took office"}}
+      - {order: ord_afb5er, years: [2048], manner: {zh: "集体授予", en: "conferred on the detachment"}, note: {zh: "殡仪大道的游行警戒", en: "for guarding the procession on the Funeral Avenue"}}
+    equipment:
+      zh: 三个卫队旗，步枪、冲锋枪和十几辆巡逻车，殡仪大道和港区各路口的誓约证查验点，夜间巡逻的摩托车班。
+      en: Three guard banners with rifles, submachine guns and a dozen patrol cars, oath-card check points on the Funeral Avenue and at the harbour crossings, and a motorcycle section for night patrols.
+    notes:
+      zh: "首都大队是铁卫团在[[div_a1sa6r]]的城市大队，守首都的三个城区：殉道者山所在的[[div_v46h67]]、港区[[div_ermaze]]和兵营所在的[[div_5xwdqz]]。队长府、地宫和荣誉法庭本身归队长府警卫队，首都大队守它们外面的殡仪大道、元老住区和港区的路口，查验行人的誓约证，执行宵禁。港区海星圣母堂门外登记礼拜者的也是它的人；人权组织记录的首都任意拘押多由它执行。每年殉道者大殡日，它的卫士沿殡仪大道每隔十步站一人，手持蜡烛面向人群。"
+      en: "The Capital Detachment is the Iron Guard's city detachment in [[div_a1sa6r]] and holds the capital's three urban districts: [[div_v46h67]] with the Martyrs' Hill, the harbour district of [[div_ermaze]] and [[div_5xwdqz]], where the barracks stand. The Captain's House, the crypt and the Court of Honour themselves belong to the Captain's Residence Guard; the detachment holds the Funeral Avenue, the elders' quarter and the harbour crossings around them, checking passers-by's oath cards and enforcing the curfew. Its men also register the worshippers outside the harbour's church of Our Lady Star of the Sea, and most of the arbitrary detentions in the capital documented by human rights groups are its work. Every Great Funeral Day its guardsmen stand one every ten paces along the Funeral Avenue, candles in hand, facing the crowd."

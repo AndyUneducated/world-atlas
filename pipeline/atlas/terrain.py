@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image, ImageDraw
 from scipy import ndimage
 
-from .grid import Grid, polyline_distance, polyline_param
+from .grid import Grid, hypot, polyline_distance, polyline_param
 from .noise import grid_noise
 
 
@@ -83,7 +83,7 @@ def elevation(spec: dict, seed: int, g: Grid, land: np.ndarray):
     e += 450 * mount * ridged
     alp += 900 * alp_mount * ridged
     for cx, cy, radius, k in t.get("plains", []):
-        e *= 1 - k * np.exp(-((np.hypot(X - cx, Y - cy) / radius) ** 2))
+        e *= 1 - k * np.exp(-((hypot(X - cx, Y - cy) / radius) ** 2))
     for v in t.get("valleys", []):
         # A valley floor falling steadily from source to mouth, so the main stream follows it.
         d, s = polyline_param(v["path"], X, Y)

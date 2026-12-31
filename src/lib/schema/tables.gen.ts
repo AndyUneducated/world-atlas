@@ -443,6 +443,7 @@ export const RECORD_KIND: Record<RecordKind, Name> = {
   highest_peak: { zh: "最高峰", en: "highest peak" },
   highest_volcano: { zh: "最高的火山", en: "highest volcano" },
   highest_city: { zh: "海拔最高的城市", en: "highest city" },
+  shortest_metro: { zh: "最短的地铁线", en: "shortest metro line" },
 };
 
 /** Where a record holds: the whole world, or the region (the island or territory, world/generator/<name>.yaml) its card is built in. A {{record:…}} token writes the scope's words: the world's are `called` here, a region's are `called` in its generator file (word, name, …: the forms a token may ask for); `also` lists other words for the scope, which are refused before a record's name. */
@@ -639,6 +640,7 @@ export const SEATS: Record<EntityKind, SeatSpec[]> = {
 
 /** The fields that have a reader in src/lib/read (`$sealed` in the definitions), with their readers. */
 export const SEALED: Record<string, string> = {
+  "names": "displayName, otherName, shortName, namesOf",
   "off_map": "offMap",
   "short_names": "shortName",
   "color": "accentColor",

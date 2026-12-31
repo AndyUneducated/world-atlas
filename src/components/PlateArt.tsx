@@ -5,7 +5,7 @@ import { FLAGS } from "../lib/flags";
 import { isFlagDesign, NATION_FLAGS } from "../lib/nationFlags";
 import { PLATE_MARKS } from "../lib/plateMarks";
 import type { AtlasData, Entity, PlateEmblem, PlateStyle } from "../lib/types";
-import { flagOf, parentOf } from "../lib/read";
+import { flagOf, namesOf, parentOf } from "../lib/read";
 
 /** The drawing of a licence plate (M274). It shares the flags' art, so LicencePlate.tsx loads it apart from the app's
  * first script. Every length is in em: the plate's `fontSize` sets its size. */
@@ -26,7 +26,7 @@ function FlagShield({ entity, data, crop, id }: { entity: Entity; data: AtlasDat
     flag === undefined ? null
     : nation ? nation.draw(id)
     : typeof flag === "string" ? (isFlagDesign(flag) ? null : FLAGS[flag](id))
-    : cityFlag(flag, id, entity.names, typeof parent === "string" ? parent : undefined);
+    : cityFlag(flag, id, namesOf(entity), typeof parent === "string" ? parent : undefined);
   const [w, h] = nation ? [nation.w, nation.h] : [60, 40];
   const side = Math.min(w, h);
   const [x, y, s] = crop ?? [(w - side) / 2, (h - side) / 2, side];

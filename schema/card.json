@@ -23,7 +23,8 @@
    "$type": "str"
   },
   "names": {
-   "$doc": "Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's.",
+   "$doc": "Its name in each language. The things a card lists (an office, a chamber, a faith) have `names` of their own: those are read with nameIn, which takes no card (src/lib/read/names.ts).",
+   "$sealed": "displayName, otherName, shortName, namesOf",
    "$type": "@Names"
   },
   "status": {

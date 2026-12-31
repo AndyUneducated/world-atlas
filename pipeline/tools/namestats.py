@@ -1,6 +1,6 @@
 """How the people of the atlas are named (M253): name pools, how often each given and family name is used, per language
 and per state, and romanized words spelled more than one way in Chinese. Reads the person registry and the last build's
-entities; the villa card file is never read, and the people in scratch/m248/villa-ids.txt (if present) are left out.
+entities; the villa card file is never read, and the people on the private list (private_ids.py) are left out.
 
     python pipeline/tools/namestats.py             # summary
     python pipeline/tools/namestats.py --states    # and one line per state
@@ -21,7 +21,9 @@ import yaml
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
+from atlas import schema  # noqa: E402
 from atlas.common import OUT  # noqa: E402
+from tools import private_ids  # noqa: E402
 
 PINYIN = re.compile(r"(?:zh|ch|sh|[bpmfdtnlgkhjqxrzcsyw])?(?:iang|iong|uang|ueng|ang|eng|ing|ong|uai|ian|iao|uan|van|"
                     r"ai|ei|ao|ou|an|en|in|un|vn|ia|ie|iu|ua|uo|ui|ve|ue|er|a|o|e|i|u|v)(?![aeiou])", re.I)
@@ -40,14 +42,9 @@ def split(zh: str, en: str) -> tuple[str, str, str]:
     return "other", zh, ""
 
 
-def villa_ids() -> set[str]:
-    p = ROOT / "scratch" / "m248" / "villa-ids.txt"
-    return set(p.read_text().split()) if p.exists() else set()
-
-
 def load() -> tuple[list[dict], dict]:
-    villa = villa_ids()
-    reg = [p for p in yaml.safe_load(open(ROOT / "world/people/registry.yaml", encoding="utf-8"))["people"] if p["id"] not in villa]
+    private = private_ids.read()
+    reg = [p for p in yaml.safe_load(open(ROOT / "world/people/registry.yaml", encoding="utf-8"))["people"] if p["id"] not in private]
     ents = json.load(open(OUT / "entities.json", encoding="utf-8"))
     return reg, ents
 
@@ -81,6 +78,7 @@ def main() -> None:
     ap.add_argument("--states", action="store_true")
     ap.add_argument("--spelling", action="store_true")
     ap.add_argument("--json")
+    ap.add_argument(private_ids.FLAG, action="store_true", help=private_ids.FLAG_HELP)
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     reg, ents = load()

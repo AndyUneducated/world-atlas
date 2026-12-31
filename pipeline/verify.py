@@ -17,7 +17,6 @@ from concurrent.futures import ProcessPoolExecutor
 import os
 import re
 import sys
-import traceback
 
 import yaml
 from collections import Counter, defaultdict
@@ -31,13 +30,14 @@ from shapely.geometry import Point, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import belong, facts, people, schema, traits  # noqa: E402
+from atlas import belong, cardstage, checks, mapstage, people, pipeline, schema, traits  # noqa: E402, F401  (checks registers the table)
 from atlas.common import OUT  # noqa: E402
+from atlas.pipeline import Have  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
 from atlas.region import check_expectations  # noqa: E402
 from atlas.world import BACKGROUND_NETWORKS, ROOT, load_yaml, SEGMENTED_NETWORKS, World, zone_of  # noqa: E402
 from tiles import TILE_LAYERS  # noqa: E402
-from cardcheck import check_bilingual, check_generated_line_records, check_names, check_site_sizes  # noqa: E402
+from cardcheck import check_bilingual, check_names, check_site_sizes  # noqa: E402
 
 ON_LINE_M = 15  # coordinates are rounded to 4 decimals (up to 11 m), so a highlight may sit this far off its line
 JOIN_M = 30  # line ends closer than this meet
@@ -1021,12 +1021,9 @@ def check_people(world: World, ents: dict) -> dict[str, list[str]]:
     out = {"person registry (M203)": people.registry_errors(world.people, ents),
            "person cards (M204)": cards + [f"{m}: card not built (not registered, or the build is older than the card)" for m in missing]}
     # M313: everyone in scope has a card, every listed holder is registered, and a holder named only is no registered
-    # person; the builds stop on the same (build.py hold_to_schema), so there is no switch to turn it off here
+    # person; a build stops on the same (atlas/checks.py), so there is no switch to turn it off here
     out["every seat's holder is what its seat says: carded, registered or a name only (M215, M313)"] = people.seat_errors(world, ents)
     return out
-
-
-ORDER_PICTURES_COMPLETE = True  # M221 draws them; on once every order has its picture
 
 
 def check_orders(world: World, ents: dict) -> dict[str, list[str]]:
@@ -1049,8 +1046,7 @@ def check_orders(world: World, ents: dict) -> dict[str, list[str]]:
         for k, label in ((lambda e: json.dumps(e["order"].get("ribbon")), "ribbon"), (lambda e: e["names"]["zh"], "name")):
             c = Counter(k(e) for e in os_)
             bad += [f"{sid}: two orders share a {label} ({[e['names']['zh'] for e in os_ if k(e) == v]})" for v, n in c.items() if n > 1]
-        if ORDER_PICTURES_COMPLETE:
-            bad += [f"{e['id']} {e['names']['zh']}: no picture (pipeline/tools/medals.py make)" for e in os_ if not e.get("image")]
+        bad += [f"{e['id']} {e['names']['zh']}: no picture (pipeline/tools/medals.py make)" for e in os_ if not e.get("image")]
     n = sum(len(v) for v in by_state.values())
     tied = sum(len(e["holders"]) for v in by_state.values() for e in v)
     every = [h for e in work.values() if e.get("kind") in O.HOLDERS for h in O.honours_of(e)]
@@ -1175,14 +1171,10 @@ def check_explore(ents: dict, manifest: dict) -> dict[str, list[str]]:
 LINK_TOKEN = re.compile(people.RULES["link"])
 
 
-def check_reading_contract(world: World, ents: dict) -> dict[str, list[str]]:
-    """M312: what the site's reading layer takes for granted of every card (atlas/belong.py): ancestors nearest
-    first, `state` exactly where the rule gives one, an order's issuer, and a card behind every [[id]] link; and the
-    pictures its marks are drawn from."""
-    import build  # noqa: PLC0415  build.py, beside this file: what it takes from the sources, and its check of it
-    return {"every card says where it belongs, one way, and every link has its card (M312)": belong.contract_errors(world, ents),
-            "every source key is in the built data as the sources have it (M312)": build.source_key_errors(build.base_entities(world), ents, world),
-            "every person, force, order and company has the picture that stands for it (M312)": belong.picture_errors(ents, OUT.parent)}
+def check_marks(ents: dict) -> dict[str, list[str]]:
+    """M312: the pictures the site draws a card's mark from are files it ships (atlas/belong.py picture_errors). What
+    the reading layer takes for granted of the cards themselves is in the table every command runs (atlas/checks.py)."""
+    return {"every person, force, order and company has the picture that stands for it (M312)": belong.picture_errors(ents, OUT.parent)}
 
 
 def check_markup(ents: dict) -> dict[str, list[str]]:
@@ -1348,60 +1340,73 @@ def check_logos(ents: dict) -> dict[str, list[str]]:
     return {"every company has a logo of plain shapes (M310)": bad}
 
 
-def check_schema(ents: dict) -> dict[str, list[str]]:
-    """M313: the cards' definition holds together, every built card is as its kind's definition says (a type no
-    enumeration lists, and so with no name or icon on the site, is one of the faults it finds: M298), and the site's
-    generated types and tables are those the definition gives."""
-    import subprocess
-    stale = []
-    try:
-        gen = subprocess.run(["node", str(ROOT / "scripts" / "gen-schema.mjs"), "--check"], capture_output=True, text=True, timeout=120)
-        if gen.returncode:
-            stale = [(gen.stderr or gen.stdout).strip().splitlines()[0]]
-    except (OSError, subprocess.TimeoutExpired) as err:
-        stale = [f"scripts/gen-schema.mjs --check could not run: {err}"]
-    return {"the cards' definition holds together (M313)": schema.definition_errors(),
-            "every card is as its kind's definition says (M313)": schema.card_errors(ents),
-            "the site's generated types and tables are up to date (M313)": stale}
-
-
-def check_facts(world: World, ents: dict) -> dict[str, list[str]]:
-    """M314: facts are fields (atlas/facts.py): the same list of checks both builds stop on, run on the built data."""
-    from atlas import debt
-    return {"facts are fields, and names and text agree with them (M314)": facts.errors(world, ents),
-            "known debt only shrinks (M314)": debt.ratchet_errors()}
-
-
-def check_traits(world: World, manifest: dict, ents: dict) -> dict[str, list[str]]:
-    """M315: a state's traits are data. No code names a state, a region or a card (atlas/codecheck.py); every state,
-    first-level unit and region has the traits it must have (atlas/traits.py); and the regions the site reads
-    (manifest.json) are the ones the sources give, with the name of their land and their states."""
-    from atlas import codecheck
+def check_regions(world: World, manifest: dict, ents: dict) -> dict[str, list[str]]:
+    """M315: the regions the site reads (manifest.json) are the ones the sources give, with the name of their land and
+    their states."""
     want = {r["key"]: r for r in traits.region_records(world, ents)}
     got = {r.get("key"): {k: r.get(k) for k in ("key", "names", "states")} for r in manifest["regions"]}
-    stale = [f"manifest.json: region {k} is not as the sources give it (names, states): run build.py --text" for k in sorted(set(want) | set(map(str, got)))
-             if want.get(k) != got.get(k)]
-    return {"no code names a state (M315)": codecheck.errors(world),
-            "every state and region has its traits (M315)": traits.definition_errors() + traits.errors(world) + stale}
+    return {"the regions of the manifest are the sources' (M315)":
+            [f"manifest.json: region {k} is not as the sources give it (names, states): run build.py --text"
+             for k in sorted(set(want) | set(map(str, got))) if want.get(k) != got.get(k)]}
 
 
-def checks(world: World, ents: dict, manifest: dict) -> list:
-    """Every check, in the order it is reported. Each returns {title: [offenders]}."""
-    return [
-        lambda: check_routes(ents), lambda: check_numbers(ents), lambda: check_codes(ents), lambda: check_government(world, ents),
-        lambda: check_parity(world, ents), lambda: check_island_parity(world, ents), lambda: check_parties(ents),
-        lambda: check_party_structure(ents), lambda: check_flag_text(world), lambda: check_flag_records(world, ents),
-        lambda: check_stations(ents), lambda: check_place_divisions(ents), lambda: check_expected(world, ents), check_glyphs,
-        lambda: check_models(ents), lambda: check_terrain(manifest), lambda: check_round_borders(ents), lambda: check_shared(ents),
-        lambda: check_intros(ents), lambda: check_generated_line_records(ents),
-        lambda: check_bilingual(ents), lambda: check_names(ents), lambda: check_site_sizes(world.places), lambda: check_shapes(ents),
-        check_yaml_nulls, check_name_pools, lambda: check_flags(ents), lambda: check_flag_variety(ents), check_warnings, check_sizes,
-        lambda: check_explore(ents, manifest), lambda: check_chambers(ents), lambda: check_plates(world, ents),
-        lambda: check_people(world, ents), lambda: check_orders(world, ents), lambda: check_forces(world, ents),
-        lambda: check_footholds(ents), lambda: check_links(ents), lambda: check_markup(ents), lambda: check_images(ents),
-        lambda: check_card_fields(world, ents), lambda: check_schema(ents), lambda: check_logos(ents),
-        lambda: check_reading_contract(world, ents), lambda: check_facts(world, ents), lambda: check_traits(world, manifest, ents),
-    ]
+def check_map() -> dict[str, list[str]]:
+    """M316: the data on disk is one build's. The map in .cache is the one these sources and this code make, its files
+    are the ones in public/data; a region that --only took from an out-of-date result is not today's (the map's key
+    holds each region by the key its result was built from)."""
+    world = World()
+    bad = [f"the map is out of date: {why}: run python pipeline/build.py (it rebuilds what is out of date)" for why in mapstage.stale_because(world)]
+    return {"the map is today's, whole (M316)": bad}
+
+
+def check_reproduces() -> dict[str, list[str]]:
+    """M316: a second run of the cards and write stages from the same map gives the same bytes as the files on disk:
+    entities.json, zones.geojson, warnings.json, the manifest but for its time stamp, and every insignia. There is one
+    pipeline, so a full build and a refresh cannot differ by their code; this is what catches a step that reads
+    something outside what it declares (a file the last run left, the clock, the order of a set)."""
+    import filecmp
+    import shutil
+    world = World()
+    stored = mapstage.cached(world)
+    if stored is None:
+        return {"a second run gives the same bytes (M316)": ["the map is out of date, so there is nothing to run again from: run a full build"]}
+    b, folder = cardstage.dry_run(world, stored, write=True)
+    try:
+        bad = [f"the run would stop: {msg}" for msg in b.problems[:5]]
+        for name in ("entities.json", "zones.geojson", cardstage.WARNINGS_FILE):
+            if not (OUT / name).exists() or not filecmp.cmp(folder / "data" / name, OUT / name, shallow=False):
+                bad.append(f"{name}: a second run from the same map writes other bytes")
+        now, was = (json.loads((d / "manifest.json").read_text(encoding="utf-8")) for d in (folder / "data", OUT))
+        if {k: v for k, v in now.items() if k != "generated_at"} != {k: v for k, v in was.items() if k != "generated_at"}:
+            bad.append("manifest.json: a second run from the same map writes another manifest")
+        drawn, there = (({f.name: f for f in d.glob("*.svg")} if d.is_dir() else {}) for d in (folder / "insignia", OUT.parent / "insignia"))
+        other = sorted(n for n in drawn.keys() | there.keys() if n not in drawn or n not in there or not filecmp.cmp(drawn[n], there[n], shallow=False))
+        if other:
+            bad.append(f"insignia: {len(other)} files differ from a second run (first: {other[0]})")
+    finally:
+        shutil.rmtree(folder, ignore_errors=True)
+    return {"a second run gives the same bytes (M316)": bad}
+
+
+# verify.py's own checks: of the output as written (needs: output). (function, what it takes of Have, by name)
+OUTPUT_CHECKS = (
+    (check_routes, ("cards",)), (check_numbers, ("cards",)), (check_codes, ("cards",)), (check_government, ("world", "cards")),
+    (check_parity, ("world", "cards")), (check_island_parity, ("world", "cards")), (check_parties, ("cards",)),
+    (check_party_structure, ("cards",)), (check_flag_text, ("world",)), (check_flag_records, ("world", "cards")),
+    (check_stations, ("cards",)), (check_place_divisions, ("cards",)), (check_expected, ("world", "cards")), (check_glyphs, ()),
+    (check_models, ("cards",)), (check_terrain, ("manifest",)), (check_round_borders, ("cards",)), (check_shared, ("cards",)),
+    (check_intros, ("cards",)), (check_bilingual, ("cards",)), (check_names, ("cards",)), (check_site_sizes, ("places",)),
+    (check_shapes, ("cards",)), (check_yaml_nulls, ()), (check_name_pools, ()), (check_flags, ("cards",)),
+    (check_flag_variety, ("cards",)), (check_warnings, ()), (check_sizes, ()), (check_explore, ("cards", "manifest")),
+    (check_chambers, ("cards",)), (check_plates, ("world", "cards")), (check_people, ("world", "cards")),
+    (check_orders, ("world", "cards")), (check_forces, ("world", "cards")), (check_footholds, ("cards",)),
+    (check_links, ("cards",)), (check_markup, ("cards",)), (check_images, ("cards",)), (check_card_fields, ("world", "cards")),
+    (check_logos, ("cards",)), (check_marks, ("cards",)), (check_regions, ("world", "manifest", "cards")),
+    (check_map, ()), (check_reproduces, ()),
+)
+for _fn, _takes in OUTPUT_CHECKS:
+    pipeline.check(_fn.__name__, "sources", "pictures", "cards", "output", holds="publish")(
+        lambda h, fn=_fn, takes=_takes: fn(*(h.world.places if t == "places" else getattr(h, t) for t in takes)))
 
 
 _RUN = None
@@ -1415,21 +1420,22 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--only", metavar="TEXT", help="report only the checks whose title contains this text")
     ap.add_argument("--all", action="store_true", help="list every offender of a failed check, not the first 20")
+    ap.add_argument("--jobs", type=int, default=min(os.cpu_count() or 4, 6),
+                    help="checks run at once, one process each (default: one per core, at most 6; the Linux container, with little memory, runs 1)")
     args = ap.parse_args()
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
     results: dict[str, list[str]] = {}
-    todo = checks(world, ents, manifest)
+    # every check of the one table (atlas/checks.py and the rows above): verify.py has every artifact
+    have = Have(frozenset(pipeline.ARTIFACTS), world=world, cards=ents, base=mapstage.base_entities(world), manifest=manifest, out=OUT)
+    todo = pipeline.due(have)
 
     def run(n: int) -> dict[str, list[str]]:
-        try:  # one check that crashes must not hide what the others found
-            return todo[n]()
-        except Exception:  # noqa: BLE001
-            return {f"check {n + 1} crashed": traceback.format_exc().strip().splitlines()[-4:]}
+        return pipeline.run_check(todo[n], have)  # a check that crashes is a finding, and the others still run
 
     global _RUN  # noqa: PLW0603  read by the forked workers, which share this process's data without copying it
     _RUN = run
-    with ProcessPoolExecutor(min(os.cpu_count() or 4, 6), mp_context=multiprocessing.get_context("fork")) as pool:
+    with ProcessPoolExecutor(max(1, args.jobs), mp_context=multiprocessing.get_context("fork")) as pool:
         found = list(pool.map(_run_check, range(len(todo))))
     for got in found:
         for title, bad in got.items():

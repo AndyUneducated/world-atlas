@@ -18,13 +18,36 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    # M316: this build is the truth (docs/platforms.md). What it generates is recorded in
+    # world/registry/linux-build.json and every other machine checks against that record, so the system it runs on
+    # is pinned and not left to "latest": the map's last digits come from this image's C library, and a new image
+    # is taken on purpose, with a new record. A runner whose processor has AVX-512 would take numpy's separate
+    # routines for it (exp, pow, the sorts) and draw another map than a runner without: those are switched off, so
+    # every runner computes as the plainest of them does (and as the Linux container on an author's machine does).
+    runs-on: ubuntu-24.04
+    env:
+      NPY_DISABLE_CPU_FEATURES: "X86_V4 AVX512_ICL AVX512_SPR"
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2  # the commit before, for the debt ratchet of a run started by hand
 
+      # M314: the known debt may not have grown since the commit this run builds upon: a push's `before`, a pull
+      # request's base, else this commit's parent. --lint and verify.py compare with DEBT_BASE.
+      - name: Find the commit before, for the debt ratchet
+        run: |
+          base="${{ github.event.pull_request.base.sha || github.event.before }}"
+          case "$base" in
+            ""|0000000000000000000000000000000000000000) base="HEAD^" ;;
+            *) git fetch --depth=1 origin "$base" || base="HEAD^" ;;
+          esac
+          echo "DEBT_BASE=$base" >> "$GITHUB_ENV"
+
+      # The Python build is part of what "the Linux build" is: one file names it, for this workflow and for the
+      # container an author builds in (scripts/linux.Dockerfile takes the same build from actions/python-versions)
       - uses: actions/setup-python@v7
         with:
-          python-version: "3.14"
+          python-version-file: pipeline/python-version
           cache: pip
           cache-dependency-path: pipeline/requirements.txt
 
@@ -54,10 +77,13 @@ jobs:
       - name: Check the sources
         run: python pipeline/build.py --check
 
-      # Region and stage results; build.py checks each one's inputs and code itself, so a stale
-      # restore is safe and only the regions that changed are rebuilt.
-      - name: Cache pipeline results
-        uses: actions/cache@v6
+      # Region and stage results. build.py checks each one's key itself (its inputs, its code, and the system, C
+      # library and Python that built it), so a stale restore is safe and only the regions that changed are rebuilt.
+      # The merged map in .cache/map is restored too but never reused here: it goes with the files of public/data,
+      # which a fresh checkout does not have, so the map stage always runs (from the cached regions).
+      - name: Restore pipeline results
+        id: results
+        uses: actions/cache/restore@v6
         with:
           path: .cache
           key: atlas-${{ hashFiles('pipeline/**', 'world/**', 'schema/**') }}
@@ -66,20 +92,43 @@ jobs:
       - name: Build map data
         run: python pipeline/build.py
 
-      # every card check a build runs at its end, as a list with exit 1 on any (forces, people, orders, insignia,
-      # conflicts, the per-state registries): the build above warns of these and only verify would fail on them later
+      # ... saved whether or not the run goes on to pass: a run that stops at the record check below (the usual
+      # end of a map change pushed without `npm run data:linux`) has built every region, and the next run needs them
+      - name: Save pipeline results
+        if: always() && steps.results.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .cache
+          key: atlas-${{ hashFiles('pipeline/**', 'world/**', 'schema/**') }}
+
+      # M316: what this build generated (the cards no source record names, the figures records are measured by),
+      # written as the map stage ends, so it is uploaded even when a later check stops the build: an author whose
+      # text names a street this build does not have needs exactly this file to see what it does have
+      - name: Upload the record of this build
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: linux-build
+          path: .cache/map/build-record.json
+          if-no-files-found: ignore
+          include-hidden-files: true
+          overwrite: true  # a re-run of the job is the same run: its record replaces the first attempt's
+
+      # ... and the committed record must be this build's. It runs whatever the build step came to: the build judges
+      # the cards by the committed record, so with a stale record it can stop on a link or a record claim that is in
+      # fact right, and this is the step that says so and how to bring the new record in
+      # (python pipeline/tools/machines.py pull). The build removes the last record before it makes the map, so
+      # what is compared and uploaded is this run's or nothing.
+      - name: Check the record of the Linux build
+        if: always()
+        run: python pipeline/tools/machines.py check
+
+      # the cards stage once more as a dry run, with every check of the one table (atlas/checks.py) as a list,
+      # those that hold only publication included (a picture gone stale, the debt ratchet): exit 1 on any
       - name: Lint the cards
         run: python pipeline/build.py --lint
 
-      # M314: the known debt (world/registry/debt-ceiling.yaml) may not have grown since the commit this push builds
-      # upon; verify.py compares with DEBT_BASE (a push's first commit, or a branch with no history here, has none)
-      - name: Fetch the commit before, for the debt ratchet
-        if: github.event.before != '' && github.event.before != '0000000000000000000000000000000000000000'
-        run: git fetch --depth=1 origin ${{ github.event.before }} || true
-
       - name: Check map data
-        env:
-          DEBT_BASE: ${{ github.event.before }}
         run: python pipeline/verify.py
 
       # M313: every card just built held to its kind's definition; M312: every reader of the site run over every card

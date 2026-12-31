@@ -6,9 +6,10 @@ import hashlib
 import re
 from pathlib import Path
 
+import numpy as np
 import yaml
 
-from . import figures, placeforms, schema
+from . import figures, filing, languages, placeforms, schema
 
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIR = ROOT / "world"
@@ -220,9 +221,26 @@ _TextDates.yaml_implicit_resolvers = {k: [(tag, rx) for tag, rx in v if tag != "
                                       for k, v in FastLoader.yaml_implicit_resolvers.items()}
 
 
+# The tables of World, besides the cards' records, that a region's build may read: each whole in the region's key
+# (region_sources). The people's name pools, the economy, politics and climate are not among them: they come after.
+REGION_TABLES = ("engineering", "street_names", "languages")
+METRO_LINE_TEXT = ("notes", "records")  # what a generated metro line's record in its generator may say of its card
+# the tables of World that hold the cards' source records by id (all of them also in World.entities)
+ENTITY_TABLES = ("countries", "blocs", "internationals", "divisions", "features", "routes", "railways", "places", "states")
+
+
+def _without_line_text(gen: dict) -> dict:
+    """A generator without the text of its metro lines (World.without_text)."""
+    if not (gen.get("metro") or {}).get("cities"):
+        return gen
+    cities = [{**c, "lines": [{k: v for k, v in ln.items() if k not in TEXT_KEYS} for ln in c.get("lines") or []]} for c in gen["metro"]["cities"]]
+    return {**gen, "metro": {**gen["metro"], "cities": cities}}
+
+
 class World:
     def __init__(self, root: Path = WORLD_DIR):
         self.root = root
+        self._street_naming: dict | None = None  # set on the text-less view (without_text): each region's, worked out from the whole world
         self.planet = _load(root / "planet.yaml")["planet"]
         self.entities: dict[str, dict] = {}
         self.countries = self._collect(root / "registry", "countries")
@@ -245,23 +263,29 @@ class World:
         self.generators = [{**_merge(defaults, _load(p)), "_region": p.stem}
                            for p in sorted((root / "generator").glob("*.yaml")) if not p.stem.startswith("_")]
         self.engineering: dict = _load(root / "transport" / "engineering.yaml")
+        # the two name tables the map is made with (M316: loaded here, so that they are tables of the world like any
+        # other: in a region's key because it is given them, and seen by the recorder of what the map stage reads):
+        # the stems and suffixes of street names, and what each language calls a station, a line, a street
+        self.street_names: dict = _load(root / "names" / "streets.yaml")
+        self.languages: dict = languages.table()
         self.economy: dict = _load(root / "economy.yaml")
         self.climate: dict = _load(root / "climate.yaml")
         self.politics: dict = _load(root / "politics.yaml")
         # every person's permanent id and name (M203): the drawn officeholders by their draw keys, the written ones by name
         reg = root / "people" / "registry.yaml"
         self.people: list[dict] = (_load(reg).get("people") or []) if reg.exists() else []
-        # person cards (M204), one file per state or group, and each state's rules for titles and honours
-        self.person_cards: list[dict] = [c for p in sorted((root / "people" / "cards").glob("*.yaml"))
-                                         for c in (yaml.load(p.read_text(encoding="utf-8"), Loader=_TextDates) or {}).get("cards") or []]
+        # person cards (M204) and armed forces (M229: services, commands, districts, fleets …), in numbered files by
+        # state (M316: atlas/filing.py) and read in the order of their ids: no file name decides an order
+        self.file_stems: dict[str, str] = filing.read_stems(root)
+        self.filed: dict[str, dict[Path, dict]] = filing.read(root, _TextDates)
+        self.person_cards: list[dict] = filing.records("person", self.filed["person"])
+        self.forces: list[dict] = filing.records("force", self.filed["force"])
+        # each state's rules for titles and honours
         hon = root / "people" / "honours.yaml"
         self.honours: dict = (_load(hon).get("states") or {}) if hon.exists() else {}
         # each state's orders and decorations (M221), one file per state
         self.orders: list[dict] = [o for p in sorted((root / "people" / "orders").glob("*.yaml"))
                                    for o in (_load(p) or {}).get("orders") or []]
-        # each state's armed forces (M229), one file per state: services, commands, districts and fleets
-        self.forces: list[dict] = [f for p in sorted((root / "military").glob("*.yaml"))
-                                   for f in (yaml.load(p.read_text(encoding="utf-8"), Loader=_TextDates) or {}).get("forces") or []]
         self.structure_errors = self._merge_companies(root / "companies") + self._merge_structure(root / "party-structure")
         self.flag_record_errors = self._merge_flag_records(root / "registry" / "flags")
         # every state: the countries of the registry and the states drawn on the map (subtype country)
@@ -274,6 +298,31 @@ class World:
         self._ward_cities = {d["parent"] for d in self.divisions.values()
                              if d["subtype"] == "borough" and self.divisions.get(d.get("parent", ""), {}).get("parent") in self._state_units}
         self._region_of = {did: gen for gen in self.generators for did in self.region_members(gen)}
+
+    def without_text(self) -> "World":
+        """This world as the map stage may read it (M316, atlas/mapstage.py): no card carries a text key, and no
+        generated line its text. The map is built from this view, in the regions' processes and after them, so it
+        cannot read what is not in its key; text reaches the cards in the cards stage, from the whole world. The one
+        thing the regions take from card text, how each nation names its streets, is worked out here first (it is
+        an input of the region's key: region_sources)."""
+        w = copy.copy(self)
+        w._street_naming = {g["_region"]: self.street_naming(g) for g in self.generators}
+        w.entities = {i: {k: v for k, v in e.items() if k not in TEXT_KEYS} for i, e in self.entities.items()}
+        for attr in ENTITY_TABLES:
+            setattr(w, attr, {i: w.entities[i] for i in getattr(self, attr)})
+        w.generators = [_without_line_text(g) for g in self.generators]
+        w._region_of = {did: gen for gen in w.generators for did in w.region_members(gen)}
+        return w
+
+    def generated_text(self) -> dict[str, dict]:
+        """The text of the cards a region generates from a record of its generator: a metro line's (M316). The line
+        is drawn from world/generator/<region>.yaml `metro.cities[].lines[]`, which is its source record: the text
+        keys written there are its card's (id: common.metro_line_id), copied in the cards stage like any card's, so a
+        refresh carries them and they take tokens and `records`. {line id: {text key: value}}."""
+        from .common import metro_line_id  # noqa: PLC0415
+        return {metro_line_id(system["city"], k): {key: ln[key] for key in METRO_LINE_TEXT if key in ln}
+                for gen in self.generators for system in (gen.get("metro") or {}).get("cities") or []
+                for k, ln in enumerate(system.get("lines") or [], 1)}
 
     def _collect(self, folder: Path, key: str, expand=None) -> dict[str, dict]:
         """Every entity under `key` in the folder's files; `expand` turns a file into its entities instead."""
@@ -371,10 +420,10 @@ class World:
         named = str(spec)
         features = {f["id"] for f in self.region_features(spec)} | {fid for fid in self.features if fid in named}
         ids = inside | set(self.ancestors(tid)) | places | lines | features
-        # of the name lists a region draws only street names (streets.yaml); the people's name pools come after the merge
-        names = {"streets.yaml": (self.root / "names" / "streets.yaml").read_text(encoding="utf-8")}
         entities = {i: {k: v for k, v in self.entities[i].items() if k not in TEXT_KEYS} for i in sorted(ids)}
-        out = {"spec": spec, "entities": entities, "engineering": self.engineering, "names": names}
+        # of the cards' records, those in or reaching the region; every other table a region may read, whole
+        # (REGION_TABLES: a region's process is held to them and to the cards' tables, mapstage.region_worker)
+        out = {"spec": spec, "entities": entities, **{t: getattr(self, t) for t in REGION_TABLES}}
         if naming := self.street_naming(spec):  # nation card data the street names are drawn from (not in `entities`)
             out["street_naming"] = naming
         return out
@@ -384,6 +433,8 @@ class World:
         its class's theme weights, the people its streets may be named after (its past leaders, its head where the
         class honours the living, and figures with the class's titles drawn from its name pool), its national symbols,
         and the one ally an avenue of its capital may be named after: a mutual ally neither side counts as a rival."""
+        if self._street_naming is not None:  # the text-less view: read from the whole world when the view was made
+            return self._street_naming[spec["_region"]]
         nn = (spec.get("streets") or {}).get("nation_naming")
         if not nn:
             return {}
@@ -403,7 +454,7 @@ class World:
             says = n["street_names"]
             lang = says["people"]
             pool = (local.get(nid) or {}).get(lang) or pools.get(lang)
-            rng = __import__("numpy").random.default_rng(int(hashlib.sha1(f"streets:{nid}".encode()).hexdigest()[:8], 16))
+            rng = np.random.default_rng(int(hashlib.sha1(f"streets:{nid}".encode()).hexdigest()[:8], 16))
             titles = cls.get("titles") or []
             for k in range(cls.get("figures", 0) if titles and pool else 0):
                 zh_t, en_t = (x.strip() for x in titles[k % len(titles)].split("|"))
@@ -837,8 +888,8 @@ class World:
         return any(g.get("party") == p.get("id") for g in groups)
 
     def validate(self) -> list[str]:
-        from . import codecheck, traits  # noqa: PLC0415  (they read the world; nothing here reads them back)
-        return (schema.definition_errors() + traits.definition_errors() + codecheck.errors(self) + traits.errors(self) + self._source_key_errors() + figures.source_errors(self) + self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
+        from . import codecheck, military, traits  # noqa: PLC0415  (they read the world; nothing here reads them back)
+        return (schema.definition_errors() + traits.definition_errors() + codecheck.errors(self) + traits.errors(self) + self._source_key_errors() + filing.errors(self) + military.source_errors(self) + figures.source_errors(self) + self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
                 + self._line_errors() + self._feature_errors() + self._place_errors() + self._railway_errors()
                 + self._crossing_errors() + self._generator_errors() + self._politics_errors() + self._organization_errors())
 
@@ -1243,6 +1294,9 @@ class World:
                     errors.append(f"generator: metro line {k} of {city}: axis must be 0 or 1")
                 if "notes" in ln and not all(isinstance(ln["notes"], dict) and ln["notes"].get(lang) for lang in REQUIRED_LANGS):
                     errors.append(f"generator: metro line {k} of {city}: notes gives zh and en")
+                # its text is its card's (generated_text): the text keys a line's card may carry
+                if other := sorted(key for key in ln if key in TEXT_KEYS and key not in METRO_LINE_TEXT):
+                    errors.append(f"generator: metro line {k} of {city}: {', '.join(other)}: a metro line's record writes {', '.join(METRO_LINE_TEXT)} of its card's text")
                 for end in ("from", "to"):
                     if end in ln and ln[end] not in self.places:
                         errors.append(f"generator: metro line {k} of {city}: {end} {ln[end]} is not a place")

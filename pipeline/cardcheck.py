@@ -3,38 +3,16 @@
 - names: a name is short and has no full stop
 - zh and en: the figures in a card's Chinese and English text are the same figures
 - site sizes: a size a place's card quotes is the size it is drawn at
-- a generated metro line's record: see check_generated_line_records
 
 Until M314 this module also read records (世界最长的…) and a line's structures and river crossings out of the prose and
 compared them with the build. Those are fields now: a record is declared (`records:`) and a figure is a token the build
-fills (atlas/figures.py), so there is nothing to compare, on any machine."""
+fills (atlas/figures.py), so there is nothing to compare, on any machine. The last of them, a generated metro line's
+record, went in M316: the line's record in its generator is its source record for text (World.generated_text)."""
 from __future__ import annotations
 
 import re
 
 STREETS = ("arterial_street", "collector_street")
-HEDGES = ("之一", "仅次于", "第二", "曾是", "原是", "一度", "当时")
-
-
-def check_generated_line_records(ents: dict) -> dict[str, list[str]]:
-    """What is left of the old reading of records from prose (M314 moved the rest to fields and tokens,
-    atlas/figures.py): a metro line is drawn by its region from the generator's `lines` and has no source record of
-    its own, so its card can declare no `records` and its text is not refreshed by --text. This is the one check
-    left that reads a fact out of prose; it is declared to stay until M316 (one pipeline for the full build and the
-    text refresh), when such lines become source records and take `records` and tokens like any other card. Until
-    then the one record their text claims is still read from it: 「世界(上)最短的地铁线」 is the shortest
-    metro line of the build."""
-    metros = [e for e in ents.values() if e.get("kind") == "route" and e.get("network") == "metro" and (e.get("stats") or {}).get("length_km")]
-    bad = []
-    for e in metros:
-        text = "\n".join((e.get(k) or {}).get("zh", "") for k in ("notes", "background") if isinstance(e.get(k), dict))
-        for m in re.finditer(r"世界(?:上)?最短的地铁线", text):
-            if any(h in text[max(0, m.start() - 12): m.end() + 4] for h in HEDGES):
-                continue
-            best = min(metros, key=lambda r: r["stats"]["length_km"])
-            if best["stats"]["length_km"] < e["stats"]["length_km"]:
-                bad.append(f"{e['names']['zh']}: 「{m.group(0)}」 is {best['names']['zh']} ({best['stats']['length_km']:g} against {e['stats']['length_km']:g})")
-    return {"a generated metro line's record holds (the lines no source record describes)": bad}
 
 
 ZH_DIGIT = {"零": 0, "〇": 0, "一": 1, "二": 2, "两": 2, "三": 3, "四": 4, "五": 5, "六": 6, "七": 7, "八": 8, "九": 9}

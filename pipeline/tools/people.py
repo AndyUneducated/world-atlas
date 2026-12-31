@@ -4,6 +4,7 @@
     python pipeline/tools/people.py check    # list who is not registered, without writing
     python pipeline/tools/people.py brief <state id>   # a state's people in card scope, places, parties (JSON), for card writers
     python pipeline/tools/people.py lint <cards.yaml …>  # check card files without building
+                                             # (which file a new card goes into: python pipeline/new_card.py person <state id>)
     python pipeline/tools/people.py register per_xxxxxx 中文名 "English Name" [per_… 中文名 "English Name" …]
                                              # register written people (ids from `pipeline/new_id.py per N`)
 
@@ -104,6 +105,10 @@ def brief(state: str) -> dict:
     roles = P.roles(ents)
     texts = [(e["id"], e["names"]["zh"], (e.get("notes") or {}).get("zh", "")) for e in ents.values() if e.get("notes")]
     out = {"state": {"id": state, "zh": st["names"]["zh"], "en": st["names"]["en"]},
+           # M316: a card's file follows from its state
+           "file": f"Write new cards into the file that `python pipeline/new_card.py person {state} <how many>` names (the state's file with the "
+                   f"highest number, or the next number when it is full), each with `state: {state}`. A person of another state goes into that "
+                   "state's file. Cards on file never move.",
            # M311: how the roles below become the card's posts, so a new card is written in the shape the build checks
            "posts": "One line per post, held ones first, the main one first: {body: <id>, zh, en, since}. body is the card of the body the "
                     "post is held in: for a role below, its `at` (or the card of an organ of it); write the role's title in the post's "
@@ -155,9 +160,9 @@ def lint(paths: list[str]) -> int:
     """Check card files against the rules without building or writing anything: what the build would warn."""
     import yaml as Y
     from types import SimpleNamespace
+    from atlas import filing, schema
     from atlas import orders as O
     from atlas import people as P
-    from atlas import schema
     from atlas.world import World, _TextDates
     world = World()
     ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
@@ -169,6 +174,10 @@ def lint(paths: list[str]) -> int:
             ents.setdefault(c["id"], {"id": c["id"], "kind": "person", "names": {"zh": reg[c["id"]]["zh"], "en": reg[c["id"]]["en"]}})
     roles = P.roles(ents)
     bad = 0
+    named = {Path(p).resolve() for p in paths}
+    for m in filing.errors(world):  # M316: a file under world/people/cards is one of its cards' state, and not over the limit
+        if (ROOT / m.split(": ")[0]).resolve() in named:
+            print(m); bad += 1
     for c in cards:
         if c.get("id") not in reg:
             print(f"{c.get('id')}: not in the registry"); bad += 1

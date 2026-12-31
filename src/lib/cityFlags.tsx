@@ -34,7 +34,7 @@ import type { ReactNode } from "react";
 import { CHARGES } from "./charges";
 import { FLAGS, star } from "./flags";
 import { isFlagDesign, NATION_FLAGS, type NationFlag } from "./nationFlags";
-import type { CityFlagSpec, Entity, FlagDesign, FlagLayout, TerritoryFlag } from "./types";
+import type { CityFlagSpec, FlagDesign, FlagLayout, Names, TerritoryFlag } from "./types";
 
 const W = 60;
 const H = 40;
@@ -45,7 +45,8 @@ interface Ctx {
   spec: CityFlagSpec;
   /** The territory's own flag, for the canton of an ensign. */
   territory?: (id: string) => ReactNode;
-  names: Entity["names"];
+  /** The names of the card whose flag it is, for the legend of a seal. */
+  names: Names;
 }
 
 function waves(y: number, n: number, a: number, x0 = 0, x1 = W) {
@@ -409,7 +410,7 @@ function seal(c: Ctx) {
   const [field, ring, ink, inner = field] = c.spec.colors;
   const lang = c.spec.legend ?? "en";
   const legend = [
-    c.names[lang as keyof Entity["names"]] ?? c.names.en,
+    c.names[lang] ?? c.names.en,
     c.names.en,
   ]
     .filter((v, i, a) => v && a.indexOf(v) === i)
@@ -1450,7 +1451,7 @@ const LAYOUTS: Record<FlagLayout, (c: Ctx) => ReactNode> = {
 export function cityFlag(
   spec: CityFlagSpec,
   id: string,
-  names: Entity["names"],
+  names: Names,
   territoryFlag?: FlagDesign | TerritoryFlag,
 ): ReactNode {
   const draw = LAYOUTS[spec.layout];

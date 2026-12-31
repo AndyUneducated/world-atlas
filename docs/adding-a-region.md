@@ -5,10 +5,10 @@
 
 | 命令 | 用途 | 耗时 |
 |:--|:--|:--|
-| `python pipeline/build.py --check` | 源数据的结构校验（区划、路线、地物、地点、政治） | 约 3 秒 |
-| `python pipeline/build.py --lint` | `--check` 加上构建末尾才做的全部名片检查（部队、人物、勋章、徽标、冲突），以及各登记表有没有漏掉新国家；不写任何文件 | 约 8 秒 |
+| `python pipeline/build.py --check` | 源数据的全部检查（区划、路线、地物、地点、政治、登记表、文件归档……）；不需要构建过，新克隆、新地区都能跑 | 约 5 秒 |
+| `python pipeline/build.py --lint` | 把名片阶段空跑一遍，列出构建会停下的全部问题和只拦发布的问题（过期的图片、欠账）；不写任何文件。**它在上一次构建的地图上检查**：源文件里有地图还没有的名片（新地点、新线路、新区划，或从没构建过）时只说一句「先跑 `python pipeline/build.py`」就停下 | 约 20 秒 |
 | `python pipeline/build.py --only <地区>` | 只重建这一个地区，其余取缓存 | 1–4 分钟 |
-| `python pipeline/build.py --text` | 地图没变、只改了名片文字、部队、人物、勋章、冲突时，刷新上一次构建 | 约 15 秒 |
+| `python pipeline/build.py --text` | 地图没变、只改了名片文字、部队、人物、勋章、冲突时，只重做名片；地图用到的东西变了就停下并说明是哪一项 | 约 25 秒 |
 | `python pipeline/verify.py [--only 关键词] [--all]` | 对构建结果做全部检查 | 约 1 分钟 |
 
 名片正文里凡是构建量出来的数（长度、面积、海拔、最长的桥隧）和纪录都写记号，由构建填入（M314，写法见 [schema.md](schema.md)「正文里的数字和纪录」），
@@ -27,6 +27,9 @@ python pipeline/new_region.py <地区> --zh 岛名 --en "Island Name" --lonlat <
 `world/features/<地区>-natural.yaml`（岛屿名片）、`world/divisions/<地区>.yaml`（空）、
 `docs/regions/<地区>-design.md`（设计稿骨架），并在 `world/climate.yaml` 加一条气候设置。
 已有文件不会被覆盖；加 `--dry-run` 只看不写。
+
+骨架写完以后 `python pipeline/build.py --check` 会报「这个地区还没有国家或城市，不能构建」：这是对的，第 5 步写出国家和城市它就过了。
+在那之前所有构建命令都会停在这一条上（包括别的地区的构建），所以新地区的骨架要么一口气做到第 5 步，要么先放在分支上。
 
 新地区一律用「维德拉模式」：根是岛屿自然地物，岛上各国平等（拉诺瓦以一个国家区划为根，是历史做法，不要再用）。
 
@@ -65,7 +68,10 @@ python pipeline/flagpreview.py <分组>          # 生成设计记录预览，fl
 
 1. `world/generator/<地区>.yaml`：把占位陆地换成真正的海岸（`land.outlines` / `land.lobes`）、山脉（`terrain.ridges`）、
    湖泊与河流（`hydrology`）。坐标是「设计公里」，原点在框架西南角，乘 `frame.scale` 得实际公里。
-2. `python pipeline/build.py --only <地区>`，然后读 `.cache/candidates-<根编号>.json`：构建识别出的河流、山峰、海湾、海角、岛屿。
+2. **先做第 5 步里构建所需的最少内容**：至少一个国家和它的城市（`world/divisions/<地区>.yaml`）、生成器的 `states:` 和 `layout.cities`，并且 `--check` 通过（各登记表的条目）。没有国家或城市的地区不能构建。
+   然后 `python pipeline/build.py --only <地区>`，读 `.cache/candidates-<根编号>.json`：构建识别出的河流、山峰、海湾、海角、岛屿。
+   `--only` 只重建这一个地区；别的地区如果也过期了，这次的地图就不算今天的，下一次不带参数的 `python pipeline/build.py` 会把它们补上（`--text` 在那之前会拒绝）。
+   这一次构建之后 `--lint` 才能用（它在构建出的地图上检查名片）。
 3. 在 `world/features/<地区>-natural.yaml`（也可以分成 `-rivers`、`-relief`、`-coast`）给它们起名，用 `detect: { kind, at_km }` 对上候选。
 4. 名片里说「属某区」的岛屿，若分区把它划给了别人，在生成器 `layout.islands` 里写一个岛上的点认领。
 
@@ -115,6 +121,7 @@ python pipeline/tools/pools.py check
 后面是名片文字说在本区的地点，划界时会尽量把它们划进来（M275，`pipeline/atlas/wards.py`）。坐标从城镇中心算起，
 以城市的等效半径为单位（东、北为正）。需要重建该地区。
 
+名片正文的长度、语气和内容按 [writing.md](writing.md)（各种名片都适用）。
 每个区县的名片要和别处一样满（verify 的「cards of a level are equally full」）：两段文字，合计 280 字以上，点名区内的
 地点时用 `[[编号]]`，编号必须是一张存在的名片（M312：`build.py --lint` 和 verify 都会拦下指向不存在名片的链接；
 街道的编号随地区重建而变，重建后写了街道链接的名片要重跑 `--lint`，街道没了就改成用文字说）；行业写在 `traits`，经济、人口、气候和选举由构建算出，各区相加等于所在的市。地点搬家或改划区县以后，
@@ -122,9 +129,9 @@ python pipeline/tools/pools.py check
 
 ## 10. 武装力量
 
-`world/military/<国家英文名的短横线写法>.yaml`，规则见 [military.md](military.md)。编号 `python pipeline/new_id.py mil N`。
+`world/military/<词干>-<序号>.yaml`，规则见 [military.md](military.md)。词干是这个国家的文件名前缀，登记在 `world/registry/files.yaml`（一般用英文国名的短横线写法，定下后不再改），人物名片也用它。编号 `python pipeline/new_id.py mil N`。
 军事强国（L2 部队满 1,000 人就要写到 L3）写在国家自己的记录上：`traits.military_power: true`（M315，代码里不再有名单）。
-起步用脚手架：`python pipeline/new_region.py forces <国家编号> <文件名> --zh 某国国防军 --en "…"` 写出 `world/military/<文件名>.yaml`，里面是按新结构写好的三条记录（武装力量整体、一个写明 `branch` 的军种、一个写明 `arms` 和 `number` 的旅），编号已取好，文字是 TODO。
+起步用脚手架：`python pipeline/new_region.py forces <国家编号> --stem <词干> --zh 某国国防军 --en "…"` 登记词干并写出 `world/military/<词干>-1.yaml`，里面是按新结构写好的三条记录（武装力量整体、一个写明 `branch` 的军种、一个写明 `arms` 和 `number` 的旅），编号已取好，文字是 TODO。以后加的部队写进 `python pipeline/new_card.py force <国家编号> [支数]` 给出的文件。
 部队是什么写成字段（M314，`military.md`「军种、兵种、编制、番号」）：军种 `branch`（每个军种必写，树顶的部队类型给不出军种的也必写）、兵种 `arms`、
 编制 `echelon`、番号 `number`、联盟部队的 `union`；名字不当数据读，只和字段核对。徽标的国家传统写在 `world/registry/insignia.yaml`（键是国家或联盟的编号，
 色带按军种、图案按兵种，不写名字的正则）；番号不连排的国家或有空号的，写 `world/registry/numbering.yaml`。
@@ -140,14 +147,18 @@ python pipeline/tools/people.py freeze                 # 把构建里抽到名�
 python pipeline/tools/people.py brief <国家编号>         # 该国要写名片的人、职务、地点、政党（给写名片的人看）
 python pipeline/new_id.py per N                        # 手写人物的编号
 python pipeline/tools/people.py register per_… 中文名 "English Name" …
-python pipeline/tools/people.py lint world/people/cards/<文件>.yaml
+python pipeline/new_card.py person <国家编号> N         # 这 N 张名片写进哪个文件（满了就建下一个；没有部队的国家用 --stem 登记词干）
+python pipeline/tools/people.py lint world/people/cards/<词干>-<序号>.yaml
 python pipeline/tools/portraits.py make --state <国家编号>     # 本机画图，约 20 秒一张
 python pipeline/tools/likeness.py --state <国家编号> --bump    # 找出同国太像的肖像并排进重画
 python pipeline/tools/portraits.py make <要重画的编号 …>
 ```
 
-名片写在 `world/people/cards/<国家>-*.yaml`，规则见 [people-research.md](people-research.md)。
+名片写在 `world/people/cards/<词干>-<序号>.yaml`，由每张名片的 `state` 决定，一个文件最多 120 张，归档后不再搬动；规则见 [people-research.md](people-research.md) 第六节。
 同一国家里男女、年龄、相貌要有差别；照片里的性别必须和名字一致。
+
+画图工具（肖像、勋章、油画、标志）每画一张就在 `world/registry/pictures/` 写一条配方（M316），图和配方一起提交；缺配方的图 `--lint` 不通过。
+图画好以后又改名片的，`--lint` 会报过期：`make <编号>` 重画，或 `pictures.py accept` 写明理由（[people-research.md](people-research.md) 五）。所以先把名片定稿再画图。
 
 ## 12. 勋章
 
@@ -164,9 +175,12 @@ python pipeline/tools/portraits.py make <要重画的编号 …>
 
 ```sh
 python pipeline/build.py && python pipeline/verify.py && npm run test:site && python pipeline/tiles.py   # 即 npm run data
-npm run data:linux        # 用 Linux 容器构建，和 CI 相同（名片里的长度、面积是记号，由这次构建填入，不用手抄）
+npm run data:linux        # 容器里做 Linux 构建，把这次构建的记录写进 world/registry/linux-build.json（docs/platforms.md；约 20 分钟）
+python pipeline/build.py --lint   # 正文或字段提到的生成名片（街道、车站）必须是 Linux 构建里有的；不在记录里的会列出来
 npx tsc -b && npm run dev # 浏览器里看一遍
 ```
+
+上线的构建以 CI（Linux）为准（[platforms.md](platforms.md)）：新地区生成的街道、车站记在 `world/registry/linux-build.json`，和代码、数据一起提交。没有先做 `data:linux` 就推送，CI 会在核对记录的一步失败并提示 `python pipeline/tools/machines.py pull`，取回记录、改掉失效的链接后再提交。
 
 更新 `README.md`（地区列表、数字）、`DECISIONS.md`、`ROADMAP.md`、`docs/regions/<地区>.md`，推送；CI 会再构建、校验、部署一遍。
 

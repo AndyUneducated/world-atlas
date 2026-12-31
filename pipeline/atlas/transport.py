@@ -5,6 +5,7 @@ import heapq
 import math
 
 import numpy as np
+from .grid import hypot
 
 # A stretch of road or track carries one name (M112): running on another route's cells costs this many times
 # open terrain, and running right beside them this many times, so routes keep apart and only cross.
@@ -20,7 +21,7 @@ class Router:
         self.res = res_km
         self.ny, self.nx = elev.shape
         gy, gx = np.gradient(elev, res_km * 1000.0)
-        slope = np.hypot(gx, gy)
+        slope = hypot(gx, gy)
         cost = 1 + slope_weight * slope + 0.0004 * elev
         cost[~land] = water_cost
         self.base = cost.ravel().copy()
@@ -139,7 +140,7 @@ class Router:
             return None
         cy, cx = divmod(c, self.nx)
         ys, xs = np.divmod(cells, self.nx)
-        d = np.hypot(ys - cy, xs - cx) * self.res
+        d = hypot(ys - cy, xs - cx) * self.res
         i = int(np.argmin(d))
         return int(cells[i]) if d[i] <= max_dist else None
 

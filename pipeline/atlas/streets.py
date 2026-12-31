@@ -18,7 +18,6 @@ from __future__ import annotations
 
 import math
 from dataclasses import dataclass, field
-from pathlib import Path
 
 import numpy as np
 import shapely
@@ -26,7 +25,8 @@ from shapely.geometry import LineString, MultiPoint, Point
 from shapely.ops import substring
 
 from . import languages
-from .world import NAME_LANGS, load_yaml
+from .world import NAME_LANGS
+from .grid import dot
 
 CLASSES = ("arterial", "collector", "local")
 MIN_PIECE_KM = {"arterial": 0.2, "collector": 0.12, "local": 0.06}
@@ -89,7 +89,7 @@ def parallel_lines(area, origin, angle: float, spacing: float):
     nx, ny = -uy, ux
     minx, miny, maxx, maxy = area.bounds
     corners = np.array([[minx, miny], [minx, maxy], [maxx, miny], [maxx, maxy]]) - origin
-    across, along = corners @ (nx, ny), corners @ (ux, uy)
+    across, along = dot(corners, (nx, ny)), dot(corners, (ux, uy))
     a0, a1 = along.min() - 0.1, along.max() + 0.1
     for k in range(math.floor(across.min() / spacing), math.ceil(across.max() / spacing) + 1):
         ox, oy = origin[0] + k * spacing * nx, origin[1] + k * spacing * ny
@@ -269,12 +269,12 @@ STREET_RULES = {
 class Namer:
     """Street names in Chinese, English and the city's own languages, from stems and class suffixes, unique within a city."""
 
-    def __init__(self, path: Path, places: list[dict], langs: tuple[str, ...],
+    def __init__(self, data: dict, places: list[dict], langs: tuple[str, ...],
                  styles: dict | None = None, themes: dict | None = None, numbered_max: int | None = None):
-        """themes: stems for themes of this city alone (a nation's people and symbols); numbered_max: the highest
-        ordinal of a numbered street (经十二路); without it a city that runs out of names numbers on."""
+        """data: the stems and suffixes (World.street_names, world/names/streets.yaml); themes: stems for themes of
+        this city alone (a nation's people and symbols); numbered_max: the highest ordinal of a numbered street
+        (经十二路); without it a city that runs out of names numbers on."""
         self.langs = langs
-        data = load_yaml(path.read_text(encoding="utf-8"))
         self.suffixes = {cls: [_row(s) for s in rows] for cls, rows in data["suffixes"].items()}
         self.themes = {t: [_row(s) for s in rows] for t, rows in data["themes"].items()}
         self.themes["places"] = places

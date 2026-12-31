@@ -3,7 +3,7 @@ import { GLYPHS } from "../glyphs";
 import { linkPattern } from "../people";
 import { EXPLORE_GROUP, EXPLORE_TYPES, KINDS, TYPE_PICTURES } from "../schema/tables.gen";
 import { FLAG_CHARGE_VALUES, GLYPH_VALUES, FLAG_DESIGN_VALUES, type AtlasData, type Entity, type EntityKind, type Lang } from "../types";
-import type { DateValue, MarkType } from "./index";
+import type { DateValue, MarkType, Named } from "./index";
 import * as layer from "./index";
 import { raw } from "./raw";
 
@@ -66,6 +66,13 @@ const FORMATS: [string, (L: typeof layer) => string][] = [
   ["2047", (L) => String(L.yearOf("2047-10-03"))],
   ["null", (L) => String(L.parseDate("2047/10"))],
 ];
+
+/** Everything inside a card that has names of its own (an office, a chamber, a faith), with where it stands. */
+function namedIn(x: unknown, at = ""): [string, Named][] {
+  if (!x || typeof x !== "object") return [];
+  const below = Object.entries(x).flatMap(([k, v]) => namedIn(v, at ? `${at}.${k}` : k));
+  return at && "names" in x ? [[at, x as Named], ...below] : below;
+}
 
 /** `mapColours`: the colour the map draws each division in (divisions.geojson), by id. */
 export function checkContract(data: AtlasData, mapColours: Record<string, string>): string[] {
@@ -193,6 +200,11 @@ export function checkContract(data: AtlasData, mapColours: Record<string, string
     if (L.isCompany(e)) attempt(e, "logoOf", () => L.logoOf(e));
     attempt(e, "pictureOf", () => L.pictureOf(e));
     if ("symbols" in e && e.symbols) for (const lang of LANGS) if (attempt(e, `emblemsAs (${lang})`, () => L.emblemsAs(e, lang).trim()) === "") bad.push(`${e.id}: emblemsAs (${lang}) is empty`);
+
+    // its names in every language it has, each written, and those of the things it lists
+    const names = attempt(e, "namesOf", () => L.namesOf(e));
+    if (names && (!names.zh || !names.en || Object.values(names).some((n) => !n.trim()))) bad.push(`${e.id}: namesOf gives an empty name, or none in zh or en`);
+    for (const [at, thing] of namedIn(e)) for (const lang of LANGS) if (attempt(e, `nameIn ${at} (${lang})`, () => L.nameIn(thing, lang).trim()) === "") bad.push(`${e.id}: ${at}: its name is empty (${lang})`);
 
     // the name of its type, and the line over its name
     for (const lang of LANGS) {

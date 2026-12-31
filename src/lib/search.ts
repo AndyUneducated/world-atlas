@@ -1,5 +1,5 @@
-import { headLine, shortName } from "./read";
-import { NAME_LANGS, type AtlasData, type Entity, type NameLang } from "./types";
+import { displayName, headLine, namesOf, shortName } from "./read";
+import { NAME_LANGS, type AtlasData, type Entity } from "./types";
 
 interface Doc {
   entity: Entity;
@@ -75,9 +75,10 @@ export class SearchIndex {
   private constructor(data: AtlasData, pinyin: Pinyin) {
     this.docs = Object.values(data.entities)
       .map((e) => {
-        const syllables = pinyin(e.names.zh, { toneType: "none", type: "array" });
-        const names: Partial<Record<NameLang, string>> = e.names;
-        const short = shortName(e, "en") === e.names.en ? undefined : shortName(e, "en");
+        const [zh, en] = [displayName(e, "zh"), displayName(e, "en")];
+        const syllables = pinyin(zh, { toneType: "none", type: "array" });
+        const names = namesOf(e);
+        const short = shortName(e, "en") === en ? undefined : shortName(e, "en");
         const latin = [
           ...NAME_LANGS.filter((l) => l !== "zh").map((l) => names[l]),
           short,
@@ -89,7 +90,7 @@ export class SearchIndex {
           .map(norm);
         // a division is also found by its plate prefix and its codes
         const codes = e.kind === "division" ? [e.plate, e.plate?.replace("·", ""), e.codes.admin, e.codes.city, e.codes.alpha3, e.codes.numeric, e.codes.zone, e.codes.iso3166_1?.alpha2, e.codes.iso3166_1?.alpha3] : [];
-        const keys = [e.names.zh, shortName(e, "zh") === e.names.zh ? undefined : shortName(e, "zh"), ...codes]
+        const keys = [zh, shortName(e, "zh") === zh ? undefined : shortName(e, "zh"), ...codes]
           .filter((x): x is string => !!x)
           .map(norm);
         const weight =

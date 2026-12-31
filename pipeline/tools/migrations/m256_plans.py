@@ -21,7 +21,8 @@ import yaml
 ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(ROOT / "pipeline"))
 sys.path.insert(0, str(ROOT / "pipeline" / "tools"))
-from rename import CJK, REGISTRY, VILLA_FILE, local_spelling, parts, villa_ids, world_files  # noqa: E402,F401
+from rename import CJK, REGISTRY, VILLA_FILE, local_spelling, parts, world_files  # noqa: E402,F401
+from tools import private_ids  # noqa: E402
 
 
 # ---- planning new names for drawn people with no card
@@ -36,7 +37,7 @@ def plan_drawn(out: Path) -> None:
     ents = json.load(open(OUT / "entities.json", encoding="utf-8"))
     nations = {e["state"] for e in ents.values() if e.get("kind") == "person" and e.get("state")}
     namer = Namer()
-    villa = villa_ids()
+    villa = private_ids.read()
     # which language and sex an old name is in, from the pools
     given_of: dict[str, list[tuple[str, str]]] = collections.defaultdict(list)
     family_of: dict[str, set[str]] = collections.defaultdict(set)
@@ -125,7 +126,7 @@ def plan_cards(out: Path, report_only: bool = False, rename_all: bool = False) -
     reg = yaml.safe_load(open(REGISTRY, encoding="utf-8"))["people"]
     by_id = {p["id"]: p for p in reg}
     ents = json.load(open(OUT / "entities.json", encoding="utf-8"))
-    villa = villa_ids()
+    villa = private_ids.read()
     namer = Namer()
     pools_old = yaml.safe_load(open(ROOT / "world/politics.yaml", encoding="utf-8"))["names"]
     old_given = {g[0] for k in ("art-x-ranova", "art-x-kasiri") for g in pools_old[k]["given"]}
@@ -285,6 +286,8 @@ def main() -> None:
     pc.add_argument("out")
     pc.add_argument("--count", action="store_true", help="only count who would be kept and renamed")
     pc.add_argument("--all", action="store_true", help="rename every card holder but one-word and regnal names and their kin")
+    for p in (pd, pc):
+        p.add_argument(private_ids.FLAG, action="store_true", help=private_ids.FLAG_HELP)
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     if args.cmd == "plan-drawn":

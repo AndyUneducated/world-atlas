@@ -7,23 +7,26 @@
 
 Two portraits are compared as small colour thumbnails (24×32, cosine similarity): composition, pose and light, not
 the face. --bump writes world/people/portrait-takes.yaml (take n+1 for the newer portrait of each pair: the one in
---new, else the second); `pipeline/tools/portraits.py make <ids>` then draws them again. The ids in --exclude (one
-per line; default scratch/m248/villa-ids.txt when that file exists) are never opened or compared.
+--new, else the second); `pipeline/tools/portraits.py make <ids>` then draws them again. The people on the private
+list (pipeline/tools/private_ids.py, or the file given with --exclude) are never opened or compared.
 """
 from __future__ import annotations
 
 import argparse
 import json
 import re
+import sys
 from pathlib import Path
 
 import numpy as np
 from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "pipeline"))
+from tools import private_ids  # noqa: E402
+
 PORTRAITS = ROOT / "public" / "portraits"
 TAKES = ROOT / "world" / "people" / "portrait-takes.yaml"
-EXCLUDED = ROOT / "scratch" / "m248" / "villa-ids.txt"
 CUT = 0.85  # above this two portraits read as the same picture at card size
 
 
@@ -62,10 +65,11 @@ def main():
     ap.add_argument("--state", help="only this state's portraits")
     ap.add_argument("--new", type=Path, help="a file of ids, one per line: only pairs with one of them")
     ap.add_argument("--cut", type=float, default=CUT)
-    ap.add_argument("--exclude", type=Path, default=EXCLUDED, help="a file of ids never opened")
+    ap.add_argument("--exclude", type=Path, help="a file of ids never opened, in place of the private list")
+    ap.add_argument(private_ids.FLAG, action="store_true", help=private_ids.FLAG_HELP)
     ap.add_argument("--bump", action="store_true", help="give one portrait of each pair its next take")
     args = ap.parse_args()
-    skip = set(args.exclude.read_text().split()) if args.exclude.exists() else set()
+    skip = private_ids.read(args.exclude)
     new = set(args.new.read_text().split()) if args.new else set()
     ents = json.loads((ROOT / "public" / "data" / "entities.json").read_text(encoding="utf-8"))
     states = {i: e["state"] for i, e in ents.items() if e.get("kind") == "person" and i not in skip and e.get("state")

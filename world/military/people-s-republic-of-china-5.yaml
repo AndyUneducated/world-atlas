@@ -1,0 +1,521 @@
+# Armed forces (M292): People's Republic of China (country:CN), part CN-1, laid over
+# world/military/people-s-republic-of-china-10.yaml (read that file first). The Eastern Theatre's missing parts: its Air
+# Force (two air bases and a surface-to-air missile brigade), its Ground Force headquarters with the directly held
+# coastal defence and reserve brigades, and the 71st and 72nd Group Armies with three brigades each; and the
+# Southern Theatre's 74th Group Army with two amphibious brigades and the special operations brigade the cards already
+# mention. Each group army has six combined-arms brigades, of which only some are on cards. Real institutions and unit
+# designations, fictional people. Mainland units take the state
+# as headquarters and draw no zone. Cards: world/people/cards/people-s-republic-of-china-7.yaml.
+forces:
+  - id: mil_2ws167
+    precedence: 130
+    state: "country:CN"
+    parent: mil_e4kcge
+    type: air_command
+    branch: air_force
+    arms: [air]
+    names: {zh: "东部战区空军", en: "Eastern Theatre Air Force"}
+    aliases: {zh: ["中国人民解放军东部战区空军"], en: ["PLA Eastern Theatre Air Force"]}
+    founded: "2016.02"
+    hq_in: "country:CN"
+    strength: 55000
+    commander:
+      title: {zh: "东部战区空军司令员", en: "Commander of the Eastern Theatre Air Force"}
+      name: {zh: "汤云鹤", en: "Tang Yunhe"}
+    offices:
+      - title: {zh: "东部战区空军政治委员", en: "Political Commissar of the Eastern Theatre Air Force"}
+        name: {zh: "石敬轩", en: "Shi Jingxuan"}
+      - title: {zh: "东部战区空军参谋长", en: "Chief of Staff of the Eastern Theatre Air Force"}
+        name: {zh: "姚思齐", en: "Yao Siqi"}
+    uniform:
+      zh: "深蓝灰色常服，帽徽为八一五星加银色双翼，领花是金色翅膀和五星，飞行员左胸佩飞行等级章；飞行时穿橄榄色抗荷服和头盔。"
+      en: "A deep blue-grey service uniform; the cap badge sets the August 1 star between silver wings, the collar badges are gold wings and a star, and pilots wear their flying grade badge on the left breast; in the air, olive anti-g suits and helmets."
+      prompt: "a deep blue-grey PLA Air Force officer's service uniform, a peaked cap with a red star between silver wings, gold wing collar badges, pilot's badge on the left breast, shoulder boards with gold stars, ribbon bars"
+    motto: {zh: "东海之上，寸空必守", en: "Above the East Sea, we hold every inch of sky"}
+    equipment:
+      zh: "上海、福州两个基地和直属的地空导弹旅、雷达旅、特种机旅，隐身战斗机、多用途战斗机、无人僚机和预警机，以及从长江口到闽南沿海的地空导弹阵地和雷达站。"
+      en: "The Shanghai and Fuzhou bases and the surface-to-air missile, radar and special-mission aircraft brigades directly under headquarters, with stealth and multirole fighters, drone wingmen and early-warning aircraft, and missile sites and radar stations from the Yangtze mouth to southern Fujian."
+    notes:
+      zh: "东部战区空军 2016 年 2 月由原南京军区空军改编，机关在南京，归东部战区指挥，负责东海和台湾海峡上空。它把航空兵旅分给上海和福州两个基地管，防空和雷达部队由机关直接掌握，两个基地之间每月互换一个大队驻训，飞行员因此对整条海岸线都熟。现任东部战区副司令员[[per_7k9554]]在这里从飞行员飞到司令员，2039 年才调去空军机关，他核过的油料账本如今仍是各旅新任旅长的必读材料。它的空域里民航班次全国最密，2041 年起沿海雷达站的情报并成一张图，军民两边的管制员看的是同一块屏幕。2048 年闽江洪水时，它的运输机和福州基地的机库都投入了救灾。"
+      en: "The Eastern Theatre Air Force was formed in February 2016 from the old Nanjing Military Region Air Force. With its headquarters in Nanjing, it answers to the Eastern Theatre and covers the sky over the East China Sea and the Taiwan Strait. Its aviation brigades are shared between the Shanghai and Fuzhou bases, while air-defence and radar units are held directly by headquarters; the two bases exchange a squadron every month, so that pilots know the whole coast. [[per_7k9554]], now Deputy Commander of the Eastern Theatre, rose here from pilot to commander and left for Air Force headquarters only in 2039, and the fuel accounts he checked are still required reading for new brigade commanders. No airspace in the country carries more civil traffic, and since 2041 the reports of the coastal radar stations have been merged, so that military and civil controllers look at the same picture. In the Min River flood of 2048 its transports and the hangars of the Fuzhou Base were turned over to relief work."
+
+  - id: mil_pa5d6b
+    precedence: 131
+    state: "country:CN"
+    parent: mil_2ws167
+    type: air_command
+    arms: [air]
+    names: {zh: "东部战区空军上海基地", en: "Shanghai Base of the Eastern Theatre Air Force"}
+    aliases: {zh: ["空军上海基地"], en: ["PLA Air Force Shanghai Base"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 13500
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "梁振宇", en: "Liang Zhenyu"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "高欣然", en: "Gao Xinran"}
+    motto: {zh: "守住长江口上的天", en: "Guarding the sky above the Yangtze mouth"}
+    equipment:
+      zh: "四个歼击航空兵旅和一个无人作战飞机大队，隐身战斗机约一百二十架，苏南、浙北和上海郊外的六个机场，随基地值班的预警机和搜救直升机各一个分队。"
+      en: "Four fighter brigades and an unmanned combat aircraft squadron, with about 120 stealth fighters, six airfields in southern Jiangsu, northern Zhejiang and the outskirts of Shanghai, and a detachment each of early-warning aircraft and rescue helicopters on standby."
+    notes:
+      zh: "东部战区空军上海基地 2017 年 4 月在师改旅时组建，管长江口到浙江中部的航空兵。它的机场被全国最忙的民航航线围在中间，训练时段要按一刻钟一刻钟地和民航商量，飞行员说在这里先学会的是等。它最先让无人僚机与有人战斗机同场起降，经验后来推广到全空军。东部战区空军司令员[[per_gjgsqg]]和参谋长[[per_mx5z9t]]都在这个基地任过职。2034 年一架战斗机夜间着陆冲出跑道，此后基地所有跑道灯每天黄昏由两个人各走一遍检查。基地大院里有一棵一百多年的银杏，新飞行员放单飞后要在树下照一张相。"
+      en: "The Shanghai Base of the Eastern Theatre Air Force was set up in April 2017, when divisions gave way to brigades, and runs the aviation units from the Yangtze mouth to central Zhejiang. Its airfields are ringed by the busiest civil routes in the country and training slots are bargained for a quarter of an hour at a time, so that the first thing learned here, pilots say, is to wait. It was the first to let drone wingmen and crewed fighters use the same runway, and its methods later spread to the whole Air Force. Both the commander of the Eastern Theatre Air Force, [[per_gjgsqg]], and its chief of staff, [[per_mx5z9t]], have served at the base. In 2034 a fighter overran the runway in a night landing, and ever since two people have walked every line of runway lights separately each dusk. A ginkgo more than a century old stands in the base compound, and new pilots have their picture taken under it after their first solo."
+
+  - id: mil_1s1h3t
+    precedence: 132
+    state: "country:CN"
+    parent: mil_2ws167
+    type: air_command
+    arms: [air]
+    names: {zh: "东部战区空军福州基地", en: "Fuzhou Base of the Eastern Theatre Air Force"}
+    aliases: {zh: ["空军福州基地"], en: ["PLA Air Force Fuzhou Base"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 12500
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "游海峰", en: "You Haifeng"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "黄志远", en: "Huang Zhiyuan"}
+    motto: {zh: "海峡在前，家乡在后", en: "The strait before us, home behind us"}
+    equipment:
+      zh: "三个歼击航空兵旅和一个对地攻击无人机大队，多用途战斗机约一百架，福建沿海和闽北的五个机场、三处山体机库，以及两个能在四小时内修好跑道的抢修营。"
+      en: "Three fighter brigades and a ground-attack drone squadron, with about 100 multirole fighters, five airfields on the Fujian coast and in northern Fujian, three hangars cut into the mountains, and two repair battalions able to mend a runway within four hours."
+    notes:
+      zh: "东部战区空军福州基地 2017 年 4 月组建，管福建和赣东的航空兵，离海峡最近，战备值班的时间在东部战区空军里排得最密。福建山多平地少，它有三处机库开在山体里，夏天洞里只有十八度，附近村民的老人常被请进来避暑。基地的抢修营每季度真炸一段旧跑道再把它补好，最快纪录是三小时二十分钟。2048 年 6 月闽江洪水，司令员[[per_xhnkjh]]把飞机转场到外地，腾出机库安置了六千多名群众，副司令员[[per_v41ck6]]带人保住了机场的供电。洪水退去后，福州市民在机场围墙外种了一排三角梅，如今开花时从空中就能看见。"
+      en: "The Fuzhou Base of the Eastern Theatre Air Force was set up in April 2017 and runs the aviation units in Fujian and eastern Jiangxi. It is the nearest to the strait and keeps the tightest alert roster in the Eastern Theatre Air Force. Fujian has many hills and little flat land, so three of its hangars are cut into mountains; inside it is only eighteen degrees in summer, and old people from the villages nearby are often invited in to escape the heat. Every quarter its repair battalions blow up a stretch of disused runway in earnest and mend it again, the record being three hours and twenty minutes. In the Min River flood of June 2048 the commander, [[per_xhnkjh]], flew his aircraft out and sheltered more than six thousand people in the hangars, while his deputy, [[per_v41ck6]], kept the airfield's power on. When the water had gone the people of Fuzhou planted a row of bougainvillea outside the airfield wall, which can now be seen from the air when it flowers."
+
+  - id: mil_y0zfrm
+    precedence: 133
+    state: "country:CN"
+    parent: mil_2ws167
+    type: brigade
+    arms: [missile, air]
+    number: 3
+    names: {zh: "东部战区空军地空导弹第 3 旅", en: "3rd Surface-to-Air Missile Brigade of the Eastern Theatre Air Force"}
+    aliases: {zh: ["地空导弹第 3 旅"], en: ["3rd Surface-to-Air Missile Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 4900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "贾鹏飞", en: "Jia Pengfei"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "罗雨桐", en: "Luo Yutong"}
+    motto: {zh: "让它进得来，回不去", en: "It may come in; it will not go back"}
+    equipment:
+      zh: "六个地空导弹营，远程和中程地空导弹发射车约九十辆，两个激光和微波反无人机连，机动制导雷达十二部，以及一个专放靶机蜂群的训练分队。"
+      en: "Six surface-to-air missile battalions with about ninety long- and medium-range launchers, two laser and microwave counter-drone companies, twelve mobile guidance radars and a training detachment that flies swarms of target drones."
+    notes:
+      zh: "地空导弹第 3 旅 2017 年 4 月由原南京军区空军的一个地空导弹师改编，阵地分布在长江口两岸和杭州湾北边，保卫上海和周围的城市。它的阵地大多挨着稻田和鱼塘，发射车转移要走机耕路，旅里和沿途四十多个村子签了让路约定，收割季节则由部队给收割机让路。2034 年 8 月的台风里，[[per_8ycrk1]]带四名战士用缆绳保住了一处阵地唯一的制导站。2049 年 11 月它第一次昼夜连续抗击无人机蜂群，头一夜漏掉两成靶机，三天后重来只漏了一架。旅部大门口有一块黑板，专写最近一次失手的原因，写满了才擦。"
+      en: "The 3rd Surface-to-Air Missile Brigade was formed in April 2017 from a missile division of the old Nanjing Military Region Air Force. Its sites lie on both sides of the Yangtze mouth and north of Hangzhou Bay, covering Shanghai and the cities around it. Most of them are beside rice fields and fishponds and the launchers move by farm track; the brigade has agreements with more than forty villages to be given the road, and in harvest time gives way to the combines in turn. In the typhoon of August 2034 [[per_8ycrk1]] and four soldiers saved a site's only guidance station with cables. In November 2049 it fought drone swarms day and night for the first time, letting a fifth of the targets through on the first night and only one when it tried again three days later. A blackboard at the headquarters gate gives the cause of the latest failure, and is wiped only when it is full."
+
+  - id: mil_bzqtkr
+    precedence: 134
+    state: "country:CN"
+    parent: mil_e4kcge
+    type: command
+    branch: army
+    names: {zh: "东部战区陆军", en: "Eastern Theatre Ground Force"}
+    aliases: {zh: ["中国人民解放军东部战区陆军"], en: ["PLA Eastern Theatre Ground Force"]}
+    founded: "2016.02"
+    hq_in: "country:CN"
+    strength: 20000
+    commander:
+      title: {zh: "东部战区陆军司令员", en: "Commander of the Eastern Theatre Ground Force"}
+      name: {zh: "冯建业", en: "Feng Jianye"}
+    offices:
+      - title: {zh: "东部战区陆军政治委员", en: "Political Commissar of the Eastern Theatre Ground Force"}
+        name: {zh: "陶宏伟", en: "Tao Hongwei"}
+      - title: {zh: "东部战区陆军参谋长", en: "Chief of Staff of the Eastern Theatre Ground Force"}
+        name: {zh: "沈越", en: "Shen Yue"}
+    motto: {zh: "守海岸，建强军", en: "Hold the coast, build a strong army"}
+    equipment:
+      zh: "直属的海防旅、预备役第 1 旅、情报侦察旅和信息支援旅，岸舰导弹、无人艇和海岸雷达，以及闽南和浙江的两个合同战术训练基地。"
+      en: "The Coastal Defence Brigade, the 1st Reserve Brigade, an intelligence and reconnaissance brigade and an information support brigade directly under headquarters, with anti-ship missiles, unmanned boats and coastal radars, and two combined-arms training bases in southern Fujian and Zhejiang."
+    notes:
+      zh: "东部战区陆军 2016 年 2 月组建，机关在福州，是东部战区的陆军领导机构。作战时第 71、第 72、第 73 集团军直接听战区指挥，它平时管三个集团军的训练标准，自己手里只有海防、预备役、侦察和通信部队共两万人。东部战区司令员[[per_02kycp]]当过它的参谋长和司令员，他主持编写的两栖合成营登陆训练大纲就是在这里定稿的。机关所在的老院子离闽江不远，2048 年 6 月洪水漫进一楼，司令员[[per_mkmtsy]]把指挥所搬到顶楼，在那里协调各部队抢险二十多天，墙上的水痕至今留着没有粉刷。院里的榕树按福州习俗挂了红布条，出海守岛的战士出发前会来系一条。"
+      en: "The Eastern Theatre Ground Force was formed in February 2016 with its headquarters in Fuzhou, as the army's leading organ in the Eastern Theatre. In operations the 71st, 72nd and 73rd Group Armies answer directly to the theatre; in peacetime it sets their training standards, and has only some twenty thousand troops in its own hands, for coastal defence, reserves, reconnaissance and signals. The Commander of the Eastern Theatre, [[per_02kycp]], was once its chief of staff and then its commander, and the landing syllabus for amphibious battalions that he directed was finished here. Its old compound stands not far from the Min, and in June 2048 the flood came into the ground floor; the commander, [[per_mkmtsy]], moved the command post to the top storey and coordinated the troops from there for more than twenty days, and the watermark on the wall has been left unpainted. Red cloth strips hang on the banyan in the yard in the Fuzhou manner, and soldiers leaving for the islands come to tie one on."
+
+  - id: mil_qp4z4r
+    precedence: 135
+    state: "country:CN"
+    parent: mil_bzqtkr
+    type: brigade
+    arms: [coastal_defence, coastal]
+    names: {zh: "东部战区陆军海防旅", en: "Coastal Defence Brigade of the Eastern Theatre Ground Force"}
+    aliases: {zh: ["东部战区海防旅"], en: ["Eastern Theatre Coastal Defence Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "王海生", en: "Wang Haisheng"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "陈静姝", en: "Chen Jingshu"}
+    motto: {zh: "岛在人在，灯亮人安", en: "While we stand the island stands; while the lamp burns all is well"}
+    equipment:
+      zh: "两个岸舰导弹营、一个海上侦察营、五个守岛营和一个船运大队，机动岸舰导弹发射车三十六辆，侦察无人艇一百多条，海岸雷达二十二部，每座守岛哨所一台海水淡化机。"
+      en: "Two anti-ship missile battalions, a maritime reconnaissance battalion, five island garrison battalions and a boat group, with thirty-six mobile anti-ship launchers, more than a hundred reconnaissance boats without crews, twenty-two coastal radars and a desalination plant at every island post."
+    notes:
+      zh: "东部战区陆军海防旅 2017 年 4 月由福建和浙江的几个海防团合编而成，哨所分布在几十座有人和无人的小岛上，最远的一座坐补给船要九个小时。过去守岛兵最怕断水，2047 年 5 月最后一座靠船运水的哨所装上淡化机，旅长[[per_57xweg]]把退役的水桶编号存进了旅史馆。副旅长[[per_6xxbas]]带起来的无人艇分队 2036 年夜里找到一条失联渔船，救起九名渔民，沿海渔民从此叫它们「小灯笼」。守岛兵退伍时可以带走一块岛上的石头，但必须先往岛上背一袋土，几十年下来有几座石头岛已经长出了菜园。"
+      en: "The Coastal Defence Brigade of the Eastern Theatre Ground Force was formed in April 2017 from several coastal defence regiments in Fujian and Zhejiang. Its posts are scattered over dozens of islands, some inhabited and some not, the farthest nine hours away by supply boat. What island soldiers used to fear most was running out of water; in May 2047 the last post supplied by boat received a desalination plant, and the commander, [[per_57xweg]], had the old water barrels numbered and put in the brigade museum. In 2036 the unmanned boats built up by the deputy commander, [[per_6xxbas]], found a missing fishing boat by night and nine fishermen were saved, and the fishing people of the coast have called them 'little lanterns' ever since. A soldier leaving an island may take one of its stones home, but must first carry a sack of earth up to it, and over the decades several bare rocks have grown vegetable gardens."
+
+  - id: mil_d54k4q
+    precedence: 136
+    state: "country:CN"
+    parent: mil_bzqtkr
+    type: brigade
+    arms: [infantry]
+    number: 1
+    names: {zh: "东部战区陆军预备役第 1 旅", en: "1st Reserve Brigade of the Eastern Theatre Ground Force"}
+    aliases: {zh: ["东部战区预备役第 1 旅"], en: ["Eastern Theatre 1st Reserve Brigade"]}
+    founded: "2023.03"
+    hq_in: "country:CN"
+    strength: 5400
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "李承志", en: "Li Chengzhi"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "赵晓峰", en: "Zhao Xiaofeng"}
+    motto: {zh: "脱下工装就是兵", en: "Take off the overalls and there stands a soldier"}
+    equipment:
+      zh: "三个步兵营、一个工兵营、一个运输营和一个医疗救护营，轻型轮式车、冲锋舟和机械化桥，另与沿海的工厂、船队和建筑公司签有车辆、船只和工程机械的征用协议。"
+      en: "Three infantry battalions, an engineer battalion, a transport battalion and a medical battalion, with light wheeled vehicles, assault boats and mechanised bridging, and agreements with factories, shipping lines and builders along the coast for the use of vehicles, vessels and plant."
+    notes:
+      zh: "东部战区陆军预备役第 1 旅 2023 年 3 月由福建和江西的预备役部队整编而成，五千多人里现役官兵不到八百，其余是工人、司机、渔民、护士和教师，每年集训三十天。集训排在秋收以后、春节以前，旅里和一千多家单位谈妥了给假的办法。2048 年 6 月闽江洪水，它三十小时内集结了两千七百人上堤，副旅长[[per_yyczc8]]借来货船和钢板，十四个小时搭起两座浮桥。旅部门厅的墙上挂的不是兵器照片，而是每个预备役军人穿工作服的照片。旅长[[per_3d6dvg]]说，看见这些照片，就不会随便占用他们的一天。"
+      en: "The 1st Reserve Brigade of the Eastern Theatre Ground Force was put together in March 2023 from reserve units in Fujian and Jiangxi. Of its five thousand and more fewer than eight hundred are regulars; the rest are workers, drivers, fishermen, nurses and teachers who train for thirty days a year. Training falls after the harvest and before the Spring Festival, and the brigade has settled terms of leave with more than a thousand employers. In the Min River flood of June 2048 it put 2,700 people on the levees within thirty hours, and its deputy commander, [[per_yyczc8]], built two floating bridges in fourteen hours out of borrowed barges and steel plate. The walls of the headquarters hall carry no pictures of weapons, but a photograph of every reservist in working clothes. The commander, [[per_3d6dvg]], says that nobody who looks at them would waste a day of these people's time."
+
+  - id: mil_vh0sjm
+    precedence: 137
+    state: "country:CN"
+    parent: mil_e4kcge
+    type: army
+    branch: army
+    number: 71
+    names: {zh: "陆军第 71 集团军", en: "71st Group Army"}
+    aliases: {zh: ["第 71 集团军"], en: ["PLA 71st Group Army"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 48000
+    commander:
+      title: {zh: "军长", en: "Commander"}
+      name: {zh: "郑开山", en: "Zheng Kaishan"}
+    offices:
+      - title: {zh: "陆军第 71 集团军政治委员", en: "Political Commissar of the 71st Group Army"}
+        name: {zh: "马占元", en: "Ma Zhanyuan"}
+      - title: {zh: "陆军第 71 集团军参谋长", en: "Chief of Staff of the 71st Group Army"}
+        name: {zh: "徐立行", en: "Xu Lixing"}
+    motto: {zh: "淮海儿女，敢打头阵", en: "Children of Huaihai, first into the fight"}
+    equipment:
+      zh: "六个合成旅（重型为主，其中一个两栖合成旅），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。"
+      en: "Six combined-arms brigades (mostly heavy, one of them amphibious), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade."
+    notes:
+      zh: "第 71 集团军 2017 年 4 月由原第 12 集团军为主改编，驻江苏徐州，归东部战区指挥，是战区里装甲最重的一个集团军。徐州是几条铁路干线的交会点，它的部队练得最多的是装车和卸车，一个重型营可以在两小时内登上军列。2032 年它把驻昆山的一个平原旅改装成两栖旅，战区三个集团军从此都有了两栖部队。东部战区政治工作部主任[[per_e7s74k]]和第 73 集团军军长[[per_vnshp3]]都在这里任过职。集团军的炮兵 2029 年第一次在三百公里外击中海上靶船，那块靶船钢板现在立在军部门口。军部食堂每天供应徐州的把子肉和烙馍，调走的人写信回来最常提到的就是这个。"
+      en: "The 71st Group Army was formed in April 2017 chiefly from the old 12th Group Army. Based at Xuzhou in Jiangsu, it answers to the Eastern Theatre and is the most heavily armoured of the theatre's group armies. Xuzhou is a meeting point of trunk railways, and what its troops practise most is loading and unloading; a heavy battalion can be aboard its train within two hours. In 2032 it converted a brigade of the plains at Kunshan to amphibious work, so that all three of the theatre's group armies now have amphibious troops. The Director of the Political Work Department of the Eastern Theatre, [[per_e7s74k]], and the commander of the 73rd Group Army, [[per_vnshp3]], have both served here. In 2029 its artillery was the first to hit a target ship at sea from three hundred kilometres, and a plate from the ship now stands at the headquarters gate. The canteen serves Xuzhou braised pork and griddle bread every day, which is what people who have been posted away mention most in their letters."
+
+  - id: mil_v0swjj
+    precedence: 138
+    state: "country:CN"
+    parent: mil_vh0sjm
+    type: brigade
+    arms: [combined_arms]
+    number: 2
+    charge: shield_sword
+    names: {zh: "陆军第 71 集团军重型合成第 2 旅", en: "2nd Heavy Combined-Arms Brigade, 71st Group Army"}
+    aliases: {zh: ["重型合成第 2 旅"], en: ["2nd Heavy Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "裴铁军", en: "Pei Tiejun"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "唐语嫣", en: "Tang Yuyan"}
+    motto: {zh: "铁甲一动，千里不停", en: "Once the armour moves it does not stop for a thousand li"}
+    equipment:
+      zh: "四个重型合成营、一个装甲侦察营、一个火力营、一个防空营和一个勤务保障营，主战坦克约一百一十辆、重型步兵战车和自行火炮二百多辆，以及全集团军最大的铁路装载场。"
+      en: "Four heavy combined-arms battalions, an armoured reconnaissance battalion, a fire support battalion, an air-defence battalion and a service support battalion, with about 110 main battle tanks and more than 200 heavy infantry fighting vehicles and self-propelled guns, and the group army's largest rail loading yard."
+    notes:
+      zh: "重型合成第 2 旅 2017 年 4 月由原第 12 集团军的一个装甲旅改编，驻徐州郊外，是第 71 集团军的拳头。集团军军长[[per_p8z9wj]]在这里从坦克排长做到旅长，第 73 集团军重型合成第 86 旅旅长[[per_a27fzb]]也是从这个旅的坦克连出去的。2047 年 10 月它坐火车跑了一千二百公里，下车当夜就转入实弹射击，全程没有一辆车因故障掉队。它的修理连从前要五十分钟换一台动力舱，副旅长[[per_mab7dk]]当连长时压到了二十六分钟。旅里正月十五吃做成坦克样子的花馍，哪个营的「坦克」先吃完，哪个营当年就先挑靶场的时段。"
+      en: "The 2nd Heavy Combined-Arms Brigade was formed in April 2017 from an armoured brigade of the old 12th Group Army. Stationed outside Xuzhou, it is the fist of the 71st Group Army. The group army's commander, [[per_p8z9wj]], rose here from tank platoon leader to brigade commander, and [[per_a27fzb]], commander of the 86th Heavy Combined-Arms Brigade of the 73rd Group Army, came out of one of its tank companies. In October 2047 it travelled 1,200 kilometres by train and went into live firing the night it unloaded, without a single vehicle dropping out with a breakdown. Its repair company used to need fifty minutes to change an engine; the deputy commander, [[per_mab7dk]], brought it down to twenty-six when she commanded the company. At the Lantern Festival the brigade eats steamed buns made in the shape of tanks, and the battalion that finishes its 'tank' first has first choice of range times that year."
+
+  - id: mil_k1n6bc
+    precedence: 139
+    state: "country:CN"
+    parent: mil_vh0sjm
+    type: brigade
+    arms: [combined_arms]
+    number: 179
+    charge: swords
+    names: {zh: "陆军第 71 集团军合成第 179 旅", en: "179th Combined-Arms Brigade, 71st Group Army"}
+    aliases: {zh: ["合成第 179 旅"], en: ["179th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6300
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "程远志", en: "Cheng Yuanzhi"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "刘思源", en: "Liu Siyuan"}
+    motto: {zh: "攻得下城，守得住门", en: "We can take the city and hold the gate"}
+    titles:
+      - {zh: "「临汾旅」", en: "'Linfen Brigade'"}
+    equipment:
+      zh: "四个中型合成营、一个侦察营、一个火力营、一个防空营和一个勤务保障营，轮式步兵战车和突击炮约二百六十辆，楼宇侦察机器人和小型无人机六百多架，以及南京郊外的城市作战训练场。"
+      en: "Four medium combined-arms battalions, a reconnaissance battalion, a fire support battalion, an air-defence battalion and a service support battalion, with about 260 wheeled infantry fighting vehicles and assault guns, more than 600 building-search robots and small drones, and an urban warfare range outside Nanjing."
+    notes:
+      zh: "合成第 179 旅 2017 年 4 月由原第 12 集团军的一个摩托化步兵旅改编，驻南京，前身在 1948 年攻打临汾后得了「临汾旅」的称号。它在集团军里专攻城市作战，郊外有一片四十栋楼的模拟街区，菜市场、地铁口和地下车库一样不缺。2022 年它派部队参加长江抗洪，[[per_r5pjkz]]那时是营教导员，在堤上印的战地小报现在存在集团军军史馆。东部战区参谋长[[per_qck0cb]]当过这个旅的参谋长和旅长，她定的作战日志格式一直用到今天。2048 年 12 月第一次整营攻防演习，旅长[[per_ra1xk7]]的一个营在地下车库里被困了六个小时，这盘录像如今是新军官的第一课。"
+      en: "The 179th Combined-Arms Brigade was formed in April 2017 from a motorised infantry brigade of the old 12th Group Army. It is stationed at Nanjing, and has carried the name 'Linfen Brigade' since a forerunner stormed Linfen in 1948. Within the group army it specialises in urban warfare, and has a mock town of forty buildings outside the city, complete with a vegetable market, a metro entrance and an underground car park. In 2022 it sent troops to the Yangtze floods; [[per_r5pjkz]] was then a battalion political director, and the news-sheet he printed on the embankment is kept in the group army's museum. The Chief of Staff of the Eastern Theatre, [[per_qck0cb]], was once the brigade's chief of staff and then its commander, and the form of war diary she laid down is still in use. In its first full-battalion exercise in December 2048 a battalion of the commander, [[per_ra1xk7]], was shut up in the car park for six hours, and the film of it is now the first lesson for new officers."
+
+  - id: mil_fmr07f
+    precedence: 140
+    state: "country:CN"
+    parent: mil_vh0sjm
+    type: brigade
+    arms: [amphibious]
+    number: 178
+    names: {zh: "陆军第 71 集团军两栖合成第 178 旅", en: "178th Amphibious Combined-Arms Brigade, 71st Group Army"}
+    aliases: {zh: ["两栖合成第 178 旅"], en: ["178th Amphibious Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "张长河", en: "Zhang Changhe"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "周雪晴", en: "Zhou Xueqing"}
+    motto: {zh: "平原练兵，向海而生", en: "Trained on the plain, born again to the sea"}
+    equipment:
+      zh: "四个两栖合成营、一个两栖侦察营、一个火力营、一个防空营和一个勤务保障营，两栖突击车和两栖步兵战车约二百四十辆，昆山的内湖训练场和启东的海上训练场各一处。"
+      en: "Four amphibious combined-arms battalions, an amphibious reconnaissance battalion, a fire support battalion, an air-defence battalion and a service support battalion, with about 240 amphibious assault vehicles and infantry fighting vehicles, a lake training ground at Kunshan and a sea training ground at Qidong."
+    notes:
+      zh: "第 178 旅 2017 年 4 月由原第 12 集团军的一个步兵部队改编，驻江苏昆山，本来是平原上的合成旅，2032 年改装为两栖合成旅。改装那年会游泳的战士不到六成，全旅先在湖里练了半年，又到启东的海边从涨潮练到退潮。政治委员[[per_tv1s2k]]给怕水的新兵编了一套从脸盆开始的训练，如今东部战区的两栖旅都在用。2036 年 7 月海上突起大雾，[[per_g7h08j]]站在车顶吹哨子，把二十三辆车一辆不少带回了岸上，从此每辆两栖车的车长都配一只铜哨。2047 年旅里办起了随军托儿所，孩子们画的两栖车贴满了营区的走廊。"
+      en: "The 178th was formed in April 2017 from an infantry unit of the old 12th Group Army and is stationed at Kunshan in Jiangsu. It began as a combined-arms brigade of the plains and was converted to an amphibious one in 2032. That year fewer than six in ten of its soldiers could swim; the whole brigade trained for half a year in the lakes and then on the coast at Qidong, from flood tide to ebb. Its political commissar, [[per_tv1s2k]], devised for recruits afraid of water a course that starts with a washbasin, now used by all the amphibious brigades of the Eastern Theatre. In July 2036 a sudden fog came down at sea, and [[per_g7h08j]] stood on the roof of his vehicle blowing a whistle and brought all twenty-three vehicles back to shore; every amphibious vehicle commander has carried a brass whistle since. In 2047 the brigade opened a nursery, and its corridors are papered with the children's drawings of amphibious vehicles."
+
+  - id: mil_kyaxj4
+    precedence: 141
+    state: "country:CN"
+    parent: mil_e4kcge
+    type: army
+    branch: army
+    number: 72
+    names: {zh: "陆军第 72 集团军", en: "72nd Group Army"}
+    aliases: {zh: ["第 72 集团军"], en: ["PLA 72nd Group Army"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 48000
+    commander:
+      title: {zh: "军长", en: "Commander"}
+      name: {zh: "孟广平", en: "Meng Guangping"}
+    offices:
+      - title: {zh: "陆军第 72 集团军政治委员", en: "Political Commissar of the 72nd Group Army"}
+        name: {zh: "苏映荷", en: "Su Yinghe"}
+      - title: {zh: "陆军第 72 集团军参谋长", en: "Chief of Staff of the 72nd Group Army"}
+        name: {zh: "潘世杰", en: "Pan Shijie"}
+    motto: {zh: "江南水网，步步为营", en: "In the water country of the south, every step a camp"}
+    equipment:
+      zh: "六个合成旅（其中一个两栖合成旅），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。"
+      en: "Six combined-arms brigades (one of them amphibious), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade."
+    notes:
+      zh: "第 72 集团军 2017 年 4 月由原第 1 集团军为主改编，驻浙江湖州，归东部战区指挥，负责江浙沿海和水网地区。东部战区司令员[[per_02kycp]]和政治委员[[per_3tsggn]]曾在这里搭档当军长和政委，战区参谋长[[per_qck0cb]]当过它的参谋长，集团军的老兵说战区机关开会像是他们的老战友聚会。它有一本浙江沿海滩头手册，每个能上车的滩头都有人下水量过，三个集团军都在用。2048 年闽江洪水时，参谋长[[per_nrdjj8]]带十八架直升机转场福州，工化旅随后赶到。每月第一个星期日是全军的「家信日」，这个规矩是 2039 年从这里兴起的，邮局那天会派车到营门口收信。"
+      en: "The 72nd Group Army was formed in April 2017 chiefly from the old 1st Group Army. Based at Huzhou in Zhejiang, it answers to the Eastern Theatre and covers the coast and water country of Jiangsu and Zhejiang. The Commander of the Eastern Theatre, [[per_02kycp]], and its political commissar, [[per_3tsggn]], were once paired here as commander and commissar, and the theatre's chief of staff, [[per_qck0cb]], was its chief of staff, so that old soldiers of the 72nd call a meeting at theatre headquarters a reunion. It has a handbook of the beaches of Zhejiang, in which every one a vehicle can climb has been measured by someone standing in the water, and all three group armies use it. In the Min River flood of 2048 the chief of staff, [[per_nrdjj8]], took eighteen helicopters to Fuzhou, and the engineer brigade followed. The first Sunday of the month is 'letter-home day' for the whole group army, a custom that began here in 2039, and the post office sends a van to the gates to collect the letters."
+
+  - id: mil_tq8x9y
+    precedence: 142
+    state: "country:CN"
+    parent: mil_kyaxj4
+    type: brigade
+    arms: [amphibious]
+    number: 124
+    names: {zh: "陆军第 72 集团军两栖合成第 124 旅", en: "124th Amphibious Combined-Arms Brigade, 72nd Group Army"}
+    aliases: {zh: ["两栖合成第 124 旅"], en: ["124th Amphibious Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "吴江涛", en: "Wu Jiangtao"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "蒋梦琪", en: "Jiang Mengqi"}
+    motto: {zh: "量过的滩，才敢上", en: "We land where we have measured"}
+    equipment:
+      zh: "四个两栖合成营、一个两栖侦察营、一个火力营、一个防空营和一个勤务保障营，两栖突击车和两栖步兵战车约二百五十辆，可从舰艇甲板发射的防空导弹，以及一个滩头测量分队。"
+      en: "Four amphibious combined-arms battalions, an amphibious reconnaissance battalion, a fire support battalion, an air-defence battalion and a service support battalion, with about 250 amphibious assault vehicles and infantry fighting vehicles, air-defence missiles that can be fired from a ship's deck, and a beach survey detachment."
+    notes:
+      zh: "两栖合成第 124 旅 2017 年 4 月由原第 1 集团军的一个两栖机械化步兵师改编，驻浙江杭州，是第 72 集团军登陆作战的主力。集团军军长[[per_k2ncyq]]在这里待了十七年，当旅长时带着现任旅长[[per_7p3tvt]]把浙江沿海的滩头一段段量过，2037 年[[per_7p3tvt]]为此险些被一张旧渔网拖走。2040 年 8 月，防空营从航行中的登陆舰甲板上打下了靶机，指挥射击的是如今的副旅长[[per_fkx80y]]。旅里的营长都要到东部战区海军的登陆舰上住满一个月，学会从舰长的角度看自己的车队。钱塘江大潮那几天，它派人到江边维持秩序，也让新兵看看水有多大的力气。"
+      en: "The 124th Amphibious Combined-Arms Brigade was formed in April 2017 from an amphibious mechanised infantry division of the old 1st Group Army. Stationed at Hangzhou in Zhejiang, it is the 72nd Group Army's main landing force. The group army's commander, [[per_k2ncyq]], spent seventeen years here, and as brigade commander measured the beaches of Zhejiang one by one with the present commander, [[per_7p3tvt]], whom an old fishing net nearly carried off in 2037. In August 2040 its air-defence battalion shot down a target drone from the deck of a landing ship under way, the shoot being directed by [[per_fkx80y]], now deputy commander. Every battalion commander spends a full month living aboard a landing ship of the Eastern Theatre Navy, to learn to see his column of vehicles as a ship's captain does. During the great tidal bore on the Qiantang it sends soldiers to keep order on the banks, and to show the recruits how strong water is."
+
+  - id: mil_qpm1sn
+    precedence: 143
+    state: "country:CN"
+    parent: mil_kyaxj4
+    type: brigade
+    arms: [combined_arms]
+    number: 10
+    charge: swords
+    names: {zh: "陆军第 72 集团军合成第 10 旅", en: "10th Combined-Arms Brigade, 72nd Group Army"}
+    aliases: {zh: ["合成第 10 旅"], en: ["10th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "谢国栋", en: "Xie Guodong"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "方晓彤", en: "Fang Xiaotong"}
+    motto: {zh: "逢水搭桥，遇桥先量", en: "Meet water, build a bridge; meet a bridge, measure it first"}
+    equipment:
+      zh: "四个中型合成营、一个侦察营、一个火力营、一个舟桥工兵营、一个防空营和一个勤务保障营，履带步兵战车和自行迫榴炮约二百三十辆，自行舟桥三十六辆。"
+      en: "Four medium combined-arms battalions, a reconnaissance battalion, a fire support battalion, a bridging engineer battalion, an air-defence battalion and a service support battalion, with about 230 tracked infantry fighting vehicles and self-propelled gun-mortars, and thirty-six self-propelled bridging vehicles."
+    notes:
+      zh: "合成第 10 旅 2017 年 4 月由原第 1 集团军的一个装甲旅和舟桥部队一部改编，驻太湖南岸，专练江南水网里的机动。河汊多、桥又老，它有一本人人会背的小册子，记着驻地周围一千一百多座桥的限重。2049 年 9 月它一夜走过四十公里水网，没有压坏一座桥。第 73 集团军参谋长[[per_549shw]]当过这个旅的旅长，集团军政治委员[[per_tr5bn2]]当过它的政委，她设的「难事本」现在由政治委员[[per_1mh0zk]]接着办。旅里的退役技能班两年帮二百三十名老兵考了驾照，他们开的货车路过营区，会按三声喇叭。"
+      en: "The 10th Combined-Arms Brigade was formed in April 2017 from an armoured brigade and part of the bridging troops of the old 1st Group Army. Stationed on the south shore of Lake Tai, it specialises in moving through the water country south of the Yangtze. There are many creeks and the bridges are old, so everyone knows by heart a booklet giving the weight limits of more than 1,100 bridges around the barracks. In September 2049 it crossed forty kilometres of waterways in one night without breaking a single one. The chief of staff of the 73rd Group Army, [[per_549shw]], once commanded the brigade, and the political commissar of the 72nd, [[per_tr5bn2]], was once its commissar; the 'book of difficulties' she started is now kept up by the present commissar, [[per_1mh0zk]]. In two years its trades class has helped 230 departing soldiers to driving licences, and when their lorries pass the barracks they sound the horn three times."
+
+  - id: mil_s83tmy
+    precedence: 144
+    state: "country:CN"
+    parent: mil_kyaxj4
+    type: brigade
+    arms: [combined_arms]
+    number: 90
+    charge: shield_sword
+    names: {zh: "陆军第 72 集团军合成第 90 旅", en: "90th Combined-Arms Brigade, 72nd Group Army"}
+    aliases: {zh: ["合成第 90 旅"], en: ["90th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 5700
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "丁志勇", en: "Ding Zhiyong"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "袁文博", en: "Yuan Wenbo"}
+    motto: {zh: "车到不了的地方，脚到", en: "Where the wheels cannot go, our feet do"}
+    equipment:
+      zh: "四个轻型合成营、一个无人作战营、一个侦察营、一个火力营和一个勤务保障营，高机动突击车约二百八十辆，无人战车和运输机器人一百二十台，巡飞弹和便携式反坦克导弹。"
+      en: "Four light combined-arms battalions, an unmanned combat battalion, a reconnaissance battalion, a fire support battalion and a service support battalion, with about 280 high-mobility assault vehicles, 120 unmanned combat vehicles and carrying robots, loitering munitions and portable anti-tank missiles."
+    notes:
+      zh: "合成第 90 旅 2017 年 4 月由原第 1 集团军的一个步兵旅改编，驻浙皖交界的山边，是第 72 集团军的轻型旅，以走得远出名。2035 年 12 月，[[per_1404yv]]带的营在演习中一夜步行五十八公里按时到达，此后全旅每年冬天都走一次这条路，军旗走在最前面。它也是集团军最早编无人作战营的旅，2034 年一辆失控的无人战车险些撞进农家，[[per_tzqnbs]]追上去拔掉了电源，此后每辆车尾都有一根红色拉绳。第 73 集团军重型合成第 86 旅旅长[[per_a27fzb]]在这里当过副旅长。旅部立着一双铸铁的解放鞋，战士出发拉练前都要摸一下鞋头。"
+      en: "The 90th Combined-Arms Brigade was formed in April 2017 from an infantry brigade of the old 1st Group Army. Stationed at the edge of the hills on the Zhejiang-Anhui border, it is the 72nd Group Army's light brigade and is known for going far on foot. In an exercise in December 2035 a battalion under [[per_1404yv]] marched fifty-eight kilometres in a night and arrived on time; the whole brigade has walked the same road every winter since, with the colours in front. It was also the first in the group army to have an unmanned combat battalion. In 2034 a runaway vehicle nearly drove into a farmhouse, [[per_tzqnbs]] ran after it and pulled out the power lead, and since then each has had a red cord at the back. [[per_a27fzb]], commander of the 86th Heavy Combined-Arms Brigade of the 73rd Group Army, was once its deputy commander. A pair of cast-iron canvas shoes stands at headquarters, and soldiers touch the toes before they set out on a march."
+
+  - id: mil_7t72tc
+    precedence: 145
+    state: "country:CN"
+    parent: mil_yk6j7d
+    type: army
+    branch: army
+    number: 74
+    names: {zh: "陆军第 74 集团军", en: "74th Group Army"}
+    aliases: {zh: ["第 74 集团军"], en: ["PLA 74th Group Army"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 48000
+    commander:
+      title: {zh: "军长", en: "Commander"}
+      name: {zh: "叶伟棠", en: "Ye Weitang"}
+    offices:
+      - title: {zh: "陆军第 74 集团军政治委员", en: "Political Commissar of the 74th Group Army"}
+        name: {zh: "容嘉敏", en: "Rong Jiamin"}
+      - title: {zh: "陆军第 74 集团军参谋长", en: "Chief of Staff of the 74th Group Army"}
+        name: {zh: "杨振邦", en: "Yang Zhenbang"}
+    motto: {zh: "南国利剑，闻令即出", en: "Sword of the south, drawn at the word"}
+    honours:
+      - {order: ord_jynwm5, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
+    equipment:
+      zh: "六个合成旅（其中两个两栖合成旅），一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅。"
+      en: "Six combined-arms brigades (two of them amphibious), an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade."
+    notes:
+      zh: "第 74 集团军 2017 年 4 月由原第 42 集团军为主改编，驻广东惠州，归南部战区指挥，负责南海沿岸方向，与第 75 集团军一个靠海、一个靠山。南部战区司令员[[per_vxxayq]]和政治委员[[per_902a1w]]曾在这里搭档当军长和政委，副司令员[[per_nk3f56]]当过它的参谋长。2041 年西江特大洪水，它的两个旅在肇庆和梧州守了三十多天，工化旅旅长[[per_t6vgzr]]用装满石头的旧驳船堵住了梧州的决口，全军获集体一等功。它的驻地夏天潮热，弹药库里一年要换四次干燥剂，战士发两套作训服，一套总在晾着。元宵节的醒狮队由政治委员[[per_6mwbyv]]亲自敲鼓。"
+      en: "The 74th Group Army was formed in April 2017 chiefly from the old 42nd Group Army. Based at Huizhou in Guangdong, it answers to the Southern Theatre and faces the South China Sea coast; of the theatre's two group armies the 74th has the sea and the 75th the mountains. The Commander of the Southern Theatre, [[per_vxxayq]], and its political commissar, [[per_902a1w]], were once paired here as commander and commissar, and the deputy commander, [[per_nk3f56]], was its chief of staff. In the great West River flood of 2041 two of its brigades held out for more than thirty days at Zhaoqing and Wuzhou, [[per_t6vgzr]], then commander of the engineer brigade, closed the breach at Wuzhou with old barges full of stone, and the group army won a collective First-Class Merit. Summers at its stations are hot and damp; the ammunition stores need fresh desiccant four times a year, and every soldier has two sets of fatigues, one of which is always drying. At the Lantern Festival the political commissar, [[per_6mwbyv]], beats the drum for its lion dancers herself."
+
+  - id: mil_g8rq01
+    precedence: 146
+    state: "country:CN"
+    parent: mil_7t72tc
+    type: brigade
+    arms: [amphibious]
+    number: 1
+    charge: swords
+    names: {zh: "陆军第 74 集团军两栖合成第 1 旅", en: "1st Amphibious Combined-Arms Brigade, 74th Group Army"}
+    aliases: {zh: ["两栖合成第 1 旅"], en: ["1st Amphibious Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "覃海龙", en: "Qin Hailong"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "林诗韵", en: "Lin Shiyun"}
+    motto: {zh: "下水不急，上岸不停", en: "Never hurried into the water, never halted on the shore"}
+    honours:
+      - {order: ord_2dgk7m, years: [2041], manner: {zh: "集体", en: collective}, note: {zh: "西江特大洪水救援", en: "the great West River flood"}}
+    equipment:
+      zh: "四个两栖合成营、一个两栖侦察营、一个火力营、一个防空营和一个勤务保障营，两栖突击车和两栖步兵战车约二百六十辆，以及一个自己的水文气象分队。"
+      en: "Four amphibious combined-arms battalions, an amphibious reconnaissance battalion, a fire support battalion, an air-defence battalion and a service support battalion, with about 260 amphibious assault vehicles and infantry fighting vehicles, and a hydrographic and weather detachment of its own."
+    notes:
+      zh: "两栖合成第 1 旅 2017 年 4 月由原第 42 集团军的一个两栖机械化步兵师为主改编，驻广东惠州，是第 74 集团军人数最多的旅。集团军军长[[per_3fgd1x]]在这里从排长做到旅长。2035 年 6 月，[[per_6zq23v]]带的营夜间抢滩，九分钟全部上岸，这个成绩刻在大亚湾训练场的一块礁石上，至今没有人改写。陆军的合成旅很少有自己的海洋学军官，这里有一个水文气象分队，下水之前由副旅长[[per_kvhmgd]]点头。2041 年西江洪水时它的两栖车在肇庆的街道里开了十几天，从楼顶和树上接下七千多人。旅里每年三月三跳竹竿舞，汉族战士和壮族战士各出一队。"
+      en: "The 1st Amphibious Combined-Arms Brigade was formed in April 2017 chiefly from an amphibious mechanised infantry division of the old 42nd Group Army. Stationed at Huizhou in Guangdong, it is the largest brigade of the 74th Group Army. The group army's commander, [[per_3fgd1x]], rose here from platoon leader to brigade commander. In June 2035 a battalion under [[per_6zq23v]] was ashore complete in nine minutes in a night landing; the time is cut into a rock at the Daya Bay training ground, and no one has yet had to alter it. Few of the army's brigades have an oceanographer of their own, but this one has a whole hydrographic and weather detachment, and nothing is launched until the deputy commander, [[per_kvhmgd]], nods. In the West River flood of 2041 its amphibious vehicles drove the streets of Zhaoqing for more than ten days and took over seven thousand people off roofs and out of trees. On the Third of the Third the brigade holds a bamboo-pole dance, with one team of Han and one of Zhuang soldiers."
+
+  - id: mil_fyeav4
+    precedence: 147
+    state: "country:CN"
+    parent: mil_7t72tc
+    type: brigade
+    arms: [amphibious]
+    number: 125
+    names: {zh: "陆军第 74 集团军两栖合成第 125 旅", en: "125th Amphibious Combined-Arms Brigade, 74th Group Army"}
+    aliases: {zh: ["两栖合成第 125 旅"], en: ["125th Amphibious Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "谭剑锋", en: "Tan Jianfeng"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "郭子轩", en: "Guo Zixuan"}
+    motto: {zh: "从没人看的地方上岸", en: "Ashore where no one is looking"}
+    equipment:
+      zh: "四个两栖合成营、一个两栖侦察营、一个火力营、一个无人机营、一个防空营和一个勤务保障营，两栖突击车和两栖步兵战车约二百四十辆，侦察、攻击和运输无人机四百多架，以及浅水冲锋艇。"
+      en: "Four amphibious combined-arms battalions, an amphibious reconnaissance battalion, a fire support battalion, a drone battalion, an air-defence battalion and a service support battalion, with about 240 amphibious assault vehicles and infantry fighting vehicles, more than 400 reconnaissance, attack and cargo drones, and shallow-draught assault boats."
+    notes:
+      zh: "两栖合成第 125 旅 2017 年 4 月由原第 42 集团军的一个步兵师和装甲部队一部合编而成，驻珠江口东边，2025 年起改装两栖车辆。它练的不是平整的沙滩，而是红树林、河口泥滩和渔港这类难走的地方。2038 年 9 月，[[per_jz71j5]]当营长时在演习里从红树林边摸上岸，赢了演习却因违令受了处分，旅里把那片林子叫「处分林」，后来还派战士去补种了两千棵树苗。2041 年西江洪水时，[[per_670vkx]]带的火力营五天飞了一百四十多趟无人机，给断电的村子送药。前线营长可以临时改计划，但五分钟内必须报告，这是全旅的铁规矩。"
+      en: "The 125th Amphibious Combined-Arms Brigade was formed in April 2017 from an infantry division and part of the armoured troops of the old 42nd Group Army. It is stationed east of the Pearl River mouth and began converting to amphibious vehicles in 2025. It trains not on smooth sand but in awkward places: mangroves, estuary mud and fishing harbours. In September 2038 [[per_jz71j5]], then a battalion commander, crept ashore beside a mangrove swamp in an exercise, won it, and was warned for disobeying orders; the brigade calls the place 'Reprimand Wood', and later sent soldiers to plant two thousand young trees there. In the West River flood of 2041 the fire support battalion under [[per_670vkx]] flew more than 140 drone trips in five days, taking medicine to villages without power. A battalion commander at the front may change the plan, but must report within five minutes; that is the brigade's iron rule."
+
+  - id: mil_q9tw1x
+    precedence: 148
+    state: "country:CN"
+    parent: mil_7t72tc
+    type: special
+    names: {zh: "陆军第 74 集团军特战旅", en: "Special Operations Brigade of the 74th Group Army"}
+    aliases: {zh: ["第 74 集团军特战旅", "第 74 集团军特种作战旅"], en: ["74th Group Army Special Operations Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 3200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "秦绍武", en: "Qin Shaowu"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "盘秋月", en: "Pan Qiuyue"}
+    motto: {zh: "水下无声，山中无影", en: "Silent under water, unseen in the hills"}
+    equipment:
+      zh: "三个特战营、一个特种侦察营、一个两栖特战营（含蛙人和无人艇分队）和一个支援保障营，伞具、闭式潜水器材、水下推进器、轻型突击艇、侦察无人机和狙击武器。"
+      en: "Three special operations battalions, a special reconnaissance battalion, an amphibious special operations battalion with combat divers and unmanned boats, and a support battalion, with parachutes, rebreathers, underwater propulsion devices, light assault craft, reconnaissance drones and sniper weapons."
+    notes:
+      zh: "第 74 集团军特战旅 2017 年 4 月由原广州军区的一个特种大队改编，驻广州郊外，夜间泅渡和渗透是它的本行。驻长夏群岛部队司令员[[per_2exfg4]]在这里从排长做到旅长，前后十二年，当年的旅政委[[per_177rp4]]如今又和他在长夏群岛搭档。每周一次夜泅的规矩是[[per_2exfg4]]立下的，二十多年没有断过。2042 年以后它把蛙人和无人艇合编成一个两栖特战营，新兵上岛驻训前都要先过它的水下考核。它每年和第 75 集团军特战旅在两广交界的山区对抗一次，输的请螺蛳粉；2035 年以后它输过好几回，2048 年副旅长[[per_famp8e]]带人在竹林里趴了四十个小时，才赢回一顿。"
+      en: "The Special Operations Brigade of the 74th Group Army was formed in April 2017 from a special forces group of the old Guangzhou Military Region. It is stationed outside Guangzhou, and night swimming and infiltration are its trade. The commander of the Everlong Summer Islands Garrison, [[per_2exfg4]], spent twelve years here, rising from platoon leader to brigade commander, and the brigade's commissar of those days, [[per_177rp4]], is now paired with him again in the islands. The weekly night swim was laid down by [[per_2exfg4]] and has not been missed in more than twenty years. After 2042 it joined its combat divers and unmanned boats in an amphibious special operations battalion, whose underwater test every recruit must pass before training on the islands. Once a year it fights the 75th Group Army's special operations brigade in the hills on the Guangdong-Guangxi border, the loser standing the river-snail noodles; after 2035 it lost several times, and only in 2048, when the deputy commander, [[per_famp8e]], lay with her party in a bamboo grove for forty hours, did it win a meal back."

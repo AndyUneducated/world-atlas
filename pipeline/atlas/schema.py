@@ -21,7 +21,7 @@ The notation of a type (a string or a small object):
     {"$const": v} {"$extends": "@Name", ...}   {"$type": T, "$doc": "...", "$sealed": "<readers>"} (a field with notes)
     {"$retired": {"key": "what is written now"}, ...}   an object's keys a migration retired: refused with that message
 
-`card_errors` holds built cards to their kind's definition (both builds stop on any, --lint lists them, verify.py
+`card_errors` holds built cards to their kind's definition (a build stops on any, --lint lists them, verify.py
 runs them again); `definition_errors` holds the definition to itself (--check). The lists of allowed values the
 pipeline's own checks use (military.TYPES, world.ORG_TYPES …) are `values(<enum>)`.
 """
@@ -431,15 +431,12 @@ def card_problems(e: dict, cards: dict | None) -> Err:
     return out
 
 
-def card_errors(entities: dict, skip: frozenset = frozenset(), ids: bool = True) -> list[str]:
+def card_errors(entities: dict, ids: bool = True) -> list[str]:
     """Every built card against its kind's definition. One line per kind, field and fault, with how many cards and
-    the first of them. `skip`: cards not built yet (--lint before a region's first build), which have not got what
-    only a build gives. `ids`: check that each id names a card of the kind asked."""
+    the first of them. `ids`: check that each id names a card of the kind asked."""
     found: dict[tuple[str, str, str], list[str]] = {}
     cards = entities if ids else None
     for eid, e in entities.items():
-        if eid in skip:
-            continue
         for path, msg in card_problems(e, cards):
             found.setdefault((str(e.get("kind")), path, re.sub(r"names \S+, (which|a )", r"names an id, \1", msg)), []).append(eid)
     return [f"schema: {k} `{path}` {msg}: {len(ids_)} card{'s' if len(ids_) > 1 else ''} (first: {ids_[0]}; schema/kinds/{k}.json)"

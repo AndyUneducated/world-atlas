@@ -1,7 +1,7 @@
 import clsx from "clsx";
 import { ChevronDown } from "lucide-react";
 import type { ReactNode } from "react";
-import { shortName, t } from "../lib/i18n";
+import { displayName, shortName, t } from "../lib/i18n";
 import { INTL_STATUS } from "../lib/schema/tables.gen";
 import type { AtlasData, CardOf, Entity, IntlStatus, Lang, Localized } from "../lib/types";
 import { useAtlas } from "../store";
@@ -9,7 +9,7 @@ import { Rows, Section, Sub, useCardOpen } from "./CardParts";
 import { Emblem, FlagOrDot } from "./Emblem";
 import { LinkedText } from "./LinkedText";
 import { PersonName, seatRow } from "./Seat";
-import { accentColor, formatNumber, formatQuantity, formatSpan, hasFlag, stateOf } from "../lib/read";
+import { accentColor, formatNumber, formatQuantity, formatSpan, hasFlag, nameIn, stateOf } from "../lib/read";
 
 const OFFICES_SHOWN = 8;
 
@@ -33,13 +33,13 @@ export function OrgansSection({
     <Section title={t("organs", lang)}>
       <ol className="space-y-2.5">
         {organs.map((o, i) => (
-          <li key={o.names.en} className="relative pl-4">
+          <li key={nameIn(o, "en")} className="relative pl-4">
             <span className="absolute top-[7px] left-0 size-1.5 rounded-full bg-faint" />
             {i < organs.length - 1 && (
               <span className="absolute top-[15px] bottom-[-12px] left-[2.5px] w-px bg-line" />
             )}
             <p className="flex flex-wrap items-baseline gap-x-2 text-[13px] leading-snug">
-              <span className="font-semibold text-ink">{o.names[lang]}</span>
+              <span className="font-semibold text-ink">{nameIn(o, lang)}</span>
               {o.size !== undefined && o.size > 0 && (
                 <span className="text-muted tabular-nums">
                   {o.key === "congress" && entity.kind === "party" && o.size === entity.members
@@ -94,10 +94,10 @@ export function DepartmentsSection({
       <ul className="divide-y divide-line/60">
         {deps.map((d) => (
           <li
-            key={d.names.en}
+            key={nameIn(d, "en")}
             className="grid grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] items-baseline gap-3 py-1.5 text-[12.5px]"
           >
-            <span className="leading-snug text-ink">{d.names[lang]}</span>
+            <span className="leading-snug text-ink">{nameIn(d, lang)}</span>
             <span className="leading-snug text-muted">
               {d.head.title[lang]}{" "}
               <PersonName name={d.head.name} lang={lang} />
@@ -212,7 +212,7 @@ export function InternationalSection({
         <Emblem entity={intl} size={26} className="shrink-0" />
         <span className="min-w-0 flex-1">
           <span className="block text-[13px] font-medium leading-snug text-ink">
-            {intl.names[lang]}
+            {displayName(intl, lang)}
           </span>
           <span className="block text-[12px] text-muted">
             {INTL_STATUS[i.status][lang]}
@@ -256,7 +256,7 @@ export function InternationalMembers({
                   >
                     <FlagOrDot entity={e} size={20} className="shrink-0" tint={accentColor(data, e)} />
                     <span className="min-w-0 flex-1 break-words leading-snug text-ink">
-                      {e.names[lang]}
+                      {displayName(e, lang)}
                     </span>
                     {home && (
                       <span className="shrink-0 text-[12px] text-muted">
@@ -327,9 +327,9 @@ export function OrgUnitsSection({
         {units.map((u) => {
           const at = u.at ? data.entities[u.at] : undefined;
           return (
-            <li key={u.names.en} className="text-[12.5px] leading-snug">
+            <li key={nameIn(u, "en")} className="text-[12.5px] leading-snug">
               <p className="flex flex-wrap items-baseline gap-x-2">
-                <span className="font-medium text-ink">{u.names[lang]}</span>
+                <span className="font-medium text-ink">{nameIn(u, lang)}</span>
                 {u.kind && <span className="text-muted">{u.kind[lang]}</span>}
                 {at && (
                   <button

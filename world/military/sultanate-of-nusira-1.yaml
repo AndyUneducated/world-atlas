@@ -1,0 +1,89 @@
+# Armed forces (M292): Sultanate of Nusira (div_38z2mg), units added so that each service names most of its people:
+# the Army's direct support group (artillery, engineers, logistics, air defence) and the Navy's patrol ship and fast
+# patrol boat squadrons. Laid over sultanate-of-nusira-3.yaml and -2.yaml (read those first). Cards:
+# world/people/cards/sultanate-of-nusira-3.yaml.
+forces:
+  - id: mil_a6dtd5
+    precedence: 1
+    state: div_38z2mg
+    parent: mil_yp5gx4
+    type: other
+    arms: [logistics]
+    charge: swords
+    names: {zh: "皇家陆军直属支援群", en: "Support Group of the Royal Army", art-x-kasiri: "Kikosi cha Msaada wa Jeshi"}
+    aliases: {zh: ["努西拉陆军支援群"], en: ["Nusira Army Support Group"]}
+    founded: "2045.03"
+    hq: poi_k3av0b
+    garrisons: [poi_k3av0b, poi_sfstrq]
+    strength: 1500
+    commander:
+      title: {zh: "群长", en: "Group Commander"}
+      name: {zh: "伊德里萨·哈米杜", en: "Idrisa Hamidu"}
+    offices:
+      - title: {zh: "副群长", en: "Deputy Group Commander"}
+        name: {zh: "贾马尔·基桑加", en: "Jamal Kisanga"}
+    motto: {zh: "炮、桥、面包，准时送到", en: "Guns, bridges and bread, on time"}
+    honours:
+      - {order: ord_enscr2, grade: silver, years: [2045], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "达兰风暴后五天内架通两座浮桥", en: "for two pontoon bridges laid within five days of the Daran storm"}}
+      - {order: ord_6j30xs, years: [2047], manner: {zh: "军旗绶带", en: "colour ribbon"}}
+    equipment:
+      zh: "炮兵营的十八门牵引榴弹炮，工兵营的推土机、架桥车和两套浮桥，后勤营的卡车、野战面包房和修理连，防空连的便携式防空导弹和近程高炮。"
+      en: "The artillery battalion's eighteen towed howitzers; the engineer battalion's bulldozers, bridging vehicles and two pontoon sets; the logistics battalion's lorries, field bakery and repair company; the air defence battery's shoulder-fired missiles and short-range guns."
+    notes:
+      zh: "支援群 2045 年 3 月组建，把原先各自向陆军司令部报告的炮兵营、工兵营、后勤营和防空连放到一个群部之下，方案出自陆军参谋长[[per_9hy0av]]。炮兵营最老，底子是[[per_jzqpn7]] 2017 年带起来的第一个牵引榴弹炮连，登基日海滨大道上的礼炮由它鸣放。组建那年达兰遭遇风暴，工兵营坐海军的船过海，在基莱莱郡架起两座浮桥，后勤营的野战面包房在渔镇开了二十天。群里的外国合同技师比哪支陆军部队都多，修理连的工单因此用两种文字填写。第一军械库的弹药由后勤营清点，每年雨季前转运一次，陆军的人把那几天叫作「搬家周」。"
+      en: "The Support Group was formed in March 2045, bringing under one headquarters the artillery, engineer and logistics battalions and the air defence battery, each of which had reported to Army headquarters on its own; the plan was the Army chief of staff [[per_9hy0av]]'s. The artillery battalion is the oldest, grown from the first towed howitzer battery that [[per_jzqpn7]] raised in 2017, and it fires the salutes on the corniche on Accession Day. In its first year a storm struck Daran; the engineers crossed in the Navy's ships and laid two pontoon bridges in Kilele County, and the logistics battalion's field bakery worked in the fishing town for twenty days. It has more foreign contract technicians than any other part of the Army, so the repair company's job sheets are filled in in two languages. The logistics battalion counts the ammunition in the First Armoury and moves it once a year before the rains, days the Army calls moving week."
+
+  - id: mil_92d8hd
+    precedence: 2
+    state: div_38z2mg
+    parent: mil_ne5pt2
+    type: flotilla
+    names: {zh: "皇家海军巡逻舰中队", en: "Patrol Ship Squadron of the Royal Navy", art-x-kasiri: "Kikosi cha Meli za Doria"}
+    aliases: {zh: ["努西拉巡逻舰中队"], en: ["Nusira Patrol Ship Squadron"]}
+    founded: "2041.07"
+    hq: poi_fa89t8
+    garrisons: [poi_fa89t8]
+    strength: 480
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "苏莱曼·武艾", en: "Suleiman Vuai"}
+    offices:
+      - title: {zh: "副中队长兼「哈米迪」号舰长", en: "Deputy Squadron Commander and Captain of the Hamidi"}
+        name: {zh: "祖贝里·巴希特", en: "Zuberi Bakhit"}
+    motto: {zh: "三舰同航", en: "Three ships, one course"}
+    honours:
+      - {order: ord_h5bkbx, years: [2043], manner: {zh: "军旗绶带", en: "colour ribbon"}, note: {zh: "海上阅兵", en: "for the review at sea"}}
+      - {order: ord_6j30xs, years: [2047], manner: {zh: "军旗绶带", en: "colour ribbon"}}
+    equipment:
+      zh: "巡逻舰「哈米迪」号、「努西尔」号和「珍珠滩」号，每舰一门舰炮、两挺重机枪和一艘橡皮快艇，后甲板可以停一架直升机；两艘常备，一艘在坞里检修。"
+      en: "The patrol ships Hamidi, Nusir and Pearl Banks, each with one gun, two heavy machine guns, a rubber boat and a deck that takes one helicopter; two are kept ready while the third is in dock."
+    notes:
+      zh: "巡逻舰中队 2041 年 7 月组建。此前四艘巡逻舰各自听命于海军司令部，那年「马卡拉」号划给[[mil_k8jzx2]]，留在努西拉基地的三艘合编成一个中队。「哈米迪」号资格最老，现任海军司令[[per_81kd0z]]当过它的副舰长，参谋长[[per_b2besp]]当过它的轮机长和舰长。西岸战争中这三艘舰轮流为援助船队护航，那时还没有中队，护航日志是三本，如今锁在中队部同一只铁柜里。它平日在三座岛之间和马卡拉油气补给航线上巡逻，每舰出海十天、靠港五天。2045 年达兰风暴，「珍珠滩」号在外海接回四条断了缆的渔船，又载着陆军工兵和浮桥驶进达兰。"
+      en: "The squadron was formed in July 2041. Until then each of the four patrol ships had answered to Navy headquarters; that year the Makara went to the [[mil_k8jzx2]], and the three left at Nusira were put into one squadron. The Hamidi is the senior ship: the Navy's commander, [[per_81kd0z]], was once her second-in-command, and its chief of staff, [[per_b2besp]], her chief engineer and later her captain. The three took turns escorting the aid convoys in the West Coast War, before there was a squadron, so there are three convoy logs, now locked in one iron cabinet at its office. It patrols between the three islands and along the Makara oil and gas supply route, each ship ten days at sea and five in port. In the Daran storm of 2045 the Pearl Banks brought in four fishing boats that had parted their cables, then carried the Army's engineers and their pontoons to Daran."
+
+  - id: mil_b8pbyg
+    precedence: 3
+    state: div_38z2mg
+    parent: mil_ne5pt2
+    type: flotilla
+    names: {zh: "皇家海军快速巡逻艇中队", en: "Fast Patrol Boat Squadron of the Royal Navy", art-x-kasiri: "Kikosi cha Boti za Kasi"}
+    aliases: {zh: ["努西拉快艇中队"], en: ["Nusira Fast Boat Squadron"]}
+    founded: "2017.09"
+    hq: poi_fa89t8
+    garrisons: [poi_fa89t8]
+    strength: 320
+    commander:
+      title: {zh: "中队长", en: "Squadron Commander"}
+      name: {zh: "伊斯梅尔·马查诺", en: "Ismail Machano"}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "阿里·法基", en: "Ali Faki"}
+    motto: {zh: "浅水里也认得路", en: "We know the way in shallow water too"}
+    honours:
+      - {order: ord_enscr2, grade: silver, years: [2045], manner: {zh: "集体授予", en: "conferred on the squadron"}, note: {zh: "达兰风暴中从渔村撤出六百余人", en: "for bringing more than six hundred people out of the fishing villages in the Daran storm"}}
+    equipment:
+      zh: "八艘快速巡逻艇，每艇一门小口径机炮和两挺机枪；潜水分队的减压舱、水下切割器材和两艘橡皮快艇。"
+      en: "Eight fast patrol boats, each with a light cannon and two machine guns; the diving section's decompression chamber, underwater cutting gear and two rubber boats."
+    notes:
+      zh: "快艇中队与皇家海军同时成立，头一批艇是大分裂时留在群岛的联合共和国海岸巡逻艇，艇长们带着船和全家的行李一起转了过来，今天的海军司令[[per_81kd0z]]就是其中一个。艇小吃水浅，能钻进巡逻舰进不去的礁盘，查走私、查越界捕鱼、送渔民看急病，多半是它的活。[[per_81bczw]] 2032 年起带了它五年，要求每个艇长不看海图说得出本岛四周的礁石。2041 年四艘艇拨给西部巡逻中队，剩下八艘分两班守三座岛。潜水分队也编在中队里，每年替采珠博物馆检查一次老采珠场的沉船。"
+      en: "The squadron is as old as the Royal Navy. Its first boats were United Republic coastal patrol craft left in the islands at the Sundering, whose captains came over with their boats and their families' baggage; today's commander of the Navy, [[per_81kd0z]], was one of them. The boats are small and shallow and can go in among reefs where the patrol ships cannot, so stopping smugglers and poachers and taking sick fishermen to hospital mostly falls to them. [[per_81bczw]] led the squadron for five years from 2032 and required every boat captain to name the reefs round the main island without a chart. In 2041 four boats went to the Western Patrol Squadron, and the remaining eight cover the three islands in two watches. The diving section belongs to it too and once a year inspects the wrecks on the old pearling grounds for the pearling museum."

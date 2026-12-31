@@ -88,26 +88,41 @@ def block_reduce(a: np.ndarray, factor: int, how="mean") -> np.ndarray:
     raise ValueError(how)
 
 
+def hypot(a, b):
+    """sqrt(a² + b²) by multiplying, adding and taking the root: each of them rounded the one way IEEE 754 fixes, so
+    the result is the same bits on every machine. numpy's own function of this name, and the BLAS behind its matrix
+    products, are written separately for each processor and differ in the last digit between them: M316 found them
+    to be what set a Linux build on ARM apart from one on x86 (docs/platforms.md). Nothing the map is made by calls
+    them (atlas/numerics.py refuses it); a distance is this, a product is `dot`."""
+    return np.sqrt(a * a + b * b)
+
+
+def dot(a, b):
+    """The scalar product of 2-vectors (the last axis of `a` against the pair `b`), term by term: see hypot."""
+    a = np.asarray(a)
+    return a[..., 0] * b[0] + a[..., 1] * b[1]
+
+
 def polyline_distance(pts, X, Y) -> np.ndarray:
     d = np.full(X.shape, np.inf)
     for (x1, y1), (x2, y2) in zip(pts[:-1], pts[1:]):
         dx, dy = x2 - x1, y2 - y1
         t = np.clip(((X - x1) * dx + (Y - y1) * dy) / (dx * dx + dy * dy), 0, 1)
-        d = np.minimum(d, np.hypot(X - (x1 + t * dx), Y - (y1 + t * dy)))
+        d = np.minimum(d, hypot(X - (x1 + t * dx), Y - (y1 + t * dy)))
     return d
 
 
 def polyline_param(pts, X, Y):
     """Distance to a polyline and the normalised arc position (0 at the first point) of the nearest point."""
     pts = np.asarray(pts, float)
-    seg = np.hypot(*np.diff(pts, axis=0).T)
+    seg = hypot(*np.diff(pts, axis=0).T)
     start = np.concatenate([[0.0], np.cumsum(seg)])
     d = np.full(X.shape, np.inf)
     s = np.zeros(X.shape)
     for (x1, y1), (x2, y2), s0, ln in zip(pts[:-1], pts[1:], start, seg):
         dx, dy = x2 - x1, y2 - y1
         t = np.clip(((X - x1) * dx + (Y - y1) * dy) / (dx * dx + dy * dy), 0, 1)
-        dd = np.hypot(X - (x1 + t * dx), Y - (y1 + t * dy))
+        dd = hypot(X - (x1 + t * dx), Y - (y1 + t * dy))
         closer = dd < d
         d[closer] = dd[closer]
         s[closer] = (s0 + t * ln)[closer]
@@ -136,4 +151,4 @@ def chaikin(coords: np.ndarray, iterations=2, closed=False) -> np.ndarray:
 
 def line_length_km(coords) -> float:
     c = np.asarray(coords, float)
-    return float(np.hypot(*np.diff(c, axis=0).T).sum()) if len(c) > 1 else 0.0
+    return float(hypot(*np.diff(c, axis=0).T).sum()) if len(c) > 1 else 0.0

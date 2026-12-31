@@ -1,0 +1,614 @@
+# Armed forces (M292, CN-4): People's Republic of China (country:CN). Two group armies, the air force and the ground
+# force headquarters of the Central Theatre Command, and the Shenyang and Zhengzhou centres of the Joint Logistic
+# Support Force, each with its direct subunits (level 3). Seats on the mainland are not on this map: hq country:CN,
+# the garrison town is in the text. Commanders and key posts: world/people/cards/people-s-republic-of-china-10.yaml.
+forces:
+  - id: mil_x22exf
+    precedence: 185
+    state: "country:CN"
+    parent: mil_y7qa4g
+    type: army
+    branch: army
+    number: 82
+    names: {zh: "陆军第 82 集团军", en: "82nd Group Army"}
+    aliases: {zh: ["第 82 集团军"], en: ["PLA 82nd Group Army"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 50000
+    commander:
+      title: {zh: "军长", en: "Commander"}
+      name: {zh: "裴长峰", en: "Pei Changfeng"}
+    offices:
+      - title: {zh: "陆军第 82 集团军政治委员", en: "Political Commissar of the 82nd Group Army"}
+        name: {zh: "谷玉兰", en: "Gu Yulan"}
+      - title: {zh: "陆军第 82 集团军参谋长", en: "Chief of Staff of the 82nd Group Army"}
+        name: {zh: "罗正阳", en: "Luo Zhengyang"}
+    motto: {zh: "拳头攥紧，一锤定音", en: "Close the fist and settle it with one blow"}
+    equipment:
+      zh: "六个合成旅，一个炮兵旅、一个防空旅、一个陆航旅、一个特战旅、一个工化旅和一个勤务支援旅；新型主战坦克、履带式和轮式步兵战车、远程火箭炮，每个合成旅都有自己的无人作战分队。"
+      en: "Six combined-arms brigades, an artillery brigade, an air-defence brigade, an army aviation brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade; new main battle tanks, tracked and wheeled infantry fighting vehicles and long-range rocket artillery, with an unmanned combat unit in every combined-arms brigade."
+    notes:
+      zh: "第 82 集团军 2017 年 4 月由原第 38 集团军改编，军部在河北保定，是中部战区的重型突击力量，离北京只有一个多小时的高铁。战区司令员[[per_pf3wvs]]2021 年起在这个军当过五年合成旅旅长，战区参谋长[[per_5dzea0]]和现任第 81 集团军军长[[per_3fsenv]]都当过它的参谋长。它的六个合成旅分驻河北和山西，四个重型、两个中型。2046 年现任军长[[per_68xkkn]]主持调整编组，给每个旅都配上无人作战分队，合成第 6 旅是一个营，另外五个旅各一个连，人从各旅自己的编制里出。为这件事他一年里开了四十多场基层座谈会，每场的记录都装订成册，如今摆在军史馆进门的地方。"
+      en: "The 82nd Group Army was formed in April 2017 from the old 38th Group Army, with its headquarters at Baoding in Hebei, little more than an hour from Beijing by high-speed train; it is the heavy striking force of the Central Theatre. The theatre commander, [[per_pf3wvs]], led one of its combined-arms brigades for five years from 2021, and both the theatre chief of staff, [[per_5dzea0]], and the present commander of the 81st Group Army, [[per_3fsenv]], have been its chief of staff. Its six combined-arms brigades, four heavy and two medium, are stationed in Hebei and Shanxi. In 2046 its present commander, [[per_68xkkn]], rearranged them so that each has an unmanned combat unit, a battalion in the 6th Brigade and a company in each of the other five, manned from within the brigades' own numbers. He held more than forty meetings with the rank and file about it in a year, and the bound minutes now stand at the entrance of the army's museum."
+
+  - id: mil_gv9x3z
+    precedence: 186
+    state: "country:CN"
+    parent: mil_x22exf
+    type: brigade
+    arms: [combined_arms]
+    number: 6
+    charge: shield_sword
+    names: {zh: "陆军第 82 集团军合成第 6 旅", en: "6th Combined-Arms Brigade, 82nd Group Army"}
+    aliases: {zh: ["第 82 集团军合成第 6 旅", "重型合成第 6 旅"], en: ["PLA 6th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "常铁军", en: "Chang Tiejun"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "萨仁高娃", en: "Sarangowa"}
+    motto: {zh: "一发就要命中", en: "The first round must hit"}
+    equipment:
+      zh: "重型合成旅：四个重型合成营、一个炮兵营、一个防空营、一个侦察营、一个无人作战营、一个作战支援营和一个勤务保障营；新型主战坦克、履带式步兵战车、自行榴弹炮和伴随坦克行动的履带式无人战车。"
+      en: "A heavy combined-arms brigade: four heavy combined-arms battalions, an artillery battalion, an air-defence battalion, a reconnaissance battalion, an unmanned combat battalion, a combat support battalion and a service support battalion, with new main battle tanks, tracked infantry fighting vehicles, self-propelled howitzers and tracked unmanned vehicles that move with the tanks."
+    notes:
+      zh: "合成第 6 旅由原第 38 集团军的装甲第 6 师改编，旅部在河北涿州，西边就是太行山，坦克出营门一个小时就能进山。现任陆军政治委员[[per_mr975d]]在改革后的头五年是集团军一个合成旅的政治委员，常来这里听坦克兵讲课。它是全集团军人数最多的旅，2040 年组建了集团军第一个无人作战营。旅里有个老规矩：新炮长第一次实弹射击只给一发炮弹，打中了，弹壳刻上名字归自己；打不中，弹壳摆在食堂门口，等下一次打中再领走。旅长[[per_asgytw]]自己的那枚弹壳在食堂门口摆了四个月。"
+      en: "The 6th Combined-Arms Brigade was formed from the 6th Armoured Division of the old 38th Group Army. Its headquarters is at Zhuozhou in Hebei, with the Taihang to the west, and its tanks are among the hills an hour after leaving the gate. The present Political Commissar of the Ground Force, [[per_mr975d]], was commissar of one of the group army's combined-arms brigades in the first five years after the reform and often came here to hear the tankmen teach. It is the largest brigade of the group army, and in 2040 raised its first unmanned combat battalion. It keeps an old rule: a new gunner is given a single round for the first live shoot; if it hits, the case is engraved with the gunner's name and is theirs to keep, and if it misses, it stands at the mess-hall door until the next hit redeems it. The case of the brigade commander, [[per_asgytw]], stood there for four months."
+
+  - id: mil_vh5p9j
+    precedence: 187
+    state: "country:CN"
+    parent: mil_x22exf
+    type: brigade
+    arms: [combined_arms]
+    number: 188
+    charge: oak
+    names: {zh: "陆军第 82 集团军合成第 188 旅", en: "188th Combined-Arms Brigade, 82nd Group Army"}
+    aliases: {zh: ["第 82 集团军合成第 188 旅", "重型合成第 188 旅"], en: ["PLA 188th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "武慧芳", en: "Wu Huifang"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "冯石磊", en: "Feng Shilei"}
+    motto: {zh: "太行山压不弯腰", en: "Not even the Taihang bends our backs"}
+    equipment:
+      zh: "重型合成旅：三个重型合成营、一个中型合成营、一个炮兵营、一个防空营、一个侦察营、一个作战支援营和一个勤务保障营，另有一个无人作战连；主战坦克、履带式和轮式步兵战车、适合山谷作战的迫榴炮和系留无人机中继站。"
+      en: "A heavy combined-arms brigade: three heavy and one medium combined-arms battalions, an artillery battalion, an air-defence battalion, a reconnaissance battalion, a combat support battalion and a service support battalion, and an unmanned combat company, with main battle tanks, tracked and wheeled infantry fighting vehicles, gun-mortars suited to valley fighting and tethered-drone relay stations."
+    notes:
+      zh: "合成第 188 旅驻山西忻州，是中部战区在山西的主要驻军，由原第 27 集团军的一个旅改编后转隶第 82 集团军。[[per_pf3wvs]]2021 年到 2026 年在这里任旅长，是陆军第一位女性合成旅旅长，和政治委员[[per_y4473e]]搭档过一年，如今两人是战区的主官。旅的训练场在太行山和吕梁山之间的沟谷里，无线电常被山挡住，她当年带人在山梁上设中继站，这套办法后来发展成系留无人机中继。旅里每年秋天帮驻地村子收谷子，村里回赠小米，炊事班能喝到第二年开春。现任旅长[[per_q89e9f]]是旅史上第二位女旅长。"
+      en: "The 188th Combined-Arms Brigade is stationed at Xinzhou and is the Central Theatre's main garrison in Shanxi; it was formed from a brigade of the old 27th Group Army and transferred to the 82nd. [[per_pf3wvs]] commanded it from 2021 to 2026, the first woman to lead a combined-arms brigade of the Ground Force, for a year beside its commissar [[per_y4473e]]; the two are now commander and commissar of the theatre. Its training grounds lie in the ravines between the Taihang and Lüliang mountains, where hills cut off the radio; in her day relay stations were set up on the ridges, and the method has since grown into tethered-drone relays. Every autumn the brigade helps the villages around it bring in the millet, and the grain they give in return keeps the cookhouses in porridge until spring. The present commander, [[per_q89e9f]], is the second woman to lead it."
+
+  - id: mil_467a21
+    precedence: 188
+    state: "country:CN"
+    parent: mil_x22exf
+    type: brigade
+    arms: [combined_arms]
+    number: 196
+    charge: swords
+    names: {zh: "陆军第 82 集团军合成第 196 旅", en: "196th Combined-Arms Brigade, 82nd Group Army"}
+    aliases: {zh: ["第 82 集团军合成第 196 旅", "中型合成第 196 旅"], en: ["PLA 196th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6200
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "司徒远", en: "Situ Yuan"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "耿立春", en: "Geng Lichun"}
+    motto: {zh: "车轮到哪里，阵地到哪里", en: "Where the wheels go, the line goes"}
+    honours:
+      - {order: ord_jynwm5, years: [2033], manner: {zh: "集体", en: collective}, note: {zh: "海河抗洪抢险", en: "Hai River flood relief"}}
+    equipment:
+      zh: "中型合成旅：四个中型合成营、一个炮兵营、一个防空营、一个侦察营、一个作战支援营和一个勤务保障营，另有一个舟桥连和一个无人作战连；轮式步兵战车、轮式突击车、车载榴弹炮，全旅可以不靠铁路自行开进一千公里。"
+      en: "A medium combined-arms brigade: four medium combined-arms battalions, an artillery battalion, an air-defence battalion, a reconnaissance battalion, a combat support battalion and a service support battalion, a bridging company and an unmanned combat company, with wheeled infantry fighting vehicles, wheeled assault guns and truck-mounted howitzers; the whole brigade can drive a thousand kilometres without the railway."
+    notes:
+      zh: "合成第 196 旅驻河北廊坊，离京津高速只有几公里，是集团军里动身最快的旅，接到命令四十分钟内第一个营必须出营门。它的前身有接待外宾的传统，营区里那座检阅台从 1960 年代用到现在。2033 年海河洪水时，全旅沿子牙河和大清河守堤三十一天，被记集体一等功。第 81 集团军合成第 162 旅旅长[[per_sxt1a6]]2038 年到 2042 年在这里当参谋长，她编的抗洪装载表两个旅现在都在用。旅长[[per_dp5xzw]]2046 年上任，把第一次拉动定在深夜，用了三十七分钟。"
+      en: "The 196th Combined-Arms Brigade is stationed at Langfang, Hebei, a few kilometres from the Beijing–Tianjin expressway, and is the quickest of the group army to move: its first battalion must be out of the gate within forty minutes of an order. Its predecessor used to receive foreign visitors, and the reviewing stand in the camp has been in use since the 1960s. In the Hai River flood of 2033 the brigade held the embankments of the Ziya and Daqing rivers for thirty-one days and won a collective First-Class Merit. [[per_sxt1a6]], now commander of the 162nd Combined-Arms Brigade of the 81st Group Army, was its chief of staff from 2038 to 2042, and both brigades still use the flood loading tables she drew up. Its commander, [[per_dp5xzw]], who took over in 2046, held his first turn-out in the dead of night, and it took thirty-seven minutes."
+
+  - id: mil_xkgy1b
+    precedence: 189
+    state: "country:CN"
+    parent: mil_y7qa4g
+    type: army
+    branch: army
+    number: 83
+    names: {zh: "陆军第 83 集团军", en: "83rd Group Army"}
+    aliases: {zh: ["第 83 集团军"], en: ["PLA 83rd Group Army"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 46000
+    commander:
+      title: {zh: "军长", en: "Commander"}
+      name: {zh: "项云山", en: "Xiang Yunshan"}
+    offices:
+      - title: {zh: "陆军第 83 集团军政治委员", en: "Political Commissar of the 83rd Group Army"}
+        name: {zh: "岳明辉", en: "Yue Minghui"}
+      - title: {zh: "陆军第 83 集团军参谋长", en: "Chief of Staff of the 83rd Group Army"}
+        name: {zh: "倪书瑶", en: "Ni Shuyao"}
+    motto: {zh: "朝发中原，夕至边关", en: "From the Central Plains at dawn, at the frontier by dusk"}
+    equipment:
+      zh: "六个合成旅（其中第 161 旅是空中突击旅），一个炮兵旅、一个防空旅、一个特战旅、一个工化旅和一个勤务支援旅；运输和攻击直升机、倾转旋翼机、主战坦克、轮式步兵战车和远程火箭炮。"
+      en: "Six combined-arms brigades (one of them, the 161st, an air assault brigade), an artillery brigade, an air-defence brigade, a special operations brigade, an engineer and chemical-defence brigade and a service support brigade; transport and attack helicopters, tilt-rotor aircraft, main battle tanks, wheeled infantry fighting vehicles and long-range rocket artillery."
+    notes:
+      zh: "第 83 集团军 2017 年 4 月由原第 54 集团军改编，军部在河南新乡，守着京广和陇海两条铁路的交会处，是全军的战略机动部队，每年至少有一个旅跨战区演习。[[per_y4473e]]2027 年起任它的政治委员，战区参谋长[[per_5dzea0]]2031 年起当了六年军长，国防部部长[[per_1mf8yz]]接着当了三年，军里的干部说这里的军长不好当，前几任太有名。它的空中突击旅是全军最早的空中突击部队之一，一夜之间能把两个营送到五百公里外。2047 年，它重做了跨战区机动方案，现任军长[[per_0gfs3q]]坚持先在图上推演三个月再动一兵一车。"
+      en: "The 83rd Group Army was formed in April 2017 from the old 54th Group Army. Its headquarters is at Xinxiang in Henan, near the crossing of the Beijing–Guangzhou and Longhai railways; it is one of the army's strategic mobile forces, and at least one of its brigades exercises in another theatre every year. [[per_y4473e]] was its commissar from 2027; the theatre chief of staff, [[per_5dzea0]], commanded it for six years from 2031 and the Minister of National Defence, [[per_1mf8yz]], for three years after him, and its officers say it is a hard army to command because the last few commanders are too famous. Its air assault brigade is one of the oldest in the PLA and can put two battalions down five hundred kilometres away in a night. In 2047 it rewrote its plan for moving between theatres; its present commander, [[per_0gfs3q]], insisted on three months of map exercises before a single soldier or vehicle was moved."
+
+  - id: mil_jnvqba
+    precedence: 190
+    state: "country:CN"
+    parent: mil_xkgy1b
+    type: brigade
+    arms: [special]
+    number: 161
+    names: {zh: "陆军第 83 集团军空中突击第 161 旅", en: "161st Air Assault Brigade, 83rd Group Army"}
+    aliases: {zh: ["第 83 集团军空中突击第 161 旅", "空中突击第 161 旅"], en: ["PLA 161st Air Assault Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "凌翔宇", en: "Ling Xiangyu"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "古丽扎尔·麦麦提", en: "Gulzar Memet"}
+    motto: {zh: "旋翼一响，直插纵深", en: "When the rotors turn, we go in deep"}
+    equipment:
+      zh: "三个空中突击营、两个运输直升机营、一个攻击直升机营、一个倾转旋翼机营、一个轻型炮兵营、一个机务营和一个勤务保障营；直升机和倾转旋翼机约一百架，可吊运的轻型突击车和榴弹炮。"
+      en: "Three air assault battalions, two transport helicopter battalions, an attack helicopter battalion, a tilt-rotor battalion, a light artillery battalion, a maintenance battalion and a service support battalion; about a hundred helicopters and tilt-rotors, with light assault vehicles and howitzers that can be slung beneath them."
+    notes:
+      zh: "空中突击第 161 旅驻河南新乡，2017 年把步兵和直升机编进同一个旅，步兵和飞行员在一个食堂吃饭。2034 年旅里装备了倾转旋翼机，投送距离从三百公里加到八百公里，前两年摔过一架，机组三人牺牲，出事那天如今是全旅的安全日，不飞行，只检查飞机。曾当过陆航旅旅长的[[per_5dzea0]]任军长时，把每年的跨昼夜空中突击演习定成了必考科目。旅长[[per_spw817]]飞过旅里的每一种直升机，副旅长[[per_dyh36p]]是倾转旋翼机营的首任营长。"
+      en: "The 161st Air Assault Brigade is stationed at Xinxiang, Henan; in 2017 it put infantry and helicopters into one brigade, and riflemen and pilots have eaten in the same mess hall ever since. In 2034 it received tilt-rotors, which took its reach from three hundred kilometres to eight hundred; one was lost in the first two years with its crew of three, and the date of the crash is now the brigade's safety day, when nothing flies and every aircraft is inspected. [[per_5dzea0]], who had led an army aviation brigade himself, made the yearly day-and-night air assault exercise a compulsory test when he commanded the group army. The brigade commander, [[per_spw817]], has flown every type of helicopter it owns, and the deputy, [[per_dyh36p]], was the first commander of its tilt-rotor battalion."
+
+  - id: mil_p62b2h
+    precedence: 191
+    state: "country:CN"
+    parent: mil_xkgy1b
+    type: brigade
+    arms: [combined_arms]
+    number: 58
+    charge: swords
+    names: {zh: "陆军第 83 集团军合成第 58 旅", en: "58th Combined-Arms Brigade, 83rd Group Army"}
+    aliases: {zh: ["第 83 集团军合成第 58 旅", "中型合成第 58 旅"], en: ["PLA 58th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6100
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "牛宏亮", en: "Niu Hongliang"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "杭思远", en: "Hang Siyuan"}
+    motto: {zh: "铁路、公路、天上，哪条路都是战场的路", en: "By rail, by road or by air, every road leads to the field"}
+    equipment:
+      zh: "中型合成旅：四个中型合成营、一个炮兵营、一个防空营、一个侦察营、一个作战支援营和一个勤务保障营；轮式步兵战车、轮式突击车、车载榴弹炮，以及给每个班配的一架折叠式侦察无人机。"
+      en: "A medium combined-arms brigade: four medium combined-arms battalions, an artillery battalion, an air-defence battalion, a reconnaissance battalion, a combat support battalion and a service support battalion, with wheeled infantry fighting vehicles, wheeled assault guns, truck-mounted howitzers and a folding reconnaissance drone for every squad."
+    notes:
+      zh: "合成第 58 旅驻河南许昌，一年有四个多月不在营区，朱日和、青铜峡、三界的训练场都去过，全军跨区演习的次数它排第一。旅里的家属院有一面墙，画着一张全国地图，孩子们用图钉标出爸爸妈妈这个月在哪里。2039 年它在朱日和第三次和「蓝军旅」对抗，终于打成平手，那天的作战日志现在印在新兵手册的第一页。2047 年照集团军的新机动方案，它同驻山西晋城的合成第 60 旅对调营区训练了半年，人是坐一列绿皮专列换过去的。旅长[[per_axb2dw]]说，这个旅最值钱的不是战车，是会在火车上睡觉的兵。"
+      en: "The 58th Combined-Arms Brigade is stationed at Xuchang, Henan, and is away from its camp more than four months a year; it has used the training grounds of Zhurihe, Qingtongxia and Sanjie, and has made more cross-theatre exercises than any other brigade in the army. On one wall of its family quarters is painted a map of the country, where the children mark with drawing pins where their mothers and fathers are this month. In 2039, at its third meeting with the 'Blue Force' brigade at Zhurihe, it at last fought it to a draw, and that day's war diary is now printed on the first page of the recruits' handbook. In 2047, under the group army's new movement plan, it changed camps for half a year with the 60th Combined-Arms Brigade at Jincheng in Shanxi, and its people went there aboard an old green troop train. Its commander, [[per_axb2dw]], says its most valuable property is not its vehicles but soldiers who can sleep on a train."
+
+  - id: mil_rpm0tm
+    precedence: 192
+    state: "country:CN"
+    parent: mil_xkgy1b
+    type: brigade
+    arms: [combined_arms]
+    number: 113
+    charge: shield_sword
+    names: {zh: "陆军第 83 集团军合成第 113 旅", en: "113th Combined-Arms Brigade, 83rd Group Army"}
+    aliases: {zh: ["第 83 集团军合成第 113 旅", "重型合成第 113 旅"], en: ["PLA 113th Combined-Arms Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6500
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "胥大勇", en: "Xu Dayong"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "滕雪梅", en: "Teng Xuemei"}
+    motto: {zh: "跑得到，守得住", en: "Get there, and hold"}
+    equipment:
+      zh: "重型合成旅：三个重型合成营、一个轻型合成营、一个炮兵营、一个防空营、一个侦察营、一个作战支援营和一个勤务保障营；主战坦克、履带式步兵战车、自行榴弹炮、巡飞弹发射车和黄河渡河用的带式舟桥。"
+      en: "A heavy combined-arms brigade: three heavy and one light combined-arms battalions, an artillery battalion, an air-defence battalion, a reconnaissance battalion, a combat support battalion and a service support battalion, with main battle tanks, tracked infantry fighting vehicles, self-propelled howitzers, loitering-munition launchers and ribbon bridges for crossing the Yellow River."
+    notes:
+      zh: "合成第 113 旅驻河南安阳，它的前身在朝鲜战场上一夜徒步穿插七十多公里，旅里至今每年冬天走一次同样的距离，军官和士兵一样背包，旅长走在最前面。重型旅的看家本事是渡黄河：在封丘的训练渡口，旅里能用四十分钟架起一座走坦克的浮桥，2043 年河面流凌，舟桥兵在冰块里架桥用了七十分钟。旅长[[per_y1nxwb]]是舟桥兵出身，副旅长[[per_pkng97]]每年徒步都走在收容车旁边，最后一个到。"
+      en: "The 113th Combined-Arms Brigade is stationed at Anyang, Henan. Its predecessor marched more than seventy kilometres on foot in one night behind the lines in the Korean War, and every winter the brigade walks the same distance, officers with the same packs as the soldiers and the brigade commander in front. For a heavy brigade its special skill is crossing the Yellow River: at its training ferry in Fengqiu it can lay a floating bridge fit for tanks in forty minutes, and in 2043, with the river full of drifting ice, its bridging troops did it among the floes in seventy. Its commander, [[per_y1nxwb]], was a bridging soldier, and the deputy, [[per_pkng97]], walks beside the sick wagon on every winter march and comes in last."
+
+  - id: mil_2pf69x
+    precedence: 193
+    state: "country:CN"
+    parent: mil_y7qa4g
+    type: air_command
+    branch: air_force
+    arms: [air]
+    names: {zh: "中部战区空军", en: "Central Theatre Air Force"}
+    aliases: {zh: ["解放军中部战区空军"], en: ["PLA Central Theatre Air Force"]}
+    founded: "2016.02"
+    hq_in: "country:CN"
+    strength: 35000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "臧云龙", en: "Zang Yunlong"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "商静文", en: "Shang Jingwen"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "毛一鹏", en: "Mao Yipeng"}
+    uniform:
+      zh: "深蓝灰色常服，帽徽为八一五星加银色双翼，领花是金色翅膀和五星，飞行员左胸佩飞行等级章；飞行时穿橄榄色抗荷服和头盔。"
+      en: "A deep blue-grey service uniform; the cap badge sets the August 1 star between silver wings, the collar badges are gold wings and a star, and pilots wear their flying grade badge on the left breast; in the air, olive anti-g suits and helmets."
+      prompt: "a deep blue-grey PLA Air Force officer's service uniform, a peaked cap with a red star between silver wings, gold wing collar badges, pilot's badge on the left breast, shoulder boards with gold stars, ribbon bars"
+    motto: {zh: "首都的天，寸云不让", en: "Not one cloud of the capital's sky is yielded"}
+    equipment:
+      zh: "大同、武汉两个航空基地，下辖歼击、轰炸、运输和无人机部队；环绕首都的地空导弹旅和雷达旅，激光反无人机系统、预警机分队，以及同北京卫戍区防空旅联网的低空监视网。"
+      en: "Two air bases, at Datong and Wuhan, with fighter, bomber, transport and drone units; the surface-to-air missile and radar brigades that ring the capital, laser counter-drone systems, an airborne early-warning detachment, and a low-level surveillance network linked with the air-defence brigade of the Beijing Garrison."
+    notes:
+      zh: "中部战区空军 2016 年 2 月由原北京军区空军改编，机关在北京，最要紧的任务是首都防空，此外还管着华中的轰炸机和运输机。空军司令员[[per_bq4swf]]2033 年起在这里当了五年司令员，中部战区副司令员[[per_rk813b]]接了她的班，直到 2044 年 11 月。它的作战值班室从来不关灯，墙上的钟有两只，一只走北京时间，一只记着上一次漏情之后过了多少天，目前是四千多天。2030 年代无人机猛增，它把地空导弹、激光武器和民航雷达接进同一张空情图，北京上空的不明目标平均二十秒就能查清。现任司令员[[per_qmxmv5]]要求每个机关干部一年到雷达站住满十五天。"
+      en: "The Central Theatre Air Force was formed in February 2016 from the old Beijing Military Region Air Force. Its headquarters is in Beijing; its first duty is the air defence of the capital, and it also controls the bombers and transports of central China. [[per_bq4swf]], now Commander of the Air Force, commanded it for five years from 2033, and [[per_rk813b]], now deputy commander of the Central Theatre, succeeded her until November 2044. The lights in its operations room are never turned off, and there are two clocks on the wall: one keeps Beijing time, and the other counts the days since a contact was last missed, now more than four thousand. When drones multiplied in the 2030s it joined missiles, lasers and civil radars in one air picture, and an unknown contact over Beijing is now identified in twenty seconds on average. Its present commander, [[per_qmxmv5]], requires every staff officer to live for fifteen days a year at a radar station."
+
+  - id: mil_nd9qh5
+    precedence: 194
+    state: "country:CN"
+    parent: mil_2pf69x
+    type: air_command
+    arms: [air]
+    names: {zh: "中部战区空军大同基地", en: "Datong Base of the Central Theatre Air Force"}
+    aliases: {zh: ["空军大同基地"], en: ["Datong Air Base Command"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 8000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "贺长空", en: "He Changkong"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "梅若兰", en: "Mei Ruolan"}
+    motto: {zh: "塞上起飞，首都放心", en: "We take off beyond the Wall, and the capital rests easy"}
+    equipment:
+      zh: "三个歼击航空兵旅，隐身战斗机和忠诚僚机无人机，大同、张家口方向的四个场站，山洞机库，以及一个机动雷达营。"
+      en: "Three fighter brigades with stealth fighters and loyal-wingman drones, four air stations on the Datong and Zhangjiakou side, hangars tunnelled into the mountains and a mobile radar battalion."
+    notes:
+      zh: "大同基地 2017 年组建，司令部在山西大同，管着首都西北方向的歼击航空兵，战斗值班的飞机五分钟内必须离地。中部战区副司令员[[per_rk813b]]2022 年到 2028 年先后任它的参谋长和司令员，他是地空导弹兵出身，来了以后定下规矩：飞行员每年要到导弹阵地当一星期兵。塞外春天的沙尘暴能把能见度压到两百米，基地的仪表着陆成绩在空军里常年第一。2040 年它第一个把忠诚僚机无人机编进值班序列，一名飞行员带两架。基地食堂的刀削面有名，外场机务能端着碗站着吃完，碗里不进一粒沙。"
+      en: "The Datong Base was formed in 2017 with its headquarters at Datong, Shanxi, and controls the fighters on the north-western approach to the capital; aircraft on alert must be off the ground within five minutes. [[per_rk813b]], now deputy commander of the Central Theatre, was its chief of staff and then its commander from 2022 to 2028; a missile man himself, he laid down that every pilot must serve a week each year as a private at a missile site. The spring dust storms beyond the Wall can cut visibility to two hundred metres, and the base has long led the Air Force in instrument landings. In 2040 it was the first to put loyal-wingman drones on alert, two to a pilot. Its mess is known for its knife-cut noodles, which the ground crews can finish standing on the flight line without a grain of sand in the bowl."
+
+  - id: mil_enn50a
+    precedence: 195
+    state: "country:CN"
+    parent: mil_2pf69x
+    type: air_command
+    arms: [air]
+    names: {zh: "中部战区空军武汉基地", en: "Wuhan Base of the Central Theatre Air Force"}
+    aliases: {zh: ["空军武汉基地"], en: ["Wuhan Air Base Command"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 6300
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "熊楚江", en: "Xiong Chujiang"}
+    offices:
+      - title: {zh: "副司令员", en: "Deputy Commander"}
+        name: {zh: "丁一诺", en: "Ding Yinuo"}
+    motto: {zh: "江汉起飞，万里可达", en: "From the Jianghan plain, ten thousand li within reach"}
+    equipment:
+      zh: "一个轰炸航空兵旅、一个运输航空兵团、一个歼击航空兵旅和一个无人机大队，湖北、河南的四个场站；远程轰炸机、大型运输机和空中加油机。"
+      en: "A bomber brigade, a transport regiment, a fighter brigade and a drone group, with four air stations in Hubei and Henan; long-range bombers, heavy transports and tankers."
+    notes:
+      zh: "武汉基地 2017 年组建，司令部在湖北武汉，管着华中的轰炸机和运输机，空降兵军平时跳伞用的飞机大多由它派出。2020 年初疫情时，刚组建三年的基地保障军队运输机在天河机场昼夜起降，送来医疗队和物资，场站的地勤连续工作了四十天。2032 年川西地震，它的运输机两天飞了九十六个架次，伞兵第一批跳进茂县时坐的就是它的飞机。司令员[[per_j37ne2]]是当年的机长之一。长江边夏天鸟多，场站养着六只退役军犬专门赶鸟，编制表上写的是「驱鸟组」。"
+      en: "The Wuhan Base was formed in 2017 with its headquarters at Wuhan, Hubei. It controls the bombers and transports of central China, and most of the aircraft from which the Airborne Corps makes its training jumps are its own. In the epidemic early in 2020 the base, only three years old, kept military transports landing day and night at Tianhe airport with medical teams and supplies, and its ground crews worked for forty days without a break. In the western Sichuan earthquake of 2032 its transports flew ninety-six sorties in two days, and it was from them that the first paratroopers jumped into Maoxian; the present commander, [[per_j37ne2]], was one of the captains. Birds are thick along the Yangtze in summer, and the air station keeps six retired army dogs to chase them off, entered on the establishment as the 'bird-scaring team'."
+
+  - id: mil_vvhs6y
+    precedence: 196
+    state: "country:CN"
+    parent: mil_2pf69x
+    type: brigade
+    arms: [missile, air]
+    number: 5
+    names: {zh: "中部战区空军地空导弹第 5 旅", en: "5th Surface-to-Air Missile Brigade, Central Theatre Air Force"}
+    aliases: {zh: ["空军地空导弹第 5 旅"], en: ["PLA 5th Surface-to-Air Missile Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 5100
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "封学军", en: "Feng Xuejun"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "蓝天佑", en: "Lan Tianyou"}
+    motto: {zh: "抬头是首都，低头是阵地", en: "The capital above our heads, the site beneath our feet"}
+    equipment:
+      zh: "六个地空导弹营、一个激光拦截营、一个雷达营和一个技术保障营；远程和中程地空导弹、车载激光武器、相控阵制导雷达，阵地分布在北京周边的平原和山地。"
+      en: "Six surface-to-air missile battalions, a laser interception battalion, a radar battalion and a technical support battalion; long- and medium-range missiles, vehicle-mounted lasers and phased-array guidance radars, on sites in the plains and hills around Beijing."
+    notes:
+      zh: "地空导弹第 5 旅由原北京军区空军的地空导弹师改编，旅部在北京大兴，负责首都防空的南面扇区。中部战区副司令员[[per_rk813b]]2017 年到 2022 年在这里从参谋长做到旅长，全旅十几处阵地的土他都踩过。山上的阵地冬天断水，兵们用水壶接力往上背，2036 年起才全部通了管道。2041 年旅里装备了第一批车载激光武器，打一架小无人机的成本从几十万元降到几块钱电费。旅长[[per_e32p9v]]和副旅长[[per_017897]]都住在阵地上，周末轮流下山回家。"
+      en: "The 5th Surface-to-Air Missile Brigade was formed from the missile division of the old Beijing Military Region Air Force. Its headquarters is in Daxing, Beijing, and it holds the southern sector of the capital's air defence. [[per_rk813b]], now deputy commander of the Central Theatre, rose from chief of staff to commander here between 2017 and 2022 and has walked the ground of every one of its dozen or so sites. The hill sites had no water in winter, and the soldiers used to carry it up in relays of canteens until pipes reached them all in 2036. In 2041 the brigade received the first vehicle-mounted lasers, which cut the cost of downing a small drone from hundreds of thousands of yuan to a few yuan of electricity. Its commander, [[per_e32p9v]], and deputy, [[per_017897]], both live on the sites and take turns to go home at weekends."
+
+  - id: mil_kc5qyr
+    precedence: 197
+    state: "country:CN"
+    parent: mil_y7qa4g
+    type: command
+    branch: army
+    names: {zh: "中部战区陆军", en: "Central Theatre Ground Force"}
+    aliases: {zh: ["解放军中部战区陆军"], en: ["PLA Central Theatre Ground Force"]}
+    founded: "2016.02"
+    hq_in: "country:CN"
+    strength: 10000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "霍振山", en: "Huo Zhenshan"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "温景明", en: "Wen Jingming"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "赖雨晴", en: "Lai Yuqing"}
+    motto: {zh: "一声令下，全线皆动", en: "At one order, the whole line moves"}
+    equipment:
+      zh: "陆军机关和指挥所，一个信息保障旅、一个情报侦察旅，以及直属的综合训练基地、军械仓库和预备役部队；作战指挥由战区负责，陆军机关管训练、装备和人员。"
+      en: "The army headquarters and its command posts, an information support brigade, a reconnaissance brigade, and the directly held training base, ordnance depots and reserve units; the theatre commands operations, and the army headquarters looks after training, equipment and people."
+    notes:
+      zh: "中部战区陆军 2016 年 2 月组建，机关在河北石家庄，给战区的三个集团军管训练、装备和干部，打仗时集团军直接听战区指挥。它自己带的部队不多，主要是信息保障旅和情报侦察旅，一个管通，一个管看。战区司令员[[per_pf3wvs]]2030 年代在这里先当参谋长后当司令员，战区参谋长[[per_5dzea0]]给她当过参谋长，第 81 集团军军长[[per_3fsenv]]2048 年从参谋长任上离开。机关大楼只有五层，没有电梯，司令员的办公室在顶楼，说是为了让来汇报的人在楼梯上把话想短些。现任司令员[[per_nknj2b]]每年冬天带机关干部下连当兵半个月，铺盖自己背。"
+      en: "The Central Theatre Ground Force was formed in February 2016, with its headquarters at Shijiazhuang in Hebei. It handles training, equipment and officers for the theatre's three group armies, which answer directly to the theatre in war. It has few troops of its own, chiefly the information support brigade and the reconnaissance brigade: one keeps everyone talking, the other keeps watch. The theatre commander, [[per_pf3wvs]], was its chief of staff and then its commander in the 2030s, with the present theatre chief of staff, [[per_5dzea0]], as her own chief of staff, and [[per_3fsenv]], commander of the 81st Group Army, left the same post in 2048. The headquarters has five floors and no lift, and the commander's office is at the top, so that people coming to report, it is said, may shorten what they have to say on the stairs. The present commander, [[per_nknj2b]], takes the staff to serve in the ranks for half a month every winter, carrying his own bedding."
+
+  - id: mil_jycvxy
+    precedence: 198
+    state: "country:CN"
+    parent: mil_kc5qyr
+    type: brigade
+    arms: [logistics]
+    names: {zh: "中部战区陆军信息保障旅", en: "Information Support Brigade of the Central Theatre Ground Force"}
+    aliases: {zh: ["战区陆军信息保障旅（中部）"], en: ["Central Theatre Ground Force Signals Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 2900
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "阮承志", en: "Ruan Chengzhi"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "白洁琼", en: "Bai Jieqiong"}
+    motto: {zh: "线不断，令不停", en: "The line holds, and the orders never stop"}
+    equipment:
+      zh: "四个信息通信营、一个无人机中继营、一个光缆维护营和一个网络防护分队；车载卫星站、散射通信车、系留无人机和一千多公里的国防光缆。"
+      en: "Four signals battalions, a drone relay battalion, a cable maintenance battalion and a network protection team, with vehicle-mounted satellite stations, troposcatter vehicles, tethered drones and more than a thousand kilometres of defence cable."
+    notes:
+      zh: "信息保障旅 2017 年由原北京军区的通信团扩编，旅部在石家庄，战区司令员[[per_pf3wvs]]和政治委员[[per_y4473e]]年轻时都在那个通信团，一个是排长、连长，一个是技术员、指导员。旅里负责把中部战区陆军的指挥所和三个集团军连在一起，光缆翻过太行山，巡线兵一年要走坏四双鞋。2033 年海河洪水冲断了沧州一带的公网，旅里的系留无人机在空中挂了十九天，替三个县接通了电话。旅史室里放着一部老式磁石电话，还能摇通，每个新兵入营那天用它给旅长[[per_2ms76j]]报到。"
+      en: "The Information Support Brigade was expanded in 2017 from a signals regiment of the old Beijing Military Region and has its headquarters at Shijiazhuang; the theatre commander, [[per_pf3wvs]], and the theatre commissar, [[per_y4473e]], both served in that regiment when young, one as a platoon and company commander, the other as a technician and political instructor. It links the command posts of the Central Theatre Ground Force with the three group armies; its cable climbs over the Taihang, and a linesman wears out four pairs of boots a year. When the Hai River flood of 2033 broke the public network around Cangzhou, the brigade's tethered drones hung in the air for nineteen days and carried the telephones of three counties. In its museum stands an old magneto telephone that still works, and every recruit reports by it to the brigade commander, [[per_2ms76j]], on the first day."
+
+  - id: mil_y5q991
+    precedence: 199
+    state: "country:CN"
+    parent: mil_kc5qyr
+    type: brigade
+    arms: [special]
+    names: {zh: "中部战区陆军情报侦察旅", en: "Reconnaissance Brigade of the Central Theatre Ground Force"}
+    aliases: {zh: ["战区陆军情报侦察旅（中部）"], en: ["Central Theatre Ground Force Reconnaissance Brigade"]}
+    founded: "2017.04"
+    hq_in: "country:CN"
+    strength: 2700
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "海日汗", en: "Hairhan"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "骆晓峰", en: "Luo Xiaofeng"}
+    motto: {zh: "看得远，说得准", en: "See far, report true"}
+    equipment:
+      zh: "两个无人侦察机营、一个技术侦察营、一个地面侦察营、一个数据处理营和一个保障营；长航时无人机、地面侦察雷达、无人值守传感器和图像判读系统。"
+      en: "Two reconnaissance drone battalions, a signals intelligence battalion, a ground reconnaissance battalion, a data processing battalion and a support battalion, with long-endurance drones, ground surveillance radars, unattended sensors and image interpretation systems."
+    notes:
+      zh: "情报侦察旅 2017 年组建，旅部在河北邢台，靠着太行山的东坡，无人机从山前的跑道起飞，两小时能到战区的任何一个角落。旅里用机器判读图像已有二十年，但仍保留一个人工判读班，规矩是机器说「没有」的时候，人要再看一遍。2042 年的一次演习里，正是这个班从一片玉米地的影子里认出了对手的指挥所。平时它也给地方帮忙，每年汛期和春季防火期，太行山的火点图和河堤图都由它来画。旅长[[per_h869tz]]是草原上长大的蒙古族，副旅长[[per_g2f0pe]]在人工判读班干了六年。"
+      en: "The Reconnaissance Brigade was formed in 2017, with its headquarters at Xingtai, Hebei, under the eastern slope of the Taihang; its drones take off from a runway at the foot of the hills and can reach any corner of the theatre in two hours. It has used machines to read images for twenty years but still keeps a section of human interpreters, whose rule is that when the machine says 'nothing', someone looks again. In an exercise in 2042 it was this section that found the other side's command post by a shadow in a field of maize. It also helps the civil authorities: in every flood season and spring fire season the maps of fires in the Taihang and of the state of the embankments are its work. Its commander, [[per_h869tz]], is a Mongol who grew up on the grasslands, and the deputy, [[per_g2f0pe]], spent six years in the interpreters' section."
+
+  - id: mil_apxn4h
+    precedence: 200
+    state: "country:CN"
+    parent: mil_zhgkxe
+    type: command
+    arms: [logistics]
+    names: {zh: "沈阳联勤保障中心", en: "Shenyang Joint Logistic Support Centre"}
+    aliases: {zh: ["沈阳中心"], en: ["Shenyang Centre"]}
+    founded: "2016.09"
+    hq_in: "country:CN"
+    strength: 14000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "宋北辰", en: "Song Beichen"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "佟丽君", en: "Tong Lijun"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "夏侯明", en: "Xiahou Ming"}
+    motto: {zh: "零下四十度，热饭热油送到位", en: "At forty below, hot food and warm fuel, delivered"}
+    equipment:
+      zh: "第 964 医院和中心下属的其他十二所医院，一个寒区运输投送旅、一个油料管线旅，黑龙江、吉林、辽宁和内蒙古东部的综合仓库，野战炊事车、暖库和低温油料。"
+      en: "Hospital 964 and twelve other hospitals, a cold-region transport and delivery brigade and a fuel pipeline brigade, general depots in Heilongjiang, Jilin, Liaoning and eastern Inner Mongolia, field kitchens, heated stores and low-temperature fuels."
+    notes:
+      zh: "沈阳联勤保障中心 2016 年 9 月组建，保障北部战区，最北的仓库在黑龙江边，冬天要先给锁眼化冻才能开库门。中央军委后勤保障部部长[[per_nk9qk3]]2020 年代在这里当过副司令员和司令员，联勤保障部队参谋长[[per_rx184k]]也从这里的油料仓库起步，把仓库的收发和盘点交给了机器人；退役军人事务部部长[[per_69baqn]]2034 年起在这里当了六年政治委员。中心的看家本领是严寒保障，零下四十度的油料配方、暖箱车和自热口粮都在大兴安岭的试验站试过。现任司令员[[per_hws7x6]]定了一条：给前线送去的饭，端到兵手里还得烫嘴。"
+      en: "The Shenyang Joint Logistic Support Centre was formed in September 2016 to support the Northern Theatre. Its northernmost depot stands on the Heilong River, where in winter the lock must be thawed before the door can be opened. [[per_nk9qk3]], now head of the Logistic Support Department of the Central Military Commission, was its deputy commander and commander in the 2020s; [[per_rx184k]], chief of staff of the Joint Logistic Support Force, also began in one of its fuel depots and handed the depots' issuing and stocktaking to robots; and [[per_69baqn]], now Minister of Veterans Affairs, was its commissar for six years from 2034. Its special skill is supply in deep cold: fuel blends for forty below, heated-body lorries and self-heating rations have all been tried at its test station in the Greater Khingan. The present commander, [[per_hws7x6]], has laid down that food sent to the front must still burn the tongue when it reaches the soldier's hands."
+
+  - id: mil_eqgttw
+    precedence: 201
+    state: "country:CN"
+    parent: mil_apxn4h
+    type: other
+    arms: [logistics, medical]
+    number: 964
+    names: {zh: "联勤保障部队第 964 医院", en: "Hospital 964 of the Joint Logistic Support Force"}
+    aliases: {zh: ["解放军第 964 医院"], en: ["PLA Hospital 964"]}
+    founded: "2018.07"
+    hq_in: "country:CN"
+    strength: 2900
+    commander:
+      title: {zh: "院长", en: "Director"}
+      name: {zh: "朴善姬", en: "Piao Shanji"}
+    offices:
+      - title: {zh: "副院长", en: "Deputy Director"}
+        name: {zh: "谭少卿", en: "Tan Shaoqing"}
+    motto: {zh: "再冷的手，也要焐热", en: "However cold the hand, we warm it"}
+    equipment:
+      zh: "一千一百张床位，冻伤与寒区创伤科、急诊医学科、骨科和康复科，寒区医学实验室的低温舱，两支雪地履带救护车医疗队和一个直升机停机坪。"
+      en: "1,100 beds, departments of frostbite and cold-region trauma, emergency medicine, orthopaedics and rehabilitation, a cold chamber in its laboratory of cold-region medicine, two medical teams with tracked snow ambulances and a helicopter pad."
+    notes:
+      zh: "第 964 医院在吉林长春，前身是沈阳军区的一所老医院，2018 年改为现名，是全军冻伤救治的中心之一。它的冻伤科有一条老规矩，复温用的水要护士先把自己的手放进去试，说温度计不会喊疼。2036 年起医院同马斯林山的第 977 医院轮换医生，带回来的重度冻伤保肢方案让截肢率降了三成。每年一月，两支医疗队坐着履带救护车跟部队进大兴安岭，在帐篷里做手术。院长[[per_9bz5dx]]是朝鲜族外科医生，副院长[[per_chr38w]]管急诊，医院一半病人是长春市民，冬天夜里的急诊室常常坐满滑倒摔伤的老人。"
+      en: "Hospital 964 is in Changchun, Jilin. It began as an old hospital of the Shenyang Military Region, took its present name in 2018 and is one of the army's centres for treating frostbite. The frostbite department has an old rule: before a limb is rewarmed, the nurse puts her or his own hand in the water, because a thermometer does not cry out. Since 2036 it has exchanged doctors with Hospital 977 at Maslin Mountain, and the limb-saving treatment they brought back cut amputations by a third. Every January two medical teams follow the troops into the Greater Khingan in tracked ambulances and operate in tents. Its director, [[per_9bz5dx]], is a Korean surgeon, and the deputy, [[per_chr38w]], runs the emergency side; half the patients are townspeople, and on winter nights the waiting room fills with old people who have slipped on the ice."
+
+  - id: mil_e0pbdm
+    precedence: 202
+    state: "country:CN"
+    parent: mil_apxn4h
+    type: brigade
+    arms: [logistics]
+    names: {zh: "沈阳联勤保障中心寒区运输投送旅", en: "Cold-Region Transport and Delivery Brigade of the Shenyang Centre"}
+    aliases: {zh: ["沈阳中心寒区运输投送旅"], en: ["Shenyang Cold-Region Transport Brigade"]}
+    founded: "2030.04"
+    hq_in: "country:CN"
+    strength: 4000
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "尤成江", en: "You Chengjiang"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "姚春雪", en: "Yao Chunxue"}
+    motto: {zh: "天再冷，车不熄火", en: "However cold it gets, the engines run"}
+    equipment:
+      zh: "三个汽车运输营、一个铁路装载营、一个无人投送营和一个保障营；寒区重型卡车约六百辆、暖箱车、履带式全地形运输车、货运无人机和冰上道路勘测设备。"
+      en: "Three motor transport battalions, a rail loading battalion, a drone delivery battalion and a support battalion, with about six hundred heavy lorries for cold regions, heated-body lorries, tracked all-terrain carriers, cargo drones and equipment for surveying roads on ice."
+    notes:
+      zh: "寒区运输投送旅 2030 年由沈阳中心的运输投送大队扩编，旅部在哈尔滨。它最特别的路每年只开三个月：松花江和黑龙江封冻以后，勘测组在冰上钻孔量厚度，插上红旗，重车就从江面上走，比岸上的盘山路近一半。2037 年一月，一辆油罐车压破冰层沉进黑龙江，两名司机被救起，此后每辆上冰的车都不关车门，也不系安全带。旅长[[per_nnx9ap]]是在江边长大的赫哲族，看冰的颜色就能估出厚度。旅里发动机从十一月到三月不熄火，值夜的人叫「暖车班」。"
+      en: "The Cold-Region Transport and Delivery Brigade was expanded from the Shenyang centre's transport group in 2030, with its headquarters at Harbin. Its strangest road is open three months a year: when the Songhua and the Heilong freeze, survey teams drill the ice to measure it and set out red flags, and the heavy lorries take to the river, half the distance of the winding road ashore. In January 2037 a tanker broke through and sank in the Heilong; both drivers were pulled out, and since then every vehicle on the ice drives with its doors open and its belts unfastened. The brigade commander, [[per_nnx9ap]], a Hezhen who grew up beside the river, can judge the thickness of ice by its colour. From November to March the engines are never turned off, and those on duty at night are called the 'warm-engine watch'."
+
+  - id: mil_82jhgx
+    precedence: 203
+    state: "country:CN"
+    parent: mil_apxn4h
+    type: brigade
+    arms: [logistics]
+    names: {zh: "沈阳联勤保障中心油料管线旅", en: "Fuel Pipeline Brigade of the Shenyang Centre"}
+    aliases: {zh: ["沈阳中心油料管线旅"], en: ["Shenyang Fuel Pipeline Brigade"]}
+    founded: "2030.04"
+    hq_in: "country:CN"
+    strength: 2600
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "战玉良", en: "Zhan Yuliang"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "曲文涛", en: "Qu Wentao"}
+    motto: {zh: "油到，战车才到", en: "No fuel, no tanks"}
+    equipment:
+      zh: "两个输油管线营、一个野战管线营、一个油库营和一个油料化验站；东北输油管线的军用支线八百多公里、快速铺设的野战软管、低温油料和管道巡检机器人。"
+      en: "Two pipeline battalions, a field pipeline battalion, a fuel depot battalion and a fuel laboratory, with more than eight hundred kilometres of military branch lines of the north-eastern pipeline, quick-laying field hose, low-temperature fuels and pipe inspection robots."
+    notes:
+      zh: "油料管线旅 2030 年由沈阳中心的几个油料仓库和管线分队合编，旅部在辽宁锦州。联勤保障部队参谋长[[per_rx184k]]2016 年到 2021 年任油料仓库主任时，就负责现在归它管的一段管线，他画的泵站草图还贴在一营的值班室里。冬天油料会结蜡，管线每隔一段要加热，2035 年一次大风停电，兵们抱着柴油喷灯把一座泵站烤了一夜，管线没有停。2040 年起巡检机器人在管道里跑，兵们给每台都起了外号。旅长[[per_7dg58w]]有个习惯，到哪座泵站都先闻一闻空气，他能闻出百米外的渗漏。"
+      en: "The Fuel Pipeline Brigade was formed in 2030 from several fuel depots and pipeline units of the Shenyang centre, with its headquarters at Jinzhou, Liaoning. [[per_rx184k]], chief of staff of the Joint Logistic Support Force, was responsible for one stretch of what is now its line when he ran a fuel depot from 2016 to 2021, and his sketch of a pumping station still hangs in the duty room of the first battalion. In winter wax forms in the fuel and the line must be heated at intervals; when a gale cut the power in 2035, soldiers kept a pumping station warm all night with diesel blowlamps, and the line did not stop. Since 2040 inspection robots have run inside the pipe, and the soldiers have given each of them a nickname. Its commander, [[per_7dg58w]], sniffs the air first at every station he visits and can smell a leak a hundred metres off."
+
+  - id: mil_xnv144
+    precedence: 204
+    state: "country:CN"
+    parent: mil_zhgkxe
+    type: command
+    arms: [logistics]
+    names: {zh: "郑州联勤保障中心", en: "Zhengzhou Joint Logistic Support Centre"}
+    aliases: {zh: ["郑州中心"], en: ["Zhengzhou Centre"]}
+    founded: "2016.09"
+    hq_in: "country:CN"
+    strength: 14000
+    commander:
+      title: {zh: "司令员", en: "Commander"}
+      name: {zh: "路广平", en: "Lu Guangping"}
+    offices:
+      - title: {zh: "政治委员", en: "Political Commissar"}
+        name: {zh: "靳素云", en: "Jin Suyun"}
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "丛丽萍", en: "Cong Liping"}
+    motto: {zh: "九州通衢，一日即达", en: "At the crossroads of the nine provinces, one day to anywhere"}
+    equipment:
+      zh: "第 988 医院和中心下属的其他十一所医院，一个铁路投送旅、一个仓储供应旅，河南、河北、山西、陕西和湖北的综合仓库，以及把所有仓库接在一起的调度平台。"
+      en: "Hospital 988 and eleven other hospitals, a rail transport and delivery brigade and a storage and supply brigade, general depots in Henan, Hebei, Shanxi, Shaanxi and Hubei, and the dispatching platform that links all of its depots."
+    notes:
+      zh: "郑州联勤保障中心 2016 年 9 月组建，保障中部战区，同时是给其他战区补缺的总后备，因为京广、陇海两条铁路在郑州交会，从这里发车，一天之内能到大半个中国。联勤保障部队参谋长[[per_rx184k]]2037 年到 2042 年任司令员时，把全中心的仓库接进一个调度平台，库管员不再手工盘点。桂林中心司令员[[per_qyr9se]]和西宁中心政治委员[[per_ksjmk6]]也都在这里当过副职，联勤的人开玩笑说郑州中心是「主官中转站」。2048 年闽江洪水，它三天内发出十一列物资专列支援无锡中心。现任司令员[[per_frmh9g]]在调度大厅里没有自己的椅子，他说坐下就看不全屏幕了。"
+      en: "The Zhengzhou Joint Logistic Support Centre was formed in September 2016 to support the Central Theatre, and is also the general reserve that fills gaps for the others: the Beijing–Guangzhou and Longhai railways cross at Zhengzhou, and a train leaving there can reach most of China in a day. [[per_rx184k]], chief of staff of the Joint Logistic Support Force, commanded it from 2037 to 2042 and joined all of its depots in one dispatching platform, so that storekeepers no longer count stock by hand. [[per_qyr9se]], commander of the Guilin centre, and [[per_ksjmk6]], commissar of the Xining centre, were both deputies here, and logisticians joke that Zhengzhou is the 'transfer station for commanders'. In the Min River flood of 2048 it sent off eleven supply trains in three days to help the Wuxi centre. The present commander, [[per_frmh9g]], has no chair in the dispatching hall, because, he says, one cannot see the whole screen sitting down."
+
+  - id: mil_bnjrhq
+    precedence: 205
+    state: "country:CN"
+    parent: mil_xnv144
+    type: other
+    arms: [logistics, medical]
+    number: 988
+    names: {zh: "联勤保障部队第 988 医院", en: "Hospital 988 of the Joint Logistic Support Force"}
+    aliases: {zh: ["解放军第 988 医院"], en: ["PLA Hospital 988"]}
+    founded: "2018.07"
+    hq_in: "country:CN"
+    strength: 3200
+    commander:
+      title: {zh: "院长", en: "Director"}
+      name: {zh: "荆怀仁", en: "Jing Huairen"}
+    offices:
+      - title: {zh: "副院长", en: "Deputy Director"}
+        name: {zh: "殷若楠", en: "Yin Ruonan"}
+    motto: {zh: "先救命，再问名", en: "Save the life first, ask the name after"}
+    equipment:
+      zh: "一千三百张床位，烧伤与重症科、骨科、血液科和军人心理科，一支列车医院医疗队，一个血液冷链中心和一条专用铁路站台。"
+      en: "1,300 beds, departments of burns and intensive care, orthopaedics, haematology and military psychology, a hospital-train medical team, a cold-chain blood centre and a railway platform of its own."
+    notes:
+      zh: "第 988 医院在河南郑州，2018 年由几所军队医院合编成现名，最出名的是烧伤科和列车医院。列车医院有十二节车厢，三节手术车，平时停在医院后面的专用站台上，接到命令六小时发车。2021 年夏天郑州特大暴雨时医院停了电，医护用手捏着气囊给重症病人供氧，走了十九层楼梯把人转出来，这一夜后来写进了新医生的入职第一课。2041 年西江大洪水，列车医院开到梧州，在站台边做了四十天手术。院长[[per_a1vgzj]]是烧伤外科医生，副院长[[per_190dbk]]是列车医院的首任医疗队长之一。"
+      en: "Hospital 988 is in Zhengzhou, Henan; it was formed under its present name in 2018 from several military hospitals and is best known for its burns department and its hospital train. The train has twelve carriages, three of them operating theatres, stands at the hospital's own platform and can leave six hours after an order. When the great rainstorm of the summer of 2021 cut the hospital's power, doctors and nurses squeezed air bags by hand to keep the gravest patients breathing and carried them down nineteen floors, a night that is now the first lesson for every new doctor. In the great West River flood of 2041 the train went to Wuzhou and operated beside the platform for forty days. The director, [[per_a1vgzj]], is a burns surgeon, and the deputy, [[per_190dbk]], was one of the first leaders of the train's medical team."
+
+  - id: mil_rdyxsb
+    precedence: 206
+    state: "country:CN"
+    parent: mil_xnv144
+    type: brigade
+    arms: [logistics]
+    names: {zh: "郑州联勤保障中心铁路投送旅", en: "Rail Transport and Delivery Brigade of the Zhengzhou Centre"}
+    aliases: {zh: ["郑州中心铁路投送旅"], en: ["Zhengzhou Rail Transport Brigade"]}
+    founded: "2030.04"
+    hq_in: "country:CN"
+    strength: 3800
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "贾铁生", en: "Jia Tiesheng"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "孟佳音", en: "Meng Jiayin"}
+    motto: {zh: "钢轨所至，兵锋所至", en: "Where the rails run, the army can strike"}
+    equipment:
+      zh: "三个铁路装载营、一个汽车运输营、一个铁路抢修营和一个保障营；重型平车约五百辆、移动装载站台、列车捆绑加固机器人和一个可拼装的野战火车站。"
+      en: "Three rail loading battalions, a motor transport battalion, a railway repair battalion and a support battalion, with about five hundred heavy flat wagons, mobile loading ramps, lashing robots and a railway station that can be assembled in the field."
+    notes:
+      zh: "铁路投送旅 2030 年组建，旅部就在郑州的编组站旁边，全军跨战区演习的重装备有一多半由它装车。一个合成营的装备上火车，2017 年要六个小时，旅里现在用一小时四十分。2032 年川西地震时，新成立的旅在绵阳搭起第一座野战火车站，宝成线断了的地方，工程列车往前修一公里，车站就往前搬一公里。2039 年冬天有辆坦克在平车上滑动，差点出轨，旅里从此给每一根钢索编号，谁拧的写谁的名字。旅长[[per_8v3dp9]]是铁路工人的儿子，副旅长[[per_w3qhsb]]能背出全国一百多个军用站台的长度。"
+      en: "The Rail Transport and Delivery Brigade was formed in 2030, with its headquarters beside the marshalling yard at Zhengzhou, and loads more than half of the heavy equipment that crosses theatres for exercises. Putting a combined-arms battalion on a train took six hours in 2017; the brigade now does it in an hour and forty minutes. In the western Sichuan earthquake of 2032 the new brigade built its first field station at Mianyang, and where the Baoji–Chengdu line was broken the station moved forward a kilometre for every kilometre the repair train mended. In the winter of 2039 a tank slid on its flat wagon and nearly derailed a train, and since then every steel cable has had a number and the name of whoever tightened it. The brigade commander, [[per_8v3dp9]], is a railwayman's son, and the deputy, [[per_w3qhsb]], can recite the lengths of more than a hundred military platforms."
+
+  - id: mil_2mcmd1
+    precedence: 207
+    state: "country:CN"
+    parent: mil_xnv144
+    type: brigade
+    arms: [logistics]
+    names: {zh: "郑州联勤保障中心仓储供应旅", en: "Storage and Supply Brigade of the Zhengzhou Centre"}
+    aliases: {zh: ["郑州中心仓储供应旅"], en: ["Zhengzhou Storage Brigade"]}
+    founded: "2030.04"
+    hq_in: "country:CN"
+    strength: 3100
+    commander:
+      title: {zh: "旅长", en: "Brigade Commander"}
+      name: {zh: "计成林", en: "Ji Chenglin"}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "申一凡", en: "Shen Yifan"}
+    motto: {zh: "账上有的，架上就有", en: "What is in the book is on the shelf"}
+    equipment:
+      zh: "九座综合仓库和一个被装厂，立体货架、搬运机器人、恒温库和军民两用的物流园；中心调度平台的机房也设在这个旅。"
+      en: "Nine general depots and a clothing factory, with high-bay racking, handling robots, temperature-controlled stores and a logistics park shared with civil firms; the machine room of the centre's dispatching platform is also in the brigade."
+    notes:
+      zh: "仓储供应旅 2030 年由郑州中心的仓库合编，旅部在河南洛阳，最大的一座仓库在邙山的山洞里，常年十四度，存粮食和药品不用开空调。[[per_rx184k]]任中心司令员时拿这座山洞库做调度平台的试点，头三个月机器人天天撞墙，因为洞壁不直，后来是一名四级军士长用粉笔在地上画了一条线解决的。那条线现在换成了反光条，粉笔装在玻璃盒里。全旅每月抽一座仓库突击点库，账物不符超过千分之一，旅长[[per_9py64g]]要亲自去站台卸一天货。副旅长[[per_5zn338]]管调度平台，每个数字他都要人到架子前看一眼。"
+      en: "The Storage and Supply Brigade was formed in 2030 from the depots of the Zhengzhou centre, with its headquarters at Luoyang, Henan. Its largest store is a cavern in the Mang hills that stays at fourteen degrees all year and keeps grain and medicine without cooling. [[per_rx184k]], when he commanded the centre, chose the cavern to try out the dispatching platform; for three months the robots ran into the walls every day because the rock is not straight, until a sergeant solved it by chalking a line on the floor. The line is now a reflecting strip, and the chalk is kept in a glass case. One depot is chosen each month for a surprise count, and if stock and book differ by more than one in a thousand, the brigade commander, [[per_9py64g]], spends a day unloading at the platform himself. The deputy, [[per_5zn338]], runs the platform and sends someone to the shelf to check every figure."

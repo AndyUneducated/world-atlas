@@ -11,7 +11,7 @@ import { CHARGES } from "./lib/charges";
 import { cityFlag } from "./lib/cityFlags";
 import { FLAG_LAYOUT_VALUES } from "./lib/types";
 import { BASE_URL, EMPTY_FC } from "./lib/data";
-import { hasFlag, isWithin, stateOf, withFlag, type FlagSpec } from "./lib/read";
+import { displayName, hasFlag, isWithin, nameIn, stateOf, withFlag, type FlagSpec } from "./lib/read";
 import { LAYER_FILES, type AtlasData, type Entity } from "./lib/types";
 import { useAtlas } from "./store";
 import "./index.css";
@@ -32,7 +32,7 @@ function members(data: AtlasData): [string, Entity[]][] {
     return [["organisations", all.filter((e) => e.kind === "organization")]];
   if (pick === "blocs")
     return [["blocs and party internationals", all.filter((e) => e.kind === "bloc")]];
-  if (pick) return [[data.entities[pick]?.names.zh ?? pick, under(pick)]];
+  if (pick) return [[pick in data.entities ? displayName(data.entities[pick], "zh") : pick, under(pick)]];
   return [
     [
       "countries and territories",
@@ -54,7 +54,7 @@ function Plates({ data }: { data: AtlasData }) {
         .flatMap((e) => ((e.kind === "division" || e.kind === "bloc") && e.plates?.sample ? [{ e, plates: e.plates, sample: e.plates.sample }] : []))
         .map(({ e, plates, sample }) => (
           <figure key={e.id} style={{ margin: 0, background: "#fff", padding: 10, borderRadius: 8 }}>
-            <figcaption style={{ font: "12px system-ui", marginBottom: 6 }}>{e.names.zh}</figcaption>
+            <figcaption style={{ font: "12px system-ui", marginBottom: 6 }}>{displayName(e, "zh")}</figcaption>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 10, alignItems: "center" }}>
               <LicencePlate data={data} entity={e} text={sample} size={24} />
               {(e.kind === "division" ? e.children : []).slice(0, 5).map((id) => {
@@ -62,7 +62,7 @@ function Plates({ data }: { data: AtlasData }) {
                 return c.kind === "division" && c.plate_sample && <LicencePlate key={id} data={data} entity={c} text={c.plate_sample} size={19} />;
               })}
               {plates.series?.map((s) => (
-                <LicencePlate key={s.names.en} data={data} entity={data.entities[s.in ?? ""] ?? e} text={s.sample} style={s.style} size={19} />
+                <LicencePlate key={nameIn(s, "en")} data={data} entity={data.entities[s.in ?? ""] ?? e} text={s.sample} style={s.style} size={19} />
               ))}
             </div>
           </figure>
@@ -190,7 +190,7 @@ function Records({
               <Flag entity={e} size={20} />
             </div>
             <figcaption style={{ font: "11px system-ui", marginTop: 3 }}>
-              {e.names.zh}{" "}
+              {displayName(e, "zh")}{" "}
               <span style={{ color: "#888" }}>
                 {r.id} · {r.era}
               </span>
@@ -250,7 +250,7 @@ function Sheet({
                   <Flag entity={e} size={20} />
                 </div>
                 <figcaption style={{ font: "11px system-ui", marginTop: 3 }}>
-                  {e.names.zh} <span style={{ color: "#888" }}>{e.id}</span>
+                  {displayName(e, "zh")} <span style={{ color: "#888" }}>{e.id}</span>
                 </figcaption>
               </figure>
             ))}

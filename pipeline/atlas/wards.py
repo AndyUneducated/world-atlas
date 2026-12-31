@@ -7,6 +7,7 @@ import math
 from collections import deque
 
 import numpy as np
+from .grid import hypot
 
 SIDES = ((-1, 0), (1, 0), (0, -1), (0, 1))
 RING = ((-1, -1), (-1, 0), (-1, 1), (0, 1), (1, 1), (1, 0), (1, -1), (0, -1))
@@ -168,7 +169,7 @@ def _along(px, py, a, b):
     vx, vy = b[0] - a[0], b[1] - a[1]
     size = vx * vx + vy * vy
     t = np.clip(((px - a[0]) * vx + (py - a[1]) * vy) / size, 0, 1) if size else 0.0
-    return np.hypot(px - a[0] - t * vx, py - a[1] - t * vy)
+    return hypot(px - a[0] - t * vx, py - a[1] - t * vy)
 
 
 def _joined(points: list[tuple[float, float]], limit: float) -> list[tuple]:

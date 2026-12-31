@@ -1,0 +1,323 @@
+# Armed forces (M292): Greater Tsimarovan Reich (div_rbcxzz), part 4 of the subunits, laid over
+# world/military/greater-tsimarovan-reich-5.yaml (read that file first: notes, zones, rank ladders, uniforms). This part:
+# Military District I's Security Regiment, Military District II's South-West Road Security Regiment and Recruit Training
+# Regiment, the Antano Field Training Ground and Military District III's Rotation and Replacement Regiment, the artillery
+# battalion of the South-West Operational Group, the Coastal Fleet's Ship Squadron, the Air Force's Air Base Service Group
+# and Technical School, and the western and south-western detachments of the Protection Squadron Border Command. Most were
+# already named in the parents' equipment or in person cards, whose former commanders the notes and careers follow.
+# Only first-grade citizen men are officers. Cards: world/people/cards/greater-tsimarovan-reich-3.yaml.
+forces:
+  - id: mil_c5axx5
+    precedence: 45
+    state: div_rbcxzz
+    parent: mil_dhwc85
+    type: regiment
+    arms: [guard, security]
+    names: {zh: "帝国国防军第一军区警备团", en: "Security Regiment of Military District I"}
+    aliases: {zh: ["齐马罗沃第一军区警备团", "齐伊铁路警备团"], en: ["Tsimarovan 1st District Security Regiment", "Tsimarovo–Ilahy Railway Security Regiment"]}
+    founded: "2019.05"
+    hq_in: div_2xgnjq
+    strength: 1600
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "沃拉托乔·安德里安卡佐德拉", en: "Volatojo Andriankazodera"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "托沃尼艾纳·扎芬基亚卡", en: "Tovoniaina Zafinkiaka"}
+    motto: {zh: "炮管和铁轨都要有人看", en: "Gun barrels and rails both need watching"}
+    titles:
+      - {zh: "兵工厂的门卫（福罗纳工人的叫法）", en: "The Works' Doormen (as the workers of Forona call them)"}
+    honours:
+      - {order: ord_81qxqr, grade: third_class, years: [2028], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "南方战争期间铁路军运无一列被毁", en: "for losing not one military train on the railway in the Southern War"}}
+    equipment:
+      zh: "第 1 警备营守[[div_2xgnjq]]的兵工厂，第 2 警备营守齐伊铁路，两营都以步枪和轻机枪为主，有四十来辆旧卡车、六辆装钢板的轨道巡道车和一个军犬班。"
+      en: "The 1st Security Battalion guards the arms works of [[div_2xgnjq]] and the 2nd the Tsimarovo–Ilahy railway; both carry rifles and light machine-guns, with some forty old lorries, six rail trolleys plated with steel and a dog section."
+    notes:
+      zh: "警备团把第一军区原有的两个警备营编在一起，团部设在福罗纳，离兵工厂的铸造车间只隔一条街。第 1 营守厂门、弹药库和装车站台，工人上下班都要打开饭盒受检；2031 年有人把枪机零件藏在饭盒夹层里带出厂，十七名二等公民工人被抓走，从此厂里只许用铁丝编的饭篮。第 2 营分成二十几个哨所，沿齐伊铁路守桥梁、隧道和道岔，铁轨归[[mil_34ma9s]]的铁道修复营修，两家常为谁先发现塌方争功。团里的兵多是年纪偏大的预备役和从步兵旅退下来的伤愈者，步兵旅的人笑他们是「看门的」，他们回答说坦克也是从这扇门里开出去的。团没有自己的防区，驻地都在[[mil_ma3czv]]和地方警察的辖区里，出了厂墙和路基便无权查人，不过铁路沿线的村民说，他们并不总记得这一条。"
+      en: "The regiment joins the two security battalions Military District I already had; its headquarters is in Forona, one street from the foundry of the arms works. The 1st Battalion guards the gates, magazine and loading platforms, and workers open their lunch tins going in and out. In 2031 someone was found carrying bolt parts out under a false bottom in a tin; seventeen second-grade workers were taken away, and since then only baskets woven of wire have been allowed. The 2nd Battalion is spread over some twenty posts at the bridges, tunnels and points of the Tsimarovo–Ilahy railway. The track is mended by the railway repair battalion of the [[mil_34ma9s]], and the two often dispute who saw a landslip first. Most of the men are older reservists or soldiers of the infantry brigades back from wounds. The brigades call them doorkeepers; they answer that the tanks came out through this door too. The regiment has no zone of its own, for its posts lie in the areas of the [[mil_ma3czv]] and the local police; beyond the works wall and the embankment it has no right to stop anyone, though villagers along the line say it does not always remember that."
+
+  - id: mil_wy5134
+    precedence: 46
+    state: div_rbcxzz
+    parent: mil_nbgqvg
+    type: regiment
+    arms: [guard, security]
+    names: {zh: "帝国国防军第二军区西南公路警备团", en: "South-West Road Security Regiment of Military District II"}
+    aliases: {zh: ["齐马罗沃西南公路警备团", "贝拉纳公路警备团"], en: ["Tsimarovan South-West Road Regiment", "Belana Road Security Regiment"]}
+    founded: "2029.11"
+    hq_in: div_d63nh6
+    zone: [div_d63nh6, div_w3xn11, div_2yjhhr]
+    colour: "#C9A66B"
+    strength: 1000
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "凡詹贾卡·拉沃罗纳拉希", en: "Fanjanjaka Ravoronalahy"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "泰菲·拉隆巴", en: "Tefy Ralomba"}
+    motto: {zh: "路通着，前线就在", en: "While the road is open there is a front"}
+    titles:
+      - {zh: "黄尘团（车队在土路上扬起的尘土）", en: "The Yellow Dust Regiment (from the dust its convoys raise on the dirt roads)"}
+    honours:
+      - {order: ord_81qxqr, grade: third_class, years: [2035], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "沙暴中救出被困的运盐车队", en: "for bringing in the salt convoys trapped by a dust storm"}}
+    equipment:
+      zh: "三个公路巡逻连和一个汽车连，越野卡车约九十辆、水罐车十二辆、装机枪的皮卡三十辆，公路上设有九个沙袋哨卡。"
+      en: "Three road patrol companies and a motor transport company, with about ninety cross-country lorries, twelve water tankers and thirty pick-ups mounting machine-guns, and nine sandbagged posts on the road."
+    notes:
+      zh: "卡波拉边境冲突中，进攻部队的水和弹药全靠西南公路一条线，几次被切断，战线冻结后第二军区便专门编了这个团看路。它的防区是[[div_fv1vhe]]城区和盐湖、剑麻两个县，非军事区一侧由[[mil_hg6j37]]守。平日里它护送军车，检查南下的每一辆卡车，九个哨卡隔二三十公里一个，哨卡上的水缸对过路人开放，但要先看证件。盐场的运盐车由[[mil_nvpckk]]护送，两支队伍在同一条路上各有各的口令，2037 年一个夜里互相当成了走私车队，打伤三人，此后每天傍晚要交换一次口令条。团里的汽车连修车的本事出名，一辆卡车常由三辆报废车拼成。塔雷特拉的剑麻种植园里有人逃出时，军区也叫它封路，被截回的多是原住民劳工，国际组织的报告里列过几处哨卡的公里数。"
+      en: "In the Kabola border clashes the attacking troops drew all their water and ammunition down a single line, the South-West Road, which was cut several times; when the front froze, Military District II raised this regiment to watch it. Its zone is the city of [[div_fv1vhe]] and the salt-lake and sisal counties, while the side facing the demilitarised zone belongs to the [[mil_hg6j37]]. Day to day it escorts military lorries and checks every vehicle going south. The nine posts stand twenty or thirty kilometres apart, and their water jars are open to travellers once their papers have been seen. The salt lorries are escorted by the [[mil_nvpckk]], and the two forces used to have separate passwords for the same road: one night in 2037 each took the other for smugglers and three men were wounded, since when a slip with the password has been exchanged every evening. The motor company is known for its repairs, one lorry often being made out of three wrecks. When people escape from the sisal plantation at Taretra the district has the regiment close the road as well. Most of those turned back are Indigenous labourers, and reports by international organisations give the kilometre marks of several of its posts."
+
+  - id: mil_vj29ve
+    precedence: 47
+    state: div_rbcxzz
+    parent: mil_nbgqvg
+    type: regiment
+    arms: [training]
+    names: {zh: "帝国国防军第二军区新兵训练团", en: "Recruit Training Regiment of Military District II"}
+    aliases: {zh: ["齐马罗沃第二军区新兵训练团", "贝拉纳新兵训练团"], en: ["Tsimarovan 2nd District Recruit Training Regiment", "Belana Recruit Training Regiment"]}
+    founded: "2018.05"
+    hq: poi_es9ehg
+    garrisons: [poi_es9ehg]
+    strength: 1000
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "托基蒂亚纳·拉哈里瓦里马赫法", en: "Tokitiana Raharivarimahefa"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "塔尼马菲·拉索洛乔纳", en: "Tanimafy Rasolojaona"}
+    motto: {zh: "先学会喝水，再学会打枪", en: "Learn to drink before you learn to shoot"}
+    honours:
+      - {order: ord_81qxqr, grade: third_class, years: [2029], manner: {zh: "集体授予", en: "conferred on the regiment"}, note: {zh: "卡波拉边境冲突中补充兵员", en: "for supplying replacements in the Kabola border clashes"}}
+    equipment:
+      zh: "三个新兵营和一个军士教导连，每期约八百名新兵，教官和勤务人员二百来人；步枪多是联合共和国时期的旧枪，另有一座单杠场和一段仿造的非军事区铁丝网。"
+      en: "Three recruit battalions and an NCO instruction company, with about eight hundred recruits to a course and some two hundred instructors and staff; the rifles are mostly old United Republic pieces, and there are a bar yard and a stretch of wire copied from the demilitarised zone."
+    notes:
+      zh: "训练团占着贝拉纳兵营北边的四排营房，每年开三期，每期十四周，结业的人多数补进[[mil_hg6j37]]，少数分去公路警备团。新兵大半来自多雨的东部，头一个月嘴唇开裂、鼻子流血，团里的第一课因此是按钟点喝水和用牛油抹嘴。2036 年 4 月一次正午行军中两名新兵中暑死去，军区压下了消息，只给两家寄去事故通知；团里从那以后把行军改到日出以前。十四周里有三周是国社党指导官的课，新兵要背出本人的血统证书编号和非军事区各哨所的名称，在祖灵祭司面前宣誓时全团跪在操场上。老兵们说看得出谁是这里训练出来的，这些人到了哪里都先找水井。"
+      en: "The regiment occupies four rows of huts on the north side of the Belana Barracks and runs three courses a year of fourteen weeks; most of those who pass go to the [[mil_hg6j37]] and a few to the road regiment. More than half the recruits come from the rainy east, and in the first month their lips crack and their noses bleed, so the first lesson is drinking by the clock and greasing the mouth with ox fat. In April 2036 two recruits died of heatstroke on a march at noon. The district kept it quiet and sent the two families a notice of accident; since then marches have been held before sunrise. Three of the fourteen weeks belong to the Party's leadership officers. Recruits must know by heart the number of their own lineage certificate and the names of the posts on the demilitarised zone, and the whole regiment kneels on the parade ground to take the oath before a priest of the Ancestral religion. Old soldiers say they can always tell who was trained here, because wherever such men are sent they look for the well first."
+
+  - id: mil_wsx8m5
+    precedence: 48
+    state: div_rbcxzz
+    parent: mil_4a9vr6
+    type: command
+    arms: [training]
+    names: {zh: "安塔诺野战训练场司令部", en: "Antano Field Training Ground Command"}
+    aliases: {zh: ["齐马罗沃野战训练场司令部", "帝国国防军安塔诺训练场"], en: ["Tsimarovan Field Training Ground Command", "Reich Defence Force Antano Training Ground"]}
+    founded: "2019.04"
+    hq: poi_w3wkes
+    garrisons: [poi_w3wkes]
+    strength: 1300
+    commander:
+      title: {zh: "场长", en: "Head of the Training Ground"}
+      name: {zh: "塔希里塔希纳·安德里安波米哈贾", en: "Tahiritahina Andriampomihaja"}
+    offices:
+      - title: {zh: "副场长", en: "Deputy Head of the Training Ground"}
+        name: {zh: "米奥拉里沃·洛万齐特拉卡", en: "Miorarivo Lovantsitraka"}
+    motto: {zh: "在这里流汗，在南边少流血", en: "Sweat here, bleed less in the south"}
+    titles:
+      - {zh: "弹壳草原（当地牧民的叫法）", en: "The Plain of Cartridge Cases (as the local herders call it)"}
+    honours:
+      - {order: ord_81qxqr, grade: second_class, years: [2037], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "训练场扩建完工", en: "on the completion of its enlargement"}}
+    equipment:
+      zh: "对抗营、靶场勤务营和一个汽车运输连，两条坦克射击道、一片炮兵靶区和一座照牧区村庄搭的演习村，十来辆老式坦克涂成「敌军」的颜色。"
+      en: "The opposing-force battalion, a range service battalion and a motor transport company, with two tank firing lanes, an artillery impact area, a mock village built on the pattern of those in the grazing lands and a dozen old tanks painted as 'the enemy'."
+    notes:
+      zh: "训练场司令部管着[[div_v56t9x]]大半个县的草原，各旅轮换去被占牧区以前都要在这里住六个星期。对抗营常年扮演「敌军」，穿原住民牧民的斗篷，在演习村里设伏；这个营归训练场指挥，编制挂在[[mil_r3efvb]]名下。历任场长里，[[per_2ehm0y]]干了七年，如今是陆军副参谋长。国际调查机构的报告指出，在演习村里演练过的「清村」步骤，同后来牧区几座村子被烧毁的次序相符。靶区里每年有哑弹炸伤捡弹壳的孩子，2035 年炸死两人以后，场里在村口立起画着骷髅的木牌，雨季以后要重新描一遍。西南作战集群名义上的司令部也在场内，实际只有几间上锁的办公室和一个看门的军士。训练场为留下来的牧户发放牧许可，换他们旱季给水车带路。"
+      en: "The command runs the grassland that takes up more than half of [[div_v56t9x]], and every brigade spends six weeks here before it rotates to the occupied grazing lands. The opposing-force battalion plays 'the enemy' all year round, wearing Indigenous herders' cloaks and laying ambushes in the mock village; it is commanded by the training ground, though it stands on the establishment of the [[mil_r3efvb]]. Of its former heads [[per_2ehm0y]], who stayed seven years, is now Deputy Chief of Staff of the Army. The international investigators' report observes that the steps of 'clearing a village' rehearsed here match the order in which several villages in the grazing lands were later burnt. Every year dud shells in the impact area injure children collecting cartridge cases; after two were killed in 2035 boards painted with skulls were put up at the edge of the villages, and they have to be repainted after each rainy season. The nominal headquarters of the South-West Operational Group is also inside the ground, but amounts to a few locked offices and a sergeant minding the door. To the herding families who remain, the command issues grazing permits in return for guiding its water lorries in the dry season."
+
+  - id: mil_8ybbqz
+    precedence: 49
+    state: div_rbcxzz
+    parent: mil_4a9vr6
+    type: regiment
+    arms: [infantry]
+    names: {zh: "帝国国防军第三军区轮换补充团", en: "Rotation and Replacement Regiment of Military District III"}
+    aliases: {zh: ["齐马罗沃第三军区补充团", "安塔诺轮换补充团"], en: ["Tsimarovan 3rd District Replacement Regiment", "Antano Rotation Regiment"]}
+    founded: "2022.09"
+    hq: poi_gq5rd8
+    garrisons: [poi_gq5rd8]
+    strength: 1500
+    commander:
+      title: {zh: "团长", en: "Regimental Commander"}
+      name: {zh: "塔尼哈里·赖尼海因戈", en: "Tanihary Rainihaingo"}
+    offices:
+      - title: {zh: "副团长", en: "Deputy Regimental Commander"}
+        name: {zh: "哈里·沃阿梅纳", en: "Hary Voamena"}
+    motto: {zh: "去的人点名，回来的人也点名", en: "The roll is called going out and coming back"}
+    honours:
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全团授予", en: "conferred on the whole regiment"}}
+    equipment:
+      zh: "两个补充营、一个汽车营和一个伤愈连，卡车和客车约一百四十辆，一座可以住两千人的过境营地和一座寄存私人物品的仓库。"
+      en: "Two replacement battalions, a motor transport battalion and a convalescent company, with about 140 lorries and buses, a transit camp for two thousand men and a store for their personal belongings."
+    notes:
+      zh: "补充团在南方战争的第一个秋天成立，那时前线缺人，补充兵下了火车就被各营的军官当场分走，有人阵亡时名字还没进花名册。如今凡是去[[mil_6waj2s]]的官兵都从这里过：先在过境营地领冬衣、水壶和被占牧区的通行证，再由汽车营分批送过边界，六个月后又从这里回家。团里人数随轮换起落，一千五百人里总有一半是等车的补充兵和养伤的人。寄存仓库里放着历年没人来取的箱子，按规定满十年销毁，管库的军士至今一只也没烧，说总会有人来问。军区嫌这个团名声不好，因为逃兵多半在这里失踪；2033 年一夜走掉十九人，此后过境营地在开车前两天不许出门。伤愈连的人教补充兵辨认地雷，常被认为是团里最有用的一课。"
+      en: "The regiment was formed in the first autumn of the Southern War, when the front was short of men and officers of the battalions shared out replacements as they stepped off the train; some were killed before their names had reached a roll. Today everyone bound for the [[mil_6waj2s]] passes through it. At the transit camp they draw winter clothing, water bottles and passes for the occupied grazing lands, then the motor battalion takes them over the boundary in batches, and six months later they come home by the same road. Its numbers rise and fall with the rotations, and of the fifteen hundred men half are always replacements waiting for transport or men getting over wounds. The store holds boxes no one has come for. By regulation they should be destroyed after ten years, but the sergeant in charge has not burnt one, saying that somebody will ask. The district thinks badly of the regiment because this is where most deserters go missing: nineteen left in a single night in 2033, and since then no one may leave the transit camp for two days before the lorries start. The men of the convalescent company teach replacements to recognise mines, which is generally held to be the most useful lesson it gives."
+
+  - id: mil_6hc1zk
+    precedence: 50
+    state: div_rbcxzz
+    parent: mil_6waj2s
+    type: battalion
+    arms: [artillery]
+    names: {zh: "帝国国防军西南作战集群炮兵营", en: "Artillery Battalion of the South-West Operational Group"}
+    aliases: {zh: ["齐马罗沃西南集群炮兵营", "被占牧区炮兵营"], en: ["Tsimarovan South-West Group Artillery Battalion", "Occupied Lands Artillery Battalion"]}
+    founded: "2022.05"
+    hq: poi_w3wkes
+    strength: 750
+    commander:
+      title: {zh: "营长", en: "Battalion Commander"}
+      name: {zh: "里沃南泰奈纳·安德里安巴托法利", en: "Rivonantenaina Andriambatofaly"}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "乔罗·扎芬塔尼扎卡", en: "Joro Zafintanizaka"}
+    motto: {zh: "看不见的地方，炮先到", en: "Where we cannot see, the guns go first"}
+    honours:
+      - {order: ord_850564, grade: third_class, years: [2024], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "南方战争", en: "for the Southern War"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全营授予", en: "conferred on the whole battalion"}}
+    equipment:
+      zh: "三个炮兵连和一个观测连，牵引榴弹炮十八门、重迫击炮十二门，校射靠山头观察所和[[div_fv1vhe]]来的无人机。"
+      en: "Three gun batteries and an observation battery, with eighteen towed howitzers and twelve heavy mortars; its fire is corrected from hilltop posts and by drones from [[div_fv1vhe]]."
+    notes:
+      zh: "集群的步兵和坦克都是各旅轮换来的，只有炮兵营常年不动，官兵一住就是两三年。它的名义驻地在安塔诺野战训练场，三个炮兵连分散在被占牧区的设防营地里，每门炮守着一圈事先算好的射击点：水井、岔路口和干河床的渡口。南方战争中集群炮兵由现任集群司令[[per_sx5zwa]]统一指挥，国际调查机构从弹坑和弹片上查出，至少十一座牧村在没有交火的日子里遭到过本营的炮击。2038 年一轮齐射落进边界另一侧的伊特拉，打死六名赶集的牧民，营里的解释是抄错了一位数字，受处分的是一名计算兵。禁运使炮弹时多时少，春天的定额常在秋天就打完，剩下的几个月炮手们用空炮练操作，替附近定居者村拉水。老炮手多半耳背，营地里说话都用喊的。"
+      en: "The group's infantry and tanks all come on rotation from the brigades; only the artillery battalion stays, and its men serve two or three years at a stretch. Its nominal station is the Antano field training ground, while the three batteries are scattered among the fortified camps of the occupied grazing lands, each gun laid on a ring of targets worked out beforehand: wells, road forks and the crossings of dry river beds. In the Southern War the group's artillery was directed by [[per_sx5zwa]], now commander of the whole group, and from craters and splinters the international investigators established that at least eleven herding villages were shelled by this battalion on days when there was no fighting. In 2038 a salvo fell across the boundary in Itra and killed six herders on their way to market. The battalion explained that one figure had been copied wrongly, and the man punished was a private in the computing section. Under the embargo shells come irregularly, and the allowance for the spring is often fired off by the autumn; for the remaining months the gunners drill with empty breeches and haul water for the settler villages nearby. Most of the old gunners are hard of hearing, and everyone in the camps talks at a shout."
+
+  - id: mil_nzmsp9
+    precedence: 51
+    state: div_rbcxzz
+    parent: mil_2scb4s
+    type: flotilla
+    arms: [coastal]
+    names: {zh: "帝国国防军海岸舰队舰艇支队", en: "Ship Squadron of the Coastal Fleet"}
+    aliases: {zh: ["齐马罗沃舰艇支队", "伊拉希舰艇支队"], en: ["Tsimarovan Ship Squadron", "Ilahy Ship Squadron"]}
+    founded: "2018.01"
+    hq: poi_4dphx6
+    garrisons: [poi_4dphx6, poi_1nb17n]
+    strength: 850
+    commander:
+      title: {zh: "支队长", en: "Squadron Commander"}
+      name: {zh: "齐米奥瓦·通蓬德拉诺", en: "Tsimiova Tompondrano"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Squadron Commander"}
+        name: {zh: "曼丁比·翁比索阿", en: "Mandimby Ombisoa"}
+    motto: {zh: "船老了，旗不旧", en: "The ships are old, the flag is not"}
+    honours:
+      - {order: ord_8q0382, years: [2027], manner: {zh: "集体授予", en: "conferred on the squadron"}, note: {zh: "南方战争中的军需护航", en: "for its supply convoys in the Southern War"}}
+    equipment:
+      zh: "护卫舰「伊拉希」号和「伊瓦卡山」号、一艘坦克登陆舰和「安塔诺」号、「阿纳拉马罗」号等十二艘巡逻艇，两艘护卫舰通常只有一艘能出海。"
+      en: "The frigates Ilahy and Ivaka Mountain, a tank landing ship and twelve patrol boats, among them the Antano and the Analamaro; as a rule only one of the two frigates can put to sea."
+    notes:
+      zh: "舰队所有的船都编在这个支队里，岸上的码头、炮台和警卫归[[mil_nqkpb9]]。两艘护卫舰是联合共和国海军留下的，舰龄都在五十年上下，锅炉管和炮塔齿轮买不到，轮机兵从「伊瓦卡山」号上拆零件装到「伊拉希」号上，过一年再拆回来。护航时护卫舰走在商船外侧，巡逻艇在前面探路，押运经梅纳瓦利的军需船是支队最看重的差事。巡逻艇更多的时候在河口外拦人，每年扣下的出逃者有几百名，夜里不亮灯的木船常被撞翻，淹死的人不进报表，港里的渔民自己记着一本账。支队的水兵大多是军港区子弟，父子两代在同一艘船上服役的有三十多家，海军节那天他们让家里人上船，在炮塔旁边照相。"
+      en: "Every vessel of the fleet belongs to this squadron; the quays, the battery and the guards ashore come under the [[mil_nqkpb9]]. The two frigates were left by the United Republic Navy and are both about fifty years old. Boiler tubes and turret gears cannot be bought, so the stokers take parts out of the Ivaka Mountain for the Ilahy and a year later take them back again. On convoy the frigate keeps to seaward of the merchantmen with patrol boats scouting ahead, and escorting the supply ships that come by way of Menavaly is the duty the squadron prizes most. More often the patrol boats are stopping people off the river mouth. They hold several hundred would-be escapers a year. Wooden boats running without lights at night are often rammed and overturned, and the drowned do not appear in the returns; the fishermen of the port keep a tally of their own. Most of the sailors are sons of the naval harbour district, and in more than thirty families father and son have served in the same ship. On Navy Day they bring the family aboard to be photographed beside the gun turret."
+
+  - id: mil_jp4h87
+    precedence: 52
+    state: div_rbcxzz
+    parent: mil_dr5xgx
+    type: air_command
+    arms: [air]
+    names: {zh: "帝国国防军空军基地勤务大队", en: "Air Base Service Group of the Reich Defence Force Air Force"}
+    aliases: {zh: ["齐马罗沃空军基地勤务大队", "齐马罗沃空军场站大队"], en: ["Tsimarovan Air Base Service Group", "Tsimarovo Airfield Service Group"]}
+    founded: "2018.06"
+    hq: poi_v7a0cj
+    garrisons: [poi_v7a0cj, poi_6xd069]
+    strength: 900
+    commander:
+      title: {zh: "大队长", en: "Group Commander"}
+      name: {zh: "塔尼瓦托·拉哈佐", en: "Tanivato Rahazo"}
+    offices:
+      - title: {zh: "副大队长", en: "Deputy Group Commander"}
+        name: {zh: "法诺哈雷纳·拉齐洛", en: "Fanoharena Ratsilo"}
+    motto: {zh: "跑道干净，飞机才回得来", en: "A clean runway brings them home"}
+    honours:
+      - {order: ord_81qxqr, grade: third_class, years: [2034], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "修建贝拉纳无人机基地的跑道", en: "for the runway of the Belana drone base"}}
+    equipment:
+      zh: "场务、警卫、消防救护、油料和气象五个中队，四辆消防车、两辆跑道清扫车、十一辆油罐车和一套能在野外铺开的金属跑道板。"
+      en: "Airfield, guard, fire and rescue, fuel and weather squadrons, with four fire engines, two runway sweepers, eleven tankers and a set of metal planking for laying a runway in the field."
+    notes:
+      zh: "飞机归联队和无人机大队，跑道、油库、围墙和饭堂归勤务大队，大部分人在齐马罗沃空军基地，另有两个中队驻贝拉纳无人机基地。每天天亮前，场务兵排成一排走完三千米跑道，捡石子和螺丝，因为一颗石子就能毁掉一台买不到替换件的发动机，捡得最多的人当天多领一份糖。建国日编队飞过中轴大道以前，全大队要停休三周，把能飞的飞机一架架喂饱油。燃油是从海上绕过禁运运来的，成色不一，油料中队每到一车都先点一小碟看烟色，2040 年靠这个办法退掉过一整船掺水的煤油。气象中队每天给[[div_932fbs]]的农会送一张手抄的天气单，这是基地与周围村子之间少有的好事；跑道东延时占去的稻田，至今没有付清补偿。"
+      en: "The aircraft belong to the wing and the drone group; the runways, fuel, fences and mess halls belong to this group, most of it at the Tsimarovo Air Base, with two squadrons at the Belana Drone Base. Before dawn each day the airfield men walk the three thousand metres of runway in line abreast, picking up stones and screws, since one stone can ruin an engine for which no replacement can be bought; whoever finds most gets an extra ration of sugar. For three weeks before the Founding Day fly-past over the Central Axis all leave is stopped while every aircraft that can fly is made ready and fuelled. The fuel comes in by sea around the embargo and varies in quality, so the fuel squadron burns a saucer of every load to see the colour of the smoke, and in 2040 it sent back a whole shipload of watered kerosene that way. The weather squadron delivers a handwritten forecast each day to the farmers' association of [[div_932fbs]], one of the few good things that pass between the base and the villages around it; the rice fields taken when the runway was lengthened eastwards have still not been paid for in full."
+
+  - id: mil_c5swf5
+    precedence: 53
+    state: div_rbcxzz
+    parent: mil_dr5xgx
+    type: air_command
+    arms: [air, training]
+    names: {zh: "帝国国防军空军技术学校", en: "Technical School of the Reich Defence Force Air Force"}
+    aliases: {zh: ["齐马罗沃空军技术学校", "上伊拉希空军技校"], en: ["Tsimarovan Air Force Technical School", "Upper Ilahy Air Force Technical School"]}
+    founded: "2020.09"
+    hq_in: div_932fbs
+    strength: 850
+    commander:
+      title: {zh: "校长", en: "Commandant"}
+      name: {zh: "马米南泰奈纳·洛瓦法拉尼", en: "Maminantenaina Lovafarany"}
+    offices:
+      - title: {zh: "副校长", en: "Deputy Commandant"}
+        name: {zh: "塞福马米·拉韦洛金塔纳", en: "Sefomamy Ravelokintana"}
+    motto: {zh: "没有图纸，就把它拆开看", en: "No drawings? Take it apart"}
+    honours:
+      - {order: ord_81qxqr, grade: second_class, years: [2036], manner: {zh: "集体授予", en: "conferred on the school"}, note: {zh: "国产无人机第一批操作员结业", en: "when the first operators of home-built drones passed out"}}
+    equipment:
+      zh: "机务、无线电和雷达、无人机三个学员大队，教学用的是两架报废攻击机、一台拆开的喷气发动机和六十架小型教练无人机。"
+      en: "Three student wings, for aircraft maintenance, radio and radar, and drones; it teaches with two written-off attack aircraft, a dismantled jet engine and sixty small training drones."
+    notes:
+      zh: "空军的飞行员要送到梅纳瓦利去学飞，修飞机的人和操纵无人机的人则在这所学校训练，校舍是[[div_932fbs]]一座停产的纺织厂。学员学制十个月，八百五十人里约六百人是在校学员。禁运以后买不到原厂手册，教员把报废飞机一件件拆下来，自己量尺寸、画图，装订成册，这套油印图纸后来被福罗纳的兵工厂借去仿造齿轮。无人机学员大队 2032 年设立，如今人数最多，结业的人多去[[mil_xn0w5c]]，坐在地下控制室里看牧区的画面。学校只收一等公民，入学要交三代血统证书，数学不及格却可以补考四次，教员们私下抱怨顺序反了。老纺织厂的女工至今住在厂后的平房里，学员的工作服由她们浆洗，上课铃用的还是当年的换班汽笛。"
+      en: "The air force sends its pilots to Menavaly to learn to fly, but those who mend aircraft or operate drones are trained at this school, in a disused textile mill in [[div_932fbs]]. The course lasts ten months, and of the 850 on its strength about six hundred are students. Under the embargo no makers' manuals can be bought, so the instructors took the written-off aircraft apart piece by piece, measured and drew the parts and bound the drawings into books; the arms works at Forona later borrowed the mimeographed sheets to copy gears. The drone wing, set up in 2032, is now the largest, and most who pass out of it go to the [[mil_xn0w5c]] to sit in an underground control room watching pictures of the grazing lands. The school takes only first-grade citizens, who must hand in lineage certificates for three generations; a man who fails mathematics, on the other hand, may sit it again four times, and the instructors complain in private that this is the wrong way round. Women who worked in the mill still live in the cottages behind it and launder the students' overalls, and classes begin at the sound of the old shift whistle."
+
+  - id: mil_pe7gd6
+    precedence: 54
+    state: div_rbcxzz
+    parent: mil_5xcap4
+    type: border
+    arms: [party_guard, guard]
+    names: {zh: "党卫队边境大队西部支队", en: "Western Detachment of the Protection Squadron Border Command"}
+    aliases: {zh: ["齐马罗沃西部边境支队", "党卫队西部边境支队"], en: ["Tsimarovan Western Border Detachment", "Protection Squadron Western Border Detachment"]}
+    founded: "2019.03"
+    hq_in: div_b99b3a
+    zone: [div_3tka8x, div_b99b3a, div_v56t9x, div_2yjhhr]
+    colour: "#575E73"
+    strength: 470
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "蒂亚沃·扎菲亚拉钦巴", en: "Tiavo Zafialatsimba"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "塔法·拉莱坦泰利", en: "Tafa Ralaitantely"}
+    motto: {zh: "山脊就是墙", en: "The ridge is the wall"}
+    honours:
+      - {order: ord_850564, grade: third_class, years: [2034], manner: {zh: "集体授予", en: "conferred on the detachment"}, note: {zh: "西部边界第二道铁丝网", en: "for the second wire fence on the western border"}}
+    equipment:
+      zh: "西部、山地和齐亚拉三个边境中队、一个军犬班和一个骑马巡逻排，四十三座哨所和瞭望塔，两道铁丝网。"
+      en: "The western, mountain and Tsiala frontier companies, a dog section and a mounted patrol platoon, with forty-three posts and watchtowers and two lines of wire."
+    notes:
+      zh: "西部支队守四个县的边界，从首都西面的山脊往南，依次对着大衡王朝、转轮无边法王国、太阳神国度和齐阿拉野化邦，每两座哨所之间要走半天山路。它最早的班底是倒向新政权的宪兵西部边境大队，现任副总长[[per_atckjd]]当过八年支队长，2031 年他追捕一家出逃者时中弹，第二道铁丝网就是在那之后拉起来的。人权组织记录的枪击出逃者事件多发生在本支队地段，死者由支队就地掩埋，坟上只插一块编号木牌，家属要凭编号到大队部领取通知。冬天山上有雾，哨所之间靠狗叫和信号弹联络，补给用骡子驮。转轮王国的僧侣有时隔着铁丝网招手，哨兵要登记是谁回了礼。南端的齐亚拉中队主要对付偷猎狐猴和盗伐木材的人，那一带没有铁丝网，界桩每年雨季都有几根被泥水冲倒。"
+      en: "The western detachment holds the border of four counties, running south from the ridges west of the capital and facing in turn the Great Heng Dynasty, the Kingdom of the Boundless Dharma Wheel, the Realm of the Sun God and Tsiala; from one post to the next is half a day's walk through the mountains. Its first men came from the gendarmerie's western border group, which went over to the new regime. The present Deputy Chief of the command, [[per_atckjd]], led it for eight years; in 2031 he was shot while pursuing a family trying to escape, and the second line of wire was put up after that. Most of the shootings of fugitives recorded by human rights groups happened on its stretch. The detachment buries the dead where they fall under a numbered wooden board, and relatives must quote the number at headquarters to receive a notice. In winter there is fog on the mountains, the posts keep in touch by dogs and signal flares, and supplies come up by mule. Monks of the Dharma Wheel kingdom sometimes wave across the wire, and sentries must write down who waved back. The Tsiala company at the southern end deals mostly with people poaching lemurs and felling timber; there is no wire there, and every rainy season mud and water carry away a few of the boundary posts."
+
+  - id: mil_6v80n3
+    precedence: 55
+    state: div_rbcxzz
+    parent: mil_5xcap4
+    type: border
+    arms: [party_guard, guard]
+    names: {zh: "党卫队边境大队西南支队", en: "South-Western Detachment of the Protection Squadron Border Command"}
+    aliases: {zh: ["齐马罗沃西南边境支队", "党卫队牧区边界支队"], en: ["Tsimarovan South-Western Border Detachment", "Protection Squadron Grazing Lands Boundary Detachment"]}
+    founded: "2026.03"
+    hq_in: div_pk3nyq
+    zone: [div_pk3nyq, div_hbcywq]
+    colour: "#7B6470"
+    strength: 370
+    commander:
+      title: {zh: "支队长", en: "Detachment Commander"}
+      name: {zh: "哈乔·安博希福拉沃", en: "Hajo Ambohiforavo"}
+    offices:
+      - title: {zh: "副支队长", en: "Deputy Detachment Commander"}
+        name: {zh: "诺西佐·埃林塔希里", en: "Nosizo Herintahiry"}
+    motto: {zh: "桩子打到哪里，边界就到哪里", en: "The border runs where the post is driven"}
+    honours:
+      - {order: ord_at79ne, years: [2028], manner: {zh: "集体授予", en: "conferred on the detachment"}, note: {zh: "钉立新边界的四百根界桩", en: "for setting up the four hundred posts of the new boundary"}}
+    equipment:
+      zh: "黑山、立石两个边境中队和一个界桩维护队，越野巡逻车三十辆，十九座哨所，三处放牧通道，雷区由陆军工兵布设。"
+      en: "The Black Mountain and Standing Stone frontier companies and a boundary-post maintenance party, with thirty cross-country patrol vehicles, nineteen posts and three herding gates; the minefields were laid by the army's engineers."
+    notes:
+      zh: "西南支队看守南方战争后帝国单方面划出的被占牧区边界。这条线没有一个邻国承认，1:50000 的底图是支队自己画的。首任支队长、现任总长[[per_jvkj95]]带人钉下四百根水泥界桩，其中不少钉在牧民的水井和祖坟之间；界桩夜里常被拔走，维护队每月要补二三十根，有几根是第五次重埋。支队与西南作战集群的黑山、立石两个地段同在一片地方，分工写得很清楚：军队管开火，支队管证件和抓人，实际上常因谁押送被抓的牧民而争执，抓到的人最后都交给骷髅总队第五拘押营。三处放牧通道每年旱季开放四十天，牧民要交牛只清单和指印，数目对不上的牛当场没收，邻国把这叫作抢牛。支队里不少人会说几句牧区方言，多半是从审讯里学来的。"
+      en: "The south-western detachment watches the boundary of the occupied grazing lands that the Reich drew by itself after the Southern War. No neighbour recognises the line, and the 1:50,000 sheets on which it is based were drawn by the detachment. Its first commander, [[per_jvkj95]], now Chief of the command, had four hundred concrete posts put up, a good many of them between herders' wells and the graves of their ancestors. Posts are often pulled out at night; the maintenance party replaces twenty or thirty a month, and a few have been set for the fifth time. The detachment works on the same ground as the Black Mountain and Standing Stone Sectors of the South-West Operational Group. On paper the division is clear, the army dealing with fire and the detachment with papers and arrests, but in practice they often quarrel over who is to escort captured herders, all of whom end up in the Death's Head Units' Fifth Detention Camp. The three herding gates open for forty days each dry season. Herders hand in a list of their cattle and a fingerprint, and any beast not matching the list is confiscated on the spot, which the neighbouring states call cattle theft. Many of the men speak a few phrases of the dialects of the grazing lands, learnt for the most part in interrogations."

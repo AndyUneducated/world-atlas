@@ -17,8 +17,8 @@ table changes (the review of 2026-12-30 added the reason beside []).
     .venv/bin/python pipeline/tools/migrations/m314_party.py          # report
     .venv/bin/python pipeline/tools/migrations/m314_party.py --write
 
-It prints no text of the cards in QUIET or of the ids in scratch/m248/villa-ids.txt: their lines go by the rule
-alone, and one the rule cannot settle is counted, not shown. On migrated sources it reports 0 edits.
+It prints no text of the cards in QUIET or of the people on the private list (tools/private_ids.py): their lines go
+by the rule alone, and one the rule cannot settle is counted, not shown. On migrated sources it reports 0 edits.
 """
 from __future__ import annotations
 
@@ -32,8 +32,11 @@ import yaml
 
 import m313_lib as lib
 
+sys.path.insert(0, str(lib.ROOT / "pipeline"))
+from tools import private_ids  # noqa: E402
+
 QUIET = "democratic-people-s-republic-3.yaml"
-UNSEEN = set((lib.ROOT / "scratch" / "m248" / "villa-ids.txt").read_text(encoding="utf-8").split())
+UNSEEN = private_ids.read()
 HAND = json.loads(Path(__file__).with_name("m314_by_hand.json").read_text(encoding="utf-8"))["party"]
 LINK = re.compile(r"\[\[(pty_[0-9a-z]{6})\]\]")  # every party's id is a pty_ id (pipeline/new_id.py)
 

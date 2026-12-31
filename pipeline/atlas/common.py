@@ -10,7 +10,7 @@ import numpy as np
 from shapely.geometry import LineString, mapping
 from shapely.ops import substring
 
-from .grid import chaikin
+from .grid import chaikin, dot, hypot
 from .world import B32, ROOT
 
 
@@ -36,6 +36,12 @@ def derived_id(prefix: str, key: str) -> str:
     """Stable id for generator-derived entities, so rebuilds never change them."""
     h = int(hashlib.sha1(key.encode()).hexdigest(), 16)
     return prefix + "_" + "".join(B32[(h >> (5 * i)) & 31] for i in range(6))
+
+
+def metro_line_id(city: str, n: int) -> str:
+    """The id of a city's nth metro line (its place in world/generator/<region>.yaml `metro.cities[].lines`): the
+    region that draws the line and the cards stage that gives it its text both name it so."""
+    return derived_id("rte", f"metro:{city}:{n}")
 
 
 def stable_seed(key: str) -> int:
@@ -194,19 +200,19 @@ def run_positions(run: list[int], line: LineString, xy) -> list[float]:
     a line that comes back near itself (a ring road, a hairpin) can't put a cell on the wrong stretch."""
     p = np.asarray(line.coords)[:, :2]
     seg = p[1:] - p[:-1]
-    seg_len = np.hypot(seg[:, 0], seg[:, 1])
+    seg_len = hypot(seg[:, 0], seg[:, 1])
     cum = np.concatenate([[0.0], np.cumsum(seg_len)])
     pos, s = [0.0], 0
     for c0, c1 in zip(run, run[1:]):
         q = np.asarray(xy(c1), float)
-        reach = pos[-1] + 3 * float(np.hypot(*(q - np.asarray(xy(c0), float)))) + 1e-9
+        reach = pos[-1] + 3 * float(hypot(*(q - np.asarray(xy(c0), float)))) + 1e-9
         e = max(min(int(np.searchsorted(cum, reach)), len(seg)), s + 1)
         best, at, si = None, pos[-1], s
         for i in range(s, e):
             if seg_len[i] == 0:
                 continue
-            t = float(np.clip(np.dot(q - p[i], seg[i]) / seg_len[i] ** 2, 0, 1))
-            d = float(np.hypot(*(p[i] + t * seg[i] - q)))
+            t = float(np.clip(dot(q - p[i], seg[i]) / seg_len[i] ** 2, 0, 1))
+            d = float(hypot(*(p[i] + t * seg[i] - q)))
             if best is None or d < best:
                 best, at, si = d, cum[i] + t * seg_len[i], i
         s = si

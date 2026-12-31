@@ -18,7 +18,8 @@ rewrites it:
 Where the number written is not the field's value at its own precision: within figures.NEAR (15%) the field is
 taken (the build measured it; the number shown changes), further off the number is left as it is for an author
 (world/registry/debt.yaml, figure_in_prose). Both are listed, with every record claim that could not be settled, in
-scratch/m314/figure-conflicts.auto.txt (written when there is anything to migrate).
+the file --conflicts names (default: m314-figure-conflicts.txt in the system's temporary directory; written when
+there is anything to migrate).
 
 The cards of lines, natural features, divisions and places are rewritten from their text in the last commit (git
 HEAD; the file itself where there is no repository): the result is a function of that prose and of this script, so
@@ -29,6 +30,7 @@ m314_figures_by_hand.json gives the Linux build's (the build CI deploys, which t
 
     .venv/bin/python pipeline/tools/migrations/m314_figures.py          # report
     .venv/bin/python pipeline/tools/migrations/m314_figures.py --write
+        [--conflicts FILE]
 
 On migrated sources it finds nothing to do.
 """
@@ -37,6 +39,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 from collections import Counter
 from pathlib import Path
 
@@ -456,9 +459,9 @@ def main() -> None:
     for (what, lang), n in sorted(p.count.items()):
         print(f"  {n:5d}  {what} {lang}")
     if p.log and total:
-        out = lib.ROOT / "scratch" / "m314" / "figure-conflicts.auto.txt"
+        out = lib.option("--conflicts", Path(tempfile.gettempdir()) / "m314-figure-conflicts.txt")
         out.write_text("\n".join(sorted(p.log)) + "\n", encoding="utf-8")
-        print(f"{len(p.log)} lines in {out.relative_to(lib.ROOT)}")
+        print(f"{len(p.log)} lines in {out}")
 
 
 if __name__ == "__main__":

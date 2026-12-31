@@ -2,7 +2,7 @@ import { t } from "../i18n";
 import {
   BLOC_TYPE, DIVISION_TYPE, FORCE_TYPE, KINDS, NATURAL_TYPE, NETWORK, ORDER_TYPE, ORG_TYPE, PARTY_TYPE, PLACE_TYPE, SPECIAL_STATUS, TYPE_NAMES, type Name,
 } from "../schema/tables.gen";
-import type { AtlasData, Entity, Lang } from "../types";
+import type { AtlasData, Entity, Lang, Localized, Names } from "../types";
 import { roadClass, stationService, unitWords } from "./region";
 import { raw } from "./raw";
 
@@ -10,8 +10,17 @@ import { raw } from "./raw";
  * from the cards' definition (schema/enums.json): a type with no row there is not a type a card can have, so the
  * build refuses the card before the site could meet it. */
 
+/** A card's name in every language it has one, zh and en always: for what goes through the languages (the card's head,
+ * search) or picks one the site is not in (the legend of a flag's seal). For one name, displayName or otherName. */
+export function namesOf(e: Entity): Names {
+  const names = raw(e).names;
+  if (!names) throw new Error(`${e.id}: a ${e.kind} without names`);
+  return names;
+}
+
 export function displayName(e: Entity, lang: Lang): string {
-  return e.names[lang] ?? e.names.zh;
+  const names = namesOf(e);
+  return names[lang] ?? names.zh;
 }
 
 /** The short name where there is one (a territory's or party's), else the full name. */
@@ -20,7 +29,19 @@ export function shortName(e: Entity, lang: Lang): string {
 }
 
 export function otherName(e: Entity, lang: Lang): string {
-  return lang === "zh" ? e.names.en : e.names.zh;
+  const names = namesOf(e);
+  return lang === "zh" ? names.en : names.zh;
+}
+
+/** A thing a card lists that has names of its own and is no card: an office, a chamber, a faith, a bridge. A card is
+ * not one, by its type: its `names` are sealed. */
+export type Named = { names: Localized };
+
+/** The name of a thing a card lists (M316). A card's own name is displayName. */
+export function nameIn(thing: Named, lang: Lang): string {
+  const name = thing.names[lang];
+  if (!name) throw new Error(`a thing on a card without a name in ${lang}: ${JSON.stringify(thing.names)}`);
+  return name;
 }
 
 /** The row of names of a card's own type, for the kinds headed by their type's name. */

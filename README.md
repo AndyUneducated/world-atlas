@@ -52,7 +52,7 @@ figures on the route cards are computed over the whole map.
 |:--|:--|
 | `schema/` | The cards' definition (M313): one file per kind of card, the shapes they share and every enumerated value with its names; the build's validation and the site's types and tables of names all come from it ([`docs/schema.md`](docs/schema.md)) |
 | `world/planet.yaml` | Planet and coordinate reference system |
-| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, insignia traditions (`insignia.yaml`), how forces are numbered (`numbering.yaml`), the known debt the fact checks let stand until M317 (`debt.yaml`), and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
+| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, insignia traditions (`insignia.yaml`), how forces are numbered (`numbering.yaml`), the file stem of each state (`files.yaml`), the known debt the fact checks let stand until M317 (`debt.yaml`), and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
 | `world/divisions/` | Administrative divisions: territory, cities, districts |
 | `world/features/` | Natural features: mountain ranges, rivers, lakes, coastal landforms (bays, fjords, capes, straits, islands, river mouths), peaks, passes and glaciers |
 | `world/transport/` | Numbered routes (expressways, highways, cross-territory `G-XTR-…`), intercity railways and engineering standards |
@@ -60,9 +60,9 @@ figures on the route cards are computed over the whole map.
 | `world/generator/` | Layout parameters: coastline, terrain, city anchors, seeds |
 | `world/names/` | Stems and suffixes for generated street names (`streets.yaml`), the name pools people are named from (`pools/`) and each state's name profile (`profiles.yaml`) |
 | `world/climate.yaml`, `economy.yaml`, `politics.yaml` | Climate, economy and population, and election models |
-| `world/military/` | Each state's armed forces (M229): the forces on its card, their services, and their commands, districts, theatres and fleets, with commanders, mottos, honours, rank ladders, uniforms and defence zones (see `docs/military.md`) |
+| `world/military/` | Each state's armed forces (M229), in `<stem>-<n>.yaml` (at most 60 a file, filed by state as person cards are): the forces on its card, their services, and their commands, districts, theatres and fleets, with commanders, mottos, honours, rank ladders, uniforms and defence zones (see `docs/military.md`) |
 | `world/party-structure/` | Each party's and organisation's organs, departments and officeholders |
-| `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name; person cards (`cards/*.yaml`, several files per state: its officeholders, its forces' commanders and staffs); each state's rules for titles and honours (`honours.yaml`); what the portrait model is told (`looks.yaml`: the house style and each state's look and dress) |
+| `world/people/` | The person registry (`registry.yaml`): every officeholder's permanent id (`per_…`) and frozen name; person cards (`cards/<stem>-<n>.yaml`, filed by the card's `state`, at most 120 a file; the stems are in `world/registry/files.yaml`); each state's rules for titles and honours (`honours.yaml`); what the portrait model is told (`looks.yaml`: the house style and each state's look and dress) |
 | `public/portraits/` | One portrait per person card, `<id>.webp` at 768×1024, drawn locally (see Portraits below) and committed |
 | `public/orders/` | One picture per order, `<id>.webp` at 768×768, drawn locally and committed |
 | `pipeline/` | Python generator |
@@ -169,7 +169,7 @@ building, and `npm run data:place -- --free <district> --type <type>` lists free
   and repeats read from the line, so the line stays the one record) and lists the holders, by grade, on the order's
   card; a person's honours show the ribbon, drawn from its stripes, and link the order. The explore list groups
   orders by state in order of precedence.
-- **Armed forces.** Each state's forces are in `world/military/<state>.yaml` (and `<state>-fill*.yaml`, M262), down to
+- **Armed forces.** Each state's forces are in `world/military/<stem>-<n>.yaml` (M316), down to
   regiments and battalions (level 3): the forces its card lists at the top, their services below, their regional
   commands, and the subunits of every force big enough to have them (levels 0–1 of 1,000 or more, level 2 of 5,000 or
   more, and in the seven military powers of 1,000 or more: a build check). A
@@ -281,24 +281,47 @@ npm run data        # generate public/data
 npm run dev         # http://localhost:5173
 ```
 
-`pipeline/requirements.txt` pins numpy, scipy and shapely, so that the map comes out the same on every machine.
+`pipeline/requirements.txt` pins numpy, scipy and shapely. The deployed site is built by CI on Linux, and that build
+is the truth: a build on another system differs in a few generated details (after M316 a Mac's build differs from a Linux build of the same sources in five lines' paths; a Linux build on ARM and one on x86 are byte for byte the same),
+so what the Linux build generates is recorded in `world/registry/linux-build.json` and every machine checks against
+it; `npm run data:linux` makes the Linux build here, in a container that is CI's system by definition (Ubuntu 24.04
+and the Python build `pipeline/python-version` names, which the workflow installs too), and brings its record in
+([`docs/platforms.md`](docs/platforms.md)).
+
+A build is one pipeline of steps in three stages (`pipeline/atlas/pipeline.py`; [`docs/engineering.md`](docs/engineering.md), 一条流水线):
+
+| Stage | What it does | Starts from |
+|:--|:--|:--|
+| map (`atlas/mapstage.py`) | each region in its own process, cached by its key; the merge; lines between territories; traffic; climate; the layers, road graph and terrain archive into `public/data` | the sources without their text; kept whole in `.cache/map` |
+| cards (`atlas/cardstage.py`) | card text, states, economy, elections, companies, plates, forces, people, orders, insignia, conflicts, pictures, where each card belongs, the figures text names by token, thumbnails, wards | the map stage's result, every time |
+| write | `entities.json`, `zones.geojson`, `manifest.json`, `warnings.json` | the cards |
+
 With the stage caches warm, rebuilding every region takes about 4 minutes on an 18-core machine (one process per
-region, the largest started first) and a build with every region cached about 1.5; a build from an empty `.cache`
-takes much longer. Options of `pipeline/build.py`:
+region, the largest started first); when nothing the map is made of has changed the map stage is skipped and a build
+takes about 25 seconds. Every command of `pipeline/build.py` is these same steps and the same table of checks
+(`atlas/checks.py`); they differ in where the run starts and whether it writes:
 
 | Option | Effect |
 |:--|:--|
-| `--check` | Validate the YAML without generating anything, in about 3 s (`npm run data:check`) |
-| `--lint` | `--check`, then every card check a build runs at its end (forces, people, orders, insignia, conflicts) and the per-state registries a new state is easily left out of, as a dry run that writes nothing: about 8 s, exit 1 on any problem (`npm run data:lint`) |
-| `--only <region> …` | Rebuild only the named regions (`cn-vk`, `ranova`, …); the others come from their last cached result, even if out of date |
-| `--fresh` | Ignore the cache |
+| (none) | The map stage where its inputs changed (regions that did not change come from `.cache`), then the cards and write stages |
+| `--check` | The checks of the sources alone, in about 5 s (`npm run data:check`) |
+| `--lint` | `--check`, then the cards stage as a dry run on the last map with every check a build stops on and those that hold only publication (a stale picture, the debt ratchet), writing nothing: about 25 s, exit 1 on any problem (`npm run data:lint`). It needs a map that has every card of the sources: with none built, or a new place or line the map has not, it stops with one sentence naming the command |
+| `--text` | The cards and write stages on the map as last built, in about 25 s: enough after editing notes, traits, parties, forces, person cards, orders or conflicts. If anything the map is made of has changed it stops and says what: run a build |
+| `--only <region> …` | Rebuild only the named regions (`cn-vk`, `ranova`, …); the others come from their last cached result, even if out of date. Such a map is not today's: `--text` and verify.py refuse it, and the next plain build rebuilds exactly the regions that were out of date |
+| `--fresh` | Ignore the cached map, regions and stages |
 | `--jobs N` | Regions built at once, one process each (default: one per core, at most 8) |
-| `--text` | Refresh everything a build does after the regions are merged (card text, the economy, elections, plates, forces and their zones, people, orders, insignia, conflicts) in the last build's `entities.json`, in about 15 s; enough after editing notes, traits, parties, forces, person cards, orders or conflicts, not after anything that changes the map |
 
-A region is rebuilt when its own sources change or the code a region runs changes (`region.py` and what it imports,
-worked out by `atlas/cache.py`); editing what runs after the merge (economy, politics, people, military, insignia,
-orders, conflicts) rebuilds no region. While a build writes `public/data` the last output waits in
-`.cache/data.prev` and is put back if a step fails.
+The map is rebuilt when anything it reads changes: its code (every module the map stage can run, its imports read
+from the syntax tree by `atlas/cache.py`), `schema/`, the machine that builds it (system, processor, C library,
+Python, the numeric libraries and GEOS), or its sources. What it reads is recorded, not listed by hand: the regions
+and the steps after them read the world through a recorder and are stopped on a table their key does not cover, or
+on a file of `world/` they open for themselves. It is built without card text, so an edit to text never rebuilds it.
+A step of the cards stage declares the card keys it adds, removes or changes and is held to them on every run; a
+check is registered once and runs in every command that has what it needs. While the map stage writes `public/data`
+the last output waits in `.cache/data.prev` and is put back if the map stage fails; once a map is made it is kept,
+and if the cards stage then stops, `public/data` holds that map's layers until `--text` writes the cards.
+`verify.py` runs the cards and write stages a second time from the same map and compares the bytes with the files on
+disk.
 
 Adding a region, step by step, with the scaffold command `pipeline/new_region.py`:
 [`docs/adding-a-region.md`](docs/adding-a-region.md).
@@ -339,7 +362,7 @@ read two ways in two places:
 | The line under a name in search | `resultLine` (`line.ts`) | A person: their state and post ("加州 · 州长"); anything else: where it lies, or for a card that lies in nothing what it is |
 | What a territory calls its emblems | `emblemsAs` (`line.ts`) | A city's are the city's (市花); a territory or province calls them as its kind of unit does (`unit_type`: 区, 州, 省) |
 | What a state or region does differently | `offMap`, `regionOf` / `regionsOf`, `sharedLands`, `isShared`, `landName`, `roadClass` / `roadClasses`, `unitWords`, `partyUnitWords`, `stationService` (`region.ts`) | A state's traits are data (M315): whether it is drawn on the map (`off_map`, written by the build for the states of `world/registry/countries.yaml`), what it calls the classes of its roads (`road_system`), what kind a first-level unit is and what it calls its capital, election and seats (`unit_type`), what a station serves (`serves`), and the regions with the name of their land and their states (`manifest.json` `regions`). No code tells a state by its id, its name in any language or its code: `pipeline/atlas/codecheck.py` fails `build.py --check` when it does (exceptions are registered by exact line or count in `scripts/state-names.json`) |
-| Names | `displayName`, `shortName`, `otherName`, `typeName`, `typeHeading` (`names.ts`) | A type's name comes from the kind's enumeration in `schema/enums.json` (generated tables); a list's heading is the same row's plural |
+| Names | `displayName`, `shortName`, `otherName`, `namesOf` (a card's name in every language), `nameIn` (the name of a nested record: a legislature, an office), `typeName`, `typeHeading` (`names.ts`) | A type's name comes from the kind's enumeration in `schema/enums.json` (generated tables); a list's heading is the same row's plural |
 | Kind and type | `isA`, `typeOf`, `extentOf` (`kind.ts`) | `Entity` is a union by `kind`; a component narrows to a kind before reading that kind's fields |
 | Who a card seats | `seatedPeople` (`seats.ts`), drawn by `seatRow` / `PersonName` (`components/Seat.tsx`) | By the seats the kind's definition lists; a holder links to their card exactly when they have one |
 | Numbers and dates | `formatNumber`, `formatQuantity`, `quantity`, `formatDistance`, `formatDate`, `formatSpan`, `formatWhen` … (`format.ts`) | A measured figure to three significant digits below 100 and whole from 100 up (0.0561, 1.23, 12.3, 650), whatever the unit; metric units as symbols in both languages, time and age as words; a date written `YYYY`, `YYYY.MM` or `YYYY-MM-DD`, in full or in figures |
@@ -371,11 +394,10 @@ takes as given, and throws on a card that breaks the guarantee. The checks that 
   behind every `[[id]]` link). Every function the layer exports must be exercised by the contract, on every card
   it can be called on: an export the contract never reaches fails the test, so a reader that can throw cannot ship
   untried;
-- on the data side, `pipeline/atlas/belong.py`: both builds stop, writing nothing, on a card with no rule for its
+- on the data side, `pipeline/atlas/belong.py`: a build stops, writing nothing, on a card with no rule for its
   kind, ancestors out of order, a place under no division, anything lying under a landless state, a `state` other
   than the rule gives, a link to no card, a road whose share across a border is too near the sliver tolerance to
-  call, or a source key that is not in the built data as written (`--text` carries card text and the registry's
-  records; anything else needs a full build); `--lint` lists the same, and verify runs them again with the pictures
+  call, or a source key that is not in the built data as written; `--lint` lists the same, and verify runs them again with the pictures
   (a portrait and its thumbnail for every person, an insignia for every force, a medal for every order, a logo for
   every company, each a file).
 
@@ -403,6 +425,7 @@ Small tools in `pipeline/tools/` read the sources or the last build, so checks n
 | `likeness.py [--state <id>] [--new ids.txt] [--bump]` | Portraits of one state that came out too alike (thumbnail similarity above 0.85); `--bump` gives one of each pair its next take in `portrait-takes.yaml` for `portraits.py make` to redraw |
 | `portraits.py prompts [id …]` / `portraits.py make [--state <id>] [id …]` | Print each person's portrait prompt; draw the missing portraits with the local image model |
 | `medals.py prompts [id …]` / `medals.py make [id …]` | Print each order's picture prompt; draw the missing pictures with the same model |
+| `pictures.py status` / `pictures.py stale` / `pictures.py accept <id> --because "…"` | What the pictures were made from (`world/registry/pictures/`): how many have a recipe, which are stale because their card changed since, and the record that a stale one is still right |
 
 Flags have two tools of their own: `python pipeline/flagcheck.py [id …]` runs the ten flag checks without a build,
 and `python pipeline/flagpreview.py <group>` writes one design-record file for the flag sheet at
@@ -410,7 +433,9 @@ and `python pipeline/flagpreview.py <group>` writes one design-record file for t
 
 Every new card takes an ID from `python pipeline/new_id.py <prefix> [count]` (`rte`, `poi`, `div` for the map;
 `per`, `mil`, `ord`, `cfl`, `pty`, `org` for people, forces, orders, conflicts, parties and organisations), which
-mints IDs no source uses yet. `npm run fonts` re-downloads the Latin label
+mints IDs no source uses yet. `python pipeline/new_card.py person|force <state id> [count]` says which file a person's
+card or a force goes into (the state's highest-numbered file, or the next number, which it creates, when that is full);
+records never move once filed (`docs/engineering.md`, 源文件按国家归档). `npm run fonts` re-downloads the Latin label
 glyphs into `public/fonts/`; CJK labels are drawn from local fonts and need none.
 
 The build fails if two territories' land overlaps. `python pipeline/verify.py` then checks the
@@ -425,7 +450,7 @@ definition that holds together with every card as its kind's definition says (`p
 `build.py --check` as soon as it is added to `schema/enums.json`, and a card of a type no enumeration lists stops the build).
 `verify.py --only <text>` reports only the checks whose title contains the text and `--all` lists every offender; a
 check that crashes is reported as failed and the others still run. CI checks that the generated types are those the cards' definition gives, type-checks the site, checks its reading
-layer and validates the sources first (every record to its full depth), runs `--lint` on the built data, then runs verify and the site test after every build and deploys only if
+layer and validates the sources first (every record to its full depth), builds, uploads the record of what it generated and stops if the committed record of the Linux build is not that (`pipeline/tools/machines.py check`), runs `--lint` on the built data, then runs verify and the site test and deploys only if
 they pass. Pushing to `main` runs the pipeline and
 deploys to GitHub Pages through `.github/workflows/deploy.yml`; CI keeps `.cache` between
 runs, so only the regions that changed are rebuilt.
@@ -447,6 +472,13 @@ a venv with mflux and its `batch.py`). The 768×1024 PNG originals stay there; t
 96 px thumbnail the build makes from it.
 `pipeline/tools/medals.py make` draws the orders the same way: the order's `image` line after `_medal_style` in
 `looks.yaml`, square 768×768, into `public/orders/`.
+
+Every portrait, medal, painting and logo has a recipe, one line in `world/registry/pictures/<family>.yaml`, which the
+tool writes as it draws: the tool, model, seed and prompt, a digest of each input (age, look, dress, rank …) and of the
+picture's file. `build.py --lint` and `verify.py` fail on a picture without one, and on a stale one, whose card has changed
+since (`pipeline/atlas/pictures.py`). A stale picture is drawn again by naming it (`portraits.py make <id>`), or
+accepted with a reason (`pictures.py accept`). Pictures older than the recipes are marked `before-recipes`. The units'
+insignia and the thumbnails have none: the build draws them on every run, so they cannot be out of date.
 
 The design rules, both the owner's and those made without an explicit instruction, are recorded in
 [`DECISIONS.md`](DECISIONS.md); each region's setting is in [`docs/regions/`](docs/regions/), and

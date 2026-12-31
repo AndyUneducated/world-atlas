@@ -22,10 +22,10 @@ export function PersonName({ name, lang, className = "text-ink" }: { name: Holde
 }
 
 /** Several holders, separated as the language separates a list. */
-export function PersonList({ names, lang }: { names: Holder[]; lang: Lang }) {
+export function PersonList({ people, lang }: { people: Holder[]; lang: Lang }) {
   return (
     <>
-      {names.map((n, i) => (
+      {people.map((n, i) => (
         <span key={n.en}>
           {i > 0 && (lang === "zh" ? "、" : ", ")}
           <PersonName name={n} lang={lang} />

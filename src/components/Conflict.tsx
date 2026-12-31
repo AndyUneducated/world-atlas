@@ -5,7 +5,7 @@ import { displayName, t } from "../lib/i18n";
 import { WAR_STATUS } from "../lib/schema/tables.gen";
 import type { AtlasData, CardOf, Entity, Lang, Localized, WarStatus } from "../lib/types";
 import { useAtlas } from "../store";
-import { formatSpan, pictureOf } from "../lib/read";
+import { formatSpan, nameIn, pictureOf } from "../lib/read";
 import { EntityLink, Groups, Paragraphs, Rows, Section, Sub, type GroupDef } from "./CardParts";
 import { EntityMark } from "./EntityMark";
 import { ZoomImage } from "./Lightbox";
@@ -101,7 +101,7 @@ export function ConflictSections({ data, entity, lang }: { data: AtlasData; enti
           <div className="space-y-3">
             {c.sides.map((s, i) => (
               <div key={i} className="rounded-xl border border-line px-3 py-2.5">
-                <div className="text-[13.5px] font-medium text-ink">{s.names[lang]}</div>
+                <div className="text-[13.5px] font-medium text-ink">{nameIn(s, lang)}</div>
                 {s.role && <p className="mt-0.5 text-[12px] text-muted">{s.role[lang]}</p>}
                 {!!s.states?.length && (
                   <Sub label={t("conflictStates", lang)}>

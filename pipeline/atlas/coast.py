@@ -10,6 +10,19 @@ import numpy as np
 from scipy import ndimage
 
 from .vectorize import polygonize_labels
+from .grid import hypot
+
+
+
+def spread(ix, iy) -> tuple[float, float]:
+    """The two eigenvalues of the covariance of a set of cells, the larger first: how far it reaches along its long
+    axis and across it. Worked out in closed form from sums, so that every machine gets the same bits (numpy's
+    covariance and eigenvalue routines go through BLAS and LAPACK, which do not: grid.hypot)."""
+    x, y = ix - ix.mean(), iy - iy.mean()
+    n = len(x) - 1
+    sxx, syy, sxy = (x * x).sum() / n, (y * y).sum() / n, (x * y).sum() / n
+    half, root = (sxx + syy) / 2, np.sqrt((sxx - syy) * (sxx - syy) / 4 + sxy * sxy)
+    return float(half + root), float(half - root)
 
 
 def _edt(mask: np.ndarray) -> np.ndarray:
@@ -56,8 +69,7 @@ def bays(land, xs, ys, res, close_km, min_km2, fjord_elongation=3.2):
         if area < min_km2 or touches_edge:
             continue
         iy, ix = np.nonzero(m)
-        pts = np.column_stack([ix, iy]).astype(float)
-        ev = np.sort(np.linalg.eigvalsh(np.cov(pts.T)))[::-1] if len(pts) > 2 else np.array([1.0, 1.0])
+        ev = spread(ix, iy) if len(ix) > 2 else (1.0, 1.0)
         elongation = float(np.sqrt(ev[0] / max(ev[1], 1e-6)))
         full = np.zeros(land.shape, bool)
         full[sl] = m
@@ -133,7 +145,7 @@ def match(candidates: list[dict], entries: list[dict], radius_km: float):
         for ci, c in enumerate(candidates):
             if c["kind"] != e["detect"]["kind"]:
                 continue
-            d = float(np.hypot(c["at"][0] - ex, c["at"][1] - ey))
+            d = float(hypot(c["at"][0] - ex, c["at"][1] - ey))
             if d <= e["detect"].get("radius_km", radius_km):
                 pairs.append((d, ei, ci))
     used_e, used_c, out = set(), set(), {}

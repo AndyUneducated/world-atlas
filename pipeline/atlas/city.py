@@ -10,8 +10,8 @@ from shapely.geometry import LineString, Point
 
 from . import buildings, streets
 from . import languages
-from .world import CONLANGS, NAME_LANGS, ROOT, World
-from .common import derived_id, log, place_name, place_offset, stable_seed, warn
+from .world import CONLANGS, NAME_LANGS, World
+from .common import derived_id, log, metro_line_id, place_name, place_offset, stable_seed, warn
 from .sites import core_zone, landmark_sites, main_axis
 
 
@@ -79,11 +79,11 @@ def build_streets(world, sp, features, frame, seed, cities, districts, district_
             # the nation's own towns (the districts of this unit) and the landforms within it
             towns = [d for i, d in enumerate(districts) if district_city[i] == ci]
             places = street_place_stems([fe for fe in features if nation_of.get(fe["id"]) == nation_of[city["id"]]], towns, "", None)
-            namer = streets.Namer(ROOT / "world" / "names" / "streets.yaml", places, territory_langs(cities), styles_of,
+            namer = streets.Namer(world.street_names, places, territory_langs(cities), styles_of,
                                   {"heroes": own["people"], "national": own["symbols"], "surnames": own["surnames"], "native": own["native"] or ""},
                                   sp["nation_naming"].get("numbered_max"))
         else:
-            namer = streets.Namer(ROOT / "world" / "names" / "streets.yaml", street_place_stems(features, cities, city["id"]),
+            namer = streets.Namer(world.street_names, street_place_stems(features, cities, city["id"]),
                                   territory_langs(cities), sp.get("name_styles"))
         city_streets, styles, named, ctx, city_sites = [], {}, {}, {}, []
         for i, d in enumerate(districts):
@@ -254,7 +254,7 @@ def build_metro(mp: dict, world: World, seed, s, cities, districts, district_cit
         if ci is None:
             continue
         langs = territory_langs(cities)
-        namer = streets.Namer(ROOT / "world" / "names" / "streets.yaml", [], langs)
+        namer = streets.Namer(world.street_names, [], langs)
         rng = np.random.default_rng([seed, 13, ci])
         geoms, specs = [], []
         for k, ln in enumerate(system["lines"], 1):
@@ -354,7 +354,7 @@ def build_metro(mp: dict, world: World, seed, s, cities, districts, district_cit
                 keyed.setdefault(key, g.interpolate(t))
             line_keys.append([key for _, key in merged])
 
-        line_ids = [derived_id("rte", f"metro:{cid}:{k}") for k, _, _ in specs]
+        line_ids = [metro_line_id(cid, k) for k, _, _ in specs]
         users: dict = {}
         for a, keys in enumerate(line_keys):
             for key in keys:
@@ -401,7 +401,7 @@ def build_metro(mp: dict, world: World, seed, s, cities, districts, district_cit
             names = languages.named(sysn, "metro_line", k)
             out.append({"id": line_ids[a], "city": cid, "n": k, "names": names, "geom": geoms[a],
                         "color": ln.get("color", METRO_COLORS[(k - 1) % len(METRO_COLORS)]),
-                        "stations": [sid_of[key] for key in line_keys[a]], **({"notes": ln["notes"]} if "notes" in ln else {})})
+                        "stations": [sid_of[key] for key in line_keys[a]]})  # its text: World.generated_text, in the cards stage
         n_st = len({sid_of[key] for keys in line_keys for key in keys})
         log(f"  {cities[ci]['names']['zh']}: {len(specs)} metro lines, {n_st} stations, "
             f"{sum(g.length for g in geoms):.0f} km")

@@ -1,0 +1,234 @@
+# Armed forces (M229): Free Port of Mahavelo (div_3w5wwh). A city-state on one small island whose real defence is the
+# Secular Accord's mutual defence: the Port Defence Force (about 1,500 volunteers) grew out of the United Republic
+# Army's Mahavelo Port Garrison Battalion, which passed intact to the Free Port in 2017; it has one infantry brigade
+# (from 2031) holding the quays, the airport island and the two harbour forts, and a small Marine Squadron of harbour
+# patrol craft. The Customs Marine Unit belongs to the customs service, not to the Defence Force, and runs the launches
+# and cutters against smuggling. Ranks on the British pattern; the Commander alone is a brigadier general. Pomp low:
+# one collective honour each, from the Anchor orders and the Port Medal of Honour.
+forces:
+  - id: mil_kxkkn1
+    precedence: 1
+    state: div_3w5wwh
+    type: armed_forces
+    arms: [guard, coastal]
+    names: {zh: 马哈维洛港口防卫队, en: Mahavelo Port Defence Force}
+    aliases: {zh: [马哈维洛港口防卫队司令部], en: [Port Defence Force headquarters]}
+    founded: "2017.08"
+    hq: poi_cqtf8e
+    garrisons: [poi_cqtf8e]
+    strength: 1500
+    commander:
+      title: {zh: 司令, en: Commander}
+      name: {zh: 姆查纳·贾拉勒, en: Mchana Jalal}
+    offices:
+      - title: {zh: "参谋长", en: "Chief of Staff"}
+        name: {zh: "菲迪·贝法诺", en: "Fidy Befano"}
+      - title: {zh: "司令部作战科科长", en: "Head of the Operations Section, Force Headquarters"}
+        name: {zh: "邓家俊", en: "Tang Ka Chun"}
+      - title: {zh: "司令部联络与情报科科长", en: "Head of the Liaison and Intelligence Section, Force Headquarters"}
+        name: {zh: "哈拉拉瓦卡·拉科托曼贾卡", en: "Hararavaka Rakotomanjaka"}
+      - title: {zh: "司令部军需与采购科科长", en: "Head of the Quartermaster and Procurement Section, Force Headquarters"}
+        name: {zh: "塔比特·卡迪", en: "Thabit Kadhi"}
+      - title: {zh: "防卫队军士长", en: "Force Sergeant Major"}
+        name: {zh: "乌潘加·米尔扎", en: "Upanga Mirza"}
+    motto: {zh: "港口开着，我们就在", en: "While the port is open, we are here"}
+    honours:
+      - {order: ord_3ry90q, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "集装箱码头化学品仓库大火中疏散码头工人", en: "for evacuating the dockers from the chemical store fire at the container terminal"}}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+    enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
+    uniform:
+      zh: 白色立领常服，黑色肩章上缀银色军衔标志，白顶黑檐大檐帽，帽徽是一只银锚上交叉一把钥匙；仪仗时佩白手套和黑色腰带，野战穿灰蓝色城市迷彩。
+      en: A white high-collared service uniform with black shoulder boards bearing silver rank insignia and a white-topped, black-peaked cap whose badge is a silver anchor crossed with a key; white gloves and a black belt on parade, grey-blue urban camouflage in the field.
+      prompt: "a white high-collared service uniform with black shoulder boards and silver insignia, a white-topped peaked cap with a silver anchor-and-key badge, a container port with cranes and skyscrapers at night behind"
+    equipment:
+      zh: 轮式装甲车约二十辆，两座港口炮台的岸基反舰导弹和 76 毫米岸炮，便携式防空导弹，四艘港口巡逻艇和一艘防潜网布设船，港口雷达和反无人机系统。
+      en: About twenty wheeled armoured vehicles, shore-based anti-ship missiles and 76 mm coastal guns in the two harbour forts, man-portable air-defence missiles, four harbour patrol craft and a boom-defence vessel, harbour radar and counter-drone systems.
+    notes:
+      zh: "马哈维洛港口防卫队的前身是联合共和国陆军的马哈维洛港口守备营；2017 年自由港和平分离时，这个营连人带营房原封不动地改编为港口防卫队。它只有约一千五百名十八岁以上的志愿人员，任务是守卫港口、机场人工岛和港外航道，并在战时坚持到世俗协约的援军抵达；中国是自由港背后的支持者，每年派舰船来港联合演习。防卫队归保安局管辖，司令由行政长官任命，现役军人不得加入政党。三十多年的战争里港口从未关闭，防卫队也从未开过一次火，它最出名的一天是 2036 年集装箱码头化学品仓库起火，三个连冲进码头疏散了两千多名工人。「第一」是为世俗协约留的位置：按协防计划，援军抵达后与防卫队合编的联合旅称第二步兵旅。"
+      en: "The Mahavelo Port Defence Force began as the United Republic Army's Mahavelo Port Garrison Battalion; when the Free Port left peacefully in 2017 the battalion passed to it intact, men and barracks alike. It has only about 1,500 volunteers aged eighteen and over, and its task is to guard the port, the airport island and the approaches, and in war to hold out until the forces of the Secular Accord arrive; China, the Free Port's backer, sends ships every year for joint exercises. The Force comes under the Security Bureau, its Commander is appointed by the Chief Executive, and serving members may not join a party. In more than thirty years of war the port has never closed and the Force has never fired a shot in anger; its best-known day was in 2036, when a chemical store caught fire at the container terminal and three of its companies went in to bring out more than two thousand dockers. The \"1st\" leaves a place for the Secular Accord: under the mutual defence plan, the joint brigade to be formed with the Force when reinforcements arrive would be the 2nd Infantry Brigade."
+
+  - id: mil_eep3x7
+    precedence: 2
+    state: div_3w5wwh
+    parent: mil_kxkkn1
+    type: brigade
+    branch: army
+    arms: [guard, infantry, coastal]
+    number: 1
+    charge: ship
+    names: {zh: 港口防卫队第一步兵旅, en: "1st Infantry Brigade, Port Defence Force"}
+    aliases: {zh: [马哈维洛第一步兵旅], en: [Mahavelo 1st Infantry Brigade]}
+    founded: "2031.01"
+    hq: poi_cqtf8e
+    zone: [div_nwzhnn, div_106xyt, div_7w8ewh, div_s0av3s]
+    colour: "#5E7A3A"
+    garrisons: [poi_cqtf8e]
+    strength: 950
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 亚西尼·阿卜杜勒拉扎克, en: Yasini Abdulrazak}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "尼马米·拉沃洛洛纳", en: "Ny Mamy Ravololona"}
+      - title: {zh: "灯塔岛炮台台长", en: "Commander of Lighthouse Island Fort"}
+        name: {zh: "关欣蔚", en: "Kwan Xinwei"}
+    motto: {zh: "码头就是阵地", en: "The quay is our trench"}
+    titles:
+      - {zh: "「白衣营」（码头工人对第 1 港口守备营的老称呼，沿用到全旅）", en: "\"The White Battalion\" (the dockers' old name for the 1st Port Garrison Battalion, now used for the whole brigade)"}
+    equipment:
+      zh: 第 1、第 2 港口守备营，北角炮台和灯塔岛炮台两个炮台连，一个仪仗连和一个港口反恐排；轮式装甲车约二十辆，迫击炮和便携式防空导弹。
+      en: The 1st and 2nd Port Garrison Battalions, two fort batteries at North Point Fort and Lighthouse Island Fort, a guard of honour company and a port counter-terrorism platoon; about twenty wheeled armoured vehicles, mortars and man-portable air-defence missiles.
+    notes:
+      zh: "第一步兵旅 2031 年由第 1、第 2 港口守备营和两座港口炮台合编而成，是防卫队唯一的旅，旅部和第 1 营都在港口防卫队营区。[[mil_h2nxb8]]守集装箱码头、保税仓库区和新填地的自由贸易区，[[mil_ejpv4t]]守机场人工岛和跨海大桥，旅部直辖的灯塔岛炮台守着外港群岛；北角炮台和灯塔岛炮台是联合共和国时代留下的老炮台，2030 年代换装了岸基反舰导弹，仍保留着两门老式岸炮在自由港日鸣礼炮。2043 年沿海战争期间全旅进入戒备，在码头和机场人工岛上守了四十天。旅里的仪仗连每年自由港日在码头上接受司令检阅。"
+      en: "The 1st Infantry Brigade was formed in 2031 from the 1st and 2nd Port Garrison Battalions and the two harbour forts; it is the Force's only brigade, and its headquarters and 1st Battalion are at the Port Defence Force Barracks. The [[mil_h2nxb8]] holds the container terminal, the bonded warehouses and the free trade zone on the New Land, the [[mil_ejpv4t]] the airport island and the sea bridge, and the Lighthouse Island Fort, under brigade headquarters, watches over the outer harbour isles. North Point Fort and Lighthouse Island Fort are old forts from the United Republic's time, re-armed with shore-based anti-ship missiles in the 2030s; each keeps two old guns to fire the salute on Freeport Day. During the Coastal War of 2043 the whole brigade stood on alert on the quays and the airport island for forty days. Its guard of honour company is reviewed on the quay by the Commander every Freeport Day."
+
+  - id: mil_ta9m3y
+    precedence: 3
+    state: div_3w5wwh
+    parent: mil_kxkkn1
+    type: flotilla
+    branch: navy
+    arms: [guard, coastal]
+    charge: anchor
+    names: {zh: 港口防卫队海上中队, en: "Marine Squadron, Port Defence Force"}
+    aliases: {zh: [马哈维洛海上中队], en: [Mahavelo Marine Squadron]}
+    founded: "2018.03"
+    hq: poi_cqtf8e
+    garrisons: [poi_cqtf8e]
+    strength: 330
+    commander:
+      title: {zh: 中队长, en: Squadron Commander}
+      name: {zh: 霍月笙, en: Fok Yuesheng}
+    offices:
+      - title: {zh: "副中队长", en: "Deputy Squadron Commander"}
+        name: {zh: "阿卜杜拉·朱马", en: "Abdallah Juma"}
+      - title: {zh: "扫雷潜水分队分队长", en: "Leader of the Mine-Clearance Diving Unit"}
+        name: {zh: "哈吉拉·哈桑尼", en: "Hajira Hassani"}
+    motto: {zh: "航道上没有陌生的船", en: "No stranger in the fairway"}
+    ranks:
+      - {zh: 海军少尉, en: Acting Sub-Lieutenant}
+      - {zh: 海军中尉, en: Sub-Lieutenant}
+      - {zh: 海军上尉, en: Lieutenant (Navy)}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander (Navy)}
+      - {zh: 海军上校, en: Captain (Navy)}
+    uniform:
+      zh: 白色海军常服，黑色肩章上缀金色横杠，白顶大檐帽，帽徽是金色锚和钥匙；艇上穿深蓝色短袖作训服。
+      en: A white naval service uniform with gold bars on black shoulder boards and a white-topped peaked cap with a gold anchor-and-key badge; dark blue short-sleeved working dress on the boats.
+      prompt: "a white naval officer's uniform with gold bars on black shoulder boards, a white-topped peaked cap with a gold anchor-and-key badge, a busy harbour with container ships behind"
+    equipment:
+      zh: 四艘港口巡逻艇（「东灯」「西灯」「南灯」「北灯」号）、一艘防潜网布设船、一个扫雷潜水分队和港口雷达站的值班组。
+      en: Four harbour patrol craft (East Light, West Light, South Light and North Light), a boom-defence vessel, a mine-clearance diving unit and the watch crews of the harbour radar station.
+    notes:
+      zh: "海上中队 2018 年由防卫队从港务局接收的几艘港口巡逻艇组建，是自由港唯一的海军力量，舰艇全部停泊在港口防卫队营区的码头。它的任务是守港外航道和港口口门，战时在口门布设防潜网和水雷，平时扫除战争留下的漂雷，查验没有申报的军舰；缉私和渔业执法归海关缉私队。四艘巡逻艇以港口四座灯塔命名，每晚轮流有一艘在口门外值班。中队每年和世俗协约各国的海军一起演习港口防御。"
+      en: "The Marine Squadron was formed in 2018 from a few harbour patrol craft the Force took over from the Port Authority and is the Free Port's only naval force; all its boats lie at the quay of the Port Defence Force Barracks. It guards the approaches and the harbour mouth, laying the boom and mines across the mouth in war and in peace clearing drifting mines left over from the wars and checking undeclared warships; smuggling and fisheries are the Customs Marine Unit's business. The four patrol craft are named after the port's four lighthouses, and each night one of them keeps watch outside the harbour mouth. Every year the squadron exercises harbour defence with the navies of the Secular Accord."
+
+  - id: mil_j7wfj4
+    precedence: 4
+    state: div_3w5wwh
+    type: coast_guard
+    names: {zh: 马哈维洛海关缉私队, en: Mahavelo Customs Marine Unit}
+    aliases: {zh: [海关缉私队马哈维洛巡逻队], en: [Customs Marine Unit of Mahavelo]}
+    founded: "2018.01"
+    hq: poi_647ak0
+    garrisons: [poi_647ak0]
+    strength: 420
+    commander:
+      title: {zh: 关长, en: Commissioner}
+      name: {zh: 哈利玛·恩戈马, en: Halima Ngoma}
+    offices:
+      - title: {zh: "副关长", en: "Deputy Commissioner"}
+        name: {zh: "蔡丽萍", en: "Choi Lai Ping"}
+      - title: {zh: "助理关长（缉私行动）", en: "Assistant Commissioner (Marine Operations)"}
+        name: {zh: "马赫法·贝霍里塔", en: "Mahefa Behorita"}
+    motto: {zh: "货可以自由，私货不行", en: "Free trade, not free smuggling"}
+    honours:
+      - {order: ord_3ry90q, years: [2041], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "台风中救起沉没渡轮上的一百三十七人", en: "for rescuing 137 people from a ferry sunk in a typhoon"}}
+    ranks:
+      - {zh: 关员, en: Customs Officer}
+      - {zh: 督察, en: Inspector}
+      - {zh: 高级督察, en: Senior Inspector}
+      - {zh: 总督察, en: Chief Inspector}
+      - {zh: 助理关长, en: Assistant Commissioner}
+      - {zh: 副关长, en: Deputy Commissioner}
+      - {zh: 关长, en: Commissioner}
+    uniform:
+      zh: 深蓝色制服，白衬衫，深蓝色大檐帽上缀一枚金色海关徽（一杆秤和一只锚）；艇员穿深蓝色短袖作训服和橙色救生背心，背上印白色「海关」两字。
+      en: A dark blue uniform with a white shirt and a dark blue peaked cap bearing the gold customs badge (a steelyard and an anchor); launch crews wear dark blue short-sleeved working dress and orange life vests with the word Customs in white on the back.
+      prompt: "a dark blue customs officer's uniform with a white shirt and a dark blue peaked cap with a gold steelyard-and-anchor badge, a harbour at dusk with a fast customs launch behind"
+    equipment:
+      zh: 二十二艘高速缉私快艇（其中六艘 2046 年后新添）、两艘远海缉私船、港口和外港的雷达与夜视监视网、码头货柜扫描站和一个缉毒犬队。
+      en: Twenty-two fast customs launches (six of them added after 2046), two offshore customs cutters, a radar and night-vision watch over the port and the outer harbour, the container scanning stations on the quays and a detector-dog unit.
+    notes:
+      zh: "马哈维洛海关缉私队 2018 年在新成立的自由港海关里组建，属海关，不归港口防卫队指挥，队员是穿制服的公务员。自由港实行零关税，缉私队查的不是关税，而是毒品、军火、假冒货品和偷渡，以及打着转口名义运往本岛战区的弹药；2034 年它在港外截获一艘申报为化肥、实为弹药的货船。快艇和缉私船停在海关缉私码头，昼夜在港外和外港的小岛之间巡逻，台风天还要出海救人。2045 年[[per_k3q3wj]]出任关长后，缉私队添了六艘新快艇，在码头推行货柜扫描。"
+      en: "The Mahavelo Customs Marine Unit was formed in 2018 within the newly founded Free Port customs service; it belongs to the customs, not to the Port Defence Force, and its members are uniformed civil servants. The Free Port charges no duties, so the Unit looks not for duty but for drugs, arms, counterfeit goods and smuggled people, and for ammunition bound for the war zones of the main island under cover of transhipment; in 2034 it seized, outside the harbour, a freighter declaring fertiliser that was carrying ammunition. Its launches and cutters lie at the Customs Marine Pier and patrol day and night between the port and the islets of the outer harbour, and in typhoons they go out to rescue. Since [[per_k3q3wj]] became Commissioner in 2045 it has added six new launches and brought container scanning to the quays."
+
+  - id: mil_h2nxb8
+    precedence: 5
+    state: div_3w5wwh
+    parent: mil_eep3x7
+    type: battalion
+    arms: [guard, coastal]
+    number: 1
+    names: {zh: 港口防卫队第 1 港口守备营, en: "1st Port Garrison Battalion, Port Defence Force"}
+    aliases: {zh: [马哈维洛第 1 港口守备营, 第 1 港口守备营], en: [Mahavelo 1st Port Garrison Battalion]}
+    founded: "2017.08"
+    hq: poi_cqtf8e
+    zone: [div_nwzhnn, div_106xyt]
+    colour: "#8FA35A"
+    garrisons: [poi_cqtf8e]
+    strength: 420
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 陈家明, en: Chan Ka Ming}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "伊马尼·哈鲁布", en: "Imani Haroub"}
+    motto: {zh: "龙门吊下不让一步", en: "Not a step back beneath the gantry cranes"}
+    titles:
+      - {zh: "「白衣营」（码头工人对本营的老称呼，因联合共和国时代的白色热带军服得名）", en: "\"The White Battalion\" (the dockers' old name for it, from the white tropical uniform of the United Republic's day)"}
+    honours:
+      - {order: ord_3ry90q, years: [2036], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "集装箱码头化学品仓库大火中疏散两千多名码头工人", en: "for evacuating more than two thousand dockers from the container terminal chemical warehouse fire"}}
+    equipment:
+      zh: 三个守备连和一个港口反恐排，十二辆轮式装甲车，码头和保税仓库区的岗楼、门禁和监控中心，以及自由贸易区外围的六个检查哨。
+      en: Three garrison companies and a harbour counter-terrorism platoon, twelve wheeled armoured vehicles, the guard towers, gates and surveillance centre of the quays and bonded warehouses, and six checkpoints round the free trade zone.
+    notes:
+      zh: "第 1 港口守备营就是联合共和国陆军马哈维洛港口守备营本身，2017 年自由港和平分离时连人带营房改编过来，营部至今在西港区南端的港口防卫队营区。它守着全岛吞吐量最大的集装箱码头、保税物流园和新填地的自由贸易区，三个连轮流在码头的岗楼和门禁上值班，夜里沿龙门吊下的通道徒步巡逻。2036 年化学品仓库起火时，营里的两个连冲进码头疏散了两千多名工人，那天带队的副营长就是现任旅长[[per_pxbbvj]]。码头工人至今叫它「白衣营」，司令[[per_2wwap9]]也当过本营营长。"
+      en: "The 1st Port Garrison Battalion is the United Republic Army's Mahavelo Port Garrison Battalion itself, taken over men and barracks alike when the Free Port separated peacefully in 2017; its headquarters is still at the Port Defence Force Barracks at the southern end of the West Port. It guards the island's busiest container terminal, the bonded logistics park and the free trade zone on the New Land; its three companies take turns on the quay towers and gates and patrol on foot along the lanes beneath the gantry cranes at night. When the chemical warehouse caught fire in 2036 two of its companies went into the terminal and brought out more than two thousand workers, led by its deputy commander of the day, the present brigade commander [[per_pxbbvj]]. The dockers still call it 'the White Battalion', and the Force Commander, [[per_2wwap9]], once commanded it too."
+
+  - id: mil_ejpv4t
+    precedence: 6
+    state: div_3w5wwh
+    parent: mil_eep3x7
+    type: battalion
+    arms: [guard, coastal]
+    number: 2
+    names: {zh: 港口防卫队第 2 港口守备营, en: "2nd Port Garrison Battalion, Port Defence Force"}
+    aliases: {zh: [马哈维洛第 2 港口守备营, 第 2 港口守备营, 机场岛守备营], en: [Mahavelo 2nd Port Garrison Battalion]}
+    founded: "2019.04"
+    hq_in: div_7w8ewh
+    zone: [div_7w8ewh]
+    colour: "#B5A04A"
+    strength: 360
+    commander:
+      title: {zh: 营长, en: Battalion Commander}
+      name: {zh: 阿迪拉·马布拉, en: Adila Mabula}
+    offices:
+      - title: {zh: "副营长", en: "Deputy Battalion Commander"}
+        name: {zh: "黄海宁", en: "Wong Haining"}
+    motto: {zh: "桥在，岛在", en: "While the bridge stands, the island stands"}
+    honours:
+      - {order: ord_3ry90q, years: [2043], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "沿海战争期间在机场人工岛戒备四十天", en: "for forty days on alert on the airport island in the Coastal War"}}
+    equipment:
+      zh: 三个守备连和一个防空排，八辆轮式装甲车，便携式防空导弹和机场周边的反无人机系统，跨海大桥两端的检查站和桥墩下的巡逻快艇泊位。
+      en: Three garrison companies and an air-defence platoon, eight wheeled armoured vehicles, shoulder-fired air-defence missiles and the counter-drone system round the airport, the checkpoints at both ends of the sea bridge and a berth for patrol launches beneath its piers.
+    notes:
+      zh: "第 2 港口守备营 2019 年为守卫新建的机场人工岛而组建，营部在跑道尽头的货运村旁，守着马哈维洛国际机场和连接本岛的跨海大桥。机场二十四小时运营，营里的防空排和反无人机组也二十四小时值班，跑道两端的便携式防空导弹阵地是自由港仅有的防空火力。2043 年沿海战争期间，全营在人工岛上戒备了四十天，那时的营长就是现任旅长[[per_pxbbvj]]。营里有一半士兵是机场职员的子女，下了岗就回防噪墙后面的宿舍楼吃饭。"
+      en: "The 2nd Port Garrison Battalion was raised in 2019 to guard the newly built airport island; its headquarters is beside the cargo village at the end of the runway, and it guards Mahavelo International Airport and the sea bridge that joins it to the main island. The airport never closes, and neither do the battalion's air-defence platoon and counter-drone team; the shoulder-fired missile positions at either end of the runway are the Free Port's only air defence. In the Coastal War of 2043 the whole battalion stood on alert on the island for forty days under its then commander, the present brigade commander [[per_pxbbvj]]. Half its soldiers are children of airport staff, who go home for dinner to the dormitory blocks behind the noise walls once they come off duty."

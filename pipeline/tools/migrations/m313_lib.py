@@ -62,6 +62,16 @@ def sources(*globs: str) -> list[Path]:
     return sorted(p for g in globs for p in WORLD.glob(g))
 
 
+def option(flag: str, default: Path) -> Path:
+    """The path given after `flag` on the command line, else the default."""
+    if flag not in sys.argv:
+        return default
+    at = sys.argv.index(flag) + 1
+    if at == len(sys.argv) or sys.argv[at].startswith("--"):
+        sys.exit(f"{flag} takes a path")
+    return Path(sys.argv[at])
+
+
 def run(doc: str, files: list[Path], edits_of, expect) -> None:
     """The command line every migration has: report, or --write."""
     write = "--write" in sys.argv

@@ -13,6 +13,7 @@ import numpy as np
 from scipy import ndimage
 
 from .noise import value_noise
+from .grid import hypot
 
 
 def _nearest(D, w, best, lab, v):
@@ -400,7 +401,7 @@ def _settle_islands(px, py, lab, comp, islands, seeds, v, targets, cell, need, c
     k_div = len(seeds)
     share = np.bincount(inv * k_div + lab[on], minlength=len(n) * k_div).reshape(len(n), k_div)
     cx, cy = np.bincount(inv, px[on]) / n, np.bincount(inv, py[on]) / n
-    dist = np.hypot(cx[:, None] - seeds[None, :, 0], cy[:, None] - seeds[None, :, 1])
+    dist = hypot(cx[:, None] - seeds[None, :, 0], cy[:, None] - seeds[None, :, 1])
     owner = claimed[u].copy()
     held = np.bincount(owner[owner >= 0], size[owner >= 0], minlength=k_div)
     room = 0.9 * np.asarray(targets, float) - held
@@ -685,7 +686,7 @@ def _trim_far(grid, mask, k, target_px, home, res):
         ys, xs = np.nonzero(coast)
         if not len(ys):
             return
-        far = np.argsort(-((ys - hy) ** 2 + (xs - hx) ** 2))[: max(1, min(extra, len(ys) // 3))]
+        far = np.argsort(-((ys - hy) ** 2 + (xs - hx) ** 2), kind="stable")[: max(1, min(extra, len(ys) // 3))]  # equal distances: the first in scan order
         grid[ys[far], xs[far]] = -1
         mask[ys[far], xs[far]] = False
 
@@ -760,6 +761,6 @@ def label_pole(mask: np.ndarray, towns, g) -> tuple[float, float]:
     if not towns or min(math.hypot(x - tx, y - ty) for tx, ty in towns) >= r / 2:
         return x, y
     X, Y = np.meshgrid(g.xs[x0:x1], g.ys[y0:y1])
-    clear = np.min([np.hypot(X - tx, Y - ty) for tx, ty in towns], axis=0)
+    clear = np.min([hypot(X - tx, Y - ty) for tx, ty in towns], axis=0)
     iy, ix = np.unravel_index(np.argmax(np.minimum(d, clear)), d.shape)
     return float(g.xs[x0 + ix]), float(g.ys[y0 + iy])

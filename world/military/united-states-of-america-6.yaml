@@ -1,0 +1,550 @@
+# Armed forces (M292, part US-2): the United States of America (country:US), laid over
+# world/military/united-states-of-america-8.yaml (read that file first). This part: the Marine Corps' II and III Marine
+# Expeditionary Forces, each with its division, aircraft wing and logistics group; the Navy's Tenth Fleet with Naval
+# Network Warfare Command and Cryptologic Warfare Group Six; and two combatant commands: US Cyber Command, over the
+# Cyber National Mission Force (Task Forces One and Two) and Army Cyber Command (the 780th Military Intelligence Brigade
+# and the Cyber Protection Brigade), and US Space Command, over the Combined Force Space Component Command. The Tenth
+# Fleet and the Sixteenth Air Force stay under their own services and answer to Cyber Command in operations only.
+# The component command has fewer than 1,000 people and so no subunits. Real designations, fictional people. Holders named in the
+# state's person cards keep their dates (III MEF under per_53v9ej until 2048, the 2nd Wing under per_bvsegr until 2049).
+# No zones: the mainland has no shapes. Cards: world/people/cards/united-states-of-america-6.yaml.
+forces:
+  - id: mil_bgypwd
+    precedence: 124
+    state: "country:US"
+    parent: mil_kwct6c
+    type: corps
+    arms: [marines]
+    number: 2
+    names: {zh: "第 2 陆战远征军", en: "II Marine Expeditionary Force"}
+    aliases: {zh: ["美国海军陆战队第 2 陆战远征军", "美国海军陆战队第 2 远征军"], en: ["II MEF", "Second Marine Expeditionary Force"]}
+    founded: "1984.07"
+    hq_in: "country:US"
+    strength: 44000
+    commander:
+      title: {zh: "第 2 陆战远征军司令", en: "Commanding General, II Marine Expeditionary Force"}
+      name: {zh: "道格拉斯·阿博特", en: "Douglas Abbott"}
+    offices:
+      - title: {zh: "第 2 陆战远征军副司令", en: "Deputy Commanding General, II Marine Expeditionary Force"}
+        name: {zh: "卡门·埃切韦里亚", en: "Carmen Echeverría"}
+      - title: {zh: "第 2 陆战远征军军士长", en: "Sergeant Major, II Marine Expeditionary Force"}
+        name: {zh: "德尔罗伊·格兰特", en: "Delroy Grant"}
+    motto: {zh: "从热带到冰原", en: "From the tropics to the ice"}
+    equipment:
+      zh: "第 2 陆战师、第 2 陆战航空联队和第 2 陆战后勤大队，第 22、第 24 和第 26 陆战远征分队轮流随大西洋的两栖戒备群出海，另有存放在挪威山洞里的一个旅的全套车辆和弹药。"
+      en: "The 2nd Marine Division, 2nd Marine Aircraft Wing and 2nd Marine Logistics Group; the 22nd, 24th and 26th Marine Expeditionary Units, which take turns at sea with the Atlantic amphibious ready groups; and a full brigade's vehicles and ammunition stored in caves in Norway."
+    notes:
+      zh: "第 2 陆战远征军是海军陆战队在大西洋一侧的主力，司令部在北卡罗来纳州的勒琼营，1984 年成为常设司令部，1988 年改用今天的名字。它的方向是欧洲、地中海和加勒比海，在三个远征军里最熟悉寒冷：每年冬天都有一个营去挪威北部练滑雪和冰上渡河，回来时总要有几十个人治冻疮。改编濒海部队时，大部分反舰导弹先给了太平洋，第 2 远征军保留了更多的步兵和炮兵，被别的远征军笑称「老式陆战队」。勒琼营靠海，飓风季里部队常常先撤自己的家属，再回头去救邻近的县。司令[[per_0a07xk]]是佛蒙特州石匠的儿子，他要求每个营每年都在没有卫星通信的情况下演习一周。"
+      en: "II Marine Expeditionary Force is the Marine Corps' main strength on the Atlantic side, with headquarters at Camp Lejeune, North Carolina; it became a standing headquarters in 1984 and took its present name in 1988. It looks towards Europe, the Mediterranean and the Caribbean, and of the three expeditionary forces it knows the cold best: every winter a battalion goes to northern Norway to train on skis and cross rivers on the ice, and several dozen always come home to be treated for frostbite. When the littoral units were formed most of the anti-ship missiles went to the Pacific first; II MEF kept more of its infantry and artillery, and the other two call it the old-style Marine Corps. Lejeune lies on the coast, and in hurricane season its units often move their own families out first and then turn back to rescue the neighbouring counties. Its commanding general, [[per_0a07xk]], the son of a Vermont stonecutter, has every battalion exercise for a week each year without satellite communications."
+
+  - id: mil_eczfwg
+    precedence: 125
+    state: "country:US"
+    parent: mil_bgypwd
+    type: division
+    arms: [marines, naval]
+    number: 2
+    names: {zh: "美国海军陆战队第 2 陆战师", en: "2nd Marine Division"}
+    aliases: {zh: ["美国第 2 陆战师", "美军第 2 陆战师"], en: ["2nd Marine Division, US Marine Corps"]}
+    founded: "1941.02"
+    hq_in: "country:US"
+    strength: 17500
+    commander:
+      title: {zh: "第 2 陆战师师长", en: "Commanding General, 2nd Marine Division"}
+      name: {zh: "柯蒂斯·洛夫莱斯", en: "Curtis Lovelace"}
+    offices:
+      - title: {zh: "第 2 陆战师助理师长", en: "Assistant Division Commander, 2nd Marine Division"}
+        name: {zh: "玛格达莱娜·科辛斯基", en: "Magdalena Kosinski"}
+    motto: {zh: "跟我来", en: "Follow me"}
+    titles:
+      - {zh: "跟我来（师的格言，也作绰号）", en: "Follow Me (the division's motto and nickname)"}
+    equipment:
+      zh: "第 2、第 6 和第 8 陆战团，第 10 陆战团（炮兵，「海马斯」火箭炮和牵引榴弹炮），第 2 侦察营，第 2 两栖突击营的两栖战车，轻型装甲侦察营，以及冬季作战用的履带雪地车。"
+      en: "The 2nd, 6th and 8th Marine Regiments, the 10th Marine Regiment (artillery, with HIMARS launchers and towed howitzers), the 2nd Reconnaissance Battalion, the amphibious combat vehicles of the 2nd Assault Amphibian Battalion, a light armoured reconnaissance battalion and tracked snow vehicles for winter warfare."
+    notes:
+      zh: "第 2 陆战师在北卡罗来纳州的勒琼营，1941 年 2 月与第 1 陆战师同日成立，二战时在塔拉瓦环礁的三天里伤亡三千多人，师部门厅的地上至今嵌着一小盒从那里带回的沙子。陆战队司令[[per_4e0qza]]和海军陆战队军士长[[per_atgeva]]都是从它的第 10 陆战团起步的，当年在同一个炮连；联合参谋部作战部部长[[per_53v9ej]]在第 8 陆战团当过连长。师里三个步兵团轮流为远征分队提供登陆营，差不多总有一个营在海上。师长[[per_3emn3m]]从排长到师长有一半时间在这个营地度过，助理师长[[per_97d0nv]]是陆战队第一批两栖战车女军官之一。"
+      en: "The 2nd Marine Division, at Camp Lejeune, North Carolina, was formed on the same day in February 1941 as the 1st. It lost more than three thousand men in three days on Tarawa Atoll in the Second World War, and a small box of sand brought back from there is still set into the floor of the headquarters hall. The Commandant, [[per_4e0qza]], and the Sergeant Major of the Marine Corps, [[per_atgeva]], both began in its 10th Marine Regiment, in the same battery, and the Joint Staff's Director for Operations, [[per_53v9ej]], was a company commander in the 8th Marines. Its three infantry regiments take turns providing the landing battalion of the expeditionary units, so one battalion or another is nearly always at sea. The commanding general, [[per_3emn3m]], has spent half his career in this camp, and the assistant division commander, [[per_97d0nv]], was among the first women to officer amphibious vehicles."
+
+  - id: mil_5rje2m
+    precedence: 126
+    state: "country:US"
+    parent: mil_bgypwd
+    type: air_command
+    arms: [air, marines, naval]
+    number: 2
+    names: {zh: "美国海军陆战队第 2 陆战航空联队", en: "2nd Marine Aircraft Wing"}
+    aliases: {zh: ["第 2 陆战航空联队"], en: ["2nd MAW", "2nd Marine Aircraft Wing, US Marine Corps"]}
+    founded: "1941.07"
+    hq_in: "country:US"
+    strength: 12500
+    commander:
+      title: {zh: "第 2 陆战航空联队联队长", en: "Commanding General, 2nd Marine Aircraft Wing"}
+      name: {zh: "安德斯·尼高", en: "Anders Nygaard"}
+    offices:
+      - title: {zh: "第 2 陆战航空联队助理联队长", en: "Assistant Wing Commander, 2nd Marine Aircraft Wing"}
+        name: {zh: "凯莎·杜普里", en: "Keisha Dupree"}
+    motto: {zh: "能不能飞，先问海雾", en: "Ask the sea fog first"}
+    equipment:
+      zh: "第 14、第 26、第 29 和第 31 陆战航空大队，F-35B 和 F-35C 中队，MV-22B 和 CH-53K 中队，KC-130J 加油运输机，第 2 陆战无人机中队的远程无人机，以及第 28 陆战空中管制大队的雷达和防空导弹。"
+      en: "Marine Aircraft Groups 14, 26, 29 and 31; F-35B and F-35C squadrons, MV-22B and CH-53K squadrons, KC-130J tanker-transports, the long-range drones of Marine Unmanned Aerial Vehicle Squadron 2 and the radars and air-defence missiles of Marine Air Control Group 28."
+    notes:
+      zh: "第 2 陆战航空联队的联队部在北卡罗来纳州的切里波因特，中队分散在新河和南卡罗来纳州的博福特。这一带的海雾说来就来，联队每年因为雾取消的飞行比因为故障取消的还多，备降场的燃油车因此昼夜有人值班。切里波因特的飞机修理厂是当地最大的雇主，镇上几乎每家都有人在里面拧过螺丝。现任第 3 陆战航空联队联队长[[per_bvsegr]] 2046 年至 2049 年在这里当联队长，她定下的「谁都可以喊停」的规矩保留了下来：任何一名地勤都有权让飞机不起飞。接替她的[[per_5n7e4p]]原是她的助理联队长，助理联队长[[per_29j0hm]]是操作无人机出身。"
+      en: "The 2nd Marine Aircraft Wing has its headquarters at Cherry Point, North Carolina, with squadrons spread to New River and to Beaufort in South Carolina. Sea fog comes in without warning on this coast, and the wing cancels more flights each year for fog than for breakdowns, so the fuel lorries at its diversion fields are manned day and night. The aircraft depot at Cherry Point is the largest employer in the area, and almost every family in town has had someone turning bolts there. [[per_bvsegr]], who now commands the 3rd Marine Aircraft Wing, led this one from 2046 to 2049, and her rule that anyone can call a halt has been kept: any member of the ground crew may stop an aircraft from taking off. Her successor, [[per_5n7e4p]], was her assistant wing commander; his own assistant, [[per_29j0hm]], came up as a drone operator."
+
+  - id: mil_0kkm92
+    precedence: 127
+    state: "country:US"
+    parent: mil_bgypwd
+    type: other
+    arms: [marines, naval, logistics]
+    number: 2
+    names: {zh: "美国海军陆战队第 2 陆战后勤大队", en: "2nd Marine Logistics Group"}
+    aliases: {zh: ["第 2 陆战后勤大队"], en: ["2nd MLG", "2nd Marine Logistics Group, US Marine Corps"]}
+    founded: "1978.06"
+    hq_in: "country:US"
+    strength: 7000
+    commander:
+      title: {zh: "第 2 陆战后勤大队指挥官", en: "Commanding General, 2nd Marine Logistics Group"}
+      name: {zh: "彼得·崔", en: "Peter Choi"}
+    offices:
+      - title: {zh: "第 2 陆战后勤大队副指挥官", en: "Deputy Commander, 2nd Marine Logistics Group"}
+        name: {zh: "泰瑞尔·杰瑟普", en: "Tyrell Jessup"}
+    motto: {zh: "路通到哪里，我们就到哪里；路不通，我们修", en: "Where the road goes we go; where it stops we build it"}
+    equipment:
+      zh: "第 2 和第 27 战斗后勤团，第 8 工兵支援营，第 2 医疗营和第 2 牙科营，登陆支援营，浮桥、净水车和推土机，以及能在零下三十度启动的寒区卡车。"
+      en: "Combat Logistics Regiments 2 and 27, the 8th Engineer Support Battalion, the 2nd Medical and 2nd Dental Battalions, a landing support battalion, bridging, water purification units and bulldozers, and cold-region lorries that will start at thirty below."
+    notes:
+      zh: "第 2 陆战后勤大队在勒琼营，前身是 1944 年在珍珠港设立的一个野战仓库，1978 年改为部队勤务支援大队，2005 年用今天的名字。它替远征军照管挪威山洞里的那批装备，每年派一百多人去把每一辆车发动一遍，再按清单数一遍罐头。飓风过后，它的工兵和净水分队常常是沿海各县最先看到的军人，第 8 工兵支援营在 2029 年的墨西哥湾飓风后三天架了四座桥。远征军副司令[[per_5ra3nj]]是上一任指挥官。现任指挥官[[per_ez23fj]]学的是土木工程，他把修路用的砂石价格贴在作战室墙上，和弹药的数字并排。"
+      en: "The 2nd Marine Logistics Group, at Camp Lejeune, descends from a field depot set up at Pearl Harbor in 1944; it became a force service support group in 1978 and took its present name in 2005. It looks after the equipment in the Norwegian caves for the expeditionary force, sending more than a hundred people each year to start every vehicle and count the tinned food against the list. After a hurricane its engineers and water-purification teams are often the first troops the coastal counties see, and the 8th Engineer Support Battalion put up four bridges in three days after the Gulf hurricane of 2029. The expeditionary force's deputy, [[per_5ra3nj]], was its last commander. The present one, [[per_ez23fj]], trained as a civil engineer and keeps the price of road gravel on the wall of the operations room beside the ammunition figures."
+
+  - id: mil_jbw8hd
+    precedence: 128
+    state: "country:US"
+    parent: mil_kwct6c
+    type: corps
+    arms: [marines]
+    number: 3
+    names: {zh: "第 3 陆战远征军", en: "III Marine Expeditionary Force"}
+    aliases: {zh: ["美国海军陆战队第 3 陆战远征军", "美国海军陆战队第 3 远征军"], en: ["III MEF", "Third Marine Expeditionary Force"]}
+    founded: "1965.05"
+    hq_in: "country:US"
+    strength: 26000
+    commander:
+      title: {zh: "第 3 陆战远征军司令", en: "Commanding General, III Marine Expeditionary Force"}
+      name: {zh: "帕特里克·多兰", en: "Patrick Dolan"}
+    offices:
+      - title: {zh: "第 3 陆战远征军副司令", en: "Deputy Commanding General, III Marine Expeditionary Force"}
+        name: {zh: "格雷丝·岛袋", en: "Grace Shimabukuro"}
+      - title: {zh: "第 3 陆战远征军军士长", en: "Sergeant Major, III Marine Expeditionary Force"}
+        name: {zh: "埃弗拉因·苏尼加", en: "Efraín Zúniga"}
+    motto: {zh: "人在岛上", en: "Already on the islands"}
+    equipment:
+      zh: "第 3 陆战师、第 1 陆战航空联队和第 3 陆战后勤大队，第 3 陆战远征旅，随第 7 舰队两栖舰出海的第 31 陆战远征队，「海军打击导弹」岸基发射车，以及往返于各岛之间的小型登陆舰。"
+      en: "The 3rd Marine Division, 1st Marine Aircraft Wing and 3rd Marine Logistics Group, the 3rd Marine Expeditionary Brigade, the 31st Marine Expeditionary Unit that sails in the Seventh Fleet's amphibious ships, shore-based Naval Strike Missile launchers and small landing ships that shuttle between the islands."
+    notes:
+      zh: "第 3 陆战远征军的司令部在冲绳，是唯一常驻海外的陆战远征军，部队分布在冲绳、日本本土的岩国、夏威夷和关岛。2020 年代后期起，几千名官兵陆续由冲绳迁到关岛，留下的营地缩小了，和周围市镇的争执也少了一些，噪音和训练时间仍要逐月商量。它是太平洋西部出现台风和地震时最先出动的美军部队，救灾的次数远多于演习以外的任何任务。联合参谋部作战部部长[[per_53v9ej]]是上一任司令，陆战队司令[[per_4e0qza]]当过它的副司令。现任司令[[per_30ezyb]]在这支部队里依次当过参谋长、副司令和师长；它的一部分军官每年都去[[div_943qb5]]的空壳岛，和第 1 陆战远征军一起练习跳岛。"
+      en: "III Marine Expeditionary Force, with headquarters on Okinawa, is the only one of the three permanently based overseas; its units are spread over Okinawa, Iwakuni on the Japanese main islands, Hawaii and Guam. From the late 2020s several thousand of its people moved by stages from Okinawa to Guam. The camps they left have shrunk and quarrels with the towns around them have eased a little, though noise and training hours are still bargained over month by month. When typhoons and earthquakes strike the western Pacific it is the first American force to move, and it has gone out on relief far more often than on anything else but exercises. The Joint Staff's Director for Operations, [[per_53v9ej]], was its last commander, and the Commandant, [[per_4e0qza]], was once its deputy. The present commanding general, [[per_30ezyb]], was in turn its chief of staff, its deputy and the commander of its division. Each year some of its officers go to Shell Island in [[div_943qb5]] to rehearse island-hopping with I Marine Expeditionary Force."
+
+  - id: mil_9rs2f3
+    precedence: 129
+    state: "country:US"
+    parent: mil_jbw8hd
+    type: division
+    arms: [marines, naval]
+    number: 3
+    names: {zh: "美国海军陆战队第 3 陆战师", en: "3rd Marine Division"}
+    aliases: {zh: ["美国第 3 陆战师", "美军第 3 陆战师"], en: ["3rd Marine Division, US Marine Corps"]}
+    founded: "1942.09"
+    hq_in: "country:US"
+    strength: 9500
+    commander:
+      title: {zh: "第 3 陆战师师长", en: "Commanding General, 3rd Marine Division"}
+      name: {zh: "怀亚特·索雷尔", en: "Wyatt Sorrell"}
+    offices:
+      - title: {zh: "第 3 陆战师助理师长", en: "Assistant Division Commander, 3rd Marine Division"}
+        name: {zh: "维克拉姆·拉奥", en: "Vikram Rao"}
+    motto: {zh: "忠诚、勇敢、守纪律", en: "Fidelity, valour, discipline"}
+    equipment:
+      zh: "驻夏威夷的第 3 陆战濒海团和驻冲绳的第 12 陆战濒海团，第 4 陆战团，濒海反舰导弹营和濒海防空营，第 3 侦察营，无人水面艇和背负式测向设备。"
+      en: "The 3rd Marine Littoral Regiment in Hawaii and the 12th Marine Littoral Regiment on Okinawa, the 4th Marine Regiment, littoral anti-ship missile and littoral anti-air battalions, the 3rd Reconnaissance Battalion, unmanned surface craft and man-portable direction finders."
+    notes:
+      zh: "第 3 陆战师 1942 年成立，1971 年起一直驻在冲绳，是陆战队里最早全面改编成濒海部队的师。它的两个濒海团各约两千人，分成几十人的小队散在岛上，几辆发射车打完就换地方，靠小船和直升机补给。陆战队的许多高级军官都在这里当过团长：司令[[per_4e0qza]]和作战副司令[[per_mgwd6t]]先后带过第 12 濒海团，联合参谋部作战部部长[[per_53v9ej]]带过第 3 濒海团，后两人又都当过师长。师长[[per_nsdrqz]]接的是[[per_mgwd6t]]的团，后来又给他当过助理师长。师里有条不成文的规矩：小队上岛第一天要先去拜访村长或渔会，再去选阵地。"
+      en: "The 3rd Marine Division, formed in 1942 and based on Okinawa since 1971, was the first in the Corps to be recast throughout as a littoral force. Its two littoral regiments, of about two thousand each, scatter over the islands in parties of a few dozen, with a handful of launchers that fire and move, supplied by small boats and helicopters. Many of the Corps' senior officers have commanded its regiments: the Commandant, [[per_4e0qza]], and the Deputy Commandant for operations, [[per_mgwd6t]], led the 12th Marine Littoral Regiment one after the other, the Joint Staff's Director for Operations, [[per_53v9ej]], led the 3rd, and the last two later commanded the division. Its commanding general, [[per_nsdrqz]], took over [[per_mgwd6t]]'s regiment and was afterwards his assistant division commander. The division has an unwritten rule: on its first day on an island a party calls on the village head or the fishing co-operative before it looks for a firing position."
+
+  - id: mil_8sfpnd
+    precedence: 130
+    state: "country:US"
+    parent: mil_jbw8hd
+    type: air_command
+    arms: [air, marines, naval]
+    number: 1
+    names: {zh: "美国海军陆战队第 1 陆战航空联队", en: "1st Marine Aircraft Wing"}
+    aliases: {zh: ["第 1 陆战航空联队"], en: ["1st MAW", "1st Marine Aircraft Wing, US Marine Corps"]}
+    founded: "1941.07"
+    hq_in: "country:US"
+    strength: 7500
+    commander:
+      title: {zh: "第 1 陆战航空联队联队长", en: "Commanding General, 1st Marine Aircraft Wing"}
+      name: {zh: "埃莱娜·帕帕达基斯", en: "Elena Papadakis"}
+    offices:
+      - title: {zh: "第 1 陆战航空联队助理联队长", en: "Assistant Wing Commander, 1st Marine Aircraft Wing"}
+        name: {zh: "乔丹·马多克斯", en: "Jordan Maddox"}
+    motto: {zh: "跑道短也落得下", en: "Any strip will do"}
+    equipment:
+      zh: "岩国的第 12 陆战航空大队（F-35B 中队和 KC-130J 加油运输机），冲绳的第 36 陆战航空大队（MV-22B 和 CH-53K），夏威夷的第 24 陆战航空大队，以及铺设简易跑道和野外加油点的联队支援中队。"
+      en: "Marine Aircraft Group 12 at Iwakuni with F-35B squadrons and KC-130J tanker-transports, Marine Aircraft Group 36 on Okinawa with MV-22Bs and CH-53Ks, Marine Aircraft Group 24 in Hawaii, and wing support squadrons that lay rough airstrips and field refuelling points."
+    notes:
+      zh: "第 1 陆战航空联队的联队部在冲绳的福斯特营，战斗机在岩国，倾转旋翼机和直升机在冲绳，另有一个大队在夏威夷。它练得最多的是在没有机场的地方起降：把一段公路或旧跑道清出来，铺上钢板，加油机落下来给战斗机加油，二十分钟后全部飞走。第 36 陆战航空大队的机组每次飞越居民区都要记录高度和时间，联队每月把记录交给当地市政府。岩国的基地同海军第 5 舰载机联队合用，两边的飞行员共用一间食堂，座位却从不混坐。联队长[[per_cjqfn8]]是加油运输机飞行员，联队八十多年来很少由运输机飞行员来带。"
+      en: "The 1st Marine Aircraft Wing has its headquarters at Camp Foster on Okinawa, its fighters at Iwakuni, its tiltrotors and helicopters on Okinawa and one more group in Hawaii. What it practises most is flying where there is no airfield: a stretch of road or an old runway is cleared and laid with steel matting, a tanker lands to refuel the fighters, and twenty minutes later everyone has gone. Crews of Marine Aircraft Group 36 log their height and time whenever they cross a residential area, and each month the wing hands the log to the local city halls. The base at Iwakuni is shared with the Navy's Carrier Air Wing Five; the pilots use one dining hall and never sit together. The commanding general, [[per_cjqfn8]], flew tanker-transports, and in more than eighty years the wing has seldom been led by a transport pilot."
+
+  - id: mil_838nr1
+    precedence: 131
+    state: "country:US"
+    parent: mil_jbw8hd
+    type: other
+    arms: [marines, naval, logistics]
+    number: 3
+    names: {zh: "美国海军陆战队第 3 陆战后勤大队", en: "3rd Marine Logistics Group"}
+    aliases: {zh: ["第 3 陆战后勤大队"], en: ["3rd MLG", "3rd Marine Logistics Group, US Marine Corps"]}
+    founded: "1958.05"
+    hq_in: "country:US"
+    strength: 4500
+    commander:
+      title: {zh: "第 3 陆战后勤大队指挥官", en: "Commanding General, 3rd Marine Logistics Group"}
+      name: {zh: "安东尼·潘", en: "Anthony Phan"}
+    offices:
+      - title: {zh: "第 3 陆战后勤大队副指挥官", en: "Deputy Commander, 3rd Marine Logistics Group"}
+        name: {zh: "丹妮尔·梅西耶", en: "Danielle Mercier"}
+    motto: {zh: "一岛一仓", en: "A store on every island"}
+    equipment:
+      zh: "第 3 和第 35 战斗后勤团，第 9 工兵支援营，第 3 医疗营，几百个分散在各岛的集装箱仓库，无人驾驶的补给艇，以及野战血库和小型制氧机。"
+      en: "Combat Logistics Regiments 3 and 35, the 9th Engineer Support Battalion, the 3rd Medical Battalion, several hundred container stores spread over the islands, unmanned supply boats, field blood banks and small oxygen plants."
+    notes:
+      zh: "第 3 陆战后勤大队 1958 年在冲绳成立，当时叫第 3 部队勤务团。它不再把东西堆在几个大仓库里，而是把油、水、弹药和零件装进集装箱，分散存放在关岛和其他岛上的几百个小仓库，任何一处丢了，都不会让整个团断粮。它的医疗营是陆战队里做热带病防治最久的部队，登革热流行的年份会派人帮当地卫生所灭蚊。2026 年的大台风之后，它的工兵和净水队在外岛待了七个星期，从那时起每个连都存着一套可以整套送人的净水器。远征军副司令[[per_6ac90p]]是上一任指挥官，现任指挥官[[per_5kqta0]]是得克萨斯捕虾人的儿子，对小船比对卡车更有办法。"
+      en: "The 3rd Marine Logistics Group was formed on Okinawa in 1958 as the 3rd Force Service Regiment. It no longer piles everything into a few great warehouses: fuel, water, ammunition and spares are packed in containers and spread over several hundred small stores on Guam and other islands, so that no single loss leaves a regiment hungry. Its medical battalion has worked on tropical disease longer than any other unit in the Corps, and in dengue years it lends people to local clinics to clear mosquitoes. After the great typhoon of 2026 its engineers and water teams stayed seven weeks in the outer islands, and since then every company has kept one water purifier that can be given away complete. The expeditionary force's deputy, [[per_6ac90p]], was its last commander; the present one, [[per_5kqta0]], is the son of a Texas shrimper and has a better way with small boats than with lorries."
+
+  - id: mil_33decm
+    precedence: 132
+    state: "country:US"
+    parent: mil_pqarj0
+    type: fleet
+    number: 10
+    names: {zh: "美国第 10 舰队", en: "United States Tenth Fleet"}
+    aliases: {zh: ["第 10 舰队", "美国舰队网络司令部"], en: ["Tenth Fleet", "US 10th Fleet", "US Fleet Cyber Command"]}
+    founded: "1943.05"
+    hq_in: "country:US"
+    strength: 14000
+    commander:
+      title: {zh: "第 10 舰队司令", en: "Commander, US Tenth Fleet"}
+      name: {zh: "朱迪丝·阿克曼", en: "Judith Ackerman"}
+    offices:
+      - title: {zh: "第 10 舰队副司令", en: "Deputy Commander, US Tenth Fleet"}
+        name: {zh: "阿尔琼·班纳吉", en: "Arjun Banerjee"}
+      - title: {zh: "第 10 舰队军士长", en: "Fleet Master Chief, US Tenth Fleet"}
+        name: {zh: "洛娜·卡斯尔伯里", en: "Lorna Castleberry"}
+    motto: {zh: "没有军舰的舰队", en: "The fleet without ships"}
+    equipment:
+      zh: "海军的全部岸上网络和卫星通信站，分布在各大洋沿岸的通信台站，密码战分队，随舰队出海的网络防护小组和信号分析员；没有一艘军舰。"
+      en: "All the Navy's shore networks and satellite communication stations, radio stations along every ocean, cryptologic detachments, and the cyber protection teams and signals analysts who go to sea with the other fleets. It does not own a single ship."
+    notes:
+      zh: "第 10 舰队 1943 年 5 月成立时专门对付德国潜艇，靠情报和无线电指挥别人的舰艇，自己一艘船也没有，两年后撤销；2010 年 1 月，海军用这个番号重建它，管网络、电子战和密码，又叫舰队网络司令部。司令部在马里兰州的米德堡，和美国网络司令部只隔几栋楼，对海军它是一支舰队，对网络司令部它是海军组成部分。大西洋舰队司令[[per_b7xsea]]要求每艘舰出港前做一次全舰断网演练，演练里负责把网络掐断的就是第 10 舰队的人。新兵报到时，军士长会带他们看走廊里 1943 年的潜艇标图板。司令[[per_j5hx2f]]是无线电测向军官出身，司令部的会客室里放着一艘没有舷号的军舰模型。"
+      en: "The Tenth Fleet was set up in May 1943 to fight German submarines; it directed other people's ships by intelligence and radio, owned none itself and was disbanded two years later. In January 2010 the Navy revived the number for a fleet that runs networks, electronic warfare and cryptology, also known as Fleet Cyber Command. Its headquarters is at Fort Meade, Maryland, a few buildings away from US Cyber Command: to the Navy it is a fleet, to Cyber Command its naval component. The commander of the Atlantic Fleet, [[per_b7xsea]], has every ship rehearse a total loss of networks before leaving port, and it is Tenth Fleet people who pull the plug. New arrivals are taken by the fleet master chief to see the submarine plotting board of 1943 in the corridor. The commander, [[per_j5hx2f]], began in radio direction finding, and in the visitors' room of the headquarters stands a model of a warship with no hull number."
+
+  - id: mil_qd7n1p
+    precedence: 133
+    state: "country:US"
+    parent: mil_33decm
+    type: command
+    arms: [cyber, naval, signals]
+    names: {zh: "美国海军网络战司令部", en: "Naval Network Warfare Command"}
+    aliases: {zh: ["海军网络战司令部"], en: ["NAVNETWARCOM"]}
+    founded: "2002.07"
+    hq_in: "country:US"
+    strength: 5800
+    commander:
+      title: {zh: "海军网络战司令部司令", en: "Commander, Naval Network Warfare Command"}
+      name: {zh: "斯图尔特·彭哈洛", en: "Stuart Penhallow"}
+    offices:
+      - title: {zh: "海军网络战司令部副司令", en: "Deputy Commander, Naval Network Warfare Command"}
+        name: {zh: "西奥玛拉·佩拉尔塔", en: "Xiomara Peralta"}
+    motto: {zh: "信号不断", en: "Keep the signal up"}
+    equipment:
+      zh: "两座大型计算机与电信区域总站，十几个无线电发射台和卫星地面站，海军内部网的运行中心，以及为潜艇发报的低频电台值班组。"
+      en: "Two large computer and telecommunications area master stations, a dozen or so radio transmitter sites and satellite ground stations, the operations centre of the Navy's internal network and the watch teams of the low-frequency stations that send to submarines."
+    notes:
+      zh: "海军网络战司令部在弗吉尼亚州萨福克，2002 年由二十多个通信和电子战单位合并而成，2010 年划归重建的第 10 舰队，作战编号是第 1010 特混舰队。它做的事平常得几乎没人注意：让每一艘军舰随时收得到命令、电子邮件和家信。海上一艘驱逐舰断网，值班室的墙图上会有一个绿点变红，规定是十五分钟内要有人给舰上打电话。它还替水兵管家庭视频通话的带宽，圣诞节那一周这项任务排在第二位，只在作战命令之后。司令[[per_6e0sv1]]是矿区长大的无线电爱好者，副司令[[per_kp2bb5]]在两艘驱逐舰上当过通信官，常提醒岸上的人，海上的人看不见他们的墙图。"
+      en: "Naval Network Warfare Command, at Suffolk in Virginia, was put together in 2002 from more than twenty communications and electronic warfare units and passed in 2010 to the revived Tenth Fleet, in which it operates as Task Force 1010. Its work is so ordinary that hardly anyone notices it: seeing that every warship can at any moment receive its orders, its e-mail and its letters from home. When a destroyer at sea drops off the network a green dot on the wall of the watch floor turns red, and the rule is that somebody must be on the telephone to the ship within fifteen minutes. It also runs the bandwidth for sailors' video calls to their families, a task that in Christmas week ranks second, after operational orders alone. The commander, [[per_6e0sv1]], a radio amateur who grew up in mining country, has as his deputy [[per_kp2bb5]], who was communications officer in two destroyers and often reminds the people ashore that those at sea cannot see their wall."
+
+  - id: mil_j1xrdt
+    precedence: 134
+    state: "country:US"
+    parent: mil_33decm
+    type: other
+    arms: [naval]
+    number: 6
+    names: {zh: "美国海军第 6 密码战大队", en: "Cryptologic Warfare Group Six"}
+    aliases: {zh: ["第 6 密码战大队"], en: ["Cryptologic Warfare Group 6", "CWG-6"]}
+    founded: "2010.01"
+    hq_in: "country:US"
+    strength: 4200
+    commander:
+      title: {zh: "第 6 密码战大队大队长", en: "Commander, Cryptologic Warfare Group Six"}
+      name: {zh: "娜迪亚·哈尔琴科", en: "Nadia Kharchenko"}
+    offices:
+      - title: {zh: "第 6 密码战大队副大队长", en: "Deputy Commander, Cryptologic Warfare Group Six"}
+        name: {zh: "伊莱贾·施托尔茨富斯", en: "Elijah Stoltzfus"}
+    motto: {zh: "听得仔细，说得谨慎", en: "Listen closely, speak carefully"}
+    equipment:
+      zh: "信号收集和分析设备，语言分析员队伍（四十多种语言），登舰的直接支援小组，以及海军交给网络国家任务部队的几支网络小组。"
+      en: "Signals collection and analysis equipment, a corps of language analysts covering more than forty languages, the direct support teams that go aboard ships and submarines, and several of the cyber teams the Navy provides to the Cyber National Mission Force."
+    notes:
+      zh: "第 6 密码战大队在马里兰州的米德堡，前身是海军安全大队设在那里的分队，第 10 舰队 2010 年重建时编入，后来改用今天的名字。大队里最多的是语言分析员，午饭时一张桌上常有人用五六种语言讲同一个笑话。它派小组登上驱逐舰和潜艇，替舰长听周围的无线电，一次出海半年，回来后不能对家里说去过哪里。大队每年办一次给家属的开放日，能参观的只有食堂、体育馆和一间摆着旧密码机的陈列室。大队长[[per_7d5dk8]]在俄亥俄的乌克兰裔街区长大，副大队长[[per_ebw0cf]]小时候家里说宾夕法尼亚德语，两人都说语言是先在厨房里学会的。"
+      en: "Cryptologic Warfare Group Six, at Fort Meade in Maryland, descends from the Naval Security Group's detachment there; it joined the Tenth Fleet when that was revived in 2010 and was later given its present name. Language analysts are its largest trade, and at lunch one table will often tell the same joke in five or six languages. It sends teams aboard destroyers and submarines to listen to the radio around them for the captain; they are at sea for six months at a time and may not tell their families where they have been. Once a year the group holds an open day for those families, who may see the dining hall, the gymnasium and one room of old cipher machines. The commander, [[per_7d5dk8]], grew up in a Ukrainian neighbourhood in Ohio, and the deputy, [[per_ebw0cf]], in a home that spoke Pennsylvania German; both say that a language is learned first in the kitchen."
+
+  - id: mil_xgmfer
+    precedence: 135
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: command
+    branch: cyber_force
+    arms: [cyber, signals]
+    names: {zh: "美国网络司令部", en: "United States Cyber Command"}
+    aliases: {zh: ["美军网络司令部"], en: ["US Cyber Command", "USCYBERCOM"]}
+    founded: "2009.06"
+    hq_in: "country:US"
+    strength: 12000
+    commander:
+      title: {zh: "网络司令部司令", en: "Commander, US Cyber Command"}
+      name: {zh: "阿德里安·拉特利奇", en: "Adrian Rutledge"}
+    offices:
+      - title: {zh: "网络司令部副司令", en: "Deputy Commander, US Cyber Command"}
+        name: {zh: "莫伊拉·辛克莱", en: "Moira Sinclair"}
+      - title: {zh: "网络司令部作战部部长", en: "Director for Operations (J-3), US Cyber Command"}
+        name: {zh: "卡里姆·布特罗斯", en: "Karim Boutros"}
+    motto: {zh: "守住看不见的边界", en: "Hold the line no one can see"}
+    equipment:
+      zh: "一百四十多支网络小组（由各军种派出），联合网络作战中心，几处网络靶场，以及各军种的网络部队：陆军网络司令部、第 10 舰队、第 16 航空队和陆战队的网络部队。"
+      en: "More than 140 cyber teams provided by the services, the integrated cyber operations centre, several cyber ranges and the services' cyber forces: Army Cyber Command, the Tenth Fleet, Sixteenth Air Force and the Marine Corps' cyber command."
+    notes:
+      zh: "美国网络司令部在马里兰州的米德堡，2009 年设立，2018 年升格为独立的联合作战司令部。它负责保卫国防部的网络，在别国网络上反击，也按各州的请求帮忙保护选举和供水、供电系统。直属的部队是网络国家任务部队和陆军网络司令部，海军的第 10 舰队和空军的第 16 航空队行政上归本军种，作战时听它指挥。每逢全国选举，作战中心都通宵值班，各州的国民警卫队派联络官坐在同一间大厅里；2048 年大选那一夜，墙上的五十个州和[[div_x2z14w]]全程没有一块变红，凌晨四点有人端来了一车冷掉的比萨。司令[[per_cfawhz]]此前任陆军网络司令部司令，第 16 航空队司令[[per_msbwy3]]当过它的作战部部长。"
+      en: "United States Cyber Command, at Fort Meade in Maryland, was set up in 2009 and raised to a unified combatant command of its own in 2018. It defends the Defense Department's networks, strikes back in those of other countries and, when the states ask, helps protect elections and water and power systems. The Cyber National Mission Force and Army Cyber Command belong to it directly; the Navy's Tenth Fleet and the Air Force's Sixteenth Air Force are administered by their own services and answer to it in operations. On the night of every national election the operations centre stays up until morning with liaison officers from the states' National Guards in the same hall. In 2048 none of the fifty states on the wall, nor [[div_x2z14w]], turned red all night, and at four in the morning someone wheeled in a trolley of cold pizza. The commander, [[per_cfawhz]], came from Army Cyber Command, and the commander of Sixteenth Air Force, [[per_msbwy3]], was once its director of operations."
+
+  - id: mil_wknknw
+    precedence: 136
+    state: "country:US"
+    parent: mil_xgmfer
+    type: command
+    arms: [cyber, signals]
+    names: {zh: "网络国家任务部队", en: "Cyber National Mission Force"}
+    aliases: {zh: ["美国网络国家任务部队"], en: ["CNMF"]}
+    founded: "2014.01"
+    hq_in: "country:US"
+    strength: 2200
+    commander:
+      title: {zh: "网络国家任务部队司令", en: "Commander, Cyber National Mission Force"}
+      name: {zh: "蒂莫西·范德米尔", en: "Timothy Vandermeer"}
+    offices:
+      - title: {zh: "网络国家任务部队副司令", en: "Deputy Commander, Cyber National Mission Force"}
+        name: {zh: "艾丽西亚·蒙特内格罗", en: "Alicia Montenegro"}
+      - title: {zh: "网络国家任务部队高级士官", en: "Command Senior Enlisted Leader, Cyber National Mission Force"}
+        name: {zh: "德韦恩·费尔柴尔德", en: "Dwayne Fairchild"}
+    motto: {zh: "先找到他们", en: "Find them first"}
+    equipment:
+      zh: "三十九支由各军种混编的网络小组，可以装进两只行李箱的「前出狩猎」设备，恶意程序分析实验室，以及和联邦调查局、各州合用的预警平台。"
+      en: "Thirty-nine cyber teams of mixed services, hunt-forward kits that fit in two suitcases, a malicious-software laboratory and a warning platform shared with the FBI and the states."
+    notes:
+      zh: "网络国家任务部队 2014 年在米德堡成立，2022 年成为美国网络司令部下的一个常设下级司令部，陆海空军、陆战队和太空军的人混编在同一个小组里，进门以后只叫名字，不叫军衔。它最有名的做法是「前出狩猎」：应外国政府邀请派十来个人过去，在对方的网络里找入侵者，找到的恶意程序带回来公开，让全世界的杀毒软件都能认出它。部队长年缺的不是设备而是留得住的人，外面的公司开出三倍的工资，墙上因此贴着一张离职者写的明信片，多半说的是想念这里的案子。司令[[per_ayxs1g]]出身海军密码军官，第 16 航空队司令[[per_msbwy3]]年轻时在这里当过任务指挥官。"
+      en: "The Cyber National Mission Force was formed at Fort Meade in 2014 and in 2022 became a standing subordinate command of US Cyber Command. Soldiers, sailors, airmen, Marines and Guardians are mixed in the same teams, and past the door they use names, not ranks. Its best-known practice is hunting forward: at the invitation of a foreign government a dozen people go to look for intruders in that country's networks, and whatever malicious software they find is brought home and published, so that virus scanners everywhere can recognise it. What it always lacks is people who will stay, not equipment. Companies outside offer three times the pay, and one wall is covered with postcards from those who left, most of them saying they miss the cases. The commander, [[per_ayxs1g]], began as a naval cryptologic officer, and the commander of Sixteenth Air Force, [[per_msbwy3]], was a mission commander here when young."
+
+  - id: mil_5ga98w
+    precedence: 137
+    state: "country:US"
+    parent: mil_wknknw
+    type: other
+    arms: [cyber, signals]
+    number: 1
+    names: {zh: "网络国家任务部队第 1 特遣队", en: "Task Force One, Cyber National Mission Force"}
+    aliases: {zh: ["美国网络国家任务部队第 1 特遣队"], en: ["CNMF Task Force One"]}
+    founded: "2016.10"
+    hq_in: "country:US"
+    strength: 900
+    commander:
+      title: {zh: "网络国家任务部队第 1 特遣队队长", en: "Commander, Task Force One, Cyber National Mission Force"}
+      name: {zh: "格兰特·埃尔斯沃思", en: "Grant Ellsworth"}
+    offices:
+      - title: {zh: "网络国家任务部队第 1 特遣队副队长", en: "Deputy Commander, Task Force One, Cyber National Mission Force"}
+        name: {zh: "贾丝明·奥耶拉兰", en: "Jasmine Oyelaran"}
+    motto: {zh: "受邀而来，查完就走", en: "Come when asked, leave when done"}
+    equipment:
+      zh: "十六支网络小组，其中六支专做「前出狩猎」；便携式流量采集和取证设备，一套随身翻译终端，以及长期备好的护照和行李。"
+      en: "Sixteen cyber teams, six of them kept for hunting forward; portable traffic capture and forensic equipment, translation terminals and a standing stock of passports and packed bags."
+    notes:
+      zh: "第 1 特遣队盯的是外国政府支持的入侵者，「前出狩猎」的小组大多出自这里。小组通常十来个人，穿便装，住普通旅馆，在邀请国的机房里坐上两三个月；临走前要给主人留下一份写得明白的清单，说清哪台机器该换、哪个口令该改。队里的规矩是不碰邀请范围之外的任何一台电脑，曾有一位队员因为顺手修好了旅馆的打印机而写了两页检讨。二十多年里它去过三十几个国家，墙上挂的不是锦旗，是各国机房的门禁卡。队长[[per_8e4rwr]]是陆战队军官，副队长[[per_mctjbp]]来自空军，两人在波罗的海边的一次任务里同住过一家暖气坏了的旅馆。"
+      en: "Task Force One watches intruders backed by foreign governments, and most of the teams that hunt forward come from it. A team is usually about a dozen people in plain clothes who stay in ordinary hotels and sit for two or three months in the host country's server rooms; before leaving they give their hosts a plainly written list of which machines to replace and which passwords to change. The rule is to touch no computer outside the terms of the invitation, and one member had to write a two-page explanation for repairing the hotel's printer. In more than twenty years it has worked in thirty-odd countries, and what hangs on its wall is not pennants but door passes from their server rooms. The commander, [[per_8e4rwr]], is a Marine and the deputy, [[per_mctjbp]], comes from the Air Force; the two once shared a mission on the Baltic in a hotel with no heating."
+
+  - id: mil_zgc7tv
+    precedence: 138
+    state: "country:US"
+    parent: mil_wknknw
+    type: other
+    arms: [cyber, signals]
+    number: 2
+    names: {zh: "网络国家任务部队第 2 特遣队", en: "Task Force Two, Cyber National Mission Force"}
+    aliases: {zh: ["美国网络国家任务部队第 2 特遣队"], en: ["CNMF Task Force Two"]}
+    founded: "2021.07"
+    hq_in: "country:US"
+    strength: 750
+    commander:
+      title: {zh: "网络国家任务部队第 2 特遣队队长", en: "Commander, Task Force Two, Cyber National Mission Force"}
+      name: {zh: "莱拉·法罗赫扎德", en: "Leila Farrokhzad"}
+    offices:
+      - title: {zh: "网络国家任务部队第 2 特遣队副队长", en: "Deputy Commander, Task Force Two, Cyber National Mission Force"}
+        name: {zh: "凯莱布·哈钦斯", en: "Caleb Hutchins"}
+    motto: {zh: "自来水不能停", en: "Keep the water running"}
+    equipment:
+      zh: "十三支网络小组，一座装着真水泵、真配电柜和真红绿灯的训练厅，工业控制系统的备用零件库，以及和各州网络防护队共用的呼叫热线。"
+      en: "Thirteen cyber teams, a training hall with real pumps, real switchgear and real traffic lights, a store of spare parts for industrial control systems and a hotline shared with the states' cyber protection teams."
+    notes:
+      zh: "第 2 特遣队对付勒索软件团伙和瞄准水厂、电网、医院的攻击，2021 年一连串勒索事件之后成立。依照法律，它在国内只能应州长或联邦部门的请求帮忙，所以平时多半在国外的服务器上追踪那些团伙，把找到的解密钥匙交给联邦调查局还给受害者。2034 年华盛顿州一个县的自来水公司被勒索软件锁死，州国民警卫队的[[per_r0px5p]]带队处置，特遣队在后方连夜拆解那段程序，从那以后两边每年合练一次。训练厅里有一台从那家水厂退下来的旧水泵，新来的人要先学会用手把它摇起来，再学怎样用键盘。队长[[per_22pzke]]是海军军官，副队长[[per_q5z97s]]在陆军服役，参军前在家乡的供电合作社爬过电线杆。"
+      en: "Task Force Two deals with ransomware gangs and with attacks on waterworks, power grids and hospitals; it was formed in 2021 after a run of such cases. By law it can help inside the country only at the request of a governor or a federal department, so most of its work is tracking the gangs on servers abroad and passing the keys it finds to the FBI to give back to the victims. In 2034, when ransomware locked a county water company in Washington state and [[per_r0px5p]] of the state's Guard led the response, the task force took the program apart overnight, and the two have trained together every year since. In the training hall stands an old pump retired from that waterworks, and newcomers learn to turn it by hand before they learn to do so by keyboard. The commander, [[per_22pzke]], is a naval officer; the deputy, [[per_q5z97s]], a soldier, climbed poles for the electric co-operative at home before joining up."
+
+  - id: mil_sf137p
+    precedence: 139
+    state: "country:US"
+    parent: mil_xgmfer
+    type: command
+    arms: [cyber, signals]
+    names: {zh: "美国陆军网络司令部", en: "US Army Cyber Command"}
+    aliases: {zh: ["陆军网络司令部"], en: ["ARCYBER", "Army Cyber Command"]}
+    founded: "2010.10"
+    hq_in: "country:US"
+    strength: 6000
+    commander:
+      title: {zh: "陆军网络司令部司令", en: "Commanding General, US Army Cyber Command"}
+      name: {zh: "维克托·埃斯卡米利亚", en: "Víctor Escamilla"}
+    offices:
+      - title: {zh: "陆军网络司令部副司令", en: "Deputy Commanding General, US Army Cyber Command"}
+        name: {zh: "普丽西拉·耶茨", en: "Priscilla Yates"}
+      - title: {zh: "陆军网络司令部军士长", en: "Command Sergeant Major, US Army Cyber Command"}
+        name: {zh: "沙恩·基尔帕特里克", en: "Shane Kilpatrick"}
+    uniform:
+      zh: "陆军绿常服：深橄榄绿上衣、浅棕粉色长裤（女军官可穿裙），棕色皮鞋，深绿色贝雷帽或大檐帽；右肩佩曾参战部队的臂章，左肩佩现属部队臂章。"
+      en: "The Army Green Service Uniform, a dark olive-drab coat over drab \"pink\" trousers (or a skirt for women), brown leather shoes, a black beret or peaked service cap, the current unit's patch on the left sleeve and the combat patch of a former unit on the right."
+      prompt: "a dark olive-drab Army green service coat with brass buttons, khaki shirt and dark tie, unit patches on both sleeves, rows of ribbon bars, a peaked service cap"
+    motto: {zh: "第一道防线在网线上", en: "The first line of defence is a wire"}
+    equipment:
+      zh: "四十多支网络小组，陆军全球网络的运行和防御中心，野战用的电子战车和背负式干扰机，以及戈登堡的一座网络靶场。"
+      en: "More than forty cyber teams, the centres that run and defend the Army's worldwide network, electronic warfare vehicles and man-pack jammers for the field and a cyber range at Fort Gordon."
+    notes:
+      zh: "陆军网络司令部 2010 年成立，2020 年从华盛顿附近搬到佐治亚州奥古斯塔的戈登堡，和陆军的通信、网络兵学校在一起，学员毕业那天走两百米就到了新单位。它是美国网络司令部的陆军组成部分，下属的第 780 军事情报旅（网络）管进攻和侦察，网络防护旅管防守。每年四月奥古斯塔办高尔夫球大师赛，全城旅馆涨价十倍，司令部索性把那一周定为居家值班周，网络照守，办公楼里只留一个班。它从陆军各兵种招人，步兵、厨师、军乐队员都有，考的是一道没有标准答案的谜题。司令[[per_03bqev]]接的是升任网络司令部司令的[[per_cfawhz]]，副司令[[per_b3spx1]]就是奥古斯塔本地人。"
+      en: "Army Cyber Command was set up in 2010 and moved in 2020 from the Washington area to Fort Gordon at Augusta, Georgia, beside the Army's signal and cyber schools, so that a graduate walks two hundred yards to a first posting. It is the Army component of US Cyber Command: its 780th Military Intelligence Brigade (Cyber) handles attack and reconnaissance and its Cyber Protection Brigade the defence. Every April, when the Masters golf tournament fills Augusta and hotel prices rise tenfold, the command has everyone stand watch from home for the week and leaves a single shift in the building. It recruits from every branch of the Army, infantrymen, cooks and bandsmen among them, by means of a puzzle with no right answer. Its commanding general, [[per_03bqev]], succeeded [[per_cfawhz]] when the latter rose to head Cyber Command, and the deputy, [[per_b3spx1]], is an Augusta native."
+
+  - id: mil_cjvnwh
+    precedence: 140
+    state: "country:US"
+    parent: mil_sf137p
+    type: brigade
+    arms: [cyber, signals]
+    number: 780
+    names: {zh: "美国陆军第 780 军事情报旅（网络）", en: "780th Military Intelligence Brigade (Cyber)"}
+    aliases: {zh: ["第 780 军事情报旅"], en: ["780th Military Intelligence Brigade", "780th MI Brigade"]}
+    founded: "2011.12"
+    hq_in: "country:US"
+    strength: 2100
+    commander:
+      title: {zh: "第 780 军事情报旅旅长", en: "Commander, 780th Military Intelligence Brigade (Cyber)"}
+      name: {zh: "伊莱恩·蔡", en: "Elaine Tsai"}
+    offices:
+      - title: {zh: "第 780 军事情报旅副旅长", en: "Deputy Commander, 780th Military Intelligence Brigade (Cyber)"}
+        name: {zh: "罗伯托·萨利纳斯", en: "Roberto Salinas"}
+    motto: {zh: "无处不在，无人看见", en: "Everywhere and unseen"}
+    equipment:
+      zh: "第 781 和第 782 军事情报营，第 11 网络营的野战网络分队，自行编写工具的软件工程小组，以及随师和军出动的电子侦察车。"
+      en: "The 781st and 782nd Military Intelligence Battalions, the field cyber detachments of the 11th Cyber Battalion, software engineering teams that write their own tools and electronic reconnaissance vehicles that deploy with divisions and corps."
+    notes:
+      zh: "第 780 军事情报旅 2011 年底在米德堡成立，是陆军唯一的进攻性网络旅，一个营在米德堡，一个营在戈登堡。旅里写程序的人和用程序的人坐在同一排，工具出了毛病，转过椅子就能骂到作者。它的第 11 网络营是陆军里少有的既背电脑又背步枪的部队，跟着步兵师进训练中心，任务常常是让「敌军」的无人机找不到自己的操作员。旅史室里最老的一件展品不是电脑，是一本手抄的南北战争旗语册子。旅长[[per_9wrhqs]]是数学系毕业的程序员，副旅长[[per_4azk1c]]当过信号情报译员，两人合写过一本给步兵军官看的网络手册，只有四十页，封底印着「看不懂请打这个电话」。"
+      en: "The 780th Military Intelligence Brigade, formed at Fort Meade at the end of 2011, is the Army's only offensive cyber brigade, with one battalion at Meade and another at Fort Gordon. The people who write its programs sit in the same row as those who use them, so that when a tool misbehaves its author can be cursed by turning a chair. Its 11th Cyber Battalion is one of the few Army units that carries both computers and rifles; it goes into the training centres with the infantry divisions, and its task there is often to see that the enemy's drones cannot find their own operators. The oldest thing in the brigade's history room is not a computer but a hand-copied signal-flag book from the Civil War. The commander, [[per_9wrhqs]], a programmer with a mathematics degree, and the deputy, [[per_4azk1c]], once a signals linguist, together wrote a cyber handbook for infantry officers; it has forty pages, and on the back is printed: If you do not follow this, ring this number."
+
+  - id: mil_x6cbxa
+    precedence: 141
+    state: "country:US"
+    parent: mil_sf137p
+    type: brigade
+    arms: [cyber, signals]
+    names: {zh: "美国陆军网络防护旅", en: "US Army Cyber Protection Brigade"}
+    aliases: {zh: ["陆军网络防护旅"], en: ["Army Cyber Protection Brigade"]}
+    founded: "2014.09"
+    hq_in: "country:US"
+    strength: 1900
+    commander:
+      title: {zh: "网络防护旅旅长", en: "Commander, US Army Cyber Protection Brigade"}
+      name: {zh: "伊曼纽尔·特斯法马里亚姆", en: "Emmanuel Tesfamariam"}
+    offices:
+      - title: {zh: "网络防护旅副旅长", en: "Deputy Commander, US Army Cyber Protection Brigade"}
+        name: {zh: "基尔斯滕·豪格兰", en: "Kirsten Haugland"}
+    motto: {zh: "门锁好了，再查一遍", en: "Check the lock again"}
+    equipment:
+      zh: "二十支网络防护小组，装在防震箱里的随行检测设备，扮演攻击者的「红队」分队，以及一间按野战司令部原样布置的演练室。"
+      en: "Twenty cyber protection teams, inspection equipment in shockproof travelling cases, a red team that plays the attacker and a rehearsal room laid out exactly like a field headquarters."
+    notes:
+      zh: "网络防护旅 2014 年在戈登堡成立，它的小组像巡回医生，提着防震箱到陆军各个基地去，给网络、武器系统和油库的控制设备做检查。小组进门先找最老的那台电脑，十次里有六次毛病就出在它身上，旅里管它叫「祖父」，并给每年找到的最老一台发一张退休证书，纪录是一台用了三十四年的弹药库计价机。旅里的「红队」专门冒充攻击者，有一次穿着送餐员的衣服走进一个师部，把警示贴纸贴到了师长的键盘底下。旅长[[per_x1d61q]]是厄立特里亚移民的儿子，副旅长[[per_11atmv]]来自北达科他，她负责的小组给国民警卫队的导弹发射场做过一整个冬天的检查。"
+      en: "The Cyber Protection Brigade was formed at Fort Gordon in 2014. Its teams are like visiting doctors, carrying their shockproof cases round the Army's bases to examine networks, weapon systems and the controls of fuel depots. On arrival they ask for the oldest computer in the place, which is where the trouble lies six times in ten; the brigade calls it the grandfather and each year issues a retirement certificate to the oldest one found, the record being a stock-pricing machine in an ammunition depot that had run for thirty-four years. The brigade's red team plays the attacker, and once walked into a division headquarters dressed as food couriers and put its warning sticker under the general's keyboard. The commander, [[per_x1d61q]], is the son of Eritrean immigrants; the deputy, [[per_11atmv]], from North Dakota, once spent a whole winter with her team inspecting a missile site manned by the National Guard."
+
+  - id: mil_9m67er
+    precedence: 142
+    state: "country:US"
+    parent: mil_7gsnm5
+    type: command
+    arms: [space]
+    names: {zh: "美国太空司令部", en: "United States Space Command"}
+    aliases: {zh: ["美军太空司令部"], en: ["US Space Command", "USSPACECOM"]}
+    founded: "1985.09"
+    hq_in: "country:US"
+    strength: 900
+    commander:
+      title: {zh: "太空司令部司令", en: "Commander, US Space Command"}
+      name: {zh: "埃莉诺·卢米斯", en: "Eleanor Loomis"}
+    offices:
+      - title: {zh: "太空司令部副司令", en: "Deputy Commander, US Space Command"}
+        name: {zh: "伊格纳西奥·卢塞罗", en: "Ignacio Lucero"}
+      - title: {zh: "太空司令部高级士官", en: "Command Senior Enlisted Leader, US Space Command"}
+        name: {zh: "格洛丽亚·梅德拉诺", en: "Gloria Medrano"}
+    motto: {zh: "一百公里以上，归我们管", en: "From a hundred kilometres up"}
+    equipment:
+      zh: "没有自己的卫星和部队：太空军、陆军第 1 太空旅和海军的卫星与地面站在作战时归它指挥；自有一座联合作战中心和一套全天显示四万多个轨道物体的星图。"
+      en: "It has no satellites or units of its own: those of the Space Force, the Army's 1st Space Brigade and the Navy come under it for operations. It does have a joint operations centre and a chart that shows more than forty thousand objects in orbit round the clock."
+    notes:
+      zh: "美国太空司令部管的是地面以上一百公里往外的作战，1985 年设立，2002 年并入战略司令部，2019 年重新成立。太空军负责造卫星、训练人，太空司令部负责打仗时怎么用，两家常被记者弄混，司令部接待室里摆着一块牌子，专门解释这个区别。它的司令部 2020 年代后期由科罗拉多州迁到亚拉巴马州亨茨维尔的红石兵工厂，搬家搬了四年，至今还有人两头跑。太空作战部长[[per_8zat61]]和副部长[[per_7fkrt0]]先后当过它的副司令，太空军总军士长[[per_s24pmt]]当过它的高级士官。司令[[per_ds901y]]是海军上将，也是在空间站住过一年多的航天员；她每次开会都先放一分钟轨道上看地球的录像，然后才谈武器。"
+      en: "United States Space Command is responsible for operations from a hundred kilometres above the ground outwards. It was set up in 1985, merged into Strategic Command in 2002 and re-established in 2019. The Space Force builds satellites and trains people; Space Command decides how they are used in war. Reporters mix the two up so often that a board in the reception room explains the difference. Its headquarters moved in the late 2020s from Colorado to Redstone Arsenal at Huntsville, Alabama; the move took four years, and some of the staff still travel between the two. The Chief of Space Operations, [[per_8zat61]], and the Vice Chief, [[per_7fkrt0]], were its deputy commanders one after the other, and the Chief Master Sergeant of the Space Force, [[per_s24pmt]], was its senior enlisted leader. The commander, [[per_ds901y]], is an admiral and an astronaut who lived more than a year on the space station, and opens every meeting with a minute of film of the Earth from orbit before anyone speaks of weapons."
+
+  - id: mil_75sqzx
+    precedence: 143
+    state: "country:US"
+    parent: mil_9m67er
+    type: command
+    branch: space_force
+    arms: [space]
+    names: {zh: "联合部队太空组成司令部", en: "Combined Force Space Component Command"}
+    aliases: {zh: ["美国联合部队太空组成司令部", "太空司令部联合部队太空组成司令部"], en: ["CFSCC"]}
+    founded: "2019.08"
+    hq_in: "country:US"
+    strength: 480
+    commander:
+      title: {zh: "联合部队太空组成司令部司令", en: "Commander, Combined Force Space Component Command"}
+      name: {zh: "巴希尔·拉赫马尼", en: "Bashir Rahmani"}
+    offices:
+      - title: {zh: "联合部队太空组成司令部副司令", en: "Deputy Commander, Combined Force Space Component Command"}
+        name: {zh: "克劳迪娅·费兰特", en: "Claudia Ferrante"}
+      - title: {zh: "联合部队太空组成司令部高级士官", en: "Senior Enlisted Leader, Combined Force Space Component Command"}
+        name: {zh: "德斯蒙德·普赖尔", en: "Desmond Pryor"}
+    uniform:
+      zh: "深藏青色常服，上衣在左侧斜排六颗银扣，象征太空军是第六个军种；银色三角形「德尔塔」徽章，深灰色长裤，无檐帽。"
+      en: "A dark navy service coat fastened by six silver buttons in a line down the left side, for the sixth service, with the silver delta badge, charcoal trousers and no peaked cap."
+      prompt: "a dark navy service coat with an asymmetric row of six silver buttons down the left side, a silver delta badge on the chest, silver rank insignia on the shoulders, rows of ribbon bars"
+    motto: {zh: "各国同看一片天", en: "One sky, many watchers"}
+    equipment:
+      zh: "联合太空作战中心的值班大厅，盟国联络席位，碰撞预警系统，以及向各战区分配卫星通信、导航和预警服务的调度台。"
+      en: "The watch floor of the combined space operations centre, desks for allied liaison officers, a collision-warning system and the console that shares out satellite communications, navigation and warning among the theatres."
+    notes:
+      zh: "联合部队太空组成司令部是美国太空司令部的作战班子，2019 年随它一起成立，2031 年起设在科罗拉多州的施里弗太空军基地。别的战区要通信卫星、要干扰情况、要知道头顶何时有侦察卫星经过，都打电话到这里。值班大厅里坐着几个盟国的军官，各国的时钟在墙上排成一行，换班用的口令是当天飞越头顶的第一颗卫星的编号。它每天向全世界的卫星运营者免费发出上百条碰撞预警，也发给关系不好的国家，值班员说，碎片不认国旗。太空作战司令部司令[[per_7v227r]]和高级士官[[per_fmgwz6]]都是 2047 年从这里调过去的；现任司令[[per_r8h4bq]]那时是副司令，接了前任的班，也接下了他留在抽屉里的半盒茶叶。"
+      en: "The Combined Force Space Component Command is US Space Command's working staff for operations, set up with it in 2019 and since 2031 based at Schriever Space Force Base in Colorado. When another theatre needs a communications satellite, wants to know who is jamming it or when a reconnaissance satellite will pass overhead, this is where it calls. Officers from several allied countries sit on the watch floor under a row of clocks, and the password at each change of shift is the number of the first satellite to pass overhead that day. Every day it sends a hundred or more collision warnings free of charge to satellite operators all over the world, unfriendly countries included; debris, the watch says, does not look at flags. The commander of Space Operations Command, [[per_7v227r]], and its senior enlisted leader, [[per_fmgwz6]], both moved there from here in 2047. The present commander, [[per_r8h4bq]], was then the deputy, and inherited his predecessor's chair along with half a box of tea left in the drawer."

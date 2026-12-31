@@ -48,12 +48,12 @@ import { accentMark, wonderName } from "../lib/entity";
 import { NOW } from "../lib/people";
 import { displayName, shortName, t, type StringKey } from "../lib/i18n";
 import { NAME_LANG, PARTY_STANDING } from "../lib/schema/tables.gen";
-import { ETHNIC_GROUPS, NAME_LANGS, type AtlasData, type CardOf, type Entity, type Lang, type NaField, type Names } from "../lib/types";
+import { ETHNIC_GROUPS, NAME_LANGS, type AtlasData, type CardOf, type Entity, type Lang, type NaField } from "../lib/types";
 import { useAtlas } from "../store";
 import { EntityMark, FlagLightbox, HeadFlag } from "./EntityMark";
 import {
   accentColor, acrossLabel, ancestorsOf, extentOf, formatDate, formatDuration, formatNumber, formatPopulation, formatQuantity, formatQuantityRange, formatUsd, fliesFlagOf, hasFlag, isA, isCompany, issuerOf, lineage,
-  holdsNoLand, headLine, nearestAbove, ownParent, parentOf, personPostSince, pictureOf, quantity, scaleNumber, partyUnitWords, seatOf, spansOf, stateOf, unitName, unitWords, yearOf, type UnitWord,
+  holdsNoLand, headLine, nameIn, namesOf, nearestAbove, ownParent, parentOf, personPostSince, pictureOf, quantity, scaleNumber, partyUnitWords, seatOf, spansOf, stateOf, unitName, unitWords, yearOf, type UnitWord,
 } from "../lib/read";
 
 type StatItem = { label: string; value: string; unit?: string; icon: LucideIcon };
@@ -309,7 +309,7 @@ function EngineeringSection({ entity, lang }: { entity: CardOf<"route">; lang: L
   rows.push([t("upkeep", lang), `${formatUsd(eng.upkeep_usd_per_year, lang)}${t("perYear", lang)}`]);
   for (const [kind, key] of [["bridge", "longestBridge"], ["tunnel", "longestTunnel"], ["snow_shed", "longestSnowShed"]] as const) {
     const s = entity.structures?.[kind];
-    if (s) rows.push([t(key, lang), <>{s.names[lang]} <span className="text-faint">· {formatQuantity(s.km, "km", lang)}</span></>]);
+    if (s) rows.push([t(key, lang), <>{nameIn(s, lang)} <span className="text-faint">· {formatQuantity(s.km, "km", lang)}</span></>]);
   }
   if (entity.tech && eng.max_grade_permille) rows.push([t("maxGrade", lang), formatQuantity(eng.max_grade_permille, "permille", lang)]);
   const structures = pct(eng.bridge_km + eng.tunnel_km);
@@ -357,23 +357,23 @@ function TechSection({ entity, lang }: { entity: CardOf<"route">; lang: Lang }) 
   if (tech.min_curve_radius_m) rows.push([t("minCurve", lang), formatQuantity(tech.min_curve_radius_m, "m", lang)]);
   if (tech.axle_load_t) rows.push([t("axleLoad", lang), formatQuantity(tech.axle_load_t, "t", lang)]);
   if (tech.train?.net_t && tech.train.wagons) {
-    const { names, net_t, wagons } = tech.train;
+    const { net_t, wagons } = tech.train;
     rows.push([
       t("trainModel", lang),
       lang === "zh"
-        ? `${names.zh} · ${wagons} 节${tech.tube ? "货运舱" : "车皮"}，每列净载 ${formatQuantity(net_t, "t", lang)}`
-        : `${names.en} · ${wagons} ${tech.tube ? "capsules" : "wagons"}, ${formatQuantity(net_t, "t", lang)} net a train`,
+        ? `${nameIn(tech.train, "zh")} · ${wagons} 节${tech.tube ? "货运舱" : "车皮"}，每列净载 ${formatQuantity(net_t, "t", lang)}`
+        : `${nameIn(tech.train, "en")} · ${wagons} ${tech.tube ? "capsules" : "wagons"}, ${formatQuantity(net_t, "t", lang)} net a train`,
     ]);
   }
   if (tech.train?.seats && tech.formation) {
-    const { names, seats } = tech.train;
+    const { seats } = tech.train;
     const f = tech.formation;
     const coupled = f.coupled ? Math.round((seats * f.coupled) / f.cars) : 0;
     rows.push([
       t("trainModel", lang),
       lang === "zh"
-        ? `${names.zh} · ${f.cars} 辆 ${formatNumber(seats, lang)} 座${coupled ? `，重联 ${formatNumber(coupled, lang)} 座` : ""}`
-        : `${names.en} · ${formatNumber(seats, lang)} seats in ${f.cars} cars${coupled ? `, ${formatNumber(coupled, lang)} coupled` : ""}`,
+        ? `${nameIn(tech.train, "zh")} · ${f.cars} 辆 ${formatNumber(seats, lang)} 座${coupled ? `，重联 ${formatNumber(coupled, lang)} 座` : ""}`
+        : `${nameIn(tech.train, "en")} · ${formatNumber(seats, lang)} seats in ${f.cars} cars${coupled ? `, ${formatNumber(coupled, lang)} coupled` : ""}`,
     ]);
   }
   return (
@@ -640,9 +640,9 @@ function PlatesSection({ data, entity, lang }: { data: AtlasData; entity: Land; 
           <h4 className="mt-3 mb-1.5 text-[11px] font-semibold text-faint">{t("plateSeries", lang)}</h4>
           <ul className="flex flex-wrap items-end gap-x-4 gap-y-2.5">
             {plates.series.map((s) => (
-              <li key={s.names.en} className="flex flex-col items-start gap-1">
+              <li key={nameIn(s, "en")} className="flex flex-col items-start gap-1">
                 <LicencePlate data={data} entity={data.entities[s.in ?? ""] ?? entity} text={s.sample} style={s.style} size={17} />
-                <span className="text-[12px] text-muted">{s.names[lang]}</span>
+                <span className="text-[12px] text-muted">{nameIn(s, lang)}</span>
               </li>
             ))}
           </ul>
@@ -839,8 +839,7 @@ function CardBody({ data, entity, lang }: { data: AtlasData; entity: Entity; lan
     [data, entity, lang],
   );
   const zoneForceIds = useMemo(() => (entity.kind === "division" ? zoneForces(data, entity) : []), [data, entity]);
-  // an order and a conflict are named in the two languages of the site alone
-  const written: Names = entity.names;
+  const written = namesOf(entity);
   const names = NAME_LANGS.filter((l) => written[l]);
 
   const parent = parentOf(data, entity);

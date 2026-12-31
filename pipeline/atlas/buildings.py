@@ -66,8 +66,10 @@ def rotate(geoms, angle: float, origin):
     """Rotate geometries (array or single) by `angle` radians about `origin`."""
     c, s = math.cos(angle), math.sin(angle)
     ox, oy = origin
-    rot = np.array([[c, s], [-s, c]])
-    return shapely.transform(geoms, lambda xy: (xy - (ox, oy)) @ rot + (ox, oy))
+    def turn(xy):  # the rotation written out, term by term (grid.hypot says why no `@`)
+        x, y = xy[:, 0] - ox, xy[:, 1] - oy
+        return np.column_stack([x * c - y * s + ox, x * s + y * c + oy])
+    return shapely.transform(geoms, turn)
 
 
 def corridors(streets: list[tuple[str, object]]):

@@ -2,7 +2,7 @@ import { useId } from "react";
 import { cityFlag } from "../lib/cityFlags";
 import { FLAGS } from "../lib/flags";
 import { isFlagDesign, NATION_FLAGS, type NationFlag } from "../lib/nationFlags";
-import { flagOf, parentOf } from "../lib/read";
+import { flagOf, namesOf, parentOf } from "../lib/read";
 import type { Entity } from "../lib/types";
 import { useAtlas } from "../store";
 
@@ -28,7 +28,7 @@ export default function FlagArt({ entity, size, className }: Props & { entity: E
   // a design drawn one by one (a state's in its own proportions, a territory's on the 60×40 box), or a layout with its
   // tinctures: each name is one the cards' definition lists, and the tables of drawings are typed by those lists (M313)
   if (typeof flag === "string" && isFlagDesign(flag)) return <NationFlagSvg flag={NATION_FLAGS[flag]} id={id} size={size} className={className} />;
-  const art = typeof flag === "string" ? FLAGS[flag](id) : cityFlag(flag, id, entity.names, territoryFlag);
+  const art = typeof flag === "string" ? FLAGS[flag](id) : cityFlag(flag, id, namesOf(entity), territoryFlag);
   return (
     <svg viewBox="-1 -1 62 42" width={size} height={(size * 2) / 3} className={className} role="img" aria-hidden>
       <defs>

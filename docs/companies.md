@@ -94,4 +94,7 @@ companies:
 - **字体**：字标用开源字体排好后直接转成图形，所以各种设备上看到的都一样，网页也不用加载字体。字体文件不入库，放在
   `~/.atlas-fonts`（`logos.py fonts` 列出需要哪些、从 github.com/google/fonts 的哪里来）；画标志还要装 `fonttools`
   （`uv pip install --python .venv/bin/python fonttools`）。构建和 CI 不需要字体，只用已经画好的文件。
+- **配方**（M316）：`make` 同时写 `world/registry/pictures/logos.yaml`，每个标志一行，记着它依据的描述、企业颜色（描述没有写 `a` 时用）、
+  字体文件和画法代码（`pipeline/atlas/logodraw.py`，用现成图形的还有 `logokit.py`）。这些改了而没有重画，`build.py --lint` 报这个标志过期：
+  再运行一次 `logos.py make`，图和配方一起提交。
 - **显示**：企业名片标题栏和各处列表用小图标；名片标题下面是整个标志，点击打开大图，和旗帜一样。标志一律放在浅色底牌上。

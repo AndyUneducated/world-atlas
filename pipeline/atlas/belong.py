@@ -181,14 +181,11 @@ def _tokens(o, out: set[str]) -> None:
             _tokens(v, out)
 
 
-def link_errors(entities: dict, skip: set[str] = frozenset()) -> list[str]:
+def link_errors(entities: dict) -> list[str]:
     """Every [[id]] in any text of any card names a card that exists: the site writes a link as its target's name and
-    has nothing to write for a target that is not there. `skip`: cards not built yet (--lint before a region's
-    first build), whose generated neighbours (streets) have no entity until then."""
+    has nothing to write for a target that is not there."""
     bad = []
     for eid, e in entities.items():
-        if eid in skip:
-            continue
         found: set[str] = set()
         _tokens(e, found)
         bad += [f"{eid}: links [[{t}]], which is no card (link a card that exists, or name the thing in words)"
@@ -196,11 +193,11 @@ def link_errors(entities: dict, skip: set[str] = frozenset()) -> list[str]:
     return bad
 
 
-def contract_errors(world, entities: dict, skip: set[str] = frozenset()) -> list[str]:
+def contract_errors(world, entities: dict) -> list[str]:
     """What the site's readers rely on: a rule for every kind; ancestors nearest first with no step missing and
     nothing lying in a state that holds no land; a place under the division it stands in; `state` exactly where the
     rule gives one, and always on the kinds that always have one; a body behind every anchor; a card behind every
-    link. `skip`: cards not built yet (--lint), which have no place on the map to belong to."""
+    link."""
     level, bad = state_level(world), []
     for eid, e in entities.items():
         anc = e.get("ancestors") or []
@@ -218,9 +215,9 @@ def contract_errors(world, entities: dict, skip: set[str] = frozenset()) -> list
             bad.append(f"{eid}: lies under {nowhere[0]}, a state that holds no land (belong.settle files it under the state that does)")
         if "spans" in e and (kind not in ("route", "natural") or len(e["spans"]) < 2 or any(a not in level or landless(entities.get(a) or {}) for a in e["spans"])):
             bad.append(f"{eid}: spans is for a route or natural feature that crosses two or more states that hold land; it has {e['spans']}")
-        if kind == "route" and not anc and "spans" not in e and eid not in skip:
+        if kind == "route" and not anc and "spans" not in e:
             bad.append(f"{eid}: a route that lies under nothing and spans nothing")
-        if kind == "place" and not anc and eid not in skip:
+        if kind == "place" and not anc:
             bad.append(f"{eid}: a place under no division")
         if kind in ANCHORED and anchor(e) not in entities:
             bad.append(f"{eid}: a {kind} names the body it belongs to ({ANCHORED[kind]}); {anchor(e)!r} is no card")
@@ -228,12 +225,12 @@ def contract_errors(world, entities: dict, skip: set[str] = frozenset()) -> list
         want = state_of(e, entities, level)
         if e.get("state") != want:
             bad.append(f"{eid}: state is {e.get('state')}; the nearest state or territory on its way up is {want}")
-        elif kind in STATED and not want and eid not in skip:
+        elif kind in STATED and not want:
             bad.append(f"{eid}: a {kind} under no state or territory")
         # the line after a person's name (personPost): there for everyone who is seated or holds a post (M311)
         if kind == "person" and (e.get("roles") or (e.get("person") or {}).get("posts")) and not all((e.get("post") or {}).get(l) for l in ("zh", "en")):
             bad.append(f"{eid}: a person who is seated or holds a post, with no line after their name")
-    return bad + link_errors(entities, skip)
+    return bad + link_errors(entities)
 
 
 def pictures_of(e: dict) -> dict[str, str]:

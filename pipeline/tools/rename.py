@@ -30,14 +30,11 @@ import yaml
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
 from atlas import languages  # noqa: E402
+from tools import private_ids  # noqa: E402
+
 REGISTRY = ROOT / "world" / "people" / "registry.yaml"
 VILLA_FILE = "democratic-people-s-republic-3.yaml"  # never read by anyone; apply only swaps names in it, silently
 CJK = r"\u3400-\u9fff"
-
-
-def villa_ids() -> set[str]:
-    p = ROOT / "scratch" / "m248" / "villa-ids.txt"
-    return set(p.read_text().split()) if p.exists() else set()
 
 
 def world_files(villa: bool = False) -> list[Path]:
@@ -95,7 +92,7 @@ def apply(renames: list[dict], dry: bool = False) -> dict:
     reg_text = REGISTRY.read_text(encoding="utf-8")
     reg = yaml.safe_load(reg_text)["people"]
     by_id = {p["id"]: p for p in reg}
-    villa = villa_ids()
+    villa = private_ids.read()
     report: dict = {"people": {}, "skipped": [], "ambiguous": [], "left": []}
     # checks: known ids, no villa, new names free and unique
     new_zh, new_en = collections.Counter(r["zh"] for r in renames), collections.Counter(r["en"] for r in renames)
@@ -271,6 +268,7 @@ def main() -> None:
     a.add_argument("file")
     a.add_argument("--dry", action="store_true")
     a.add_argument("--report")
+    a.add_argument(private_ids.FLAG, action="store_true", help=private_ids.FLAG_HELP)
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     renames = yaml.safe_load(open(args.file, encoding="utf-8"))

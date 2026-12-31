@@ -20,7 +20,10 @@
   "image": "pipeline/tools/medals.py make"
  },
  "fields": {
-  "names": "text",
+  "names": {
+   "$sealed": "displayName, otherName, shortName, namesOf",
+   "$type": "text"
+  },
   "subtype": "#order_type",
   "status": "#card_status",
   "notes": "text",

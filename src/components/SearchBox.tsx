@@ -579,7 +579,7 @@ export function SearchBox() {
     ];
     // metro lines by their cities, in the order of the city list, then by line number
     const cityAt = new Map(cities.map((c, i) => [c.id, i]));
-    const lineNo = (e: Entity) => Number(/(\d+)/.exec(e.names.zh)?.[1] ?? 0);
+    const lineNo = (e: Entity) => Number(/(\d+)/.exec(displayName(e, "zh"))?.[1] ?? 0);
     const cityOf = (e: Entity) => nearestAbove(data, e, (a) => cityAt.has(a.id))?.id;
     const metro = all
       .filter((e): e is CardOf<"route"> => isA(e, "route", "metro"))

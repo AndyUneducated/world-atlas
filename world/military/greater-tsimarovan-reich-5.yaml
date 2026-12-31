@@ -1,0 +1,1021 @@
+# Armed forces (M229): Greater Tsimarovan Reich (div_rbcxzz). Modelled on Nazi Germany, as DECISIONS 2026-12-18 allows:
+# a Reich Defence Force (army, coastal fleet and air force, about 44,000 under arms) beside the Party's own armed
+# bodies, the black-shirted Protection Squadron (SS, about 11,000 full-time, with the Leader's bodyguard standard, an
+# armed SS for the Southern War, the death's-head guard units of the detention camps and the border command) and the
+# brown-shirted Storm Detachment (SA), the militia of the settler villages. The army has no divisions: four brigades
+# under three military districts (Wehrkreise) and the South-West Operational Group, which has held the occupied
+# Alatsina grazing lands since the Southern War of 2022–2027. Officers come only from first-grade citizens and join the
+# Party on entering the Reich Military Academy (first class 2018–2021). Ranks: army-style ranks for the Defence Force,
+# naval ranks for the Coastal Fleet, and the real SS and SA leader grades for the two Party forces; the Commander-in-Chief
+# is a lieutenant general, the Reich Leader holds no rank. Honours: pomp high; collective honours from the Reich's orders.
+forces:
+  - id: mil_fzpqep
+    precedence: 56
+    state: div_rbcxzz
+    type: armed_forces
+    names: {zh: 齐马罗沃帝国国防军, en: Reich Defence Force of Tsimarovo, art-x-ranova: "Tafika Mpiaro ny Fanjakana Tsimarovo"}
+    aliases: {zh: [帝国国防军, 齐马罗沃国防军], en: [Reich Defence Force, Tsimarovan Defence Force]}
+    founded: "2017.11"
+    hq: poi_ty7ze2
+    garrisons: [poi_ty7ze2, poi_fe8bjg, poi_5k5pnb]
+    strength: 44000
+    commander:
+      title: {zh: 总司令, en: Commander-in-Chief}
+      name: {zh: 齐亚罗马米·巴科贝, en: Tsiaromamy Bakobe}
+    offices:
+      - title: {zh: "国防军总参谋长", en: "Chief of the General Staff of the Defence Force"}
+        name: {zh: "托乔南泰奈纳·拉莱瓦托诺梅纳", en: "Tojonantenaina Ralaivatonomena"}
+      - title: {zh: "国防军国社党首席指导官", en: "Chief National Socialist Leadership Officer of the Defence Force"}
+        name: {zh: "法南比纳纳·拉科托科托德拉", en: "Fanambinana Rakotokotodera"}
+      - title: {zh: "国防军副总参谋长", en: "Deputy Chief of the General Staff of the Defence Force"}
+        name: {zh: "费特拉·兰德里亚纳索洛", en: "Fetra Randrianasolo"}
+      - title: {zh: "国防军军需总监", en: "Quartermaster General of the Defence Force"}
+        name: {zh: "菲德拉纳·诺门基亚卡", en: "Fiderana Nomenkiaka"}
+      - title: {zh: "国防军人事局局长", en: "Chief of the Personnel Office of the Defence Force"}
+        name: {zh: "哈贾伊纳·兰德里安措洛", en: "Hajaina Randriantsolo"}
+      - title: {zh: "帝国军事法庭庭长", en: "President of the Reich Court-Martial"}
+        name: {zh: "里沃沃拉·安德里安帕利", en: "Rivovola Andriampaly"}
+      - title: {zh: "国防军卫生总监", en: "Surgeon General of the Defence Force"}
+        name: {zh: "蒂亚维纳·托基拉诺齐奥里", en: "Tiavina Tokiranotsiory"}
+      - title: {zh: "国防军总参谋部作战处处长", en: "Head of the Operations Branch of the General Staff"}
+        name: {zh: "法拉哈雷纳·安德里亚马米", en: "Faraharena Andriamamy"}
+      - title: {zh: "国防军总参谋部外军处处长", en: "Head of the Foreign Armies Branch of the General Staff"}
+        name: {zh: "菲蒂亚瓦纳·安德里安科托钦巴", en: "Fitiavana Andriankototsimba"}
+      - title: {zh: "党卫队联络官", en: "Protection Squadron Liaison Officer"}
+        name: {zh: "埃里·拉扎菲法尼洛", en: "Hery Razafifanilo"}
+      - title: {zh: "总司令首席副官", en: "Chief Adjutant to the Commander-in-Chief"}
+        name: {zh: "安德里·安德里安皮迪拉沃", en: "Andry Andriampidiravo"}
+      - title: {zh: "国防军祖灵祭司长", en: "Chief Ancestral Chaplain of the Defence Force"}
+        name: {zh: "拉伊尼钦巴", en: "Rainitsimba"}
+    motto: {zh: "血统、土地、领袖", en: "Blood, soil, Leader"}
+    titles:
+      - {zh: "帝国之剑（帝国元首 2027 年南方战争阅兵时的称呼，此后写进国防军的军歌）", en: "The Sword of the Reich (the Reich Leader's name for it at the Southern War victory parade of 2027, since written into its anthem)"}
+    honours:
+      - {order: ord_0pythd, grade: special_class, years: [2027], manner: {zh: "集体授予", en: "conferred on the force"}, note: {zh: "南方战争「收复祖先土地」", en: "for 'recovering the ancestral lands' in the Southern War"}}
+      - {order: ord_3hmk4e, grade: first_class, years: [2045], manner: {zh: "集体授予", en: "conferred on the force"}, note: {zh: "帝国元首七十寿辰阅兵", en: "at the parade for the Reich Leader's seventieth birthday"}}
+      - {order: ord_b8m0tj, years: [2047], manner: {zh: "全军授予", en: "conferred on the whole force"}}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+      - {zh: 上将, en: General}
+      - {zh: 帝国元帅, en: Reich Marshal}
+    uniform:
+      zh: 原野灰色常服，深绿色领子上缀银色领章，右胸一只展翅的帝国鹰，左臂红底白圆盘黑色卐字臂章；军官戴原野灰大檐帽，帽墙上方一只小鹰，下方是红白黑三色帽徽；长筒马靴。
+      en: A field-grey service tunic with silver collar patches on a dark green collar, a spread Reich eagle over the right breast and a red armband with a black swastika on a white disc on the left arm; officers wear a field-grey peaked cap with a small eagle above a red, white and black cockade, and high riding boots.
+      prompt: "a field-grey military tunic with dark green collar and silver collar patches, a small eagle over the right breast, a red armband with a black swastika on a white disc, a field-grey peaked cap with a small eagle badge, a parade ground behind"
+    equipment:
+      zh: 一个装甲旅的国产中型坦克和步兵战车，三个步兵旅的福罗纳卡车、自行火炮和迫击炮；海岸舰队的两艘老式护卫舰、十余艘巡逻艇和一个海岸炮兵营；空军的一个攻击机中队、一个无人机大队和一个防空导弹营。
+      en: Home-built medium tanks and infantry fighting vehicles for one armoured brigade; Forona lorries, self-propelled guns and mortars for three infantry brigades; two old frigates, a dozen patrol boats and a coastal artillery battalion in the Coastal Fleet; and one attack squadron, one drone group and one air-defence missile battalion in the air force.
+    notes:
+      zh: "齐马罗沃帝国国防军在 2017 年 11 月建国时由国社党的武装纵队和倒向国社党的联合共和国南方驻军合编而成，统辖陆军、海岸舰队和空军约四万四千人，另有九万名预备役。军官只从持一等血统证书的公民中选拔，帝国军事学院的学员入学当年按规定加入[[pty_c0mwhz]]，每个营都配有一名国社党指导官。国防军是南方战争的主力，2022 年攻入阿拉齐纳原住民氏族的牧区，此后由西南作战集群常驻被占地区，国际调查机构记录的强迫迁徙和集体惩罚有不少发生在它的作战地域，周边国家因此对齐马罗沃实施武器禁运。装备大多由[[org_p6btwk]]制造，零件和燃料靠经梅纳瓦利的走私补充。每年建国日，国防军在中轴大道阅兵场以正步通过帝国元首[[per_gecp6d]]的检阅台。"
+      en: "The Reich Defence Force of Tsimarovo was formed when the state was founded in November 2017, from the Party's armed columns and the United Republic's southern garrisons that went over to them. It commands some {{force.strength}} troops in the army, the Coastal Fleet and the air force, with 90,000 reservists. Officers are chosen only from holders of first-grade lineage certificates; cadets of the Reich Military Academy join the [[pty_c0mwhz]] in the year they enter, and every battalion has a National Socialist leadership officer. The Defence Force bore the brunt of the Southern War, invading the grazing lands of the Indigenous clans of Alatsina in 2022, and its South-West Operational Group has held the occupied lands ever since; many of the forced removals and collective punishments documented by international investigators took place in its area of operations, and the neighbouring states keep an arms embargo on Tsimarovo for it. Most of its equipment is made by the [[org_p6btwk]], with spare parts and fuel smuggled in through Menavaly. Every Founding Day it goose-steps across the Central Axis Parade Ground past the stand of the Reich Leader, [[per_gecp6d]]."
+
+  - id: mil_xfpxz0
+    precedence: 57
+    state: div_rbcxzz
+    parent: mil_fzpqep
+    type: service
+    branch: army
+    names: {zh: 帝国国防军陆军, en: Reich Defence Force Army}
+    aliases: {zh: [齐马罗沃帝国陆军], en: [Tsimarovan Reich Army]}
+    founded: "2017.11"
+    hq: poi_ty7ze2
+    garrisons: [poi_w3wkes, poi_4hemgq]
+    strength: 36000
+    commander:
+      title: {zh: 陆军参谋长, en: Chief of Staff of the Army}
+      name: {zh: 齐里·拉韦洛齐亚罗, en: Tsiry Ravelotsiaro}
+    offices:
+      - title: {zh: "陆军副参谋长", en: "Deputy Chief of Staff of the Army"}
+        name: {zh: "诺门加里·扎芬卡佐法利", en: "Nomengary Zafinkazofaly"}
+      - title: {zh: "陆军国社党指导官", en: "National Socialist Leadership Officer of the Army"}
+        name: {zh: "哈贾·拉奈沃瓦托米哈贾", en: "Haja Ranaivovatomihaja"}
+      - title: {zh: "陆军军需长", en: "Quartermaster of the Army"}
+        name: {zh: "托乔·安德里安巴托索阿", en: "Tojo Andriambatosoa"}
+    motto: {zh: "我们走过的地方就是祖先的土地", en: "Where we march is the land of our ancestors"}
+    honours:
+      - {order: ord_850564, grade: first_class, years: [2025], manner: {zh: "集体授予", en: "conferred on the army"}, note: {zh: "南方战争三周年", en: "on the third anniversary of the Southern War"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全军授予", en: "conferred on the whole army"}}
+    uniform:
+      zh: 原野灰色常服和野战服，深绿色领子，步兵领章镶白边、装甲兵镶粉红边、炮兵镶红边；野战时戴钢盔，山地步兵旅戴灰色山地帽，帽侧一枚银色瘤牛角徽章。
+      en: The field-grey service and field uniform with a dark green collar, collar patches piped white for infantry, pink for armour and red for artillery; a steel helmet in the field, and for the mountain infantry a grey mountain cap with a silver zebu-horn badge on the side.
+      prompt: "a field-grey army tunic with dark green collar and white-piped collar patches, a small eagle over the right breast, a red swastika armband on the left arm, a field-grey peaked cap, a dry highland savanna behind"
+    equipment:
+      zh: 第 1 装甲旅的约九十辆国产中型坦克和一百二十辆步兵战车，三个步兵旅的福罗纳军用卡车、轮式装甲车、自行榴弹炮和重迫击炮，以及一个工兵团和一个铁道修复营。
+      en: About ninety home-built medium tanks and 120 infantry fighting vehicles in the 1st Armoured Brigade; Forona military lorries, wheeled armoured vehicles, self-propelled howitzers and heavy mortars in the three infantry brigades; an engineer regiment and a railway repair battalion.
+    notes:
+      zh: "陆军是国防军的主体，没有师，四个旅分属三个军区，另由西南作战集群轮换各旅的营去被占牧区驻守。首都的第 1 装甲旅是全军的王牌，历任旅长中出了一位国防部长[[per_vh0nyf]]和一位总司令[[per_ghckk6]]。第 2 装甲旅的番号 2019 年就写进了编制表，武器禁运让它始终凑不齐坦克，至今只有一面存在第 1 装甲旅旅部的军旗。陆军的最高军职是陆军参谋长，此前两任都由这个职务升任国防军最高职位。义务兵只从一等和二等公民中征召，服役二十四个月，二等公民不能晋升为军官。"
+      en: "The army is the core of the Defence Force. It has no divisions: its four brigades belong to three military districts, and the South-West Operational Group rotates battalions from each brigade through the occupied grazing lands. The 1st Armoured Brigade in the capital is its showpiece; its former commanders include a Minister of Defence, [[per_vh0nyf]], and a Commander-in-Chief, [[per_ghckk6]]. A 2nd Armoured Brigade has been on the establishment since 2019, but under the arms embargo it has never had the tanks, and to this day it is only a colour kept at the 1st Armoured Brigade's headquarters. The army's highest post is Chief of Staff of the Army, from which the last two holders rose to the head of the Defence Force. Conscripts are called up only from first- and second-grade citizens for twenty-four months, and second-grade citizens cannot become officers."
+
+  - id: mil_dhwc85
+    precedence: 58
+    state: div_rbcxzz
+    parent: mil_xfpxz0
+    type: district
+    number: 1
+    names: {zh: 帝国国防军第一军区, en: Military District I}
+    aliases: {zh: [齐马罗沃第一军区], en: [Tsimarovan Military District I]}
+    founded: "2018.02"
+    hq: poi_zz41xn
+    zone: [div_j0txx6, div_2xgnjq, div_9vbtbv, div_4twxc8, div_hh9c2y, div_6f6mv6, div_4e6kz6]
+    colour: "#6F7363"
+    garrisons: [poi_zz41xn, poi_7gvtrt, poi_5k5pnb, poi_4hemgq, poi_fe8bjg]
+    strength: 15000
+    commander:
+      title: {zh: 军区司令, en: District Commander}
+      name: {zh: 坦贾基扎拉·拉索阿哈雷纳, en: Tanjakizara Rasoaharena}
+    offices:
+      - title: {zh: "军区参谋长", en: "District Chief of Staff"}
+        name: {zh: "托沃扎拉·贝金塔纳", en: "Tovozara Bekintana"}
+      - title: {zh: "军区国社党指导官", en: "District National Socialist Leadership Officer"}
+        name: {zh: "马赫法洛瓦·拉韦洛", en: "Mahefalova Ravelo"}
+    motto: {zh: "首都在我们的履带下面安睡", en: "The capital sleeps beneath our tracks"}
+    titles:
+      - {zh: "帝国元首军区（首都所在，第 1 装甲旅 2019 年起称「帝国元首装甲旅」）", en: "The Reich Leader's District (the capital's district; its 1st Armoured Brigade has been styled 'the Reich Leader's Armoured Brigade' since 2019)"}
+    honours:
+      - {order: ord_5tyr5c, years: [2018], manner: {zh: "集体授予", en: "conferred collectively"}, note: {zh: "首都纵队夺取兵营一周年，授予第 1 装甲旅前身的首都纵队", en: "on the first anniversary of the seizure of the barracks, on the capital column from which the 1st Armoured Brigade was formed"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "全军区授予", en: "conferred on the whole district"}}
+    equipment:
+      zh: 第 1 装甲旅和第 1 步兵旅，由军区代管的陆军工兵团，国防军第一军械库、第一后勤基地和齐马罗沃射击场，以及守卫[[div_2xgnjq]]兵工厂和齐伊铁路的警备团（两个营）。
+      en: The 1st Armoured Brigade and the 1st Infantry Brigade, the army's Engineer Regiment (administered by the district), the Defence Force's First Armoury, First Logistics Base and Tsimarovo firing range, and the Security Regiment, whose two battalions guard the [[div_2xgnjq]] arms works and the Tsimarovo–Ilahy railway.
+    notes:
+      zh: "第一军区管首都[[div_j0txx6]]、钢铁和兵工城市[[div_2xgnjq]]和出海口[[div_s0cxrv]]，沿伊拉希河谷和齐伊铁路连成一条线，是帝国的心脏地带。军区司令部设在齐马罗沃兵营，第 1 装甲旅驻城东的装甲兵营，第 1 步兵旅守首都和中轴大道。首都的三个城区由第 1 步兵旅组成的[[mil_ma3czv]]把守，每年建国日的阅兵、帝国元首出行的沿途警戒都由本军区负责。伊拉希港的海岸防务和[[div_4twxc8]]的基地归海岸舰队，陆上的港区和铁路终点站归本军区；伊拉希南部面对南方战争前线的[[div_hbcywq]]不归军区，划给了西南作战集群。"
+      en: "Military District I covers the capital [[div_j0txx6]], the steel and arms city of [[div_2xgnjq]] and the outlet to the sea at [[div_s0cxrv]], strung along the Ilahy valley and the Tsimarovo–Ilahy railway: the heartland of the Reich. Its headquarters is at the Tsimarovo Barracks; the 1st Armoured Brigade is in the armoured barracks east of the city, and the 1st Infantry Brigade holds the capital and the Central Axis. The capital's three urban districts are held by the [[mil_ma3czv]], formed from the 1st Infantry Brigade; the district provides the troops for the Founding Day parade and lines the route whenever the Reich Leader travels. The coastal defence of Ilahy and the base in [[div_4twxc8]] belong to the Coastal Fleet, while the port on land and the railhead belong to the district; [[div_hbcywq]], Ilahy's southern county facing the Southern War front, is not the district's but the South-West Operational Group's."
+
+  - id: mil_nbgqvg
+    precedence: 59
+    state: div_rbcxzz
+    parent: mil_xfpxz0
+    type: district
+    number: 2
+    names: {zh: 帝国国防军第二军区, en: Military District II}
+    aliases: {zh: [齐马罗沃第二军区], en: [Tsimarovan Military District II]}
+    founded: "2018.02"
+    hq: poi_es9ehg
+    zone: [div_d63nh6, div_m52kpf, div_719k5s, div_w3xn11, div_2yjhhr]
+    colour: "#8A6A45"
+    garrisons: [poi_es9ehg, poi_6xd069]
+    strength: 7000
+    commander:
+      title: {zh: 军区司令, en: District Commander}
+      name: {zh: 海因戈蒂亚纳·拉索阿坦泰利, en: Haingotiana Rasoatantely}
+    offices:
+      - title: {zh: "军区参谋长", en: "District Chief of Staff"}
+        name: {zh: "菲马赫法·扎菲亚里沃", en: "Fimahefa Zafiarivo"}
+      - title: {zh: "军区军事法庭法官", en: "Kriegsgerichtsrat (Judge of the District Court-Martial)"}
+        name: {zh: "齐霍阿拉·拉乔马哈察拉", en: "Tsihoara Rajaomahatsara"}
+    motto: {zh: "非军事区的这一边寸土不让", en: "Not an inch on our side of the demilitarised zone"}
+    titles:
+      - {zh: "西南公路军区（第 2 步兵旅 2029 年沿西南公路进攻卡波拉后得名）", en: "The South-West Road District (named after the 2nd Infantry Brigade's advance on Kabola down the South-West Road in 2029)"}
+    honours:
+      - {order: ord_81qxqr, grade: first_class, years: [2029], manner: {zh: "集体授予", en: "conferred collectively"}, note: {zh: "卡波拉边境冲突，授予第 2 步兵旅", en: "for the Kabola border clashes, on the 2nd Infantry Brigade"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全军区授予", en: "conferred on the whole district"}}
+    equipment:
+      zh: 第 2 步兵旅，西南公路警备团和新兵训练团，一个边境炮兵营，非军事区沿线的十二座混凝土观察哨，以及与空军共用的[[div_fv1vhe]]无人机基地。
+      en: The 2nd Infantry Brigade, the South-West Road Security Regiment and the Recruit Training Regiment, a border artillery battalion, twelve concrete observation posts along the demilitarised zone, and the [[div_fv1vhe]] drone base, shared with the air force.
+    notes:
+      zh: "第二军区只管南部的边境城市[[div_fv1vhe]]，正对西南角的卡波拉；城东南面对被占牧区的[[div_pk3nyq]]归西南作战集群，其余五个区县归本军区，非军事区所在的[[div_719k5s]]和兵营区由[[mil_hg6j37]]把守。2028 至 2029 年卡波拉边境冲突中，驻贝拉纳兵营的第 2 步兵旅沿西南公路进攻卡波拉，战线在非军事区两侧冻结，此后军区的主要任务就是守非军事区和边境检查站。总司令[[per_ghckk6]]在这里当了五年营长，[[div_fv1vhe]]市行政长官[[per_2jytk0]]是本军区第 2 步兵旅的前副旅长。非军事区另一侧的卡波拉军队比齐马罗沃更激进，双方哨兵隔着铁丝网互相喊话，最近一次交火在 2046 年。"
+      en: "Military District II covers only the southern border city of [[div_fv1vhe]], facing Kabola in the south-west corner: its south-eastern county facing the occupied lands, [[div_pk3nyq]], belongs to the South-West Operational Group, and of the other five the demilitarised county of [[div_719k5s]] and the barracks district are held by the [[mil_hg6j37]]. In the Kabola border clashes of 2028–2029 the 2nd Infantry Brigade, based at the Belana Barracks, advanced on Kabola down the South-West Road, and the front froze on both sides of a demilitarised zone; since then the district's main task has been to hold the zone and the border checkpoints. The Commander-in-Chief, [[per_ghckk6]], commanded a battalion here for five years, and the city's administrator, [[per_2jytk0]], was once the 2nd Infantry Brigade's deputy commander. The Kabolan troops across the zone are more radical still than Tsimarovo's own; the sentries shout at each other through the wire, and the last exchange of fire was in 2046."
+
+  - id: mil_4a9vr6
+    precedence: 60
+    state: div_rbcxzz
+    parent: mil_xfpxz0
+    type: district
+    number: 3
+    names: {zh: 帝国国防军第三军区, en: Military District III}
+    aliases: {zh: [齐马罗沃第三军区], en: [Tsimarovan Military District III]}
+    founded: "2018.02"
+    hq: poi_gq5rd8
+    zone: [div_vqr33a]
+    colour: "#55663F"
+    garrisons: [poi_gq5rd8, poi_w3wkes]
+    strength: 8000
+    commander:
+      title: {zh: 军区司令, en: District Commander}
+      name: {zh: 埃里韦洛·安德里安卡贾托基, en: Herivelo Andriankajatoky}
+    offices:
+      - title: {zh: "军区参谋长", en: "District Chief of Staff"}
+        name: {zh: "瓦佐拉希·塔洛托", en: "Vazolahy Taloto"}
+      - title: {zh: "军区国社党指导官", en: "District National Socialist Leadership Officer"}
+        name: {zh: "萨罗比迪·拉尼塔宁巴里", en: "Sarobidy Lanitanimbary"}
+    motto: {zh: "山地步兵先走一步", en: "The mountain infantry go first"}
+    titles:
+      - {zh: "伊瓦卡山军区（第 3 山地步兵旅的驻训山地）", en: "The Ivaka Mountains District (after the range where the 3rd Mountain Infantry Brigade trains)"}
+    honours:
+      - {order: ord_850564, grade: second_class, years: [2023], manner: {zh: "集体授予", en: "conferred collectively"}, note: {zh: "授予第 3 山地步兵旅，南方战争中第一个越过西南边界", en: "on the 3rd Mountain Infantry Brigade, the first unit across the south-western border in the Southern War"}}
+      - {order: ord_2f6z96, years: [2024], manner: {zh: "集体授予第 3 山地步兵旅第 2 步兵营", en: "conferred on the 2nd Infantry Battalion of the 3rd Mountain Infantry Brigade"}}
+    equipment:
+      zh: 第 3 山地步兵旅（驻安塔诺兵营，又称第三步兵旅），一个山炮营、一个驮运连、轮换补充团和安塔诺野战训练场；山地步兵配轻型迫击炮和高原越野车。
+      en: The 3rd Mountain Infantry Brigade (at the Antano Barracks, also called the Third Infantry Brigade), a mountain artillery battalion, a pack transport company, the Rotation and Replacement Regiment and the Antano field training ground; the mountain infantry carry light mortars and highland cross-country vehicles.
+    notes:
+      zh: "第三军区管西南的牧业城市[[div_vqr33a]]，背靠伊瓦卡山；南方战争中被占的阿拉齐纳牧区不与它相邻，在贝拉纳和伊拉希以南。2022 年[[mil_r3efvb]]从这里出发，第一个越过边界（如今它守兵营区[[div_chw69z]]和训练场所在的[[div_v56t9x]]），总司令[[per_ghckk6]]和冲锋队参谋长[[per_7ww78h]]都在这个旅打过仗。军区的安塔诺野战训练场是全军最大的训练场，各旅轮换去被占牧区前都在这里集训。被占牧区本身不归军区，而归西南作战集群。"
+      en: "Military District III covers the cattle city of [[div_vqr33a]], with the Ivaka Mountains at its back; the Alatsina grazing lands occupied in the Southern War do not adjoin it but lie south of Belana and Ilahy. In 2022 the [[mil_r3efvb]] set out from here and was the first unit across the border (it now holds the barracks district of [[div_chw69z]] and [[div_v56t9x]], where the training ground lies); the Commander-in-Chief, [[per_ghckk6]], and the Chief of Staff of the Storm Detachment, [[per_7ww78h]], both fought in it. The district's Antano field training ground is the largest in the army, and every brigade trains there before its rotation into the occupied lands. The occupied lands themselves belong not to the district but to the South-West Operational Group."
+
+  - id: mil_6waj2s
+    precedence: 61
+    state: div_rbcxzz
+    parent: mil_xfpxz0
+    type: army
+    names: {zh: 帝国国防军西南作战集群, en: South-West Operational Group}
+    aliases: {zh: [西南作战集群], en: [South-West Operational Group of the Reich Defence Force]}
+    founded: "2022.03"
+    hq: poi_w3wkes
+    zone: [div_hbcywq, div_pk3nyq]
+    colour: "#7A4A3A"
+    strength: 6000
+    commander:
+      title: {zh: 集群司令, en: Group Commander}
+      name: {zh: 托乔·拉哈里沃拉齐奥里, en: Tojo Raharivolatsiory}
+    offices:
+      - title: {zh: "集群副司令", en: "Deputy Group Commander"}
+        name: {zh: "马赫法扎纳哈里·拉扎马西纳", en: "Mahefazanahary Razamasina"}
+      - title: {zh: "集群参谋长", en: "Group Chief of Staff"}
+        name: {zh: "蒂亚维纳·拉奈沃阿瓦纳", en: "Tiavina Ranaivoavana"}
+    motto: {zh: "收复的土地一寸也不还", en: "Not an inch of the recovered land goes back"}
+    titles:
+      - {zh: "收复祖先土地的集群（帝国元首 2027 年授予的荣誉称号）", en: "The Group That Recovered the Ancestral Lands (honorary title granted by the Reich Leader, 2027)"}
+    honours:
+      - {order: ord_2f6z96, years: [2027], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "南方战争", en: "for the Southern War"}}
+      - {order: ord_850564, grade: first_class, years: [2027], manner: {zh: "集体授予", en: "conferred on the group"}}
+      - {order: ord_at79ne, years: [2030], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "护卫第一批定居者村划地", en: "for guarding the surveying of the first settler villages"}}
+    equipment:
+      zh: 由各旅轮换来的四个步兵营和一个装甲营，一个炮兵营，二十多座设防营地和公路检查站，配属党卫队武装部队的一个营和冲锋队各定居者村的分团。
+      en: Four infantry battalions and an armoured battalion rotated from the brigades, an artillery battalion and more than twenty fortified camps and road checkpoints, with a battalion of the Armed Protection Squadron and the Storm Detachment branches of the settler villages attached.
+    notes:
+      zh: "西南作战集群是南方战争开始时为攻入阿拉齐纳牧区组建的野战指挥部，首任司令是现任国防部长[[per_vh0nyf]]。2027 年主要战事结束后它没有撤编，而是常驻被占牧区，守护定居者村、拓殖总署的测量队和通往西南边界的公路，南方战争至今断断续续，没有停火协议。被占地区不属于帝国的行政区，所以集群的防区只画得出帝国一侧面对前线的两个县：伊拉希南部的[[div_hbcywq]]由[[mil_r43yg9]]守，对面是被占的[[div_rkwagr]]；贝拉纳东南的[[div_pk3nyq]]由[[mil_wkv8tm]]守，对面是被占的[[div_1tdckp]]。集群司令部名义上设在安塔诺野战训练场，实际在边界外的前进指挥所办公。国际调查机构记录的强迫迁徙、集体惩罚和由党卫队看守的拘押营多发生在集群的作战地域，它的历任司令都被多国列入制裁名单。"
+      en: "The South-West Operational Group was the field headquarters formed at the start of the Southern War for the invasion of the Alatsina grazing lands; its first commander was the present Minister of Defence, [[per_vh0nyf]]. When the main fighting ended in 2027 it was not disbanded but stayed in the occupied lands, guarding the settler villages, the Settlement Directorate's survey teams and the roads to the south-western border; the Southern War has dragged on intermittently ever since, with no ceasefire. As the occupied lands are not divisions of the Reich, its defence zone shows only the two counties on the Reich's side of the front: [[div_hbcywq]] in southern Ilahy, held by the [[mil_r43yg9]] opposite the occupied [[div_rkwagr]], and [[div_pk3nyq]] south-east of Belana, held by the [[mil_wkv8tm]] opposite the occupied [[div_1tdckp]]. Its headquarters is nominally at the Antano field training ground, though it works from a forward command post beyond the border. Much of the forced removal, collective punishment and detention in Protection Squadron camps documented by international investigators took place in its area, and every one of its commanders is on several states' sanctions lists."
+
+  - id: mil_2scb4s
+    precedence: 62
+    state: div_rbcxzz
+    parent: mil_fzpqep
+    type: service
+    branch: navy
+    arms: [coastal, naval]
+    names: {zh: 帝国国防军海岸舰队, en: Reich Defence Force Coastal Fleet}
+    aliases: {zh: [齐马罗沃帝国海军, 齐马罗沃海岸舰队], en: [Tsimarovan Reich Navy, Tsimarovan Coastal Fleet]}
+    founded: "2017.12"
+    hq: poi_4dphx6
+    garrisons: [poi_4dphx6, poi_1nb17n, poi_7z2k7s]
+    strength: 3000
+    commander:
+      title: {zh: 海岸舰队司令, en: Commander of the Coastal Fleet}
+      name: {zh: 马米蒂亚纳·法拉法纳希, en: Mamitiana Farafanahy}
+    offices:
+      - title: {zh: "海岸舰队参谋长", en: "Chief of Staff of the Coastal Fleet"}
+        name: {zh: "汉塔马赫法·扎扎马米", en: "Hantamahefa Zazamamy"}
+      - title: {zh: "海岸舰队国社党指导官", en: "National Socialist Leadership Officer of the Coastal Fleet"}
+        name: {zh: "蒂安加里·拉哈里沃罗纳", en: "Tiangary Raharivorona"}
+      - title: {zh: "海岸舰队总轮机长", en: "Chief Engineer of the Coastal Fleet"}
+        name: {zh: "哈辛贾卡·拉莱马哈拉沃", en: "Hasinjaka Ralaimaharavo"}
+    motto: {zh: "海是帝国的第六条边界", en: "The sea is the Reich's sixth frontier"}
+    honours:
+      - {order: ord_8q0382, years: [2022], manner: {zh: "集体授予", en: "conferred on the fleet"}, note: {zh: "押运南方战争的第一批走私军需船队", en: "for escorting the first smuggled supply convoys of the Southern War"}}
+      - {order: ord_81qxqr, grade: second_class, years: [2040], manner: {zh: "集体授予", en: "conferred on the fleet"}, note: {zh: "伊拉希港扩建", en: "for the expansion of the port of Ilahy"}}
+    ranks:
+      - {zh: 海军少尉, en: Ensign}
+      - {zh: 海军中尉, en: Sub-Lieutenant}
+      - {zh: 海军上尉, en: Lieutenant (Navy)}
+      - {zh: 海军少校, en: Lieutenant Commander}
+      - {zh: 海军中校, en: Commander}
+      - {zh: 海军上校, en: Captain (Navy)}
+      - {zh: 海军准将, en: Commodore}
+      - {zh: 海军少将, en: Rear Admiral}
+    uniform:
+      zh: 深蓝色双排扣海军上衣，金色纽扣和袖口金色袖章，右胸金色帝国鹰，白顶大檐帽上一只金鹰；阅兵时左臂戴卐字臂章，水兵戴深蓝色无檐帽，帽带上写「帝国海岸舰队」。
+      en: A dark blue double-breasted naval jacket with gold buttons and gold sleeve rings, a gold Reich eagle over the right breast and a gold eagle on the white-topped peaked cap; a swastika armband on the left arm on parade, and sailors' dark blue caps with ribbons reading 'Reich Coastal Fleet'.
+      prompt: "a dark navy-blue double-breasted naval officer's jacket with gold buttons and gold sleeve rings, a gold eagle over the right breast, a white-topped peaked cap with a gold eagle, a harbour with grey warships behind"
+    equipment:
+      zh: 两艘从联合共和国海军接收的老式护卫舰「伊拉希」号和「伊瓦卡山」号，十二艘巡逻艇，一艘坦克登陆舰，伊拉希港外的第一海岸炮兵营和一个水雷连。
+      en: Two old frigates taken over from the United Republic Navy, the Ilahy and the Ivaka Mountain, twelve patrol boats, a tank landing ship, the 1st Coastal Artillery Battalion outside the port of Ilahy and a mine company.
+    notes:
+      zh: "海岸舰队是齐马罗沃的海军，以伊拉希海军基地为母港，守卫全国唯一的出海口[[div_s0cxrv]]港。它的主要任务是护送福罗纳的铁矿石和军用卡车出港、押运经梅纳瓦利绕过武器禁运的军需船，以及拦截想从海上逃离的人；巡逻基地的快艇每年在近海扣留数百名出逃者。伊拉希港的造船厂为它修理舰艇，也造了几艘国产巡逻艇；母港所在的[[div_4twxc8]]由[[mil_nqkpb9]]管。第二海岸炮兵营的炮位早已在港外修好，炮却因为禁运一直没有到。舰队官兵多是港城和沿河村庄的一等公民，海军节那天全城的人都可以登舰参观。"
+      en: "The Coastal Fleet is Tsimarovo's navy, based at the Ilahy Naval Base and guarding the country's only outlet to the sea, the port of [[div_s0cxrv]]. Its chief tasks are escorting the iron ore and military lorries of Forona out to sea, convoying the supply ships that get round the arms embargo by way of Menavaly, and stopping people trying to escape by sea; the fast boats of its patrol base hold several hundred of them inshore every year. The shipyards of Ilahy repair its ships and have built a few patrol boats for it; its home port, [[div_4twxc8]], is run by the [[mil_nqkpb9]]. The emplacements of a 2nd Coastal Artillery Battalion were built outside the harbour long ago, but under the embargo its guns have never arrived. Its officers and sailors are mostly first-grade citizens from the port and the river villages, and on Navy Day the whole town may go aboard."
+
+  - id: mil_dr5xgx
+    precedence: 63
+    state: div_rbcxzz
+    parent: mil_fzpqep
+    type: service
+    branch: air_force
+    arms: [air]
+    names: {zh: 帝国国防军空军, en: Reich Defence Force Air Force}
+    aliases: {zh: [齐马罗沃帝国空军], en: [Tsimarovan Reich Air Force]}
+    founded: "2018.06"
+    hq: poi_v7a0cj
+    garrisons: [poi_v7a0cj, poi_6xd069, poi_3wv73j, poi_z6aq5d]
+    strength: 5000
+    commander:
+      title: {zh: 空军司令, en: Commander of the Air Force}
+      name: {zh: 马哈罗·拉扎菲索洛, en: Maharo Razafisolo}
+    offices:
+      - title: {zh: "空军参谋长", en: "Chief of Staff of the Air Force"}
+        name: {zh: "奥尼哈雷纳·瓦洛哈哈贾马赫里", en: "Oniharena Valohahajamahery"}
+      - title: {zh: "空军装备总监", en: "Air Ordnance Master of the Air Force"}
+        name: {zh: "齐里·拉科托索洛", en: "Tsiry Rakotosolo"}
+      - title: {zh: "空军国社党指导官", en: "National Socialist Leadership Officer of the Air Force"}
+        name: {zh: "马米韦洛·尼南泰奈纳", en: "Mamivelo Ninantenaina"}
+    motto: {zh: "从高原的天空俯冲", en: "Diving from the highland sky"}
+    honours:
+      - {order: ord_850564, grade: third_class, years: [2024], manner: {zh: "集体授予空军第一航空联队", en: "conferred on the 1st Air Wing"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "全军授予", en: "conferred on the whole air force"}, note: {zh: "空军以七十架次飞越中轴大道", en: "when it flew seventy sorties over the Central Axis"}}
+    uniform:
+      zh: 蓝灰色开领常服，黄色领章上一对银色翅膀，右胸展翅的空军鹰，蓝灰色大檐帽；飞行员穿棕色皮夹克，左臂卐字臂章。
+      en: A blue-grey open-collared service uniform with silver wings on yellow collar patches, a flying eagle over the right breast and a blue-grey peaked cap; pilots wear brown leather flying jackets, with a swastika armband on the left arm.
+      prompt: "a blue-grey open-collared air force tunic with yellow collar patches bearing silver wings, a flying eagle over the right breast, a blue-grey peaked cap, a red swastika armband, an airfield behind"
+    equipment:
+      zh: 空军第一航空联队的十四架老式攻击机和六架武装直升机，[[div_fv1vhe]]的第一无人机大队，齐马罗沃的雷达站和第一防空导弹营，以及基地勤务大队和空军技术学校。
+      en: Fourteen old attack aircraft and six helicopter gunships of the 1st Air Wing, the 1st Drone Group at [[div_fv1vhe]], the Tsimarovo radar station and 1st Air-Defence Missile Battalion, and the Air Base Service Group and the Technical School.
+    notes:
+      zh: "空军是国防军最小的军种，武器禁运使它买不到新飞机，十四架攻击机靠拆东补西才能维持一半出勤。南方战争中它轰炸了阿拉齐纳牧区的水源和村庄，此后主要靠贝拉纳无人机基地的国产无人机在边界和被占牧区巡逻、袭击「游击队」，伊索卡人民战争中也为边境清剿提供侦察。每年建国日，攻击机编队低空飞过中轴大道，排成卐字的样子。空军飞行员是国防军里最受宠的一群人，帝国元首的专机也由空军飞行，飞机和防空导弹都集中在[[div_932fbs]]的[[mil_xefxbb]]。第二航空联队和第二无人机大队都只有番号：前者等禁运解除后的新飞机，后者等贝拉纳的工厂造出足够的无人机。"
+      en: "The air force is the smallest service of the Defence Force; the arms embargo keeps it from buying new aircraft, and only half of its fourteen attack aircraft can fly at any one time, kept going by cannibalising the rest. In the Southern War it bombed the wells and villages of the Alatsina grazing lands; since then it has relied on home-built drones from the Belana base to patrol the border and the occupied lands and strike at 'guerrillas', and it flies reconnaissance for the border sweeps of the Isoka People's War. Every Founding Day the attack aircraft fly low over the Central Axis in the shape of a swastika. Its pilots are the Defence Force's favourites, and the air force also flies the Reich Leader's aircraft; its aircraft and air-defence missiles are concentrated in the [[mil_xefxbb]] in [[div_932fbs]]. A 2nd Air Wing and a 2nd Drone Group exist only as numbers: the one waits for new aircraft once the embargo is lifted, the other for the Belana works to build enough drones."
+
+  - id: mil_dz1rst
+    precedence: 64
+    state: div_rbcxzz
+    type: gendarmerie
+    arms: [party_guard, guard]
+    names: {zh: 齐马罗沃党卫队, en: Tsimarovo Protection Squadron, art-x-ranova: "Ekipa Mpiaro ny Antoko"}
+    aliases: {zh: [党卫队全国领袖部], en: [Office of the National Leader of the Protection Squadron]}
+    founded: "2018.04"
+    hq: poi_000jds
+    garrisons: [poi_000jds, poi_yjeze0]
+    strength: 11000
+    commander:
+      title: {zh: 全国领袖, en: National Leader}
+      name: {zh: 费诺·莱佐, en: Feno Lezo}
+    offices:
+      - title: {zh: "党卫队全国副领袖", en: "Deputy National Leader of the Protection Squadron"}
+        name: {zh: "萨罗比迪·拉贝诺罗", en: "Sarobidy Rabenoro"}
+      - title: {zh: "党卫队全国领袖个人参谋部部长", en: "Chief of the Personal Staff of the National Leader"}
+        name: {zh: "齐里·安德里安巴托拉希", en: "Tsiry Andriambatolahy"}
+      - title: {zh: "党卫队血统与拓殖总局局长", en: "Chief of the Lineage and Settlement Main Office"}
+        name: {zh: "埃里佐·埃林塔内蒂", en: "Herizo Herintanety"}
+      - title: {zh: "党卫队经济与管理总局局长", en: "Chief of the Economic and Administrative Main Office"}
+        name: {zh: "法南泰纳纳·拉凯洛", en: "Fanantenana Rakelo"}
+      - title: {zh: "党卫队最高法庭庭长", en: "President of the Supreme Court of the Protection Squadron"}
+        name: {zh: "奥尼安德里·拉索洛", en: "Oniandry Rasolo"}
+      - title: {zh: "党卫队全国领袖首席副官", en: "Chief Adjutant to the National Leader"}
+        name: {zh: "尼林加里·安德里安波贾卡", en: "Niringary Andriampojaka"}
+    motto: {zh: "吾之荣誉即忠诚", en: "My honour is loyalty"}
+    titles:
+      - {zh: "帝国元首的黑色卫队", en: "The Reich Leader's Black Guard"}
+    honours:
+      - {order: ord_3hmk4e, grade: first_class, years: [2035], manner: {zh: "集体授予", en: "conferred on the Squadron"}, note: {zh: "勋章设立当年首批授予", en: "among the first awards in the year the order was founded"}}
+      - {order: ord_5tyr5c, years: [2028], manner: {zh: "集体授予", en: "conferred collectively"}, note: {zh: "觉醒之夜十周年，授予由国社党护卫队改编的党卫队", en: "on the tenth anniversary of the Night of Awakening, on the Squadron formed from the Party's protection squads"}}
+      - {order: ord_b8m0tj, years: [2047], manner: {zh: "全体授予", en: "conferred on all members"}}
+    ranks:
+      - {zh: 党卫队队员, en: SS-Mann}
+      - {zh: 党卫队分队长, en: Scharführer}
+      - {zh: 二级突击队中队长, en: Untersturmführer}
+      - {zh: 一级突击队中队长, en: Obersturmführer}
+      - {zh: 突击队中队长, en: Hauptsturmführer}
+      - {zh: 突击队大队长, en: Sturmbannführer}
+      - {zh: 一级突击队大队长, en: Obersturmbannführer}
+      - {zh: 旗队长, en: Standartenführer}
+      - {zh: 区队长, en: Oberführer}
+      - {zh: 旅队长, en: Brigadeführer}
+      - {zh: 地区总队长, en: Gruppenführer}
+      - {zh: 全国总指挥, en: Obergruppenführer}
+      - {zh: 全国领袖, en: Reichsführer}
+    uniform:
+      zh: 黑色制服和黑色马裤，右领章是两道银色闪电符文，左领章标军阶；黑色大檐帽上一只银鹰和一枚银色骷髅；左臂红底白圆盘黑色卐字臂章，袖口一道黑底银字袖标。
+      en: A black tunic and black breeches, two silver lightning runes on the right collar patch and the grade on the left; a black peaked cap with a silver eagle and a silver death's head; a red armband with a black swastika on a white disc on the left arm and a black cuff title lettered in silver.
+      prompt: "a black military tunic with silver double lightning-rune collar patch, a black peaked cap with a silver eagle and a silver skull badge, a red armband with a black swastika on a white disc, a black cuff title, a dark stone hall behind"
+    equipment:
+      zh: 武装党卫队的轻型装甲车和自行迫击炮，元首警卫旗队的装甲车队，骷髅总队看守的拘押营和第一国家监狱，边境大队的巡逻车和边境检查站。
+      en: Light armoured vehicles and self-propelled mortars in the Armed Protection Squadron, the armoured motorcade of the Leader's Bodyguard Standard, the detention camps and State Prison No. 1 guarded by the Death's Head units, and the patrol vehicles and checkpoints of the Border Command.
+    notes:
+      zh: "齐马罗沃党卫队是[[pty_c0mwhz]]的武装组织，2018 年由帝国元首[[per_gecp6d]]下令以国社党护卫队为基础组建，组织、军阶、制服和骷髅标志都照搬纳粹德国的党卫队。它不归国防军指挥，只对全国领袖和帝国元首负责，负责帝国元首的警卫、边境、拘押营和国内镇压，另有一支参加南方战争的武装党卫队，在帝国议会中占二十席。队员必须持一等血统证书，申请者要交五代族谱由血统登记局审核。国际调查机构记录的集体惩罚、任意拘押和集中营式拘押营多由党卫队执行，全国领袖[[per_xw3dr5]]和多名高级领袖被多国制裁，多数邻国禁止展示它的闪电符文和骷髅标志。"
+      en: "The Tsimarovo Protection Squadron is the armed body of the [[pty_c0mwhz]], formed in 2018 on the Reich Leader [[per_gecp6d]]'s order from the Party's protection squads, with the organisation, grades, uniforms and death's-head emblem of Nazi Germany's SS. It is not under the Defence Force and answers only to its National Leader and the Reich Leader; it guards the Reich Leader, the borders and the detention camps, carries out internal repression, fields an Armed Protection Squadron in the Southern War and holds twenty seats in the Reich Assembly. Its members must hold first-grade lineage certificates, and applicants submit five generations of family tree to the Lineage Registry. Much of the collective punishment, arbitrary detention and camp-style internment documented by international investigators was its work; its National Leader, [[per_xw3dr5]], and several senior leaders are under sanctions, and most neighbouring states ban the display of its runes and death's head."
+
+  - id: mil_e8w2vj
+    precedence: 65
+    state: div_rbcxzz
+    parent: mil_dz1rst
+    type: guard
+    branch: party_guard
+    arms: [party_guard]
+    names: {zh: 党卫队「尼林多哈拉诺」元首警卫旗队, en: Protection Squadron Leader's Bodyguard Standard 'Nirindoharano'}
+    aliases: {zh: [元首警卫旗队, 尼林多哈拉诺元首警卫旗队], en: [Leader's Bodyguard Standard, Leibstandarte Nirindoharano]}
+    founded: "2018.04"
+    hq: bld_xpzbw3
+    garrisons: [poi_000jds]
+    strength: 1800
+    commander:
+      title: {zh: 警卫旗队长, en: Commander of the Bodyguard Standard}
+      name: {zh: 菲蒂亚瓦纳·拉韦洛阿拉, en: Fitiavana Raveloala}
+    offices:
+      - title: {zh: "警卫旗队副队长", en: "Deputy Commander of the Bodyguard Standard"}
+        name: {zh: "扎拉拉希·福迪瓦维", en: "Zaralahy Fodivavy"}
+      - title: {zh: "领袖随行护卫队长", en: "Leader of the Leader's Escort Detachment"}
+        name: {zh: "桑巴特拉·塞塔贝", en: "Sambatra Setabe"}
+      - title: {zh: "警卫旗队副官", en: "Adjutant of the Bodyguard Standard"}
+        name: {zh: "托沃拉希·安德里安卡雷纳", en: "Tovolahy Andriankarena"}
+    motto: {zh: "元首在哪里，我们就站在哪里", en: "Where the Leader stands, we stand"}
+    titles:
+      - {zh: "「尼林多哈拉诺」（以帝国元首的名字命名，2018 年元首亲授）", en: "'Nirindoharano' (named after the Reich Leader, who granted it in person in 2018)"}
+    honours:
+      - {order: ord_6y4hrn, years: [2020], manner: {zh: "集体授予旗队旗", en: "conferred on the Standard's colours"}, note: {zh: "荣誉剑设立当年", en: "the year the sword was instituted"}}
+      - {order: ord_8srr40, grade: gold_ring, years: [2034], manner: {zh: "全体军官授予", en: "conferred on all its officers"}, note: {zh: "戒指设立当年", en: "the year the ring was instituted"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "集体授予", en: "conferred on the Standard"}}
+    uniform:
+      zh: 党卫队黑色礼服配白色武装带和白手套，袖口黑底银字袖标「尼林多哈拉诺」；执勤时戴黑色钢盔，在领袖府门口持枪站岗。
+      en: The Protection Squadron's black dress uniform with white belts and white gloves and a black cuff title lettered 'Nirindoharano' in silver; on duty a black steel helmet, standing sentry with rifles at the gates of the Leader's Residence.
+      prompt: "a black military dress tunic with white cross-belt and white gloves, silver lightning-rune collar patch, a black cuff title, a black peaked cap with a silver skull badge, a red swastika armband, the gate of a grand residence behind"
+    equipment:
+      zh: 轻步兵武器、领袖车队的十二辆装甲轿车和越野车，两门礼炮和一个仪仗乐队。
+      en: Light infantry weapons, the twelve armoured saloons and cross-country vehicles of the Leader's motorcade, two saluting guns and a ceremonial band.
+    notes:
+      zh: "元首警卫旗队是帝国元首[[per_gecp6d]]的贴身卫队，仿照纳粹德国的「阿道夫·希特勒」警卫旗队组建，以他的名字命名。队员身高须在一米八以上，从一等公民家庭的党卫队员中挑选，入队时在领袖府的庭院里向元首本人宣誓。它守卫领袖府、国民大厅和帝国元首出行的车队，建国日阅兵时走在党卫队方阵的最前面。全国领袖[[per_xw3dr5]]年轻时就是它的前身、领袖贴身护卫队的突击队中队长。"
+      en: "The Leader's Bodyguard Standard is the personal guard of the Reich Leader, [[per_gecp6d]], formed on the model of Nazi Germany's Leibstandarte Adolf Hitler and named after him. Its men must be over 1.8 metres tall and are picked from Protection Squadron members of first-grade families; on joining they swear their oath to the Leader in person in the courtyard of the Leader's Residence. It guards the Residence, the Hall of the Nation and the Reich Leader's motorcade, and leads the Protection Squadron's column on Founding Day. The National Leader, [[per_xw3dr5]], was once a Storm Leader in its forerunner, the Leader's personal escort."
+
+  - id: mil_0j5sgp
+    precedence: 66
+    state: div_rbcxzz
+    parent: mil_dz1rst
+    type: special
+    branch: party_guard
+    arms: [party_guard, guard]
+    names: {zh: 武装党卫队, en: Armed Protection Squadron}
+    aliases: {zh: [齐马罗沃武装党卫队, 武装党卫队「祖源」旅], en: [Waffen Protection Squadron, Armed Protection Squadron Brigade 'Origin']}
+    founded: "2022.01"
+    hq: poi_000jds
+    strength: 3500
+    commander:
+      title: {zh: 武装党卫队司令, en: Commander of the Armed Protection Squadron}
+      name: {zh: 兰托·安德里亚马纳利纳, en: Lanto Andriamanalina}
+    offices:
+      - title: {zh: "武装党卫队参谋长", en: "Chief of Staff of the Armed Protection Squadron"}
+        name: {zh: "林德拉·韦洛卡", en: "Rindra Veloka"}
+      - title: {zh: "武装党卫队「祖源」摩托化旅旅长", en: "Commander of the 'Origin' Motorised Brigade, Armed Protection Squadron"}
+        name: {zh: "姆博拉·洛瓦曼丁比", en: "Mbola Lovamandimby"}
+      - title: {zh: "武装党卫队国社党指导官", en: "National Socialist Leadership Officer of the Armed Protection Squadron"}
+        name: {zh: "齐奥里蒂亚维纳·拉科通贾菲", en: "Tsioritiavina Rakotonjafy"}
+      - title: {zh: "武装党卫队战地法庭法官", en: "Judge of the Field Court of the Armed Protection Squadron"}
+        name: {zh: "埃里·拉科托尼里纳", en: "Hery Rakotonirina"}
+    motto: {zh: "第一个进去，最后一个出来", en: "First in, last out"}
+    titles:
+      - {zh: "「祖源」（摩托化旅的称号，取自祖源轴心）", en: "'Origin' (the title of its motorised brigade, after the Axis of Origin)"}
+    honours:
+      - {order: ord_2f6z96, years: [2027], manner: {zh: "集体授予", en: "conferred on it"}, note: {zh: "南方战争", en: "for the Southern War"}}
+      - {order: ord_850564, grade: first_class, years: [2026], manner: {zh: "集体授予", en: "conferred on it"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全体授予", en: "conferred on all its members"}}
+    uniform:
+      zh: 原野灰野战服配党卫队黑领章和闪电符文，迷彩钢盔罩和迷彩罩衫，左袖一只党卫队鹰，袖标「祖源」。
+      en: A field-grey field uniform with the Protection Squadron's black collar patches and lightning runes, a camouflage helmet cover and smock, the Squadron's eagle on the left sleeve and a cuff title reading 'Origin'.
+      prompt: "a field-grey field tunic with black collar patch bearing silver lightning runes, a camouflage smock, an eagle on the left sleeve, a field cap with a small silver skull, a dusty savanna with burnt grass behind"
+    equipment:
+      zh: 「祖源」摩托化旅的三个摩托化步兵营，轻型装甲车、自行迫击炮和反坦克导弹，一个侦察连。
+      en: Three motorised infantry battalions of the 'Origin' Motorised Brigade, with light armoured vehicles, self-propelled mortars and anti-tank missiles, and a reconnaissance company.
+    notes:
+      zh: "武装党卫队是党卫队的作战部队，2022 年南方战争前夕组建，只有一个「祖源」摩托化旅，由党卫队的旗队抽调志愿者组成，作战时配属国防军的西南作战集群，但纪律和人事只归党卫队。南方战争中它负责攻占村庄后的「清理」，国际调查机构把多起集体处决和焚毁村庄记在它的名下。它的一个营常驻被占牧区，其余两个营在党卫队总部轮训，伊索卡人民战争的边境清剿也由它出动。国防军军官私下嫌它装备好、伤亡大、不听指挥。"
+      en: "The Armed Protection Squadron is the Squadron's fighting force, formed in 2022 on the eve of the Southern War. It has a single brigade, the 'Origin' Motorised Brigade, raised from volunteers drawn from the Squadron's standards; in action it is attached to the Defence Force's South-West Operational Group, but its discipline and personnel belong to the Squadron alone. In the Southern War it carried out the 'clearing' of villages after their capture, and international investigators attribute several mass executions and the burning of villages to it. One battalion is always in the occupied lands while the other two train at the Squadron's headquarters, and it also carries out the border sweeps of the Isoka People's War. Defence Force officers say in private that it is too well equipped, loses too many men and takes no orders."
+
+  - id: mil_b83hpk
+    precedence: 67
+    state: div_rbcxzz
+    parent: mil_dz1rst
+    type: other
+    branch: party_guard
+    arms: [party_guard, guard]
+    names: {zh: 党卫队骷髅总队, en: Protection Squadron Death's Head Units}
+    aliases: {zh: [骷髅总队, 齐马罗沃骷髅总队], en: [Death's Head Units, Tsimarovan Death's Head Units]}
+    founded: "2022.06"
+    hq: poi_yjeze0
+    garrisons: [poi_yjeze0]
+    strength: 2400
+    commander:
+      title: {zh: 骷髅总队总队长, en: Inspector of the Death's Head Units}
+      name: {zh: 齐里·安德里亚钦巴, en: Tsiry Andriatsimba}
+    offices:
+      - title: {zh: "骷髅总队参谋长", en: "Chief of Staff of the Death's Head Units"}
+        name: {zh: "哈贾·拉科托马哈佐", en: "Haja Rakotomahazo"}
+      - title: {zh: "骷髅总队被占牧区营地总指挥", en: "Commandant of the Camps in the Occupied Grazing Lands, Death's Head Units"}
+        name: {zh: "兰托·安德里安卡佐", en: "Lanto Andriankazo"}
+      - title: {zh: "第一国家监狱典狱长", en: "Commandant of State Prison No. 1"}
+        name: {zh: "哈辛加雷纳·拉韦洛丁比", en: "Hasingarena Ravelodimby"}
+      - title: {zh: "骷髅总队劳动调配处处长", en: "Head of Labour Allocation of the Death's Head Units"}
+        name: {zh: "利瓦·塔欣凯里马纳纳", en: "Liva Tahinkerimanana"}
+    motto: {zh: "门关上，就是关上", en: "A shut gate stays shut"}
+    honours:
+      - {order: ord_8srr40, grade: silver_ring, years: [2034], manner: {zh: "全体军官授予", en: "conferred on all its officers"}}
+      - {order: ord_81qxqr, grade: third_class, years: [2031], manner: {zh: "集体授予", en: "conferred on the units"}}
+    uniform:
+      zh: 党卫队原野灰制服，右领章是一枚银色骷髅，袖标黑底银字「骷髅」；看守戴原野灰船形帽。
+      en: The Protection Squadron's field-grey uniform with a silver death's head on the right collar patch and a black cuff title lettered 'Death's Head'; guards wear field-grey side caps.
+      prompt: "a field-grey uniform with a silver skull on the black right collar patch, a black cuff title, a field-grey side cap with a small skull badge, a red swastika armband, a grey concrete wall with watchtower behind"
+    equipment:
+      zh: 轻武器、警犬队、押解车和瞭望塔，第一国家监狱和被占牧区的六座拘押营。
+      en: Small arms, dog teams, prisoner vans and watchtowers, State Prison No. 1 and six detention camps in the occupied grazing lands.
+    notes:
+      zh: "骷髅总队是看守拘押营和国家监狱的党卫队部队，2022 年南方战争开始后从党卫队各旗队的看守中队合编而成，名字和骷髅领章照搬纳粹德国的骷髅总队。它看守首都城外的第一国家监狱，那里关押着未经审判的政治犯，也看守被占牧区里关押原住民牧民的六座拘押营。国际调查机构和人权组织把这些拘押营称为集中营，记录了强迫劳动、饥饿和死于拘押的案例，骷髅总队的历任总队长都被多国列入制裁名单。全国领袖[[per_xw3dr5]]在 2030 至 2034 年任全国副领袖时主管这些拘押营。"
+      en: "The Death's Head Units are the Protection Squadron troops who guard the detention camps and the state prison, formed after the Southern War began in 2022 from the guard companies of the Squadron's standards and named, with their death's-head collar patch, after Nazi Germany's SS-Totenkopfverbände. They guard State Prison No. 1 outside the capital, where political prisoners are held without trial, and the six camps in the occupied grazing lands where Indigenous herders are held. International investigators and human rights groups call these camps concentration camps and have documented forced labour, hunger and deaths in custody; every inspector of the units is on several states' sanctions lists. The National Leader, [[per_xw3dr5]], ran the camps as Deputy National Leader in 2030–2034."
+
+  - id: mil_5xcap4
+    precedence: 68
+    state: div_rbcxzz
+    parent: mil_dz1rst
+    type: border
+    branch: party_guard
+    arms: [party_guard, guard]
+    charge: skull
+    names: {zh: 党卫队边境大队, en: Protection Squadron Border Command}
+    aliases: {zh: [齐马罗沃党卫队边境大队], en: [Tsimarovan Protection Squadron Border Command]}
+    founded: "2019.03"
+    hq: poi_es9ehg
+    zone: [div_3tka8x, div_6f6mv6, div_gsan5c, div_b99b3a, div_v56t9x, div_2yjhhr, div_719k5s, div_pk3nyq, div_hbcywq]
+    colour: "#4A4A55"
+    strength: 2300
+    commander:
+      title: {zh: 边境大队总长, en: Chief of the Border Command}
+      name: {zh: 洛瓦托乔·拉扎菲塔尼马拉拉, en: Lovatojo Razafitanimalala}
+    offices:
+      - title: {zh: "边境大队副总长", en: "Deputy Chief of the Border Command"}
+        name: {zh: "埃里蒂亚维纳·因加希马哈佐", en: "Heritiavina Ingahimahazo"}
+      - title: {zh: "边境大队参谋长", en: "Chief of Staff of the Border Command"}
+        name: {zh: "哈贾扎纳哈里·拉奈沃海因戈", en: "Hajazanahary Ranaivohaingo"}
+      - title: {zh: "边境大队检查站总监", en: "Inspector of Checkpoints of the Border Command"}
+        name: {zh: "诺门加里·拉贝赫里钦巴", en: "Nomengary Rabeheritsimba"}
+      - title: {zh: "边境大队情报处处长", en: "Head of Intelligence of the Border Command"}
+        name: {zh: "马米·拉韦洛", en: "Mamy Ravelo"}
+    motto: {zh: "边界就是血统的边界", en: "The border is the border of the blood"}
+    honours:
+      - {order: ord_850564, grade: second_class, years: [2029], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "卡波拉边境冲突", en: "for the Kabola border clashes"}}
+      - {order: ord_at79ne, years: [2026], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "勘定被占牧区的新边界", en: "for marking out the new boundary of the occupied lands"}}
+    uniform:
+      zh: 党卫队原野灰制服，领章镶绿边，袖标「边境」，戴原野灰滑雪帽式便帽；冬季在高原边界外披灰绿色斗篷。
+      en: The Protection Squadron's field-grey uniform with green-piped collar patches, a cuff title reading 'Border' and a field-grey ski-style cap; in winter a grey-green cape on the highland frontier.
+      prompt: "a field-grey uniform with green-piped black collar patches and silver runes, a field-grey ski cap with a small skull badge, a red swastika armband, a barbed-wire border fence on dry highland behind"
+    equipment:
+      zh: 越野巡逻车、边境检查站和瞭望塔，西部和西南边界的铁丝网和雷区，一个骑马巡逻连和与空军共用的无人机。
+      en: Cross-country patrol vehicles, border checkpoints and watchtowers, the wire and minefields along the western and south-western borders, a mounted patrol company and drones shared with the air force.
+    notes:
+      zh: "边境大队负责齐马罗沃的陆地边界和边境检查站：西部与大衡王朝、转轮无边法王国、太阳神国度和齐阿拉野化邦接壤的边界，西南角的卡波拉非军事区，以及南方战争后单方面划定的被占牧区边界。它的防区是沿边界的九个县，大部分队员驻在边界上的哨所，大队部设在[[div_fv1vhe]]；伊索卡边境的两个县归[[mil_27brdk]]，非军事区所在的[[div_719k5s]]归[[mil_5kdp10]]。边境检查站查验出境者的血统证书和出境许可，三十多年来二十多万人逃离这个国家，被抓住的人由骷髅总队关押。伊索卡人民战争中，边境大队与武装党卫队一起越境「清剿」，邻国多次抗议。现任内政部长[[per_4kmg3x]]在 2026 至 2034 年兼任边境大队总长。"
+      en: "The Border Command holds Tsimarovo's land borders and checkpoints: the western border with the Great Heng Dynasty, the Kingdom of the Boundless Dharma Wheel, the Realm of the Sun God and Tsiala, the demilitarised zone facing Kabola in the south-west corner, and the boundary of the occupied grazing lands drawn unilaterally after the Southern War. Its zone is the nine counties along the border, and most of its men live in posts on it; its headquarters is at [[div_fv1vhe]]. The two counties on the Isoka border belong to the [[mil_27brdk]], and [[div_719k5s]], where the demilitarised zone lies, to the [[mil_5kdp10]]. Its checkpoints inspect the lineage certificates and exit permits of everyone leaving; over thirty years more than 200,000 people have fled the country, and those caught are held by the Death's Head Units. In the Isoka People's War it has crossed the border on 'sweeps' with the Armed Protection Squadron, drawing repeated protests from the neighbours. The present Minister of the Interior, [[per_4kmg3x]], was its chief in 2026–2034."
+
+  - id: mil_jchb1s
+    precedence: 69
+    state: div_rbcxzz
+    parent: mil_dz1rst
+    type: gendarmerie
+    branch: party_guard
+    arms: [party_guard, guard]
+    names: {zh: 普通党卫队, en: General Protection Squadron}
+    aliases: {zh: [齐马罗沃普通党卫队], en: [Tsimarovan General Protection Squadron]}
+    founded: "2018.04"
+    hq: poi_000jds
+    strength: 1000
+    commander:
+      title: {zh: 普通党卫队总长, en: Chief of the General Protection Squadron}
+      name: {zh: 菲蒂亚哈里·拉扎芬卡西纳, en: Fitiahary Razafinkasina}
+    offices:
+      - title: {zh: "普通党卫队参谋长", en: "Chief of Staff of the General Protection Squadron"}
+        name: {zh: "法利洛瓦·菲蒂亚索洛", en: "Falilova Fitiasolo"}
+      - title: {zh: "普通党卫队血统审查处处长", en: "Head of the Lineage Examination Office of the General Protection Squadron"}
+        name: {zh: "马哈托基·拉科托阿里索阿", en: "Mahatoky Rakotoarisoa"}
+      - title: {zh: "普通党卫队驻秘密国家警察局联络官", en: "Liaison Officer of the General Protection Squadron to the Secret State Police"}
+        name: {zh: "齐里·哈辛凯维特拉", en: "Tsiry Hasinkevitra"}
+      - title: {zh: "普通党卫队总长副官", en: "Adjutant to the Chief of the General Protection Squadron"}
+        name: {zh: "哈辛博拉·拉扎芬巴里马蒙吉", en: "Hasimbola Razafimbarimamonjy"}
+    motto: {zh: "每条街上都有一双黑色的眼睛", en: "A black eye on every street"}
+    honours:
+      - {order: ord_5tyr5c, years: [2038], manner: {zh: "集体授予首都旗队", en: "conferred on the capital standard"}, note: {zh: "觉醒之夜二十周年", en: "on the twentieth anniversary of the Night of Awakening"}}
+      - {order: ord_81qxqr, grade: second_class, years: [2042], manner: {zh: "集体授予", en: "conferred on it"}}
+    uniform:
+      zh: 党卫队黑色制服，左领章标所属城市旗队的号码，袖标写城市名；不执勤的兼职队员只穿黑色衬衫和卐字臂章。
+      en: The Protection Squadron's black uniform, with the number of the city standard on the left collar patch and the city's name on the cuff title; part-time members off duty wear only a black shirt and the swastika armband.
+      prompt: "a black military tunic with silver runes on the collar patch and a numbered left collar patch, a black peaked cap with a silver skull badge, a red swastika armband, a city street at night behind"
+    equipment:
+      zh: 五个城市旗队的轻武器、巡逻车和档案室，约一千名专职队员和七千名兼职队员。
+      en: Small arms, patrol cars and records offices for five city standards, with about a thousand full-time and seven thousand part-time members.
+    notes:
+      zh: "普通党卫队是党卫队在五座城市的地方组织，分为首都、[[div_s0cxrv]]港、[[div_vqr33a]]、[[div_2xgnjq]]和[[div_fv1vhe]]五个旗队，每个旗队的政治负责人由当地的市行政长官兼任。专职队员负责街区的监视、党的集会警卫和协助秘密国家警察抓人，兼职队员是白天在工厂和机关上班、晚上穿上黑衫值勤的一等公民。现任全国领袖[[per_xw3dr5]]和内政部长[[per_4kmg3x]]都当过城市旗队的旗队长。"
+      en: "The General Protection Squadron is the Squadron's local organisation in the five cities, in five standards: the capital, the port of [[div_s0cxrv]], [[div_vqr33a]], [[div_2xgnjq]] and [[div_fv1vhe]], each with the city's administrator as its political head. Its full-time members watch the neighbourhoods, guard Party rallies and help the Secret State Police make arrests; its part-time members are first-grade citizens who work in factories and offices by day and put on the black shirt for duty at night. Both the present National Leader, [[per_xw3dr5]], and the Minister of the Interior, [[per_4kmg3x]], once commanded city standards."
+
+  - id: mil_c2qwqn
+    precedence: 70
+    state: div_rbcxzz
+    type: militia
+    arms: [stormtroops]
+    names: {zh: 冲锋队, en: Storm Detachment, art-x-ranova: "Andian-tafika Mpanafika"}
+    aliases: {zh: [齐马罗沃冲锋队, 褐衫冲锋队], en: [Tsimarovan Storm Detachment, Brownshirts of Tsimarovo]}
+    founded: "2013.03"
+    hq: bld_mcbk5m
+    strength: 70000
+    commander:
+      title: {zh: 参谋长, en: Chief of Staff}
+      name: {zh: 迪尼韦洛·隆巴凯利, en: Dinivelo Lombakely}
+    offices:
+      - title: {zh: "冲锋队副参谋长", en: "Deputy Chief of Staff of the Storm Detachment"}
+        name: {zh: "诺门乔·拉科通皮迪马拉拉", en: "Nomenjo Rakotompidimalala"}
+      - title: {zh: "冲锋队军需总长", en: "Quartermaster General of the Storm Detachment"}
+        name: {zh: "马米·拉西拉", en: "Mamy Rasira"}
+      - title: {zh: "冲锋队训练总监", en: "Chief of Training of the Storm Detachment"}
+        name: {zh: "法尼洛·洛万达尼特拉", en: "Fanilo Lovandanitra"}
+      - title: {zh: "冲锋队驻拓殖总署联络官", en: "Liaison Officer of the Storm Detachment to the Settlement Directorate"}
+        name: {zh: "齐托海纳·安德里安帕利", en: "Tsitohaina Andriampaly"}
+      - title: {zh: "冲锋队党卫队联络官", en: "Protection Squadron Liaison Officer to the Storm Detachment"}
+        name: {zh: "林德拉托乔·沃希赫维特拉", en: "Rindratojo Vohihevitra"}
+      - title: {zh: "冲锋队参谋长副官", en: "Adjutant to the Chief of Staff of the Storm Detachment"}
+        name: {zh: "托基扎纳哈里·安德里安波拉希", en: "Tokizanahary Andriampolahy"}
+    motto: {zh: "定居者村就是要塞", en: "Every settler village a fortress"}
+    titles:
+      - {zh: "觉醒之夜的老战士（冲锋队前身国社党护卫队参加了 2017 年的起事）", en: "Old Fighters of the Night of Awakening (its forerunner, the Party's protection squads, took part in the rising of 2017)"}
+    honours:
+      - {order: ord_5tyr5c, years: [2018], manner: {zh: "集体授予", en: "conferred on the Detachment"}, note: {zh: "建国一周年", en: "on the first anniversary of the state"}}
+      - {order: ord_at79ne, years: [2033], manner: {zh: "集体授予", en: "conferred on the Detachment"}, note: {zh: "定居者村满一百座", en: "when the hundredth settler village was founded"}}
+      - {order: ord_e6qdw3, years: [2034], manner: {zh: "集体授予旗帜", en: "conferred on its colours"}, note: {zh: "服役章设立十周年", en: "on the tenth anniversary of the badge"}}
+    ranks:
+      - {zh: 冲锋队员, en: SA-Mann}
+      - {zh: 班长, en: Rottenführer}
+      - {zh: 突击队中队长, en: Sturmführer}
+      - {zh: 突击队大队长, en: Sturmbannführer}
+      - {zh: 旗队长, en: Standartenführer}
+      - {zh: 旅队长, en: Brigadeführer}
+      - {zh: 地区总队长, en: Gruppenführer}
+      - {zh: 全国总指挥, en: Obergruppenführer}
+    uniform:
+      zh: 褐色衬衫、褐色领带和褐色马裤，褐色平顶军帽，左臂红底白圆盘黑色卐字臂章，腰间武装带；定居者村的队员下地时只把臂章套在工作服上。
+      en: A brown shirt with a brown tie and brown breeches, a brown kepi, a red armband with a black swastika on a white disc on the left arm and a Sam Browne belt; in the settler villages members working the fields wear just the armband over their work clothes.
+      prompt: "a brown shirt with a brown tie and a leather cross-strap belt, a brown kepi, a red armband with a black swastika on a white disc, a settler village of new tin-roofed houses on dry savanna behind"
+    equipment:
+      zh: 步枪、轻机枪和迫击炮，各定居者村的武器库和瞭望塔，皮卡和马匹；战时编成二十多个守备营，归国防军指挥。
+      en: Rifles, light machine guns and mortars, the armouries and watchtowers of the settler villages, pickups and horses; in war it forms more than twenty garrison battalions under the Defence Force.
+    notes:
+      zh: "冲锋队是[[pty_c0mwhz]]的褐衫民兵，2013 年随国社党成立，组织、制服和军阶照搬纳粹德国的冲锋队。建国后它的主力变成定居者村：南方战争以来在被占牧区和西南边境建起的一百多座定居者村里，十六至六十岁的男子一律编入冲锋队，平时种地放牧，轮流在村口的瞭望塔值勤，战时编成守备营。冲锋队的首长按纳粹德国的叫法称参谋长，现任参谋长[[per_7ww78h]]本人就是定居者村的村领导人，总部设在国社党总部褐宫。人权组织记录了冲锋队在定居者村周边驱赶和袭击原住民牧民的大量案例。"
+      en: "The Storm Detachment is the brown-shirted militia of the [[pty_c0mwhz]], founded with the Party in 2013, with the organisation, uniform and grades of Nazi Germany's SA. Since the founding of the state its mainstay has been the settler villages: in the hundred-odd villages built in the occupied grazing lands and along the south-western border since the Southern War, every man from sixteen to sixty belongs to it, farming and herding in peacetime, taking turns in the watchtower at the village gate and forming garrison battalions in war. Its head is called the Chief of Staff, as in Nazi Germany; the present holder, [[per_7ww78h]], is himself the leader of a settler village, and its headquarters is in the Party's Brown House. Human rights groups have documented many cases of the Detachment driving off and attacking Indigenous herders around the settler villages."
+
+  - id: mil_q7gndv
+    precedence: 71
+    state: div_rbcxzz
+    parent: mil_c2qwqn
+    type: militia
+    arms: [stormtroops]
+    names: {zh: 冲锋队南方集团, en: Storm Detachment Group South}
+    aliases: {zh: [冲锋队南方集团部], en: [SA Group South of Tsimarovo]}
+    founded: "2023.05"
+    hq: poi_gq5rd8
+    zone: [div_xvtrjm, div_hbcywq]
+    colour: "#8B5A2B"
+    strength: 46000
+    commander:
+      title: {zh: 集团领袖, en: Group Leader}
+      name: {zh: 凡贾哈里·埃林帕里希, en: Fanjahary Herimparihy}
+    offices:
+      - title: {zh: "副集团领袖", en: "Deputy Group Leader"}
+        name: {zh: "齐里·安德里安卡佐", en: "Tsiry Andriankazo"}
+      - title: {zh: "集团参谋长", en: "Group Chief of Staff"}
+        name: {zh: "桑巴特拉·拉菲塔希亚纳", en: "Sambatra Rafitahiana"}
+      - title: {zh: "集团军需官", en: "Group Quartermaster"}
+        name: {zh: "安德里尼艾纳·瓦洛哈洛瓦", en: "Andriniaina Valohalova"}
+      - title: {zh: "驻西南作战集群联络官", en: "Liaison Officer to the South-West Operational Group"}
+        name: {zh: "恩贾卡·扎菲泽尼", en: "Njaka Zafizeny"}
+    motto: {zh: "犁和枪放在同一辆车上", en: "The plough and the rifle ride in the same cart"}
+    titles:
+      - {zh: "第一定居者村集团（下辖[[div_vqr33a]]西南第一个定居者村）", en: "The First Settler Village Group (it includes the first settler village south-west of [[div_vqr33a]])"}
+    honours:
+      - {order: ord_850564, grade: third_class, years: [2027], manner: {zh: "集体授予", en: "conferred on the group"}}
+      - {order: ord_at79ne, years: [2041], manner: {zh: "集体授予", en: "conferred on the group"}}
+    equipment:
+      zh: 七十多座定居者村的分团，每村一座武器库和瞭望塔，一个骑马巡逻营和一个皮卡机动营。
+      en: The branches of more than seventy settler villages, each with an armoury and a watchtower, a mounted patrol battalion and a pickup-borne mobile battalion.
+    notes:
+      zh: "南方集团管[[div_vqr33a]]以东定居者农场所在的[[div_xvtrjm]]、伊拉希南部前线的[[div_hbcywq]]和被占牧区里的定居者村分团，是冲锋队最大的集团，集团部设在安塔诺兵营旁的一座旧牲口市场里。这些村子大多建在被迁走的原住民村庄原址上，集团的分团团长多半同时是村领导人。它配属西南作战集群守护公路和水源，夜间巡逻常与回来看望旧地的原住民牧民发生冲突，被迁走的家庭在阿拉齐纳提起的诉讼里列有它的多名团长。参谋长[[per_7ww78h]]在 2030 至 2036 年当过它的[[div_vqr33a]]分团团长。"
+      en: "Group South covers the settler village branches of [[div_xvtrjm]], with the settler farm east of [[div_vqr33a]], of [[div_hbcywq]] on the front in southern Ilahy, and of the occupied grazing lands. It is the Detachment's largest group, with its headquarters in an old cattle market next to the Antano Barracks. Most of its villages stand on the sites of removed Indigenous villages, and most of its branch leaders are also village leaders. It is attached to the South-West Operational Group to guard roads and wells, and its night patrols often clash with Indigenous herders coming back to see their old land; several of its branch leaders are named in the suits brought in Alatsina by the removed families. The Chief of Staff, [[per_7ww78h]], led its [[div_vqr33a]] branch in 2030–2036."
+
+  - id: mil_gtm5j1
+    precedence: 72
+    state: div_rbcxzz
+    parent: mil_c2qwqn
+    type: militia
+    arms: [stormtroops]
+    names: {zh: 冲锋队东南集团, en: Storm Detachment Group South-East}
+    aliases: {zh: [冲锋队东南集团部], en: [SA Group South-East of Tsimarovo]}
+    founded: "2029.08"
+    hq: poi_es9ehg
+    zone: [div_2yjhhr, div_w3xn11, div_pk3nyq]
+    colour: "#A0743F"
+    strength: 18000
+    commander:
+      title: {zh: 集团领袖, en: Group Leader}
+      name: {zh: 法南比纳纳·拉科托塔菲塔, en: Fanambinana Rakototafita}
+    offices:
+      - title: {zh: "副集团领袖", en: "Deputy Group Leader"}
+        name: {zh: "马赫法洛瓦·拉法南泰纳纳", en: "Mahefalova Rafanantenana"}
+      - title: {zh: "集团参谋长", en: "Group Chief of Staff"}
+        name: {zh: "托乔扎纳哈里·通波马纳纳", en: "Tojozanahary Tompomanana"}
+      - title: {zh: "守备营营长", en: "Commander of the Garrison Battalion"}
+        name: {zh: "佐沃拉·塔尼沃拉贾卡", en: "Zovola Tanivolajaka"}
+      - title: {zh: "种植园与盐场看守总长", en: "Chief of the Plantation and Salt-Pan Guards"}
+        name: {zh: "蒂亚维纳·拉贝西特拉卡", en: "Tiavina Rabesitraka"}
+    motto: {zh: "非军事区后面第一道墙", en: "The first wall behind the demilitarised zone"}
+    honours:
+      - {order: ord_e6qdw3, years: [2039], manner: {zh: "集体授予", en: "conferred on the group"}, note: {zh: "集团成立十周年", en: "on its tenth anniversary"}}
+      - {order: ord_b8m0tj, years: [2047], manner: {zh: "全体授予", en: "conferred on all its members"}}
+    equipment:
+      zh: 剑麻种植园和盐场周边三十多座定居者村的分团，一个守备营和一个反坦克连。
+      en: The branches of more than thirty settler villages around the sisal plantations and salt pans, a garrison battalion and an anti-tank company.
+    notes:
+      zh: "东南集团在卡波拉边境冲突之后组建，管[[div_fv1vhe]]西部的剑麻种植园[[div_2yjhhr]]、东面的盐场[[div_w3xn11]]和东南被占牧区边界上的[[div_pk3nyq]]的定居者村，集团部借用贝拉纳兵营的一栋营房。冲锋队的旗队番号 1 至 50 属于建国前本土各城的老旗队，建国后它们的人并入党卫队和国防军，番号不再使用，定居者村的新旗队因此从第 51 起编。它的村子多是剑麻种植园和盐场的监工和一等公民职工的住区，种植园里干活的是南方战争中被迫迁来的原住民劳动队，冲锋队员负责看管他们。战时它的守备营归第二军区指挥，填在第 2 步兵旅身后的第二道防线上。"
+      en: "Group South-East was formed after the Kabola border clashes and covers the settler villages of the sisal plantations of [[div_2yjhhr]] west of [[div_fv1vhe]], the salt pans of [[div_w3xn11]] to the east and [[div_pk3nyq]] on the boundary of the occupied lands, with its headquarters in a barrack block borrowed from the Belana Barracks. Storm Detachment standards 1 to 50 were the old standards of the home cities before the state was founded; their men passed into the Protection Squadron and the Defence Force and the numbers were retired, so the new standards of the settler villages begin at 51. Its villages are mostly the quarters of the overseers and first-grade staff of the sisal plantations and salt pans, where the work is done by labour gangs of Indigenous people forcibly moved there in the Southern War, guarded by its own men. In war its garrison battalion comes under Military District II and fills the second line behind the 2nd Infantry Brigade."
+
+  # M240: garrisons, brigades and front sectors holding districts and counties
+  - id: mil_ma3czv
+    precedence: 73
+    state: div_rbcxzz
+    parent: mil_dhwc85
+    type: garrison
+    names: {zh: 帝国国防军首都警备司令部, en: Capital Garrison Command of the Reich Defence Force}
+    aliases: {zh: [齐马罗沃首都警备司令部, 首都警备司令部（齐马罗沃）, 帝国国防军陆军第 1 步兵旅], en: [Tsimarovo Capital Garrison Command, Capital Garrison of Tsimarovo, 1st Infantry Brigade of the Reich Defence Force Army]}
+    founded: "2019.11"
+    hq: poi_zz41xn
+    zone: [div_1tw78h, div_yk7kt5, div_3yng03]
+    colour: "#A39B6B"
+    garrisons: [poi_zz41xn, poi_4hemgq]
+    strength: 2600
+    commander:
+      title: {zh: 首都警备司令（兼第 1 步兵旅旅长）, en: Commander of the Capital Garrison (and of the 1st Infantry Brigade)}
+      name: {zh: 哈辛博拉·维科, en: Hasimbola Viko}
+    offices:
+      - title: {zh: "首都警备司令部国社党指导官", en: "National Socialist Leadership Officer of the Capital Garrison"}
+        name: {zh: "奥尼佐·拉哈里尼里纳", en: "Onizo Raharinirina"}
+    motto: {zh: "中轴大道上没有一个不该在那里的人", en: "Not one man on the Central Axis who should not be there"}
+    titles:
+      - {zh: "中轴大道警备（帝国元首 2027 年南方战争胜利阅兵后的称呼）", en: "Guard of the Central Axis (the Reich Leader's name for it after the Southern War victory parade of 2027)"}
+    honours:
+      - {order: ord_81qxqr, grade: second_class, years: [2037], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "建国二十周年阅兵警戒", en: "for guarding the twentieth-anniversary Founding Day parade"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "集体授予", en: "conferred on the command"}}
+    equipment:
+      zh: 第 1 步兵旅的三个步兵营和一个宪兵连，四十多辆轮式装甲车，中轴大道沿线的二十六个固定哨位和可移动路障，阅兵期间加派的第 1 装甲旅一个连。
+      en: The three infantry battalions and military police company of the 1st Infantry Brigade, some forty wheeled armoured vehicles, twenty-six fixed posts and mobile barriers along the Central Axis, and a company of the 1st Armoured Brigade added for parades.
+    notes:
+      zh: "首都警备司令部由第 1 步兵旅组成，守首都[[div_j0txx6]]的三个城区，警备司令兼任旅长。第 1 步兵营守[[div_1tw78h]]，在领袖府和国民大厅外围与[[mil_e8w2vj]]分段站岗，建国日前一个月封闭整条中轴大道彩排；第 2 步兵营守[[div_yk7kt5]]，党卫队总部和装甲兵营都在营区隔壁；第 3 步兵营守老城[[div_3yng03]]，在劳动服务登记处和老市场一带执行宵禁，查验三等居民的通行证。首都的四个郊县不归警备司令部，直属第一军区。2026 至 2031 年[[per_z2a8xg]]在这里当营长，西南作战集群司令[[per_sx5zwa]]在 2032 至 2037 年当过旅长。"
+      en: "The Capital Garrison Command is formed from the 1st Infantry Brigade and holds the three urban districts of the capital, [[div_j0txx6]]; its commander also commands the brigade. The 1st Infantry Battalion holds [[div_1tw78h]], sharing the posts around the Leader's Residence and the Hall of the Nation with the [[mil_e8w2vj]] and closing the whole Central Axis for rehearsals in the month before Founding Day; the 2nd holds [[div_yk7kt5]], where the Protection Squadron headquarters and the armoured barracks stand beside its own; the 3rd holds the old town of [[div_3yng03]], enforcing the curfew around the labour service office and the old market and checking the passes of third-grade residents. The capital's four outlying counties are not the command's but come directly under Military District I. [[per_z2a8xg]] commanded a battalion here in 2026–2031, and the commander of the South-West Operational Group, [[per_sx5zwa]], led the brigade in 2032–2037."
+
+  - id: mil_nqkpb9
+    precedence: 74
+    state: div_rbcxzz
+    parent: mil_2scb4s
+    type: garrison
+    arms: [naval]
+    names: {zh: 伊拉希海军基地司令部, en: Ilahy Naval Base Command}
+    aliases: {zh: [伊拉希军港司令部, 海岸舰队伊拉希基地], en: [Ilahy Naval Base, Coastal Fleet Ilahy Base]}
+    founded: "2017.12"
+    hq: poi_4dphx6
+    zone: [div_4twxc8]
+    colour: "#3F5F7F"
+    garrisons: [poi_4dphx6, poi_1nb17n, poi_7z2k7s]
+    strength: 1700
+    commander:
+      title: {zh: 基地司令, en: Commander of the Base}
+      name: {zh: 尼林加里·拉瓦里托基, en: Niringary Ravaritoky}
+    offices:
+      - title: {zh: "基地副司令", en: "Deputy Commander of the Base"}
+        name: {zh: "齐里哈雷纳·阿拉贝", en: "Tsiriharena Alabe"}
+      - title: {zh: "海岸巡逻基地队长", en: "Leader of the Coastal Patrol Base"}
+        name: {zh: "菲蒂亚哈里·拉韦洛洛瓦", en: "Fitiahary Ravelolova"}
+    motto: {zh: "港池里的每一条船都要点名", en: "Every boat in the basin answers the roll"}
+    honours:
+      - {order: ord_8q0382, years: [2036], manner: {zh: "集体授予", en: "conferred on the base"}, note: {zh: "基地修船厂自造的第一艘巡逻艇下水", en: "when its repair yard launched the first home-built patrol boat"}}
+      - {order: ord_b8m0tj, years: [2047], manner: {zh: "全体授予", en: "conferred on all its personnel"}}
+    equipment:
+      zh: 两道防波堤内的港池和码头，修船厂和浮船坞，油库和弹药库，伊拉希海岸巡逻基地的快艇，港外的第一海岸炮兵营，一个水雷连和一个基地警卫营。
+      en: The basin and quays inside the two breakwaters, the repair yard and floating dock, the fuel and ammunition depots, the fast boats of the Ilahy coastal patrol base, the 1st Coastal Artillery Battalion outside the harbour, a mine company and a base guard battalion.
+    notes:
+      zh: "伊拉希海军基地司令部管海岸舰队的母港和整个[[div_4twxc8]]：两道防波堤内的港池、修船厂、油库、水兵营房和坡上的家属楼，区里的居民买东西都要凭海军发的购物证。海岸巡逻基地的快艇从这里出港拦截出逃者，被拦回的人在码头旁的仓库里登记，再移交[[mil_b83hpk]]。港外的海岸炮台和水雷连也归基地指挥，战时负责封锁伊拉希湾口。老城[[div_9vbtbv]]的商港和铁路终点站不归基地，而归第一军区。现任海岸舰队司令[[per_6f8wv2]]在 2038 至 2043 年当过基地司令。"
+      en: "The Ilahy Naval Base Command runs the Coastal Fleet's home port and the whole of [[div_4twxc8]]: the basin inside the two breakwaters, the repair yard, the fuel depot, the sailors' barracks and the family blocks on the slope, whose residents shop with purchase cards issued by the navy. The fast boats of the coastal patrol base put out from here to stop people fleeing, and those brought back are registered in a warehouse by the quay before being handed to the [[mil_b83hpk]]. The coastal battery and the mine company outside the harbour are also under the base and in war would close the mouth of the bay. The commercial port and railhead in the old town, [[div_9vbtbv]], are not the base's but Military District I's. The present Commander of the Coastal Fleet, [[per_6f8wv2]], commanded the base in 2038–2043."
+
+  - id: mil_hg6j37
+    precedence: 75
+    state: div_rbcxzz
+    parent: mil_nbgqvg
+    type: brigade
+    arms: [infantry]
+    number: 2
+    names: {zh: 帝国国防军陆军第 2 步兵旅, en: 2nd Infantry Brigade of the Reich Defence Force Army}
+    aliases: {zh: [齐马罗沃第二步兵旅, 贝拉纳步兵旅], en: [Tsimarovan 2nd Infantry Brigade, Belana Infantry Brigade]}
+    founded: "2017.11"
+    hq: poi_es9ehg
+    zone: [div_719k5s, div_m52kpf]
+    colour: "#B08A5C"
+    garrisons: [poi_es9ehg]
+    strength: 2600
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 哈里佐·拉韦洛洛瓦, en: Harizo Ravelolova}
+    offices:
+      - title: {zh: "副旅长", en: "Deputy Brigade Commander"}
+        name: {zh: "佐扎纳哈里·拉科托福法利", en: "Zozanahary Rakotofofaly"}
+    motto: {zh: "铁丝网是我们画的", en: "We drew the wire"}
+    titles:
+      - {zh: "西南公路旅（2029 年沿西南公路进攻卡波拉）", en: "The South-West Road Brigade (after its advance on Kabola down the South-West Road in 2029)"}
+    honours:
+      - {order: ord_81qxqr, grade: first_class, years: [2029], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "卡波拉边境冲突", en: "for the Kabola border clashes"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全旅授予", en: "conferred on the whole brigade"}}
+      - {order: ord_b8m0tj, years: [2047], manner: {zh: "全旅授予", en: "conferred on the whole brigade"}}
+    equipment:
+      zh: 三个步兵营、一个边境炮兵营（自行榴弹炮和重迫击炮）和一个反坦克连，非军事区沿线的十二座混凝土观察哨，福罗纳卡车和轮式装甲车。
+      en: Three infantry battalions, a border artillery battalion of self-propelled howitzers and heavy mortars and an anti-tank company, the twelve concrete observation posts along the demilitarised zone, Forona lorries and wheeled armoured vehicles.
+    notes:
+      zh: "第 2 步兵旅驻[[div_m52kpf]]的贝拉纳兵营，守卡波拉非军事区所在的[[div_719k5s]]。非军事区北缘的十二座观察哨分成两段：北段六座由第 3 步兵营、南段六座由第 1 步兵营把守，边境炮兵营的阵地在西南公路两侧的旧战壕后面；第 2 步兵营轮换去西南作战集群。2029 年它沿西南公路进攻卡波拉，在今天的非军事区一线被挡住，此后哨兵隔着铁丝网和对面的卡波拉突击队对骂，最近一次交火在 2046 年。边境检查站和出境查验归[[mil_5kdp10]]。现任第二军区司令[[per_0tg3tf]]在这个旅从排长做到旅长，陆军参谋长[[per_w1ttfv]]在 2031 至 2035 年当过旅长。"
+      en: "The 2nd Infantry Brigade is based at the Belana Barracks in [[div_m52kpf]] and holds [[div_719k5s]], where the Kabola demilitarised zone lies. The twelve observation posts along its northern edge are in two sectors, the northern six held by the 3rd Infantry Battalion and the southern six by the 1st, with the border artillery battalion dug in behind the old trenches on both sides of the South-West Road; the 2nd Battalion rotates to the South-West Operational Group. In 2029 the brigade advanced on Kabola down the South-West Road and was stopped on today's demilitarised line; its sentries have traded insults through the wire with the Kabolan assault teams ever since, and the last exchange of fire was in 2046. The border checkpoint and exit checks belong to the [[mil_5kdp10]]. The present commander of Military District II, [[per_0tg3tf]], rose in the brigade from platoon leader to commander, and the Chief of Staff of the Army, [[per_w1ttfv]], led it in 2031–2035."
+
+  - id: mil_r3efvb
+    precedence: 76
+    state: div_rbcxzz
+    parent: mil_4a9vr6
+    type: brigade
+    arms: [mountain, infantry]
+    number: 3
+    names: {zh: 帝国国防军陆军第 3 山地步兵旅, en: 3rd Mountain Infantry Brigade of the Reich Defence Force Army}
+    aliases: {zh: [齐马罗沃第三山地步兵旅, 安塔诺山地步兵旅], en: [Tsimarovan 3rd Mountain Infantry Brigade, Antano Mountain Brigade]}
+    founded: "2017.11"
+    hq: poi_gq5rd8
+    zone: [div_chw69z, div_v56t9x]
+    colour: "#7E9160"
+    garrisons: [poi_gq5rd8, poi_w3wkes]
+    strength: 2400
+    commander:
+      title: {zh: 旅长, en: Brigade Commander}
+      name: {zh: 奥尼里沃·安德里安贾沃纳, en: Onirivo Andrianjavona}
+    offices:
+      - title: {zh: "旅参谋长", en: "Brigade Chief of Staff"}
+        name: {zh: "托基尼艾纳·拉哈里马米", en: "Tokiniaina Raharimamy"}
+    motto: {zh: "山地步兵先走一步", en: "The mountain infantry go first"}
+    titles:
+      - {zh: "第一个越过边界的旅（2022 年南方战争开战之日）", en: "The First Brigade Across the Border (on the opening day of the Southern War, 2022)"}
+    honours:
+      - {order: ord_850564, grade: second_class, years: [2023], manner: {zh: "集体授予", en: "conferred on the brigade"}}
+      - {order: ord_2f6z96, years: [2024], manner: {zh: "集体授予第 2 步兵营", en: "conferred on its 2nd Infantry Battalion"}}
+      - {order: ord_8zgv6p, years: [2027], manner: {zh: "全旅授予", en: "conferred on the whole brigade"}}
+    equipment:
+      zh: 三个山地步兵营、一个山炮营和一个驮运连，轻型迫击炮和高原越野车，安塔诺野战训练场的靶场、演习村和扮演敌军的「对抗营」。
+      en: Three mountain infantry battalions, a mountain artillery battalion and a pack transport company with light mortars and highland cross-country vehicles, and the ranges, mock village and 'opposing force' battalion of the Antano field training ground.
+    notes:
+      zh: "第 3 山地步兵旅驻[[div_chw69z]]的安塔诺兵营，守兵营区和训练场所在的[[div_v56t9x]]。2022 年南方战争开战那天，它的第 2 步兵营第一个越过西南边界，旅里至今把那天的日期绣在营旗上。和平时它的一个营在训练场扮演「敌军」，各旅轮换进入被占牧区前都要在训练场的演习村里与它对抗一个月；另一个营轮换去西南作战集群。训练场西南端与太阳神国度接壤的边界哨所归党卫队边境大队。第三军区司令[[per_t92tzv]]在 2027 至 2033 年当过旅长，总司令[[per_ghckk6]]也在这个旅打过仗。"
+      en: "The 3rd Mountain Infantry Brigade is based at the Antano Barracks in [[div_chw69z]] and holds the barracks district and [[div_v56t9x]], where the training ground lies. On the opening day of the Southern War in 2022 its 2nd Infantry Battalion was the first across the south-western border, and the brigade still embroiders the date on its battalion colours. In peacetime one battalion plays the 'enemy' on the training ground, where every brigade spends a month against it in the mock village before rotating into the occupied lands, and another rotates to the South-West Operational Group. The border posts at the south-western tip of the training ground, facing the Realm of the Sun God, belong to the Protection Squadron Border Command. The commander of Military District III, [[per_t92tzv]], led the brigade in 2027–2033, and the Commander-in-Chief, [[per_ghckk6]], fought in it."
+
+  - id: mil_r43yg9
+    precedence: 77
+    state: div_rbcxzz
+    parent: mil_6waj2s
+    type: sector
+    names: {zh: 西南作战集群立石地段, en: Standing Stone Sector of the South-West Operational Group}
+    aliases: {zh: [立石地段, 安巴托米灿加纳地段], en: [Standing Stone Sector, Ambatomitsangana Sector]}
+    founded: "2027.09"
+    hq_in: div_hbcywq
+    zone: [div_hbcywq]
+    colour: "#9A5B47"
+    strength: 1500
+    commander:
+      title: {zh: 地段司令, en: Sector Commander}
+      name: {zh: 哈辛贾卡·洛瓦哈贾马里纳, en: Hasinjaka Lovahajamarina}
+    offices:
+      - title: {zh: "地段副司令", en: "Deputy Sector Commander"}
+        name: {zh: "沃阿汉吉哈雷纳·安德里安博拉", en: "Voahangiharena Andriambola"}
+    motto: {zh: "山脊这边是帝国，山脊那边也是", en: "This side of the ridge is the Reich, and so is the other"}
+    honours:
+      - {order: ord_850564, grade: third_class, years: [2031], manner: {zh: "集体授予", en: "conferred on the sector"}, note: {zh: "护卫拉诺齐牧场上的第一批定居者村", en: "for guarding the first settler villages on the Ranotsy pastures"}}
+    equipment:
+      zh: 从第 1 步兵旅和第 3 山地步兵旅轮换来的两个步兵营，一个迫击炮连，县里的无人机临时起降场，山脊上和被占牧区里的十座设防营地。
+      en: Two infantry battalions rotated from the 1st Infantry and 3rd Mountain Infantry Brigades, a mortar company, the county's temporary drone strip and ten fortified camps on the ridge and in the occupied lands.
+    notes:
+      zh: "立石地段是 2027 年主要战事结束后西南作战集群把前线一分为二时设立的北段，守伊拉希南部的[[div_hbcywq]]：南方战争的前线就沿着县南的山脊经过，山脊以南是被占的拉诺齐牧场[[div_rkwagr]]。两个轮换营一个守山脊上的营地和县里的无人机起降场，一个进驻被占牧场里的设防营地，守护冲锋队的定居者村和阿拉齐纳公路上关闭的伊特拉口岸，口岸齐马罗沃一侧的高大哨塔就是它的。夜里越过山脊回来看旧地的牧民常被它的巡逻队抓住，交给党卫队。对面山上是阿拉齐纳邦联的自卫队，曼加北部的山口哨所日夜记下它的无人机起落。"
+      en: "The Standing Stone Sector was set up as the northern half of the front when the South-West Operational Group divided it in two after the main fighting ended in 2027, and holds [[div_hbcywq]] in southern Ilahy: the Southern War front runs along the ridge in the south of the county, and beyond it lie the occupied Ranotsy pastures, [[div_rkwagr]]. Of its two rotated battalions one holds the camps on the ridge and the county's drone strip and the other the fortified camps in the occupied pastures, guarding the Storm Detachment's settler villages and the closed Itra crossing on the Alatsina road, whose tall watchtowers on the Tsimarovan side are its own. Herders who cross the ridge at night to see their old land are often caught by its patrols and handed to the Protection Squadron. On the hills opposite stand the Alatsina Confederacy's self-defence forces, whose posts in the passes of northern Manga log its drones day and night."
+
+  - id: mil_wkv8tm
+    precedence: 78
+    state: div_rbcxzz
+    parent: mil_6waj2s
+    type: sector
+    arms: [mountain]
+    names: {zh: 西南作战集群黑山地段, en: Black Mountain Sector of the South-West Operational Group}
+    aliases: {zh: [黑山地段, 沃希迈恩蒂地段], en: [Black Mountain Sector, Vohimainty Sector]}
+    founded: "2027.09"
+    hq_in: div_pk3nyq
+    zone: [div_pk3nyq]
+    colour: "#5E3A2E"
+    garrisons: [poi_6xd069]
+    strength: 1800
+    commander:
+      title: {zh: 地段司令, en: Sector Commander}
+      name: {zh: 拉哈特里扎拉·拉拉凯塔, en: Lahatrizara Raraketa}
+    offices:
+      - title: {zh: "党卫队联络官", en: "Protection Squadron Liaison Officer"}
+        name: {zh: "托基亚里沃·莱福马赫里", en: "Tokiarivo Lefomahery"}
+    motto: {zh: "水井上的锁由我们看着", en: "We keep watch on the locks of the wells"}
+    honours:
+      - {order: ord_at79ne, years: [2030], manner: {zh: "集体授予", en: "conferred on the sector"}, note: {zh: "护卫瓦洛哈草原上的拓殖测量队", en: "for guarding the survey teams on the Valoha grasslands"}}
+    equipment:
+      zh: 第 1 装甲旅轮换来的一个装甲营和一个步兵营，配属的武装党卫队「祖源」旅一个营，十二座设防营地和公路检查站，贝拉纳无人机基地的无人机。
+      en: An armoured battalion rotated from the 1st Armoured Brigade and an infantry battalion, an attached battalion of the Armed Protection Squadron's 'Origin' Brigade, twelve fortified camps and road checkpoints, and drones from the Belana drone base.
+    notes:
+      zh: "黑山地段是西南作战集群前线的南段，守贝拉纳东南的[[div_pk3nyq]]：帝国单方面划定的被占牧区边界从县里经过，边界外是被占的瓦洛哈草原[[div_1tdckp]]，再往东南就是阿拉齐纳邦联的首都。它的装甲营驻在县里的定居者村之间，步兵营和配属的武装党卫队营进驻瓦洛哈草原上的营地，那里还有骷髅总队看守的拘押营；原住民牧民的旧水井大多被填平或加了锁，钥匙在地段的营地里。贝拉纳基地的无人机沿边界日夜盘旋。从邦联一侧的安多希山脊上能看见它营地的灯光，国际调查机构记录的强迫劳动和羁押中的死亡多发生在它的地段。"
+      en: "The Black Mountain Sector is the southern half of the South-West Operational Group's front and holds [[div_pk3nyq]] south-east of Belana: the boundary of the occupied lands, drawn unilaterally by the Reich, runs through the county, and beyond it lie the occupied Valoha grasslands, [[div_1tdckp]], with the Alatsina Confederacy's capital further south-east. Its armoured battalion is quartered among the county's settler villages, while its infantry battalion and the attached Armed Protection Squadron battalion hold the camps on the Valoha grasslands, where the Death's Head Units also guard a detention camp; most of the Indigenous herders' old wells have been filled in or locked, and the keys are kept in the sector's camps. Drones from the Belana base circle the boundary day and night. The lights of its camps can be seen from the Andohy ridge on the Confederacy's side, and much of the forced labour and death in custody documented by international investigators took place in its sector."
+
+  - id: mil_27brdk
+    precedence: 79
+    state: div_rbcxzz
+    parent: mil_5xcap4
+    type: border
+    arms: [party_guard, guard]
+    names: {zh: 党卫队边境大队北方边境区队, en: Northern Frontier District of the Protection Squadron Border Command}
+    aliases: {zh: [北方边境区队, 伊索卡边境区队], en: [Northern Frontier District, Isoka Frontier District]}
+    founded: "2030.03"
+    hq_in: div_6f6mv6
+    zone: [div_6f6mv6, div_gsan5c]
+    colour: "#2E2E38"
+    strength: 700
+    commander:
+      title: {zh: 区队长, en: District Leader}
+      name: {zh: 西特拉卡·瓦特拉瓦维, en: Sitraka Vatravavy}
+    offices:
+      - title: {zh: "副区队长", en: "Deputy District Leader"}
+        name: {zh: "托基亚里沃·诺梅曼丁比", en: "Tokiarivo Nomemandimby"}
+      - title: {zh: "区队情报官", en: "District Intelligence Officer"}
+        name: {zh: "恩贾基里沃·拉贝马纳纳", en: "Njakirivo Rabemanana"}
+    motto: {zh: "林子里没有中立的村子", en: "In the forest no village is neutral"}
+    honours:
+      - {order: ord_850564, grade: third_class, years: [2036], manner: {zh: "集体授予", en: "conferred on the district"}, note: {zh: "伊索卡边境清剿", en: "for the Isoka border sweeps"}}
+      - {order: ord_8srr40, grade: silver_ring, years: [2040], manner: {zh: "全体军官授予", en: "conferred on all its officers"}}
+    equipment:
+      zh: 山脊上的二十多座哨所和瞭望塔，越野巡逻车和骑骡巡逻队，警犬队，边境禁区的铁丝网和雷区，与空军共用的侦察无人机。
+      en: Some twenty posts and watchtowers on the ridges, cross-country patrol vehicles and mule-borne patrols, dog teams, the wire and minefields of the border restricted zone, and reconnaissance drones shared with the air force.
+    notes:
+      zh: "北方边境区队守与伊索卡人民战争解放区接壤的两个县：伊拉希北部雨林山地的[[div_6f6mv6]]和福罗纳北部伊瓦卡山高地的[[div_gsan5c]]，两县的北缘都划为边境禁区。它的哨所建在山脊上，越境「清剿」时为武装党卫队带路，清剿前后把禁区里的山村居民集中到县城登记，被认定「通匪」的人交给骷髅总队。区队 2030 年为对付伊索卡游击队越境袭击伐木场和咖啡园而设，邻国多次抗议它和武装党卫队越过边界。山里的村民夹在两边之间，白天给区队的骡队带路，夜里被游击队征粮。"
+      en: "The Northern Frontier District holds the two counties on the border of the Isoka People's War Liberated Zone, [[div_6f6mv6]] in the rainforest hills of northern Ilahy and [[div_gsan5c]] in the Ivaka highlands of northern Forona, whose northern edges are both border restricted zones. Its posts stand on the ridges; it guides the Armed Protection Squadron on its 'sweeps' across the border, and before and after each sweep it gathers the hill villagers of the restricted zone in the county towns to be registered, handing those found to have 'aided the bandits' to the Death's Head Units. The district was set up in 2030 against the Isoka guerrillas' raids across the border on the logging camps and coffee estates, and the neighbours have protested repeatedly at its crossings with the Armed Protection Squadron. The villagers in the hills are caught between the two sides, guiding its mule teams by day and having their grain requisitioned by the guerrillas by night."
+
+  - id: mil_5kdp10
+    precedence: 80
+    state: div_rbcxzz
+    parent: mil_5xcap4
+    type: border
+    arms: [party_guard, guard]
+    names: {zh: 党卫队边境大队非军事区区队, en: Demilitarised Zone District of the Protection Squadron Border Command}
+    aliases: {zh: [非军事区区队, 卡波拉边境区队], en: [Demilitarised Zone District, Kabola Frontier District]}
+    founded: "2029.09"
+    hq_in: div_719k5s
+    zone: [div_719k5s]
+    colour: "#6A5F70"
+    strength: 400
+    commander:
+      title: {zh: 区队长, en: District Leader}
+      name: {zh: 菲蒂亚哈里·塔欣齐拉维纳, en: Fitiahary Tahintsilavina}
+    offices:
+      - title: {zh: "副区队长", en: "Deputy District Leader"}
+        name: {zh: "塞德拉·沃尼洛瓦索阿", en: "Sedera Vonilovasoa"}
+      - title: {zh: "贝拉纳边境检查站站长", en: "Head of the Belana Border Checkpoint"}
+        name: {zh: "哈里马赫法·托基哈雷纳", en: "Harimahefa Tokiharena"}
+    motto: {zh: "过这道门要两份证书", en: "Two certificates to pass this gate"}
+    honours:
+      - {order: ord_850564, grade: second_class, years: [2029], manner: {zh: "集体授予", en: "conferred on the district"}, note: {zh: "卡波拉边境冲突", en: "for the Kabola border clashes"}}
+      - {order: ord_81qxqr, grade: third_class, years: [2041], manner: {zh: "集体授予", en: "conferred on the district"}}
+    equipment:
+      zh: 西南公路上的贝拉纳边境检查站和三道卡口，边境禁区的巡逻车和警犬，铁丝网之间的巡逻道，血统证书和出境许可的查验室。
+      en: The Belana border checkpoint and three barriers on the South-West Road, patrol vehicles and dogs for the border restricted zone, the patrol track between the wire fences, and the inspection rooms for lineage certificates and exit permits.
+    notes:
+      zh: "非军事区区队是卡波拉边境冲突冻结后设立的，守[[div_719k5s]]的边境禁区和西南公路上的贝拉纳边境检查站。检查站层层设卡，过路货车要卸货检查，司机要同时出示血统证书和出境许可；区队的巡逻道在两道铁丝网之间，夹在国防军第 2 步兵旅的观察哨中间。禁区里只剩几个获准留下的村子，村民出入要登记。2029 至 2034 年现任边境大队总长[[per_jvkj95]]以副总长身份主管这里的检查站，区队至今沿用他定下的查验规程。"
+      en: "The Demilitarised Zone District was set up when the Kabola border clashes froze, and holds the border restricted zone of [[div_719k5s]] and the Belana border checkpoint on the South-West Road. The checkpoint has barrier after barrier, lorries are unloaded for inspection and drivers must show both a lineage certificate and an exit permit; the district's patrol track runs between two wire fences, among the observation posts of the Defence Force's 2nd Infantry Brigade. Only a few villages allowed to stay remain in the restricted zone, and their people are registered whenever they come and go. From 2029 to 2034 the present Chief of the Border Command, [[per_jvkj95]], ran its checkpoints as deputy chief, and the district still follows the inspection rules he laid down."
+
+  - id: mil_xefxbb
+    precedence: 81
+    state: div_rbcxzz
+    parent: mil_dr5xgx
+    type: air_command
+    arms: [air]
+    number: 1
+    names: {zh: 帝国国防军空军第一航空联队, en: 1st Air Wing of the Reich Defence Force Air Force}
+    aliases: {zh: [齐马罗沃第一航空联队, 空军第一航空联队], en: [Tsimarovan 1st Air Wing, 1st Air Wing of Tsimarovo]}
+    founded: "2018.06"
+    hq: poi_v7a0cj
+    zone: [div_932fbs]
+    colour: "#6C7F94"
+    garrisons: [poi_v7a0cj, poi_3wv73j, poi_z6aq5d]
+    strength: 1700
+    commander:
+      title: {zh: 联队长, en: Wing Commander}
+      name: {zh: 菲托乔·博塔沃拉, en: Fitojo Botavola}
+    offices:
+      - title: {zh: "副联队长", en: "Deputy Wing Commander"}
+        name: {zh: "伊亚里·安博希翁吉", en: "Iary Ambohivonjy"}
+      - title: {zh: "联队防空指挥官", en: "Air Defence Commander of the Wing"}
+        name: {zh: "安德里尼艾纳·沃希拉尼特拉", en: "Andriniaina Vohilanitra"}
+    motto: {zh: "从高原的天空俯冲", en: "Diving from the highland sky"}
+    honours:
+      - {order: ord_850564, grade: third_class, years: [2024], manner: {zh: "集体授予", en: "conferred on the wing"}}
+      - {order: ord_cj4z7q, years: [2045], manner: {zh: "集体授予", en: "conferred on the wing"}, note: {zh: "七十架次飞越中轴大道", en: "for the seventy sorties over the Central Axis"}}
+    equipment:
+      zh: 十四架老式攻击机和六架武装直升机，帝国元首的专机和两架运输机，齐马罗沃雷达站，第一防空导弹营的阵地，跑道两端的高射炮。
+      en: Fourteen old attack aircraft and six helicopter gunships, the Reich Leader's aircraft and two transports, the Tsimarovo radar station, the positions of the 1st Air-Defence Missile Battalion, and anti-aircraft guns at both ends of the runway.
+    notes:
+      zh: "第一航空联队驻[[div_932fbs]]的齐马罗沃空军基地，是空军唯一的有人驾驶飞机部队，也负责首都的防空。县里的雷达站和防空导弹阵地归联队指挥，跑道尽头的村子早已习惯战机的轰鸣；同在县里的第一国家监狱归党卫队骷髅总队，联队不管。南方战争中它的攻击机轰炸了阿拉齐纳牧区的水井和村庄，如今十四架攻击机靠拆东补西只能维持一半出勤，每年建国日仍要凑齐编队飞过中轴大道。空军司令[[per_x5m0p3]]在 2036 至 2041 年当过联队长。"
+      en: "The 1st Air Wing is based at the Tsimarovo Air Base in [[div_932fbs]]; it is the air force's only unit of manned aircraft and also defends the capital's airspace. The county's radar station and air-defence missile positions are under the wing, and the villages at the end of the runway have long grown used to the roar of its aircraft; State Prison No. 1 in the same county belongs to the Protection Squadron's Death's Head Units, not to the wing. In the Southern War its attack aircraft bombed the wells and villages of the Alatsina grazing lands; today only half of its fourteen can fly, kept going by cannibalising the rest, yet every Founding Day it still puts a full formation over the Central Axis. The Commander of the Air Force, [[per_x5m0p3]], commanded the wing in 2036–2041."

@@ -153,7 +153,7 @@ export type Glyph = (typeof GLYPH_VALUES)[number];
 export const PLATE_MARK_VALUES = ["longship", "nordic_star", "rising_sun", "ilmara_oars", "polar_cairn"] as const;
 export type PlateMark = (typeof PLATE_MARK_VALUES)[number];
 /** The records a card may hold (M314): the name a {{record:key@scope}} token is filled with, after or before the scope's words. `also` lists other wordings of the name: a token does not write them, and typed after a scope's words they are refused like the name itself. What each measures and who competes is in pipeline/atlas/figures.py RECORDS. */
-export const RECORD_KIND_VALUES = ["longest_expressway", "longest_polar_expressway", "longest_road", "longest_railway", "longest_wheeled_railway", "longest_conventional_railway", "fastest_railway", "longest_bridge", "longest_road_bridge", "longest_railway_bridge", "longest_wheeled_railway_bridge", "longest_tunnel", "longest_road_tunnel", "longest_railway_tunnel", "longest_mountain_tunnel", "longest_road_mountain_tunnel", "longest_snow_shed", "longest_railway_snow_shed", "largest_island", "largest_lake", "largest_ice_cap", "longest_river", "longest_polar_river", "highest_peak", "highest_volcano", "highest_city"] as const;
+export const RECORD_KIND_VALUES = ["longest_expressway", "longest_polar_expressway", "longest_road", "longest_railway", "longest_wheeled_railway", "longest_conventional_railway", "fastest_railway", "longest_bridge", "longest_road_bridge", "longest_railway_bridge", "longest_wheeled_railway_bridge", "longest_tunnel", "longest_road_tunnel", "longest_railway_tunnel", "longest_mountain_tunnel", "longest_road_mountain_tunnel", "longest_snow_shed", "longest_railway_snow_shed", "largest_island", "largest_lake", "largest_ice_cap", "longest_river", "longest_polar_river", "highest_peak", "highest_volcano", "highest_city", "shortest_metro"] as const;
 export type RecordKind = (typeof RECORD_KIND_VALUES)[number];
 /** Where a record holds: the whole world, or the region (the island or territory, world/generator/<name>.yaml) its card is built in. A {{record:…}} token writes the scope's words: the world's are `called` here, a region's are `called` in its generator file (word, name, …: the forms a token may ask for); `also` lists other words for the scope, which are refused before a record's name. */
 export const RECORD_SCOPE_VALUES = ["world", "region"] as const;
@@ -981,8 +981,6 @@ export interface BlocCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "bloc";
-  /** Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's. */
-  names: Names;
   population?: number;
   area_km2?: number;
   /** Its capital: a city on the map. Always an id; a capital that is not on the map is `capital_name`. */
@@ -1046,6 +1044,9 @@ export interface BlocCard {
 }
 /** A bloc's fields that are read through src/lib/read only. */
 export interface BlocSealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  /** Its name in each language. The things a card lists (an office, a chamber, a faith) have `names` of their own: those are read with nameIn, which takes no card (src/lib/read/names.ts). */
+  names: Names;
   /** Readers: offMap. */
   /** A state that is not drawn on the map (M315; before it the code told one by the `country:` of its id): a country of the world as it is. The fact has one home, the file it is written in (world/registry/countries.yaml, the registry of such states); the build writes this key on its card and a source may not. Only its territories are on the map, and each of them is a state-level body of its own (a card there belongs to the territory); it keeps its ISO 3166-1 code and names its capital in `capital_name`. Readers: World.off_map (pipeline), offMap (src/lib/read/region.ts). */
   off_map?: true;
@@ -1064,7 +1065,6 @@ export interface ConflictCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "conflict";
-  names: Localized;
   subtype: WarStatus;
   status: CardStatus;
   notes: Localized;
@@ -1074,6 +1074,8 @@ export interface ConflictCard {
 }
 /** A conflict's fields that are read through src/lib/read only. */
 export interface ConflictSealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  names: Localized;
   /** Readers: markOf, pictureOf. */
   /** Its painting, a file under public/ (drawn after the card is written: required of a finished build, by `pictures`). */
   image?: string;
@@ -1085,8 +1087,6 @@ export interface DivisionCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "division";
-  /** Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's. */
-  names: Names;
   population?: number;
   area_km2?: number;
   /** Its capital: a city on the map. Always an id; a capital that is not on the map is `capital_name`. */
@@ -1181,6 +1181,9 @@ export interface DivisionCard {
 }
 /** A division's fields that are read through src/lib/read only. */
 export interface DivisionSealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  /** Its name in each language. The things a card lists (an office, a chamber, a faith) have `names` of their own: those are read with nameIn, which takes no card (src/lib/read/names.ts). */
+  names: Names;
   /** Readers: offMap. */
   /** A state that is not drawn on the map (M315; before it the code told one by the `country:` of its id): a country of the world as it is. The fact has one home, the file it is written in (world/registry/countries.yaml, the registry of such states); the build writes this key on its card and a source may not. Only its territories are on the map, and each of them is a state-level body of its own (a card there belongs to the territory); it keeps its ISO 3166-1 code and names its capital in `capital_name`. Readers: World.off_map (pipeline), offMap (src/lib/read/region.ts). */
   off_map?: true;
@@ -1216,8 +1219,6 @@ export interface ForceCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "force";
-  /** Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's. */
-  names: Names;
   subtype: ForceType;
   status: CardStatus;
   notes: Localized;
@@ -1238,6 +1239,9 @@ export interface ForceCard {
 }
 /** A force's fields that are read through src/lib/read only. */
 export interface ForceSealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  /** Its name in each language. The things a card lists (an office, a chamber, a faith) have `names` of their own: those are read with nameIn, which takes no card (src/lib/read/names.ts). */
+  names: Names;
   /** Readers: stateOf, ownState. */
   /** The state it serves, as its record names it. */
   state: string;
@@ -1257,8 +1261,6 @@ export interface NaturalCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "natural";
-  /** Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's. */
-  names: Names;
   subtype: NaturalType;
   status: CardStatus;
   notes: Localized;
@@ -1285,6 +1287,9 @@ export interface NaturalCard {
 }
 /** A natural's fields that are read through src/lib/read only. */
 export interface NaturalSealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  /** Its name in each language. The things a card lists (an office, a chamber, a faith) have `names` of their own: those are read with nameIn, which takes no card (src/lib/read/names.ts). */
+  names: Names;
   /** Readers: lineage, ancestorsOf, isWithin, nearestAbove. */
   /** What it lies under, nearest first; an island that is a region's root lies under nothing. */
   ancestors?: string[];
@@ -1304,7 +1309,6 @@ export interface OrderCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "order";
-  names: Localized;
   subtype: OrderType;
   status: CardStatus;
   notes: Localized;
@@ -1323,6 +1327,8 @@ export interface OrderCard {
 }
 /** A order's fields that are read through src/lib/read only. */
 export interface OrderSealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  names: Localized;
   /** Readers: stateOf, ownState. */
   /** The state or territory of its issuer; none for an order a union of states awards. */
   state?: string;
@@ -1340,8 +1346,6 @@ export interface OrganizationCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "organization";
-  /** Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's. */
-  names: Names;
   subtype: OrgType;
   status: CardStatus;
   notes: Localized;
@@ -1392,6 +1396,9 @@ export interface OrganizationCard {
 }
 /** A organization's fields that are read through src/lib/read only. */
 export interface OrganizationSealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  /** Its name in each language. The things a card lists (an office, a chamber, a faith) have `names` of their own: those are read with nameIn, which takes no card (src/lib/read/names.ts). */
+  names: Names;
   /** Readers: shortName. */
   /** Its short name, where it has one: for lists, labels and the line under a card's name. */
   short_names: Localized;
@@ -1419,8 +1426,6 @@ export interface PartyCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "party";
-  /** Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's. */
-  names: Names;
   subtype: PartyType;
   status: CardStatus;
   notes: Localized;
@@ -1506,6 +1511,9 @@ export interface PartyCard {
 }
 /** A party's fields that are read through src/lib/read only. */
 export interface PartySealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  /** Its name in each language. The things a card lists (an office, a chamber, a faith) have `names` of their own: those are read with nameIn, which takes no card (src/lib/read/names.ts). */
+  names: Names;
   /** Readers: shortName. */
   /** Its short name, where it has one: for lists, labels and the line under a card's name. */
   short_names: Localized;
@@ -1524,8 +1532,6 @@ export interface PersonCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "person";
-  /** Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's. */
-  names: Names;
   subtype: PersonRole;
   status: CardStatus;
   notes: Localized;
@@ -1537,6 +1543,9 @@ export interface PersonCard {
 }
 /** A person's fields that are read through src/lib/read only. */
 export interface PersonSealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  /** Its name in each language. The things a card lists (an office, a chamber, a faith) have `names` of their own: those are read with nameIn, which takes no card (src/lib/read/names.ts). */
+  names: Names;
   /** Readers: stateOf, ownState. */
   /** The state or territory they serve, as their card names it. */
   state: string;
@@ -1573,8 +1582,6 @@ export interface PlaceCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "place";
-  /** Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's. */
-  names: Names;
   subtype: PlaceType;
   status: CardStatus;
   notes?: Localized;
@@ -1605,6 +1612,9 @@ export interface PlaceCard {
 }
 /** A place's fields that are read through src/lib/read only. */
 export interface PlaceSealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  /** Its name in each language. The things a card lists (an office, a chamber, a faith) have `names` of their own: those are read with nameIn, which takes no card (src/lib/read/names.ts). */
+  names: Names;
   /** Readers: shortName. */
   /** Its short name, where it has one: for lists, labels and the line under a card's name. */
   short_names?: Names;
@@ -1632,8 +1642,6 @@ export interface RouteCard {
   id: string;
   /** Which kind of card it is: decides which definition it is held to. */
   kind: "route";
-  /** Its name in each language. Readers: displayName, otherName (src/lib/read/names.ts). Not sealed: `names` is also the word for the name of fifteen other things a card lists (an office, a chamber, a faith), which no check could tell from a card's. */
-  names: Names;
   /** Whether the card is canon, a draft, or generated by the build. On every card. */
   status: CardStatus;
   network: Network;
@@ -1689,6 +1697,9 @@ export interface RouteCard {
 }
 /** A route's fields that are read through src/lib/read only. */
 export interface RouteSealed {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  /** Its name in each language. The things a card lists (an office, a chamber, a faith) have `names` of their own: those are read with nameIn, which takes no card (src/lib/read/names.ts). */
+  names: Names;
   /** Readers: lineage, ancestorsOf, isWithin, nearestAbove. */
   ancestors: string[];
   /** Readers: stateOf, ownState. */
@@ -1713,6 +1724,8 @@ export type CardOf<K extends EntityKind> = Extract<Entity, { kind: K }>;
 /** Every sealed field of any kind, each as optional: what the readers of src/lib/read see of a card they are handed
  * without knowing its kind. A reader that needs a field its kind guarantees says so and throws if it is absent. */
 export interface SealedFields {
+  /** Readers: displayName, otherName, shortName, namesOf. */
+  names?: Names | Localized;
   /** Readers: offMap. */
   off_map?: true;
   /** Readers: shortName. */

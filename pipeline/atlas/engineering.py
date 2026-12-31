@@ -5,6 +5,7 @@ import math
 from dataclasses import dataclass
 
 import numpy as np
+from .grid import hypot
 import shapely
 
 UNDERSEA_ISLET_KM = 3.0  # an undersea tunnel stays under islets and shoals shorter than this (real km)
@@ -68,7 +69,7 @@ def profile(path: list[int], router, elev: np.ndarray, water: np.ndarray, km_per
     path = np.asarray(path)
     own = np.array([ref is None or router.owner.get(int(c), ref) == ref for c in path])
     cy, cx = np.divmod(path, nx)
-    cell_step = np.hypot(np.diff(cx), np.diff(cy)) * router.res
+    cell_step = hypot(np.diff(cx), np.diff(cy)) * router.res
     if fine is None:
         cell = np.arange(len(path))
         step = np.concatenate([[0.0], cell_step]) * km_per_cell / router.res

@@ -15,11 +15,11 @@ from shapely import affinity
 from shapely.geometry import LineString, MultiLineString, Point
 from shapely.ops import nearest_points, substring
 
-from . import coast, engineering, landcover, relief, streets
+from . import coast, engineering, landcover, relief, streets, trace
 from .cache import stage
 from .dem_tiles import SEA_LEVEL_M, cached_dem_tiles, zoom_range
 from .divisions import drop_footholds, label_pole, partition, pole_of_inaccessibility, refit_coasts, refit_district_coasts
-from .grid import Frame, Grid, block_reduce, chaikin, line_length_km, polyline_distance
+from .grid import Frame, Grid, block_reduce, chaikin, dot, hypot, line_length_km, polyline_distance
 from .hydro import Drainage
 from .noise import grid_noise
 from .terrain import drainage_surface, elevation, land_mask
@@ -194,7 +194,7 @@ def lake_raster(g: Grid, center, radius, land, stretch=1.0, angle_deg=0.0):
     v = (-(g.X - cx) * math.sin(t) + (g.Y - cy) * math.cos(t)) * math.sqrt(stretch)
     ang = np.arctan2(v, u)
     rr = radius * (1 + 0.28 * np.sin(3 * ang + 1) + 0.14 * np.sin(5 * ang + 2))
-    return (np.hypot(u, v) < rr) & land
+    return (hypot(u, v) < rr) & land
 
 
 def lake_field(field: dict | list | None, g: Grid, land, elev, dcoast, dist_r, districts, seed) -> np.ndarray:
@@ -225,7 +225,7 @@ def lake_field(field: dict | list | None, g: Grid, land, elev, dcoast, dist_r, d
         u, v = X * np.cos(turn) + Y * np.sin(turn), -X * np.sin(turn) + Y * np.cos(turn)
         ang = np.arctan2(v, u)
         rr = r * (1 + 0.3 * np.sin(3 * ang + phase) + 0.15 * np.sin(5 * ang + 2 * phase))
-        out[sy, sx] |= np.hypot(u / stretch, v) < rr
+        out[sy, sx] |= hypot(u / stretch, v) < rr
     return out & land & (dcoast > 1)
 
 
@@ -252,11 +252,14 @@ def build_region(world: World, spec: dict, base: dict, dem_dir: Path, use_cache:
     The stages below run in this order on one shared context `x`, each reading what earlier stages left
     there and adding its own results."""
     x = SimpleNamespace(world=world, spec=spec, base=base, dem_dir=dem_dir, use_cache=use_cache)
+    tracing = trace.start(spec["_region"])  # ATLAS_TRACE: each stage's results as digests (atlas/trace.py)
     for step in (_setup, _partition, _terrain, _vectorise, _hydrology, _wards, _mountains, _land_cover, _landforms, _bathymetry,
                  _streets, _route_roads, _access_roads, _join_route_ends, _railways, _metro, _export_divisions, _export_places,
                  _export_lakes, _export_rivers, _export_ridges, _engineering, _draw_roads, _export_roads, _export_streets,
                  _export_skyways, _export_rail, _road_graph, _export_landforms, _terrain_tiles):
         step(x)
+        if tracing:
+            tracing.after(step.__name__, x)
     layers = {
         "divisions": x.div_features, "labels": x.label_features, "places": x.place_features, "landcover": x.landcover_features,
         "water": x.water_features, "coast": x.coast_features, "glaciers": x.glacier_features, "rivers": x.stream_features,
@@ -400,7 +403,7 @@ def _terrain(x: SimpleNamespace) -> None:
     city_t *= land.sum() * g.cell / city_t.sum()
     city_err = np.abs(np.bincount(city_r[land], minlength=len(cities)) * g.cell - city_t) / city_t
     x.city_err, x.dist_err = city_err, dist_err = float(city_err.max()), float(dist_errs.max())
-    worst = ", ".join(f"{districts[i]['names']['zh']} {dist_errs[i] * 100:.1f}%" for i in np.argsort(-dist_errs)[:3])
+    worst = ", ".join(f"{districts[i]['names']['zh']} {dist_errs[i] * 100:.1f}%" for i in np.argsort(-dist_errs, kind="stable")[:3])
     log(f"  max area deviation: cities {city_err * 100:.2f}%, districts {dist_err * 100:.2f}% ({worst})")
     x.elev, x.dcoast = elev, dcoast = elevation(spec, seed, g, land)
 
@@ -917,7 +920,7 @@ def _join_route_ends(x: SimpleNamespace) -> None:
 
             def turns_back(leg):  # a join that heads back the way the route came would hook its end (M125)
                 onward = np.subtract(router.xy(leg[-1]), router.xy(end))
-                return float(np.dot(heading, onward)) < JOIN_HOOK_COS * float(np.hypot(*heading) * np.hypot(*onward))
+                return float(dot(heading, onward)) < JOIN_HOOK_COS * float(hypot(*heading) * hypot(*onward))
             leg = None
             for targets, reach_km in ((motorway, JOIN_MOTORWAY_KM), (foreign, JOIN_ROAD_KM)):
                 if targets is motorway and r["class"] != "motorway":
@@ -1657,7 +1660,6 @@ def _export_rail(x: SimpleNamespace) -> None:
         entities[ml["id"]] = {
             "id": ml["id"], "kind": "route", "network": "metro", "class": "metro", "status": "generated", "names": ml["names"],
             "color": ml["color"], "via": ml["stations"], "ancestors": [ml["city"], *world.ancestors(ml["city"])], "source": "generated:metro",
-            **({"notes": ml["notes"]} if "notes" in ml else {}),
             "tech": {**eng.get("metro_tech", {}), **(spec.get("metro") or {}).get("tech", {})},
             **add_line(ml["id"], line_km, {"network": "metro", "color": ml["color"], "ref": str(ml["n"]),
                                            "name_zh": ml["names"]["zh"], "name_en": ml["names"]["en"]}, 6),

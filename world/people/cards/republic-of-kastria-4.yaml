@@ -1,0 +1,573 @@
+# Person cards (M277, group C): the commanders and deputies of the units added in
+# world/military/republic-of-kastria-1.yaml and world/military/christian-federation-of-ambo-1.yaml.
+# Republic of Kastria (div_srn7wv): ranks from the ladders in world/military/republic-of-kastria-4.yaml (the Navy's own
+# for the Naval Aviation Regiment; the Border Troops use the army's); officers are expected to join the ruling party.
+# Timeline: Brashko Conflict from 2035, the snow disaster 2041, White Sunday 2043, the delta flood 2044.
+# Christian Federation of Ambohara (div_mj41d0): ranks from world/military/christian-federation-of-ambo-4.yaml;
+# serving officers may not join a party; honours pomp low (at most four). Timeline: Highland War 2018.02-2020.11, the
+# Isoka People's War since 2019, the renumbering of the brigades 2021, the 5th Mechanised Brigade disbanded 2040.
+# Careers fit the existing cards (who commanded which battalion and brigade when).
+cards:
+  - id: per_79zzhd  # 兹登科·梅利尼切克
+    state: div_srn7wv
+    local: {art-x-vanian: "Zdenko Melniček"}
+    sex: m
+    born: {date: "2001-08-19", place: div_4w330x}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "准将", en: "Brigadier General"}
+    posts:
+      - {body: mil_bbpgef, zh: "第 6 步兵旅旅长", en: "Commander of the 6th Infantry Brigade", since: "2045.10"}
+    career:
+      - {when: "2001.08", zh: "生于[[div_4w330x]]碾米厂后面的板楼，父亲是里乔纳国营碾米厂的机修工，母亲在米粉厂晒粉条", en: "Born in the workers' blocks behind the mill in [[div_4w330x]]; his father was a fitter at the Richona State Rice Mill and his mother hung noodles to dry at the noodle works"}
+      - {when: "2019–2023", zh: "国民军军事学院学员，毕业授少尉衔", en: "Cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2023–2029", zh: "国民军陆军第 3 三角洲步兵师第 6 步兵旅第 2 步兵营排长、连长，2028 年起营长是[[per_nrhkt2]]", en: "Platoon leader, then company commander, 2nd Infantry Battalion, 6th Infantry Brigade, 3rd Delta Infantry Division, National Army Land Forces; from 2028 under the battalion commander [[per_nrhkt2]]"}
+      - {when: "2029–2032", zh: "第 6 步兵旅作战参谋（上尉、少校）", en: "Operations officer, 6th Infantry Brigade (captain, then major)"}
+      - {when: "2032–2038", zh: "第 6 步兵旅第 2 步兵营营长（少校、中校）；2036 年夏天率营替换日特纳走廊的守备部队两个月，旅长是[[per_nrhkt2]]", en: "Commander of the 2nd Infantry Battalion, 6th Infantry Brigade (major, then lieutenant colonel); in the summer of 2036 took the battalion to relieve the garrison of the Zhitna corridor for two months, under the brigade commander [[per_nrhkt2]]"}
+      - {when: "2038–2040", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2040–2045", zh: "第 6 步兵旅参谋长（上校），旅长是[[per_zxrqyk]]", en: "Chief of Staff of the 6th Infantry Brigade (colonel) under [[per_zxrqyk]]"}
+      - {when: "2044", zh: "三角洲洪水时在里乔纳国营碾米厂主持储备粮装车，三天装出八百车", en: "During the delta flood ran the loading of the reserve grain at the Richona State Rice Mill, sending out eight hundred lorries in three days"}
+      - {when: "2045.10–今", zh: "第 6 步兵旅旅长，接替[[per_zxrqyk]]，2047 年晋升准将", en: "Commander of the 6th Infantry Brigade, succeeding [[per_zxrqyk]]; brigadier general from 2047"}
+    party: {zh: "[[pty_zp6ddf]]（2032 年入党）", en: "[[pty_zp6ddf]] (joined 2032)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "兹登科·梅利尼切克是里乔纳碾米厂机修工的儿子，姓氏的意思就是「磨坊主的儿子」，除了念军校和参谋学院，他没有离开过第 6 步兵旅。2044 年三角洲洪水，全旅守着他父亲干了一辈子的碾米厂装粮，他站在装车台上按车号记数，三天没有下来，第 3 机械化步兵旅的司机后来给他送了一面写着「八百车」的锦旗。旅里的好军官不断被调去北边的第 9 步兵旅，他从不拦，只要求走的人先把自己的接替者带出来。他在旅部后院种了一小块旱稻，每年收两簸箕，煮成粥请全旅的班长喝。"
+      en: "Zdenko Melnichek is the son of a fitter at the Richona rice mill, and his surname means 'the miller's son'; apart from the academy and the staff college he has never left the 6th Infantry Brigade. In the delta flood of 2044 the whole brigade loaded grain at the mill where his father had spent his working life. He stood on the loading platform for three days counting lorries by their numbers, and the drivers of the 3rd Mechanised Infantry Brigade later sent him a pennant reading 'Eight hundred'. The brigade keeps losing its good officers to the 9th Infantry Brigade in the north; he never stands in their way, but asks each to train a replacement before going. Behind brigade headquarters he grows a small plot of dryland rice, two winnowing baskets a year, and has it boiled into porridge for the brigade's section leaders."
+    honours:
+      - {order: ord_pkr7wh, grade: third_class, years: [2044], note: {zh: "三角洲洪水", en: "for the delta flood"}}
+      - {order: ord_pywz26, years: [2036]}
+    look: "a broad sunburnt face, short wiry grey-blond hair, a gap between the front teeth, thick wrists, clean-shaven, crow's feet at pale brown eyes"
+
+  - id: per_zwqz93  # 托马什·特尔斯特尼克
+    state: div_srn7wv
+    local: {art-x-vanian: "Tomaš Trstenik"}
+    sex: m
+    born: {date: "2006-11-03", place: div_1cb8dw}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "无宗教", en: "None"}
+    rank: {zh: "上校", en: "Colonel"}
+    posts:
+      - {body: mil_bbpgef, zh: "第 6 步兵旅副旅长", en: "Deputy Commander of the 6th Infantry Brigade", since: "2048.03"}
+    career:
+      - {when: "2006.11", zh: "生于[[div_1cb8dw]]的芦苇荡边，父亲冬天割芦苇，也给观鸟的人撑船，母亲编苇席", en: "Born beside the reed beds of [[div_1cb8dw]]; his father cut reeds in winter and poled a boat for birdwatchers, and his mother wove reed mats"}
+      - {when: "2024–2028", zh: "国民军军事学院学员，毕业授少尉衔", en: "Cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2028–2034", zh: "国民军陆军第 3 三角洲步兵师第 6 步兵旅反坦克营排长、连长，营长是[[per_kp10xb]]", en: "Platoon leader, then company commander, anti-tank battalion, 6th Infantry Brigade, 3rd Delta Infantry Division, National Army Land Forces, under the battalion commander [[per_kp10xb]]"}
+      - {when: "2034–2040", zh: "第 6 步兵旅反坦克营副营长、营长（少校），2035 年秋接替[[per_kp10xb]]；同年冬天抽出一个连给新组建的第 9 步兵旅", en: "Deputy commander, then commander, of the anti-tank battalion, 6th Infantry Brigade (major), succeeding [[per_kp10xb]] in the autumn of 2035; that winter gave up a company to the new 9th Infantry Brigade"}
+      - {when: "2040–2042", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2042–2048", zh: "第 3 三角洲步兵师作战科副科长、科长（中校），与师参谋长[[per_ba1j6w]]一起排封锁线的轮值表", en: "Deputy head, then head, of the operations section, 3rd Delta Infantry Division (lieutenant colonel); drew up the cordon rota with the division's chief of staff, [[per_ba1j6w]]"}
+      - {when: "2048.03–今", zh: "第 6 步兵旅副旅长，旅长是[[per_79zzhd]]，主管向北部封锁线派出的增援营，2049 年晋升上校", en: "Deputy Commander of the 6th Infantry Brigade under [[per_79zzhd]], in charge of the battalions sent up to reinforce the northern cordon; colonel from 2049"}
+    party: {zh: "[[pty_zp6ddf]]（2036 年入党）", en: "[[pty_zp6ddf]] (joined 2036)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "托马什·特尔斯特尼克在特尔斯蒂卡县的芦苇荡里长大，会撑平底船，能在一人多高的苇丛里不看指北针走直线。他在反坦克营干了十二年，前七年的营长是[[per_kp10xb]]，2035 年冬天，他挑出营里最好的一个连送给第 9 步兵旅，自己带着剩下的人从头训练。如今他管旅里每一次派营北上，规定增援的营要带足四天的热食，因为他当连长时在封锁线上吃过三天冷罐头。每年一月他请一天假回家割芦苇，割下来的扎成靶子，给反坦克营打。"
+      en: "Tomash Trstenik grew up in the reed beds of Trstika County; he can pole a flat-bottomed boat and walk a straight line without a compass through reeds higher than his head. He spent twelve years in the anti-tank battalion, the first seven under [[per_kp10xb]], and in the winter of 2035 he picked out its best company for the 9th Infantry Brigade and began training the rest from scratch. Today he runs every move of a battalion to the north and insists that each takes four days of hot food, having once eaten cold tins on the cordon for three days as a company commander. Every January he takes a day's leave to go home and cut reeds, which he ties into targets for the anti-tank battalion to shoot at."
+    honours:
+      - {order: ord_pkr7wh, grade: fourth_class, years: [2046]}
+      - {order: ord_pywz26, years: [2036]}
+    look: "a long weather-browned face, straight straw-coloured hair, a thin drooping moustache, narrow grey eyes, a tall loose-jointed frame"
+
+  - id: per_cp1608  # 阿列什·布拉热克
+    state: div_srn7wv
+    local: {art-x-vanian: "Aleš Blažek"}
+    sex: m
+    born: {date: "2003-01-27", place: div_rnmpdw}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "上校", en: "Colonel"}
+    posts:
+      - {body: mil_hm9x57, zh: "第 3 三角洲步兵师炮兵团团长", en: "Commander of the Artillery Regiment, 3rd Delta Infantry Division", since: "2045.05"}
+    career:
+      - {when: "2003.01", zh: "生于[[div_rnmpdw]]的牧羊人家，父亲放羊，母亲在公路边的警察岗亭做饭", en: "Born to a shepherd's family in [[div_rnmpdw]]; his mother cooked for the roadside police post"}
+      - {when: "2021–2025", zh: "国民军军事学院炮兵专业学员，毕业授少尉衔", en: "Artillery cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2025–2031", zh: "国民军陆军第 3 三角洲步兵师炮兵团第 1 炮兵营排长、连长，2027 年以前营长是[[per_wb7bj6]]", en: "Platoon leader, then battery commander, 1st Artillery Battalion, Artillery Regiment, 3rd Delta Infantry Division, National Army Land Forces; until 2027 under the battalion commander [[per_wb7bj6]]"}
+      - {when: "2031–2034", zh: "炮兵团作战参谋（少校）", en: "Operations officer, Artillery Regiment (major)"}
+      - {when: "2034–2040", zh: "炮兵团第 2 炮兵营营长（少校、中校），2036 年率营前推到恰伊卡县的丘陵后面，驻了半年", en: "Commander of the 2nd Artillery Battalion, Artillery Regiment (major, then lieutenant colonel); in 2036 moved it up behind the hills of Chayka County and kept it there for half a year"}
+      - {when: "2040–2042", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2042–2045", zh: "炮兵团副团长", en: "Deputy Commander of the Artillery Regiment"}
+      - {when: "2045.05–今", zh: "第 3 三角洲步兵师炮兵团团长，2046 年晋升上校", en: "Commander of the Artillery Regiment, 3rd Delta Infantry Division; colonel from 2046"}
+    party: {zh: "[[pty_zp6ddf]]（2034 年入党）", en: "[[pty_zp6ddf]] (joined 2034)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "阿列什·布拉热克的家乡叫「风地」，他从小跟着父亲在台地上放羊，看草倒的方向就能说出风速，到了炮兵团，气象班的老兵拿测风仪跟他打赌，输过两顿饭。2036 年他的营在恰伊卡县的丘陵后面驻了半年，每天测风、算诸元、擦炮，一发也没有打，他说那是他当营长最累的半年。陆军参谋长[[per_wb7bj6]]是他的第一任营长，教过他射击前先在纸上手算一遍，这个规矩他在全团立了下来，计算机坏了也不许停炮。他父亲去世后，羊群由弟弟接着放，团里过建国日吃的羊肉都从弟弟那里买。"
+      en: "Alesh Blazhek comes from a county whose name means 'windy land'. Herding sheep with his father on the tableland he learned to tell the wind's speed from the lie of the grass, and the old hands of the regiment's weather section who bet against him with their instruments have lost him two dinners. In 2036 his battalion sat behind the hills of Chayka County for half a year, measuring the wind, working out firing data and cleaning its guns without firing a round, and he calls it the most tiring half-year of his time in command. The Chief of Staff of the Land Forces, [[per_wb7bj6]], was his first battalion commander and taught him to work out every shoot by hand on paper first; he has made that the rule for the whole regiment, so that a broken computer never stops the guns. Since his father died his brother has kept the flock, and the mutton the regiment eats on founding day is bought from him."
+    honours:
+      - {order: ord_pkr7wh, grade: third_class, years: [2048]}
+      - {order: ord_pywz26, years: [2036]}
+    look: "a lean wind-roughened face, squinting light green eyes, short dark-blond hair going grey, a cleft chin, a neat short beard, large ears"
+
+  - id: per_x5mm1c  # 蒂哈娜·列帕克
+    state: div_srn7wv
+    local: {art-x-vanian: "Tihana Repak"}
+    sex: f
+    born: {date: "2008-04-16", place: div_g7nnfw}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "无宗教", en: "None"}
+    rank: {zh: "中校", en: "Lieutenant Colonel"}
+    posts:
+      - {body: mil_hm9x57, zh: "第 3 三角洲步兵师炮兵团副团长", en: "Deputy Commander of the Artillery Regiment, 3rd Delta Infantry Division", since: "2047.09"}
+    career:
+      - {when: "2008.04", zh: "生于[[div_g7nnfw]]的稻田边，父亲给国有农业公司开播种无人机，母亲是乡里的会计", en: "Born beside the paddies of [[div_g7nnfw]]; her father flew seeding drones for the state agricultural company and her mother was the village accountant"}
+      - {when: "2026–2030", zh: "国民军军事学院炮兵专业学员，毕业授少尉衔", en: "Artillery cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2030–2036", zh: "国民军陆军第 3 三角洲步兵师炮兵团侦察连排长，在水塔上设观测点；2036 年随团前推到普里莫拉", en: "Platoon leader, reconnaissance company, Artillery Regiment, 3rd Delta Infantry Division, National Army Land Forces, setting up observation posts on water towers; moved up to Primora with the regiment in 2036"}
+      - {when: "2036–2041", zh: "炮兵团侦察连连长（上尉、少校），把观测班改编成无人机班", en: "Commander of the reconnaissance company, Artillery Regiment (captain, then major); turned its observation sections into drone sections"}
+      - {when: "2041–2043", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2043–2047", zh: "炮兵团第 3 炮兵营营长（中校）", en: "Commander of the 3rd Artillery Battalion, Artillery Regiment (lieutenant colonel)"}
+      - {when: "2044", zh: "三角洲洪水时用炮兵的观测无人机在夜里找被困的人，给师里的冲锋舟指路", en: "In the delta flood used the gunners' observation drones to look for stranded people at night and guide the division's boats to them"}
+      - {when: "2047.09–今", zh: "第 3 三角洲步兵师炮兵团副团长，团长是[[per_cp1608]]", en: "Deputy Commander of the Artillery Regiment, 3rd Delta Infantry Division, under [[per_cp1608]]"}
+    party: {zh: "[[pty_zp6ddf]]（2038 年入党）", en: "[[pty_zp6ddf]] (joined 2038)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "蒂哈娜·列帕克的父亲是三角洲第一批开播种无人机的人，她上中学时就会替他换电池、画航线，进了炮兵团，她把同样的本事用来校射。2044 年洪水那几夜，她的无人机带着热成像镜头飞在纳西普县的屋顶上空，操作员报坐标，冲锋舟照着坐标去接人，和给火炮报目标用的是同一张表格。团里反对撤掉水塔观测点的老兵很多，她留下了四座，每年带新兵爬上去一次，让他们知道无人机没电的时候怎么办。她有恐高症，每次都第一个爬。"
+      en: "Tihana Repak's father was among the first in the delta to fly seeding drones, and by secondary school she was changing his batteries and drawing his flight paths; in the artillery she put the same skill to correcting fire. On the nights of the 2044 flood her drones flew over the rooftops of Nasip County with thermal cameras while the operators read out coordinates and the boats went to fetch people by them, on the same form they use to report targets to the guns. Many old soldiers were against giving up the water-tower posts, so she kept four of them, and once a year takes the recruits up one to show them what to do when a drone's battery is flat. She is afraid of heights, and always climbs first."
+    honours:
+      - {order: ord_pkr7wh, grade: fourth_class, years: [2044], note: {zh: "三角洲洪水", en: "for the delta flood"}}
+      - {order: ord_pywz26, years: [2036]}
+    look: "a round open face with ruddy cheeks, light-brown hair in a short bob tucked behind the ears, thick straight eyebrows, brown eyes, a small stocky build"
+
+  - id: per_99n5y2  # 卢卡什·列德尼克
+    state: div_srn7wv
+    local: {art-x-vanian: "Lukaš Ledenik"}
+    sex: m
+    born: {date: "2004-12-09", place: div_ah85xf}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "上校", en: "Colonel"}
+    posts:
+      - {body: mil_bhw44s, zh: "第 3 三角洲步兵师工兵团团长", en: "Commander of the Engineer Regiment, 3rd Delta Infantry Division", since: "2046.06"}
+    career:
+      - {when: "2004.12", zh: "生于[[div_ah85xf]]，父亲是花岗岩采石场的爆破工，母亲在场里的食堂做饭", en: "Born in [[div_ah85xf]]; his father was a blaster at the granite quarry and his mother cooked in its canteen"}
+      - {when: "2022–2026", zh: "国民军军事学院工兵专业学员，毕业授少尉衔", en: "Engineer cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2026–2032", zh: "国民军陆军第 3 三角洲步兵师工兵团排长、连长，2031 年起团长是[[per_91t34j]]", en: "Platoon leader, then company commander, Engineer Regiment, 3rd Delta Infantry Division, National Army Land Forces; from 2031 under the regiment commander [[per_91t34j]]"}
+      - {when: "2032–2035", zh: "国民军军事学院工兵教研室教员（上尉）", en: "Instructor in the engineering department, National Army Military Academy (captain)"}
+      - {when: "2035–2041", zh: "工兵团第 1 工兵营营长（少校、中校），2035 年冬天在日特纳走廊两侧挖壕沟、立雷场标志，两年里修了二十座哨楼", en: "Commander of the 1st Engineer Battalion, Engineer Regiment (major, then lieutenant colonel); in the winter of 2035 dug the trenches and set out the minefield markers along the Zhitna corridor, and built twenty watchtowers in two years"}
+      - {when: "2041–2043", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2043–2046", zh: "工兵团副团长，主持北部边境电子围栏的桩基工程", en: "Deputy Commander of the Engineer Regiment, in charge of the foundations of the northern border electronic fence"}
+      - {when: "2046.06–今", zh: "第 3 三角洲步兵师工兵团团长，2047 年晋升上校", en: "Commander of the Engineer Regiment, 3rd Delta Infantry Division; colonel from 2047"}
+    party: {zh: "[[pty_zp6ddf]]（2035 年入党）", en: "[[pty_zp6ddf]] (joined 2035)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "卢卡什·列德尼克是维萨科采石场爆破工的儿子，从小知道药要顺着石头的纹路下，到了三角洲，他手下却连一块像样的石头也没有，只有淤泥。封锁线的二十座哨楼和电子围栏的一万多根桩都是他带人打的，围栏在通往布拉什科的那一段停了下来，图纸上写着「待续」，他至今把那张图纸锁在柜子里，没有人来要过。他左耳在一次试爆中震坏，开会总坐在桌子的左端。1982 年堵口的老工兵还活着三位，每年春天他派车接他们到团里吃一顿鱼。"
+      en: "Lukash Ledenik, the son of a blaster at the Visako quarry, learned as a boy to lay a charge along the grain of the rock; in the delta he found himself without a decent stone to work on, only silt. The twenty watchtowers of the cordon and the ten thousand and more piles of the electronic fence are his men's work. Where the border turns to face Brashko the fence stopped, the drawing marked 'to be continued', and he still keeps that drawing locked in a cupboard; nobody has ever asked for it. A trial charge ruined his left ear, and he always takes the left end of the table at meetings. Three of the sappers who stopped the breach in 1982 are still alive, and every spring he sends a car to bring them to the regiment for a fish dinner."
+    honours:
+      - {order: ord_pkr7wh, grade: third_class, years: [2045], note: {zh: "北部边境电子围栏", en: "for the northern border electronic fence"}}
+      - {order: ord_dbxa1k, years: [2038]}
+      - {order: ord_pywz26, years: [2036]}
+    look: "a square granite-like jaw, coarse black hair cut to a brush, a heavy black moustache, dark brown eyes, scarred knuckles, a stocky powerful build"
+
+  - id: per_4564ma  # 克韦塔·库米奇
+    state: div_srn7wv
+    local: {art-x-vanian: "Kveta Kumić"}
+    sex: f
+    born: {date: "2008-02-11", place: div_g5r12g}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "中校", en: "Lieutenant Colonel"}
+    posts:
+      - {body: mil_bhw44s, zh: "第 3 三角洲步兵师工兵团副团长", en: "Deputy Commander of the Engineer Regiment, 3rd Delta Infantry Division", since: "2048.07"}
+    career:
+      - {when: "2008.02", zh: "生于[[div_g5r12g]]的鱼塘边，父母养鲤鱼和鳗鱼，兄妹四人都在塘埂上长大", en: "Born by the fish ponds of [[div_g5r12g]], where her parents raised carp and eels; one of four children who grew up on the pond banks"}
+      - {when: "2026–2030", zh: "国民军军事学院工兵专业学员，毕业授少尉衔", en: "Engineer cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2030–2037", zh: "国民军陆军第 3 三角洲步兵师舟桥营排长、连长，2036 年在列维纳河口架设给封锁线运料的浮桥", en: "Platoon leader, then company commander, bridging battalion, 3rd Delta Infantry Division, National Army Land Forces; in 2036 built the pontoon bridge over the Levina estuary that carried materials to the cordon"}
+      - {when: "2037–2040", zh: "第 3 三角洲步兵师工兵团作战参谋（少校）", en: "Operations officer, Engineer Regiment, 3rd Delta Infantry Division (major)"}
+      - {when: "2040–2046", zh: "第 3 三角洲步兵师舟桥营营长（少校、中校）", en: "Commander of the bridging battalion, 3rd Delta Infantry Division (major, then lieutenant colonel)"}
+      - {when: "2044", zh: "三角洲洪水时率营在纳西普县决口两侧连接浮桥，让卡车把石料直接开到缺口上", en: "In the delta flood joined pontoons across both sides of the breach in Nasip County so that lorries could drive stone straight to the gap"}
+      - {when: "2046–2048", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2048.07–今", zh: "第 3 三角洲步兵师工兵团副团长，团长是[[per_99n5y2]]，主管枯水年的引水工程和舟桥营的调度", en: "Deputy Commander of the Engineer Regiment, 3rd Delta Infantry Division, under [[per_99n5y2]], in charge of the dry-year water work and the tasking of the bridging battalion"}
+    party: {zh: "[[pty_zp6ddf]]（2039 年入党）", en: "[[pty_zp6ddf]] (joined 2039)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "克韦塔·库米奇是养鱼人的女儿，四岁会游泳，六岁会开塘闸，军校体检时水下憋气的纪录至今没有人破。2044 年洪水，纳西普县的海堤裂开一个口子，她让舟桥营把浮桥一节节锚在急流里，卡车开着大灯在上面倒石头，天亮时口子合上了。当时的师长[[per_91t34j]]自己当过舟桥营营长，事后只问她丢了几个锚。枯水年她带人去给鱼塘和稻田引水，养鱼的和种稻的为谁先放水吵架，她按塘和田的深浅排出一张钟点表，两边都骂过她，也都照着用。"
+      en: "Kveta Kumich, a fish farmer's daughter, could swim at four and work a pond sluice at six, and nobody has yet beaten the time she held her breath under water at her academy medical. When the sea wall of Nasip County split in the flood of 2044 she had the bridging battalion anchor its pontoons section by section in the race, lorries tipped stone from them by headlight, and by dawn the gap was closed. The division commander, [[per_91t34j]], who had once led the battalion himself, only asked her afterwards how many anchors she had lost. In dry years she takes her people out to bring water to ponds and paddies; when fish farmers and rice farmers quarrel over whose turn it is, she draws up a timetable by the depth of each pond and field, which both sides have cursed and both sides use."
+    honours:
+      - {order: ord_pkr7wh, grade: third_class, years: [2044], note: {zh: "三角洲洪水", en: "for the delta flood"}}
+      - {order: ord_pywz26, years: [2036]}
+    look: "a strong tanned face, sun-lightened chestnut hair in a thick plait pinned up, green eyes, a chipped front tooth, broad swimmer's shoulders"
+
+  - id: per_ec55rj  # 维特克·卢卡尔
+    state: div_srn7wv
+    local: {art-x-vanian: "Vitek Lukar"}
+    sex: m
+    born: {date: "2003-05-30", place: div_qgfckj}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "无宗教", en: "None"}
+    rank: {zh: "上校", en: "Colonel"}
+    posts:
+      - {body: mil_tefyb5, zh: "第 1 机械化师坦克团团长", en: "Commander of the Tank Regiment, 1st Mechanised Division", since: "2044.04"}
+    career:
+      - {when: "2003.05", zh: "生于[[div_qgfckj]]，父亲是恰尔纳装甲车辆厂的试车员，母亲在厂医院当护士", en: "Born in [[div_qgfckj]]; his father was a test driver at the Charna Armoured Vehicle Works and his mother a nurse at the works hospital"}
+      - {when: "2021–2025", zh: "国民军军事学院装甲兵专业学员，毕业授少尉衔", en: "Armour cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2025–2031", zh: "国民军陆军第 1 机械化师坦克团第 1 坦克营排长、连长", en: "Platoon leader, then company commander, 1st Tank Battalion, Tank Regiment, 1st Mechanised Division, National Army Land Forces"}
+      - {when: "2031–2033", zh: "坦克团作战参谋（少校）", en: "Operations officer, Tank Regiment (major)"}
+      - {when: "2033–2038", zh: "坦克团第 2 坦克营营长（少校、中校），2034 年起师长是[[per_yjh0sv]]，也是这个营的老营长", en: "Commander of the 2nd Tank Battalion, Tank Regiment (major, then lieutenant colonel); from 2034 the division commander was [[per_yjh0sv]], himself a former commander of the battalion"}
+      - {when: "2038–2040", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2040–2044", zh: "第 1 机械化师作战科科长（上校）", en: "Head of the operations section, 1st Mechanised Division (colonel)"}
+      - {when: "2044.04–今", zh: "第 1 机械化师坦克团团长，每年负责建国日阅兵的坦克方队", en: "Commander of the Tank Regiment, 1st Mechanised Division, in charge each year of the tank column in the founding-day parade"}
+    party: {zh: "[[pty_zp6ddf]]（2033 年入党）", en: "[[pty_zp6ddf]] (joined 2033)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "维特克·卢卡尔的父亲在恰尔纳试了三十年新车，家里饭桌上谈的是变速箱，他十五岁就在试验场的泥地里开过坦克，违反了三条规定。他是陆军司令[[per_yjh0sv]]在第 2 坦克营的隔代继任者，每年建国日阅兵，由他亲自检查司令要坐的那辆坦克，连炮塔上的扶手都要用力拽三下。他当过四年师作战科科长，2043 年「白色星期日」那三天在师部值班，电话记录写了四十一页，后来有记者问起，他说「都归档了」。他主张团里的驾驶员先学修车再学开车，新兵头三个月摸不到操纵杆。"
+      en: "Vitek Lukar's father spent thirty years testing new vehicles at Charna, dinner-table talk was of gearboxes, and at fifteen he had already driven a tank through the mud of the proving ground, breaking three regulations. In the 2nd Tank Battalion he held the command that the Commander of the Land Forces, [[per_yjh0sv]], had once held, and before each founding-day parade he checks the commander's tank himself, giving the handrail on the turret three hard pulls. He was head of the division's operations section for four years and on duty at headquarters through the three days of 'White Sunday' in 2043; his telephone log ran to forty-one pages, and when a reporter asked about it later he said it was all in the archive. He holds that a driver should learn to repair a tank before he learns to drive one, and recruits do not touch the controls for their first three months."
+    honours:
+      - {order: ord_pkr7wh, grade: third_class, years: [2042]}
+      - {order: ord_dbxa1k, years: [2043]}
+      - {order: ord_8zea3m, years: [2045], note: {zh: "建国日阅兵", en: "for the founding-day parade"}}
+    look: "a compact low-built man, a flat-nosed face with old acne scars, black hair thinning at the crown, oil-dark fingernails, watchful grey eyes, clean-shaven"
+
+  - id: per_4gcnaj  # 奥斯卡尔·谢拉克
+    state: div_srn7wv
+    local: {art-x-vanian: "Oskar Selak"}
+    sex: m
+    born: {date: "2007-10-04", place: div_zf1adr}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "中校", en: "Lieutenant Colonel"}
+    posts:
+      - {body: mil_tefyb5, zh: "第 1 机械化师坦克团副团长", en: "Deputy Commander of the Tank Regiment, 1st Mechanised Division", since: "2048.10"}
+    career:
+      - {when: "2007.10", zh: "生于[[div_zf1adr]]的土豆田边，家里的地挨着国民军第一机械化师营地的围墙", en: "Born among the potato fields of [[div_zf1adr]], on a farm that runs up to the wall of the National Army First Mechanised Division Camp"}
+      - {when: "2025–2029", zh: "国民军军事学院装甲兵专业学员，毕业授少尉衔", en: "Armour cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2029–2036", zh: "国民军陆军第 1 机械化师坦克团第 2 坦克营排长、连长，2033 年起营长是[[per_ec55rj]]", en: "Platoon leader, then company commander, 2nd Tank Battalion, Tank Regiment, 1st Mechanised Division, National Army Land Forces; from 2033 under the battalion commander [[per_ec55rj]]"}
+      - {when: "2036–2040", zh: "坦克团修理营副营长、营长（少校）", en: "Deputy commander, then commander, of the regiment's repair battalion (major)"}
+      - {when: "2040–2042", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2042–2048", zh: "坦克团第 1 坦克营营长（中校）", en: "Commander of the 1st Tank Battalion, Tank Regiment (lieutenant colonel)"}
+      - {when: "2046", zh: "演习中两辆坦克在恰尔纳试验场的涉水池里熄火，一名驾驶员溺亡，他作为营长受到严重警告", en: "In an exercise two tanks stalled in the wading pool at the Charna proving ground and a driver drowned; as battalion commander he received a severe reprimand"}
+      - {when: "2048.10–今", zh: "第 1 机械化师坦克团副团长，团长是[[per_ec55rj]]，主管驾驶训练和装备维修", en: "Deputy Commander of the Tank Regiment, 1st Mechanised Division, under [[per_ec55rj]], in charge of driver training and maintenance"}
+    party: {zh: "[[pty_zp6ddf]]（2037 年入党）", en: "[[pty_zp6ddf]] (joined 2037)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "奥斯卡尔·谢拉克家的土豆田和师营地只隔一道围墙，他小时候趴在墙头数坦克，父亲靠发动机的声音知道该不该收工。2046 年演习，他营里的一名驾驶员在涉水池里溺亡，此后全团涉水以前，他要亲自下池子走一遍，冬天也不例外，潜水服是自己花钱买的。他每年九月把休假用在家里的收薯上，团里的人知道那一周打他的电话，背景里会有挖薯机的声音。他和那名驾驶员的父亲通信，每年寄一箱土豆，对方回寄苹果。"
+      en: "Only a wall separated the Selak family's potatoes from the division's camp; as a boy Oskar Selak lay along the top of it counting tanks, and his father knew from the sound of the engines when to stop work. In an exercise in 2046 one of his battalion's drivers drowned in a wading pool. Since then, before any tank of the regiment wades, he walks through the water himself, in winter too, in a diving suit he paid for. He spends his leave every September lifting the family potatoes, and the regiment knows that anyone who telephones that week will hear the digger in the background. He writes to the dead driver's father, sends him a crate of potatoes each year, and gets apples in return."
+    honours:
+      - {order: ord_8zea3m, years: [2045], note: {zh: "建国日阅兵", en: "for the founding-day parade"}}
+    look: "a big raw-boned farmer's frame, a long fair face, reddish-blond hair cropped short, invisible eyelashes, a sunburnt neck, a light stubble"
+
+  - id: per_00ykgb  # 达利博尔·谢韦列茨
+    state: div_srn7wv
+    local: {art-x-vanian: "Dalibor Severec"}
+    sex: m
+    born: {date: "2003-02-22", place: div_nbpdg2}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "上校", en: "Colonel"}
+    posts:
+      - {body: mil_4t76kj, zh: "第 2 战斗机大队大队长", en: "Commander of the 2nd Fighter Group", since: "2044.03"}
+      - {body: div_srn7wv, zh: "克列梅拉空军基地司令", en: "Commander of Kremela Air Base", since: "2044.03"}
+    career:
+      - {when: "2003.02", zh: "生于[[div_nbpdg2]]的林区，父亲养蜂，母亲在伐木营地做饭", en: "Born in the forests of [[div_nbpdg2]]; his father kept bees and his mother cooked for a logging camp"}
+      - {when: "2021–2025", zh: "国民军空军学院战斗机飞行专业学员，毕业授少尉衔", en: "Fighter cadet at the National Army Air Force Academy; commissioned second lieutenant"}
+      - {when: "2025–2033", zh: "国民军空军克列梅拉空军基地第 2 战斗机大队飞行员、长机，和[[per_9h77pd]]同在第 1 中队", en: "Pilot, then flight leader, 2nd Fighter Group, Kremela Air Base, National Army Air Force, in the 1st Squadron with [[per_9h77pd]]"}
+      - {when: "2033–2039", zh: "第 2 战斗机大队第 2 中队中队长（少校、中校），2036 年以前大队长是[[per_pq7tpm]]", en: "Commander of the 2nd Squadron, 2nd Fighter Group (major, then lieutenant colonel); until 2036 under the group commander [[per_pq7tpm]]"}
+      - {when: "2039–2041", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2041–2043", zh: "国民军空军学院仪表飞行教研室主任", en: "Head of the instrument flying department, National Army Air Force Academy"}
+      - {when: "2043–2044", zh: "第 2 战斗机大队副大队长，接替[[per_c9ejd5]]", en: "Deputy Commander of the 2nd Fighter Group, succeeding [[per_c9ejd5]]"}
+      - {when: "2044.03–今", zh: "第 2 战斗机大队大队长兼克列梅拉空军基地司令，接替[[per_9h77pd]]，2045 年晋升上校", en: "Commander of the 2nd Fighter Group and of Kremela Air Base, succeeding [[per_9h77pd]]; colonel from 2045"}
+    party: {zh: "[[pty_zp6ddf]]（2033 年入党）", en: "[[pty_zp6ddf]] (joined 2033)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "达利博尔·谢韦列茨的父亲在亚沃尔县的林子里养蜂，他说自己学盲降是从看蜜蜂回巢开始的，雾里它们也不走错门。他在两头是山的跑道上落了两千多次，写了大队的盲降手册，又到空军学院教了两年仪表飞行，如今每年来基地受训一个月的学员，第一次落地时后座坐的都是他。大队的第 2 中队在 2041 年撤掉，那是他带了六年的中队，他把中队的旗子叠好放在自己办公室的抽屉里。盆地里的旅馆老板来抱怨早上六点的起飞声，他请人家到塔台喝过一次咖啡，起飞时间没有改。"
+      en: "Dalibor Severets's father kept bees in the forests of Yavor County, and he says his blind landings began with watching them come home, since even in fog they never took the wrong door. He has landed more than two thousand times on a runway with a mountain at each end, wrote the group's blind-landing manual and taught instrument flying at the Air Force Academy for two years; when each year's cadets come to the base for their month, he is in the back seat for every first landing. The 2nd Squadron, which he had led for six years, was disbanded in 2041, and its flag lies folded in a drawer of his office. When the innkeepers of the basin came to complain about the six o'clock take-off he gave them coffee in the control tower; the take-off is still at six."
+    honours:
+      - {order: ord_pkr7wh, grade: third_class, years: [2041], note: {zh: "克列梅拉山区雪灾救援", en: "for rescue work in the Kremela snow disaster"}}
+      - {order: ord_dbxa1k, years: [2046]}
+    look: "a calm oval face, deep-set hazel eyes, dark chestnut hair brushed straight back with silver temples, a short trimmed beard, a small bee-sting scar on the eyelid"
+
+  - id: per_23bepq  # 卢卡·日瓦克
+    state: div_srn7wv
+    local: {art-x-vanian: "Luka Živak"}
+    sex: m
+    born: {date: "2008-07-17", place: div_470r23}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "无宗教", en: "None"}
+    rank: {zh: "中校", en: "Lieutenant Colonel"}
+    posts:
+      - {body: mil_4t76kj, zh: "第 2 战斗机大队副大队长", en: "Deputy Commander of the 2nd Fighter Group", since: "2047.10"}
+    career:
+      - {when: "2008.07", zh: "生于[[div_470r23]]，父亲是铜矿的卷扬机工，母亲管矿上的澡堂", en: "Born in [[div_470r23]]; his father worked the winding gear at the copper mine and his mother ran the pithead baths"}
+      - {when: "2026–2030", zh: "国民军空军学院战斗机飞行专业学员，毕业授少尉衔", en: "Fighter cadet at the National Army Air Force Academy; commissioned second lieutenant"}
+      - {when: "2030–2037", zh: "国民军空军克列梅拉空军基地第 2 战斗机大队第 2 中队飞行员、长机，2033 年起中队长是[[per_00ykgb]]", en: "Pilot, then flight leader, 2nd Squadron, 2nd Fighter Group, Kremela Air Base, National Army Air Force; from 2033 under the squadron commander [[per_00ykgb]]"}
+      - {when: "2037–2041", zh: "第 1 战斗机团第 3 中队副中队长（少校），团长以下飞值班最多的飞行员", en: "Deputy commander of the 3rd Squadron, 1st Fighter Regiment (major), the pilot with most alert duty in the regiment"}
+      - {when: "2041–2045", zh: "两个中队合并后第 2 战斗机大队唯一的中队的中队长（中校）", en: "Commander of the 2nd Fighter Group's one squadron after its two were merged (lieutenant colonel)"}
+      - {when: "2043", zh: "起落架放不下来，在雪地里迫降，飞机修了五个月后重新飞行", en: "Belly-landed in the snow when his landing gear jammed; the aircraft flew again after five months' repair"}
+      - {when: "2045–2047", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2047.10–今", zh: "第 2 战斗机大队副大队长，大队长是[[per_00ykgb]]", en: "Deputy Commander of the 2nd Fighter Group under [[per_00ykgb]]"}
+    party: {zh: "[[pty_zp6ddf]]（2039 年入党）", en: "[[pty_zp6ddf]] (joined 2039)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "卢卡·日瓦克是鲁多韦茨卷扬机工的儿子，父亲每天把几百人放下井再拉上来，他说开飞机和开卷扬机的道理一样，要紧的是把人带回来。2043 年冬天他的起落架卡住，跳伞的命令已经下了，他绕着盆地飞了二十分钟耗油，用机腹落在跑道旁的雪地上，那架飞机现在还在飞，机腹上留着一块颜色不同的蒙皮。大队只剩十二架飞机，他主管维修排程，每一架的脾气都写在一张卡片上。他每个月回鲁多韦茨跟父亲的老同事打一次保龄球，输了从不找借口。"
+      en: "Luka Zhivak is the son of a winding-engine man at Rudovets who lowered several hundred men a day and brought them up again, and he says flying is the same trade: what matters is getting people back. In the winter of 2043 his undercarriage jammed and he was ordered to bail out; he circled the basin for twenty minutes to burn off fuel and set the fighter down on its belly in the snow beside the runway. It still flies, with one patch of skin on its belly of a different colour. The group has only twelve aircraft left, and he plans their maintenance, keeping each machine's temper noted on a card. Once a month he goes home to Rudovets to bowl with his father's old workmates, and never makes excuses when he loses."
+    honours:
+      - {order: ord_dbxa1k, years: [2043]}
+      - {order: ord_8zea3m, years: [2040], note: {zh: "建国日阅兵", en: "for the founding-day parade"}}
+    look: "a narrow handsome face, jet-black curly hair, olive skin, a dimple in the left cheek, a slightly crooked jaw, a short slim build"
+
+  - id: per_p56t4j  # 蒂洪·诺维奇
+    state: div_srn7wv
+    local: {art-x-vanian: "Tihon Nović"}
+    sex: m
+    born: {date: "2002-09-12", place: div_a60yas}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "海军上校", en: "Captain First Rank"}
+    posts:
+      - {body: mil_8d8jcr, zh: "海军航空团团长", en: "Commander of the Naval Aviation Regiment", since: "2045.03"}
+    career:
+      - {when: "2002.09", zh: "生于[[div_a60yas]]的老港，父亲开渡轮，母亲在石堤上卖鱼", en: "Born at the old harbour of [[div_a60yas]]; his father was a ferry skipper and his mother sold fish on the stone mole"}
+      - {when: "2020–2024", zh: "国民军海军学院航空专业学员，毕业授海军少尉衔", en: "Aviation cadet at the National Army Naval Academy; commissioned sub-lieutenant"}
+      - {when: "2024–2032", zh: "国民军海军东海岸舰队海军航空团反潜直升机中队飞行员、机长", en: "Pilot, then aircraft captain, anti-submarine helicopter squadron, Naval Aviation Regiment, East Coast Fleet, National Army Navy"}
+      - {when: "2032–2037", zh: "赴中国接收轻型护卫舰「格鲁沙克」号，2033 年起任舰载直升机分队第一任队长（海军少校），舰长是[[per_tasa6s]]", en: "Went to China to take over the light frigate Grushak and from 2033 was the first leader of her helicopter detachment (captain third rank) under her captain, [[per_tasa6s]]"}
+      - {when: "2037–2039", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2039–2045", zh: "海军航空团反潜直升机中队中队长、副团长（海军中校）", en: "Commander of the anti-submarine squadron, then Deputy Commander, Naval Aviation Regiment (captain second rank)"}
+      - {when: "2044", zh: "三角洲洪水时航空站跑道淹了一半，他把直升机移到河口灯塔旁的堤上，六天里指挥飞了三百多架次", en: "When the delta flood drowned half the station's runway, moved the helicopters to the dyke beside the estuary lighthouse and directed more than three hundred sorties in six days"}
+      - {when: "2045.03–今", zh: "东海岸舰队海军航空团团长，2046 年晋升海军上校", en: "Commander of the Naval Aviation Regiment, East Coast Fleet; captain first rank from 2046"}
+    party: {zh: "[[pty_zp6ddf]]（2034 年入党）", en: "[[pty_zp6ddf]] (joined 2034)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "蒂洪·诺维奇是帕米亚渡轮船长的儿子，最早在父亲的船尾学会看浪，后来「格鲁沙克」号上第一次有直升机降落，开的就是他，甲板只比旋翼宽三米。[[per_tasa6s]]当舰长时要求他六级浪也能落，他练了一个冬天才答应。2044 年洪水以后，他在航空站的机库外墙上画了一道蓝线，标出水淹到的高度，新来的飞行员要先站在线下面听他讲那六天。他把度假季驻帕米亚的搜救机组当成给年轻人的奖赏，自己每年八月也去飞一个星期，顺便看看还在摆渡的弟弟。"
+      en: "Tikhon Novich, a ferry skipper's son from Pamya, learned to read waves from the stern of his father's boat, and he was at the controls when a helicopter first came down on the Grushak, on a deck three metres wider than its rotor. Her captain then, [[per_tasa6s]], wanted him able to land in a force-six sea, and he practised all winter before he would agree. After the flood of 2044 he had a blue line painted on the outer wall of the station's hangar at the height the water reached, and new pilots stand under it to hear about those six days. He treats the summer rescue detachment at Pamya as a reward for the young crews, and flies a week there himself every August, which also lets him see his brother, who still runs the ferry."
+    honours:
+      - {order: ord_pkr7wh, grade: third_class, years: [2044], note: {zh: "三角洲洪水空中救援", en: "for air rescue in the delta flood"}}
+      - {order: ord_dbxa1k, years: [2047]}
+      - {order: ord_pywz26, years: [2036]}
+    look: "a deeply tanned square face, salt-white hair cut short, bright blue eyes, a grey-flecked stubble, a gold tooth, a sturdy sailor's build"
+
+  - id: per_bc0fcv  # 尤利娅·泽连恰克
+    state: div_srn7wv
+    local: {art-x-vanian: "Julija Zelenčak"}
+    sex: f
+    born: {date: "2007-03-08", place: div_17jf4n}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "无宗教", en: "None"}
+    rank: {zh: "海军中校", en: "Captain Second Rank"}
+    posts:
+      - {body: mil_8d8jcr, zh: "海军航空团副团长", en: "Deputy Commander of the Naval Aviation Regiment", since: "2047.04"}
+    career:
+      - {when: "2007.03", zh: "生于[[div_17jf4n]]河口的渔村，父亲打鱼，母亲在泰尔纳的罐头厂上班", en: "Born in the fishing village at the river mouth in [[div_17jf4n]]; her father fished and her mother worked at the Terna cannery"}
+      - {when: "2025–2029", zh: "国民军海军学院航空专业学员，毕业授海军少尉衔", en: "Aviation cadet at the National Army Naval Academy; commissioned sub-lieutenant"}
+      - {when: "2029–2036", zh: "国民军海军东海岸舰队海军航空团搜救中队飞行员、机长，六个夏天驻帕米亚", en: "Pilot, then aircraft captain, rescue squadron, Naval Aviation Regiment, East Coast Fleet, National Army Navy; spent six summers at Pamya"}
+      - {when: "2036–2040", zh: "「复兴」号舰载直升机分队队长（海军上尉、海军少校），舰长是[[per_t8ktw6]]（至 2037 年）", en: "Leader of the helicopter detachment on the Revival (captain-lieutenant, then captain third rank), until 2037 under her captain, [[per_t8ktw6]]"}
+      - {when: "2040–2045", zh: "海军航空团搜救中队中队长", en: "Commander of the rescue squadron, Naval Aviation Regiment"}
+      - {when: "2044", zh: "三角洲洪水第一夜带四个机组从屋顶上接下一百一十七人", en: "On the first night of the delta flood led four crews that lifted a hundred and seventeen people off rooftops"}
+      - {when: "2045–2047", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2047.04–今", zh: "东海岸舰队海军航空团副团长（海军中校），团长是[[per_p56t4j]]，主管飞行训练和帕米亚的度假季搜救", en: "Deputy Commander of the Naval Aviation Regiment, East Coast Fleet (captain second rank), under [[per_p56t4j]], in charge of flying training and the summer rescue duty at Pamya"}
+    party: {zh: "[[pty_zp6ddf]]（2037 年入党）", en: "[[pty_zp6ddf]] (joined 2037)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "尤利娅·泽连恰克九岁那年，父亲的船在普里博伊外海翻了，把他吊上来的就是海军航空团的直升机，她后来在团里查到了那天的飞行记录，当年的绞车手成了她的教员。她在搜救中队飞了十几年，2044 年洪水第一夜，四个机组在停电的城区上空找手电光，接下一百一十七人，最小的一个生下来才两天。她规定搜救机组每次出动后都要把获救者的名字写进本子，写不出名字的写穿什么衣服。那本子已经用到第九册，第一册第三页上是她父亲。"
+      en: "When Yuliya Zelenchak was nine her father's boat went over off Priboy, and it was a Naval Aviation Regiment helicopter that winched him up; years later she found that day's flight record in the regiment, and the winchman became her instructor. She flew with the rescue squadron for more than a decade. On the first night of the 2044 flood her four crews searched a blacked-out town for the light of torches and brought off a hundred and seventeen people, the youngest two days old. She has every rescue crew write down the names of those they save, or, failing a name, what they were wearing. The book is now in its ninth volume, and her father is on the third page of the first."
+    honours:
+      - {order: ord_pkr7wh, grade: third_class, years: [2044], note: {zh: "三角洲洪水空中救援", en: "for air rescue in the delta flood"}}
+      - {order: ord_8zea3m, years: [2040], note: {zh: "海军建军一百周年", en: "for the Navy's centenary"}}
+    look: "a slim angular face, very short dark-brown hair, wide grey eyes with fine lines, a straight nose with a small bump, a long neck, sun-freckled skin"
+
+  - id: per_xfxptb  # 维托·奥列霍夫
+    state: div_srn7wv
+    local: {art-x-vanian: "Vito Orehov"}
+    sex: m
+    born: {date: "2001-05-06", place: div_er4q72}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "上校", en: "Colonel"}
+    posts:
+      - {body: mil_k15e5n, zh: "南部边防支队支队长", en: "Commander of the Southern Border Detachment", since: "2043.02"}
+    career:
+      - {when: "2001.05", zh: "生于[[div_er4q72]]，父亲在大学印刷所排字，祖父是从卡尔诺瓦翻山来念书、后来留下的", en: "Born in [[div_er4q72]]; his father was a compositor at the university press, and his grandfather had come over the mountains from Karnova to study and stayed"}
+      - {when: "2019–2023", zh: "国民军军事学院边防专业学员，毕业授少尉衔", en: "Border-guard cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2023–2029", zh: "边防部队南部边防支队斯拉夫纳边防营排长、连长，2028 年以前营长是[[per_tbvsdy]]", en: "Platoon leader, then company commander, Slavna Border Battalion, Southern Border Detachment, Border Troops; until 2028 under the battalion commander [[per_tbvsdy]]"}
+      - {when: "2029–2032", zh: "南部边防支队作战参谋（少校），支队长先是[[per_vz0pd7]]，后是[[per_tbvsdy]]", en: "Operations officer, Southern Border Detachment (major), first under [[per_vz0pd7]] and then under [[per_tbvsdy]]"}
+      - {when: "2032–2037", zh: "斯拉夫纳边防营营长（中校）", en: "Commander of the Slavna Border Battalion (lieutenant colonel)"}
+      - {when: "2037–2039", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2039–2043", zh: "边防部队司令部作战处副处长（上校），参谋长是[[per_vz0pd7]]", en: "Deputy Head of the Operations Section, Border Troops headquarters (colonel), under the chief of staff [[per_vz0pd7]]"}
+      - {when: "2043.02–今", zh: "边防部队南部边防支队支队长", en: "Commander of the Southern Border Detachment, Border Troops"}
+    party: {zh: "[[pty_zp6ddf]]（2032 年入党）", en: "[[pty_zp6ddf]] (joined 2032)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "维托·奥列霍夫的祖父六十年前从卡尔诺瓦翻山到斯拉夫纳念书，娶了本地姑娘没有回去，山那边至今有他的堂亲，每年述职时他都把这几个名字主动写在表上。他在南部边境干了快三十年，和对面的边防军官隔着界碑下通信棋，一局要下两个月，棋谱贴在支队部的走廊里。北部要装的那种电子围栏，上级也问过南部要不要，他回信说山上每年冬天积雪三米，围栏撑不过二月。口岸开始查旅客的手机以后，卡尔诺瓦那边来的亲戚不再过境，他改在每年秋天的牧人集市上和他们见面。"
+      en: "Vito Orekhov's grandfather came over the mountains from Karnova to study at Slavna some sixty years ago, married a local girl and never went back; there are still cousins on the other side, and he volunteers their names on every annual report. He has been on the southern border for nearly thirty years and plays chess by post across the boundary stone with the officer opposite, two months to a game, with the scores pinned up along the corridor at detachment headquarters. When he was asked whether the south wanted the electronic fence being fitted in the north, he wrote back that three metres of snow lie on the mountain every winter and no fence would last past February. Since the crossings began searching travellers' telephones his relatives from Karnova have stopped coming over, and he meets them instead at the herdsmen's market each autumn."
+    honours:
+      - {order: ord_pkr7wh, grade: third_class, years: [2045]}
+      - {order: ord_dbxa1k, years: [2048]}
+      - {order: ord_8zea3m, years: [2040], note: {zh: "边防部队建军一百周年", en: "for the Border Troops' centenary"}}
+    look: "a long intelligent face, a high domed forehead, wavy iron-grey hair, half-moon reading glasses, a neat grey moustache, dark eyes, a slight build"
+
+  - id: per_zxv1cm  # 卡米尔·米拉克
+    state: div_srn7wv
+    local: {art-x-vanian: "Kamil Mirak"}
+    sex: m
+    born: {date: "2004-07-21", place: div_58qqwr}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "中校", en: "Lieutenant Colonel"}
+    posts:
+      - {body: mil_k15e5n, zh: "南部边防支队副支队长", en: "Deputy Commander of the Southern Border Detachment", since: "2045.11"}
+    career:
+      - {when: "2004.07", zh: "生于[[div_58qqwr]]，家里种麦子，地头就是界碑，母亲在口岸停车场卖奶酪饼", en: "Born in [[div_58qqwr]] on a wheat farm that ends at a boundary stone; his mother sold cheese pies in the crossing's lorry park"}
+      - {when: "2022–2026", zh: "国民军军事学院边防专业学员，毕业授少尉衔", en: "Border-guard cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2026–2033", zh: "边防部队南部边防支队泰尔纳边防营排长、口岸连连长", en: "Platoon leader, then commander of the crossing company, Terna Border Battalion, Southern Border Detachment, Border Troops"}
+      - {when: "2033–2036", zh: "边防部队北部边防支队作战参谋（少校），2035 年冬天在奥兹瓦尔卡口岸值勤", en: "Operations officer, Northern Border Detachment, Border Troops (major); on duty at the Ozvarka crossing in the winter of 2035"}
+      - {when: "2036–2043", zh: "泰尔纳边防营营长（少校、中校）", en: "Commander of the Terna Border Battalion (major, then lieutenant colonel)"}
+      - {when: "2043–2045", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2045.11–今", zh: "边防部队南部边防支队副支队长，支队长是[[per_xfxptb]]，主管两个口岸", en: "Deputy Commander of the Southern Border Detachment, Border Troops, under [[per_xfxptb]], in charge of the two crossings"}
+    party: {zh: "[[pty_zp6ddf]]（2035 年入党）", en: "[[pty_zp6ddf]] (joined 2035)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "卡米尔·米拉克家的麦田种到界碑为止，收割机要在碑前掉头，对面那户特里瓦莱农民小时候借给过他一只足球，至今没有还。他当泰尔纳边防营营长时，给界碑附近的农户发了只能走到田头的通行证，两边借机器不必再绕道口岸，这个办法后来写进了支队的规定。北部开始查「人道物资」只验封条的那个冬天，他正好在奥兹瓦尔卡值勤，回到南部以后，他要求两个口岸的香料车也按一样的手续走，被支队长驳了回来。他会做母亲的奶酪饼，口岸圣诞节值班时做给哨兵吃。"
+      en: "Kamil Mirak's family sowed their wheat right up to the boundary stone, where the harvester has to turn round, and the Trivalian farmer's boy opposite once lent him a football that he has still not given back. As commander of the Terna Border Battalion he issued farmers near the stones with passes good only as far as the edge of the field, so that the two sides could lend each other machines without going round by the crossing, and the practice is now in the detachment's rules. He happened to be on duty at Ozvarka the winter the north began checking only the seals on 'humanitarian supplies'; back in the south he proposed that the spice lorries go through the same way, and was turned down by his commander. He makes his mother's cheese pies and serves them to the sentries when they work Christmas at the crossing."
+    honours:
+      - {order: ord_pkr7wh, grade: fourth_class, years: [2044]}
+      - {order: ord_pywz26, years: [2036]}
+    look: "a broad freckled face, thick wheat-blond hair, a full blond beard, small cheerful blue eyes, a wide neck, a paunch beginning under the belt"
+
+  - id: per_zx7jaw  # 克谢尼娅·科瓦列克
+    state: div_srn7wv
+    local: {art-x-vanian: "Ksenia Kovalek"}
+    sex: f
+    born: {date: "2006-01-15", place: div_nmtjgx}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "无宗教", en: "None"}
+    rank: {zh: "中校", en: "Lieutenant Colonel"}
+    posts:
+      - {body: mil_k15e5n, zh: "南部边防支队参谋长", en: "Chief of Staff of the Southern Border Detachment", since: "2046.09"}
+    career:
+      - {when: "2006.01", zh: "生于[[div_nmtjgx]]，父亲在养路队开推土机，母亲管县城的司机旅店", en: "Born in [[div_nmtjgx]]; her father drove a bulldozer for the road crew and her mother kept the lorry drivers' inn in the county town"}
+      - {when: "2024–2028", zh: "国民军军事学院边防专业学员，毕业授少尉衔", en: "Border-guard cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2028–2034", zh: "边防部队察尔塔边防支队阿赫塔里北山口边防营排长、连长", en: "Platoon leader, then company commander, Akhtari North Pass Border Battalion, Tsarta Border Detachment, Border Troops"}
+      - {when: "2034–2039", zh: "边防部队司令部侦察局参谋（上尉、少校）", en: "Staff officer, Border Reconnaissance Directorate, Border Troops headquarters (captain, then major)"}
+      - {when: "2039–2044", zh: "南部边防支队斯拉夫纳边防营副营长", en: "Deputy commander of the Slavna Border Battalion, Southern Border Detachment"}
+      - {when: "2041.02", zh: "捷什尼纳县雪崩埋住了山口下的一段公路，她带搜索犬挖出九名司机", en: "Dug nine drivers out with search dogs when an avalanche buried the road below the pass in Teshnina County"}
+      - {when: "2044–2046", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2046.09–今", zh: "边防部队南部边防支队参谋长，支队长是[[per_xfxptb]]", en: "Chief of Staff of the Southern Border Detachment, Border Troops, under [[per_xfxptb]]"}
+    party: {zh: "[[pty_zp6ddf]]（2036 年入党）", en: "[[pty_zp6ddf]] (joined 2036)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "克谢尼娅·科瓦列克在捷什尼纳县城的司机旅店里长大，大雪封山的那几天，几十个司机挤在大通铺上，她替母亲在菜单上写那个「汤」字。2041 年二月雪崩，她牵着两条搜索犬在公路上挖了一夜，九名司机都活着，其中一个是旅店的常客。如今她给支队排哨，用养路队的积雪表定每座哨所的换防日子，父亲退休以后，这张表还是由他打电话报给她。支队里最年轻的哨兵怕她，因为她查岗从不提前通知，也从不坐车，总是一个人滑雪上来。"
+      en: "Ksenia Kovalek grew up in the drivers' inn at the county town of Teshnina, and on days when snow shut the pass and dozens of men lay packed on the sleeping platform it was she who wrote the one word 'Soup' on her mother's menu. In the avalanche of February 2041 she dug along the road all night with two search dogs, and all nine drivers came out alive, one of them a regular at the inn. She now draws up the detachment's rota and sets the relief of each post by the road crew's snow table, which her father, though retired, still reads to her over the telephone. The youngest sentries are afraid of her, because she inspects without notice and never by car, but comes up alone on skis."
+    honours:
+      - {order: ord_pkr7wh, grade: fourth_class, years: [2041], note: {zh: "雪崩救援", en: "for avalanche rescue"}}
+      - {order: ord_dbxa1k, years: [2047]}
+    look: "a lean wind-tanned face with a paler band round the eyes from ski goggles, ash-brown hair in a tight knot, light grey eyes, a firm chin, a wiry build"
+
+  - id: per_mnsbxt  # 马列克·什图科夫
+    state: div_srn7wv
+    local: {art-x-vanian: "Marek Štukov"}
+    sex: m
+    born: {date: "2007-09-23", place: div_1jknys}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "天主教", en: "Catholic"}
+    rank: {zh: "中校", en: "Lieutenant Colonel"}
+    posts:
+      - {body: mil_h7cq4v, zh: "斯拉夫纳边防营营长", en: "Commander of the Slavna Border Battalion", since: "2045.06"}
+    career:
+      - {when: "2007.09", zh: "生于[[div_1jknys]]山脚下一户说北谷口音的天主教徒家，父亲放羊，冬天在滑雪场开缆车", en: "Born to a Catholic family with a north-valley accent at the foot of the mountains in [[div_1jknys]]; his father kept sheep and ran a ski lift in winter"}
+      - {when: "2025–2029", zh: "国民军军事学院边防专业学员，毕业授少尉衔", en: "Border-guard cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2029–2036", zh: "边防部队南部边防支队斯拉夫纳边防营排长、连长，2032 年起营长是[[per_xfxptb]]", en: "Platoon leader, then company commander, Slavna Border Battalion, Southern Border Detachment, Border Troops; from 2032 under the battalion commander [[per_xfxptb]]"}
+      - {when: "2036–2040", zh: "国民军山地步兵训练中心滑雪教官（上尉、少校）", en: "Ski instructor at the National Army Mountain Infantry Training Centre (captain, then major)"}
+      - {when: "2040–2043", zh: "泰尔纳边防营副营长，营长是[[per_zxv1cm]]", en: "Deputy commander of the Terna Border Battalion under [[per_zxv1cm]]"}
+      - {when: "2043–2045", zh: "国民军总参谋学院指挥参谋班学习", en: "Command and staff course, National Army General Staff College"}
+      - {when: "2045.06–今", zh: "边防部队南部边防支队斯拉夫纳边防营营长，2046 年晋升中校", en: "Commander of the Slavna Border Battalion, Southern Border Detachment, Border Troops; lieutenant colonel from 2046"}
+    party: {zh: "[[pty_zp6ddf]]（2039 年入党）", en: "[[pty_zp6ddf]] (joined 2039)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "马列克·什图科夫是斯涅日尼克县说北谷口音的天主教徒，支队里的天主教军官不多，他每年秋天在哨所门前的牧人集市上碰到的神父，就是给他施洗的那一位。集市那天哨兵只数人头，他自己也去买奶酪，买的总是山那边一位老妇人的，因为她的羊和他父亲的羊是同一群里分出来的。滑雪客滑过界的事每个冬天有十几起，他把人领回来时一路讲雪崩，讲到对方再也不想滑出旗子外面。他的口音在军校被同学学过四年，如今口岸上碰到难缠的卡尔诺瓦司机，哨兵都来请营长。"
+      en: "Marek Shtukov is one of Snezhnik County's Catholics who speak with a north-valley accent, and there are not many Catholic officers in the detachment; the priest he meets every autumn at the herdsmen's market in front of the border post is the one who baptised him. On market day the sentries only count heads, and he goes to buy cheese like everyone else, always from the same old woman from across the mountain, whose sheep were split off from his father's flock. A dozen times each winter a skier strays over the border, and he talks about avalanches all the way back until they lose any wish to go outside the flags again. Fellow cadets mimicked his accent for four years at the academy; now, when a Karnova driver at the crossing is being difficult, the sentries send for the commander."
+    honours:
+      - {order: ord_pkr7wh, grade: fourth_class, years: [2048]}
+    look: "a bony mountain face burnt dark by snow glare, shaggy brown hair, a cracked lower lip, bright amber-brown eyes, a short thick beard, long arms"
+
+  - id: per_b2370f  # 拉德克·米列克
+    state: div_srn7wv
+    local: {art-x-vanian: "Radek Mirek"}
+    sex: m
+    born: {date: "2010-03-29", place: div_f0gez6}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "无宗教", en: "None"}
+    rank: {zh: "少校", en: "Major"}
+    posts:
+      - {body: mil_h7cq4v, zh: "斯拉夫纳边防营副营长", en: "Deputy Commander of the Slavna Border Battalion", since: "2047.08"}
+    career:
+      - {when: "2010.03", zh: "生于[[div_f0gez6]]，父亲是计算所的程序员，母亲在大学医院当放射技师", en: "Born in [[div_f0gez6]]; his father was a programmer at the computing institute and his mother a radiographer at the university hospital"}
+      - {when: "2028–2032", zh: "国民军军事学院边防专业学员，毕业授少尉衔", en: "Border-guard cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2032–2038", zh: "边防部队南部边防支队斯拉夫纳边防营口岸连排长、副连长", en: "Platoon leader, then deputy commander, crossing company, Slavna Border Battalion, Southern Border Detachment, Border Troops"}
+      - {when: "2038–2042", zh: "边防部队技术保障局参谋（上尉），参加口岸人脸识别系统的调试", en: "Staff officer, Technical Border Protection Directorate, Border Troops (captain); worked on setting up the crossings' face-recognition system"}
+      - {when: "2042–2047", zh: "斯拉夫纳边防营口岸连连长（上尉、少校）", en: "Commander of the crossing company, Slavna Border Battalion (captain, then major)"}
+      - {when: "2044", zh: "系统把一名北谷的葡萄酒商误认成通缉犯，扣了十一个小时，他写检查，此后要求机器报警以后必须由人再看一遍", en: "The system took a north-valley wine merchant for a wanted man and he was held for eleven hours; Mirek wrote a self-criticism and has since required every alarm to be checked by a person"}
+      - {when: "2047.08–今", zh: "斯拉夫纳边防营副营长，营长是[[per_mnsbxt]]", en: "Deputy Commander of the Slavna Border Battalion under [[per_mnsbxt]]"}
+    party: {zh: "[[pty_zp6ddf]]（2041 年入党）", en: "[[pty_zp6ddf]] (joined 2041)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "拉德克·米列克的父亲在科学城的计算所写程序，口岸那套人脸识别系统里有几个模块就出自父亲的组，父子俩在家里从不谈它。2044 年系统认错人，一位运葡萄酒的北谷商人在候检室坐了十一个小时，他从那以后规定，机器响了，值班军官必须先看证件再看屏幕。那位商人第二年过境时给他留了一箱酒，他按规定登记上交，酒在营里的仓库放到今天。他在口岸待了十几年，能从刹车的声音听出哪辆卡车超载。"
+      en: "Radek Mirek's father writes software at the computing institute in the Science City, and some modules of the crossings' face-recognition system came out of his group; father and son never discuss it at home. When the system got a face wrong in 2044 a north-valley wine merchant sat in the waiting room for eleven hours, and ever since the duty officer has had to look at the papers before the screen when the alarm goes. The merchant left him a case of wine the next year; he registered it and handed it in as the rules require, and it is still in the battalion store. After more than a decade at the crossing he can tell an overloaded lorry by the sound of its brakes."
+    honours:
+      - {order: ord_8zea3m, years: [2045], note: {zh: "口岸技术改造", en: "for the technical refitting of the crossings"}}
+    look: "a pale studious face, straight dark hair falling over the forehead, thin-rimmed square glasses, a pointed chin, grey eyes, a slender build"
+
+  - id: per_6y4vh4  # 利博尔·亚基莫维奇
+    state: div_srn7wv
+    local: {art-x-vanian: "Libor Jakimović"}
+    sex: m
+    born: {date: "2006-05-19", place: div_c6w72r}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "中校", en: "Lieutenant Colonel"}
+    posts:
+      - {body: mil_wm8vv2, zh: "泰尔纳边防营营长", en: "Commander of the Terna Border Battalion", since: "2045.12"}
+    career:
+      - {when: "2006.05", zh: "生于[[div_c6w72r]]，家里种薰衣草、放羊，村里只剩十一户人家", en: "Born in [[div_c6w72r]] to a family that grew lavender and kept sheep, in a village now down to eleven households"}
+      - {when: "2024–2028", zh: "国民军军事学院边防专业学员，毕业授少尉衔", en: "Border-guard cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2028–2035", zh: "边防部队察尔塔边防支队克尔季阿尼边防营排长、连长", en: "Platoon leader, then company commander, Kldiani Border Battalion, Tsarta Border Detachment, Border Troops"}
+      - {when: "2035–2040", zh: "边防部队卡纳尔斯克训练中心搜索犬训练队队长（上尉、少校）", en: "Head of the search-dog school, Border Troops Kanalsk Training Centre (captain, then major)"}
+      - {when: "2040–2043", zh: "南部边防支队作战参谋", en: "Operations officer, Southern Border Detachment"}
+      - {when: "2043–2045", zh: "泰尔纳边防营副营长", en: "Deputy commander of the Terna Border Battalion"}
+      - {when: "2045.12–今", zh: "边防部队南部边防支队泰尔纳边防营营长，2047 年晋升中校", en: "Commander of the Terna Border Battalion, Southern Border Detachment, Border Troops; lieutenant colonel from 2047"}
+    party: {zh: "[[pty_zp6ddf]]（2038 年入党）", en: "[[pty_zp6ddf]] (joined 2038)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "利博尔·亚基莫维奇在卡纳尔斯克训练中心带了五年搜索犬，到泰尔纳以后，头一件事是解决香料：狗在装过胡椒的车厢里什么也闻不出来。他从南谷商人那里要来三十几种香料，让狗每天换一种闻，两个月以后，营里在一车肉桂底下查出了四十公斤没有申报的银器。他家在维索基里德县的高山上种薰衣草，每年寄一袋到营里，挂在犬舍门口给狗换换气味。营里打喷嚏太多的狗不退役，调去看仓库，他说谁都有不适合的岗位。"
+      en: "Libor Yakimovich ran the search-dog school at the Kanalsk Training Centre for five years, and his first problem at Terna was spice, since a dog in a lorry that has carried pepper can smell nothing else. He begged thirty-odd spices from the south-valley merchants and had the dogs smell a different one every day, and two months later the battalion found forty kilograms of undeclared silver under a load of cinnamon. His family grows lavender on the high slopes of Visoki Rid County and sends him a bag every year, which hangs at the kennel door to give the dogs a change of air. A dog that sneezes too much is not discharged but sent to guard the stores; everybody, he says, has a post that does not suit them."
+    honours:
+      - {order: ord_pkr7wh, grade: fourth_class, years: [2049]}
+    look: "a gentle long-chinned face, greying brown hair receding at the temples, a bushy reddish moustache, warm brown eyes, a faded dog-bite scar on the left hand"
+
+  - id: per_xrdt6p  # 玛丽娅·博格达涅克
+    state: div_srn7wv
+    local: {art-x-vanian: "Marija Bogdanek"}
+    sex: f
+    born: {date: "2011-06-02", place: div_bdydh2}
+    ethnicity: {zh: "卡斯特里亚人", en: "Kastrian"}
+    language: {zh: "瓦尼亚语（卡斯特里亚方言）", en: "Vanian (Kastrian dialect)"}
+    religion: {zh: "新教", en: "Protestant"}
+    rank: {zh: "少校", en: "Major"}
+    posts:
+      - {body: mil_wm8vv2, zh: "泰尔纳边防营副营长", en: "Deputy Commander of the Terna Border Battalion", since: "2048.01"}
+    career:
+      - {when: "2011.06", zh: "生于[[div_bdydh2]]，父亲是村里管渠的人，母亲种樱桃", en: "Born in [[div_bdydh2]]; her father was the village's keeper of the irrigation channels and her mother grew cherries"}
+      - {when: "2029–2033", zh: "国民军军事学院边防专业学员，毕业授少尉衔", en: "Border-guard cadet at the National Army Military Academy; commissioned second lieutenant"}
+      - {when: "2033–2040", zh: "边防部队南部边防支队泰尔纳边防营山脊哨所排长、哨所连副连长", en: "Platoon leader at a ridge post, then deputy commander of the posts company, Terna Border Battalion, Southern Border Detachment, Border Troops"}
+      - {when: "2038.01–2038.02", zh: "大雪封山，带七名哨兵在山脊哨所守了二十三天，靠化雪水和土豆过日子", en: "Snowed in at a ridge post with seven sentries for twenty-three days, living on melted snow and potatoes"}
+      - {when: "2040–2047", zh: "泰尔纳边防营哨所连连长（上尉、少校），给山脊哨所修了能停直升机的平台", en: "Commander of the posts company, Terna Border Battalion (captain, then major); built helicopter pads at the ridge posts"}
+      - {when: "2048.01–今", zh: "泰尔纳边防营副营长，营长是[[per_6y4vh4]]", en: "Deputy Commander of the Terna Border Battalion under [[per_6y4vh4]]"}
+    party: {zh: "[[pty_zp6ddf]]（2042 年入党）", en: "[[pty_zp6ddf]] (joined 2042)"}
+    member_of: [pty_zp6ddf]
+    notes:
+      zh: "玛丽娅·博格达涅克从山脊哨所往下看，能看见父亲管的那道水渠和母亲的樱桃树。2038 年一月她还是排长，大雪把哨所埋到窗台，直升机两次飞来都找不到落脚的地方，八个人守了二十三天，她给每顿土豆起一个菜名写在黑板上。后来她当了连长，头一笔经费就用来在两座哨所旁边平出停机的台子。她跟父亲学过分水，管起哨所的粮、油和柴也按钟点和人头，一斤不多，一斤不少，哨兵们背后叫她「管渠的」。"
+      en: "From the ridge post Mariya Bogdanek can look down on the channel her father kept and her mother's cherry trees. In January 2038, when she was a platoon leader, snow buried the post to its window sills and twice a helicopter came and found nowhere to land; eight people held out for twenty-three days, and she chalked up a different name for the potatoes at every meal. When she became company commander her first money went on levelling landing pads beside two of the posts. Her father had taught her how to share out water, and she handles the posts' food, fuel and firewood the same way, by the hour and by the head, not a pound over or under; behind her back the sentries call her the channel-keeper."
+    honours:
+      - {order: ord_dbxa1k, years: [2038]}
+    look: "a young heart-shaped face with chapped red cheeks, black hair in two short braids pinned under the cap, dark blue eyes, a small nose, a strong short build"

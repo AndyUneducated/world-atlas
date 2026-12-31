@@ -6,6 +6,7 @@ Candidates follow the same shape as pipeline/atlas/coast.py: {"kind", "at": (x, 
 from __future__ import annotations
 
 import numpy as np
+from .grid import hypot
 from scipy import ndimage
 
 _NEIGHBOURS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1, 1)]
@@ -14,7 +15,7 @@ _NEIGHBOURS = [(-1, -1), (-1, 0), (-1, 1), (0, -1), (0, 1), (1, -1), (1, 0), (1,
 def slope_aspect(elev: np.ndarray, real_km_per_cell: float):
     """Slope in degrees, and northness: +1 where the ground falls away to the north, -1 to the south."""
     gy, gx = np.gradient(elev, real_km_per_cell * 1000)  # rows run south to north
-    grad = np.hypot(gx, gy)
+    grad = hypot(gx, gy)
     northness = np.where(grad > 1e-4, -gy / np.maximum(grad, 1e-9), 0)
     return np.degrees(np.arctan(grad)), northness
 

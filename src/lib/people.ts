@@ -9,6 +9,7 @@ const PLACEHOLDER = new RegExp(RULES.placeholder); // a withheld name or a rule,
 
 export const linkPattern = () => new RegExp(`\\[\\[(${ID_LOOSE})\\]\\]`, "g");
 
+import { displayName } from "./read/names";
 import { seatedPeople } from "./read/seats";
 import type { AtlasData, Holder } from "./types";
 
@@ -30,7 +31,7 @@ export function personNames(data: AtlasData): Record<"zh" | "en", NameIndex> {
   };
   // everyone a card seats, by the seats its kind's definition lists (M313), and everyone with a card
   for (const e of Object.values(data.entities)) {
-    if (e.kind === "person") add({ zh: e.names.zh, en: e.names.en, id: e.id });
+    if (e.kind === "person") add({ zh: displayName(e, "zh"), en: displayName(e, "en"), id: e.id });
     else seatedPeople(e).forEach(add);
   }
   // M229: a force's name and its other names link its card wherever a text gives them in full (the build checks that
@@ -39,8 +40,8 @@ export function personNames(data: AtlasData): Record<"zh" | "en", NameIndex> {
   const put = (m: Map<string, string | null>, n: string, id: string) => m.set(n, m.has(n) && m.get(n) !== id ? null : id);
   for (const e of Object.values(data.entities)) {
     if (e.kind !== "force") continue;
-    for (const zh of [e.names.zh, ...(e.force.aliases?.zh ?? [])]) if (zh.length >= 3) put(forces.zh, zh, e.id);
-    for (const en of [e.names.en, ...(e.force.aliases?.en ?? [])]) if (/\s/.test(en.trim())) put(forces.en, en, e.id);
+    for (const zh of [displayName(e, "zh"), ...(e.force.aliases?.zh ?? [])]) if (zh.length >= 3) put(forces.zh, zh, e.id);
+    for (const en of [displayName(e, "en"), ...(e.force.aliases?.en ?? [])]) if (/\s/.test(en.trim())) put(forces.en, en, e.id);
   }
   for (const l of ["zh", "en"] as const) for (const [n, id] of forces[l]) if (id && !ids[l].get(n)) ids[l].set(n, id);
   const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");

@@ -6,6 +6,7 @@ from scipy import ndimage
 
 from .noise import grid_noise
 from .relief import slope_aspect
+from .grid import hypot
 
 # Order is the class index written to the map data; earlier classes win where rules overlap.
 CLASSES = ("urban", "wetland", "farmland", "rock", "tundra", "forest", "desert", "scrub", "rainforest", "savanna")
@@ -29,7 +30,7 @@ def classify(elev, land, g, real_km_per_cell, km_per_design, seed, settlements, 
     small = np.zeros(g.shape, bool)  # towns too small to survive the speckle filter
     for x, y, pop in settlements:
         target = max(pop / p["urban_density_per_km2"], cell_km2)
-        d = np.hypot(g.X - x, g.Y - y) / np.clip(1 + 0.6 * n2, 0.35, None)
+        d = hypot(g.X - x, g.Y - y) / np.clip(1 + 0.6 * n2, 0.35, None)
         r0 = np.sqrt(target / np.pi) / km_per_design
         for ground in (buildable, terraced):
             r = r0
@@ -43,7 +44,7 @@ def classify(elev, land, g, real_km_per_cell, km_per_design, seed, settlements, 
         if cap and np.count_nonzero(disc) * cell_km2 > cap * target:  # far from buildable ground: keep the nearest
             idx = np.flatnonzero(disc)
             disc = np.zeros_like(disc)
-            disc.ravel()[idx[np.argsort(d.ravel()[idx])[:int(np.ceil(target / cell_km2))]]] = True
+            disc.ravel()[idx[np.argsort(d.ravel()[idx], kind="stable")[:int(np.ceil(target / cell_km2))]]] = True
         urban |= disc
         if np.count_nonzero(disc) < 9:
             small |= disc

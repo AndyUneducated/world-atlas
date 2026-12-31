@@ -1,8 +1,11 @@
 # 武装力量名片编写规范（M229，M240、M262、M266 补充）
 
-每个国家的武装力量写在 `world/military/<国家>.yaml`（`forces:` 列表），指挥官的人物名片写在
-`world/people/cards/<国家>-mil.yaml`。样板：`world/military/republic-of-severna.yaml` 和
-`world/people/cards/republic-of-severna-mil.yaml`。
+每个国家的武装力量写在 `world/military/<词干>-<序号>.yaml`（`forces:` 列表，一个文件最多 60 支），指挥官和要职的人物名片写在
+`world/people/cards/<词干>-<序号>.yaml`（一个文件最多 120 张）。词干是记录的 `state` 在 `world/registry/files.yaml` 里的那一条；
+新记录写进哪个文件由 `python pipeline/new_card.py force <国家编号>`（人物用 `person`）给出：序号最大的文件，满了开下一个。
+每支部队写 `precedence`（M316）：它在本国部队里的排列次序，正整数，本国之内不重复；上级名片的下属名单和驻地名片的驻军名单按它排（陆军在海军前这类先后写在这里，不靠文件里的位置）。`new_card.py force` 同时给出下一个可用的数；想排在前面就改数，这些数只管先后。缺了或重复，`build.py --check` 不通过。
+记录归档以后不再搬动（M316，规则见 [engineering.md](engineering.md)「源文件按国家归档」）。
+样板：塞韦尔纳的部队，`world/military/republic-of-severna-*.yaml`。
 
 ## 范围：做到 L2，重点部队到 L3
 
@@ -110,7 +113,7 @@ air_command 空军司令部、regiment 团、battalion 营、garrison 警备或�
 - 每张部队名片的指挥官都要有人物名片。已经有名片的人（国家名片「要职」里的总参谋长、国防军司令等）直接沿用，
   确认他的 `posts` 里有这个职务，这一条的 `body` 写这支部队的编号（M311：部队名片点名的人，按编号和本人的职务核对）。
 - 新人物：`python pipeline/new_id.py per N` 取号，用登记脚本写进 `world/people/registry.yaml`
-  （`written: true`），名片写进 `<国家>-mil.yaml`。
+  （`written: true`），名片写进 `python pipeline/new_card.py person <国家编号>` 给出的文件。
 - 名片丰富程度和其他人物一样：完整的出生、学历、逐级任职履历（写到营、旅、军区一级的具体单位名），
   现任职务，党籍，3–6 句的简介，勋章，外貌 `look`。
 - `rank` 必填，必须出自本国军衔序列（构建检查）。将官人数与军队规模相称：小国最高可能只是上校、准将。
@@ -118,7 +121,7 @@ air_command 空军司令部、regiment 团、battalion 营、garrison 警备或�
 ## 要职（M248）
 
 - 每支部队除指挥官外写 `offices:`（要职），每个任职者都要有人物名片（构建按 `staff` 角色检查），名片写进
-  `<国家>-staff.yaml`，丰富程度与指挥官相同。
+  `new_card.py person` 给出的文件，丰富程度与指挥官相同。
 - 职位按本国体制设置，用本国的叫法：美式的副职、参谋长、各联合参谋部门、监察长、军法、军医、随军牧师、高级士官
   顾问；苏式和党军的政治委员、副司令、参谋长、政治部主任、纪检、后勤装备；纳粹式的党的领导军官、副官、军需官；
   王朝和神权国家的监军、副将、护法僧官、戒律执事；游击队和民兵的政委或长老、军需、情报、医官。
@@ -183,4 +186,6 @@ python pipeline/build.py --lint   # 只检查，不写文件：部队、人物�
 - 年份、交战方、战役、伤亡数字都要和国家、地点、部队、人物名片里已有的说法一致；新冲突先查全部提法再写。
 - 图片：`pipeline/tools/paintings.py make` 用本地模型按统一画风（`world/people/looks.yaml` 的 `_painting_style`：20 世纪战地画家式的写实油画）
   画 1024×768，存 `public/conflicts/<id>.webp`，名片顶部全宽显示，点开看大图。不画文字、血腥特写和真实人物。
+  `make` 同时写配方（`world/registry/pictures/paintings.yaml`，M316）；`painting` 那一行或画风改了，`build.py --lint` 会报这张画过期：
+  `paintings.py make <id>` 重画，或 `pictures.py accept <id> --because "…"` 写明为什么仍然对。部队徽标由构建每次画出，不会过期，没有配方。
 - 选中冲突名片时，地图高亮交战国和参战部队的防区。

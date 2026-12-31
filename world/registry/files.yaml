@@ -1,0 +1,62 @@
+# The file stem of each state and territory (M316; atlas/filing.py): its people's cards are in
+# world/people/cards/<stem>-<n>.yaml and its forces in world/military/<stem>-<n>.yaml, n from 1. A record may stand in
+# any numbered file of its state; a new one goes into the highest number, and into the next when that file is full
+# (`python pipeline/new_card.py` says which); a record never moves once filed. Every state or territory with a person's
+# card or a force has a stem here (build.py --check).
+#
+# A stem is a name for files, not a form of the state's name: small letters, digits and hyphens, the last word with a
+# letter in it, one state's only. It stays when the state is renamed.
+files:
+  country:CN: people-s-republic-of-china
+  country:US: united-states-of-america
+  # territories
+  div_fbfqv9: territory-of-north-viking-island
+  div_hpmerr: arctic-ocean-territory
+  div_nwm019: everlong-summer-islands-territory
+  div_raat4g: territory-of-the-viking-islands
+  div_x2z14w: california-autonomous-state
+  # Ilmara
+  div_jxthx2: ilmara-vellamaa
+  div_xrstms: ilmara-stroomland
+  div_nyb354: ilmara-revon
+  div_cdmbhq: ilmara-valkenoord
+  # Ranova
+  div_p735rv: united-republic-of-ranova
+  div_mj41d0: christian-federation-of-ambo
+  div_r9whm0: socialist-republic-of-avarat
+  div_s07wh5: democratic-people-s-republic
+  div_rbcxzz: greater-tsimarovan-reich
+  div_hm0zqz: new-order-free-territory-of-kabola
+  div_dmf47n: salvation-republic-of-menavaly
+  div_t5zph6: islamic-republic-of-sahiliya
+  div_5b4193: islamic-emirate-of-jabaliya
+  div_ht80hm: alatsina-indigenous-confederacy
+  div_0cazhp: free-communes-of-ivalo
+  div_1tan4g: rewilded-polity-of-tsiala
+  div_nyhhhg: most-holy-millennial-realm-of-the-dawn
+  div_sh6pkn: republic-of-ambovy
+  div_9w60j4: isoka-people-s-war-liberated-zone
+  div_gd73a5: kingdom-of-lohavato
+  div_4f0pgt: republic-of-belova
+  div_38z2mg: sultanate-of-nusira
+  div_78xf6t: kingdom-of-miraka
+  div_gempde: principality-of-saraka
+  div_3zzzry: katora-chartered-territory
+  div_hxyyfe: merchant-republic-of-varona
+  div_gebca7: free-state-of-samay
+  div_3w5wwh: free-port-of-mahavelo
+  div_4nnakk: commonwealth-of-the-inara-isles
+  div_7t7xz6: ambaro-international-trust-territory
+  div_c28art: monastery-of-the-holy-mount-and-knights
+  div_st5cb2: great-heng-dynasty
+  div_q7nhd9: national-legionary-state
+  div_zw79v9: kingdom-of-the-boundless-dharma-wheel
+  div_zybzvt: realm-of-the-sun-god
+  # Vedra
+  div_mxk885: vania
+  div_srn7wv: republic-of-kastria
+  div_wnxb26: republic-of-trivale
+  div_a78y7e: republic-of-severna
+  div_pz96n8: republic-of-talash
+  div_b0atcb: city-state-of-kalmira
+  div_j4b86b: condominium-of-miroport

@@ -1,0 +1,660 @@
+# Armed forces (M229): Salvation Republic of Menavaly (div_dmf47n). A junta's army of about 25,000: the Menavaly Armed
+# Forces (army and air force, with the Presidential Guard) and the Menavaly National Gendarmerie, both listed on the
+# state's card. The army has two infantry divisions in three military regions and an airborne brigade; the air force
+# lives at Anala. Founded 2017, ruled by the National Salvation Committee since the coup of March 2022 (National
+# Salvation Day); Chairman Tondro Tsoa since September 2045. Ranks on the French-Latin pattern written with the service
+# in front (陆军少将, 空军准将, 宪兵少将); the gendarmerie has its own ladder. Honours: pomp high.
+forces:
+  - id: mil_6vx0vf
+    precedence: 14
+    state: div_dmf47n
+    type: armed_forces
+    names: {zh: 梅纳瓦利武装部队, en: Menavaly Armed Forces}
+    aliases: {zh: [梅纳瓦利武装部队总参谋部], en: [Defence Staff of the Menavaly Armed Forces]}
+    founded: "2017.10"
+    hq: bld_3dc0ec
+    strength: 20500
+    commander:
+      title: {zh: 总参谋长, en: Chief of the Defence Staff}
+      name: {zh: 贝赫里·佩洛拉希, en: Behery Pelolahy}
+    offices:
+      - title: {zh: "副总参谋长", en: "Deputy Chief of the Defence Staff"}
+        name: {zh: "哈贾里沃·齐马沃拉", en: "Hajarivo Tsimavola"}
+      - title: {zh: "总参谋部秘书长", en: "Secretary-General of the Defence Staff"}
+        name: {zh: "马哈西纳·齐科索阿", en: "Mahasina Tsikosoa"}
+      - title: {zh: "武装部队总监察长", en: "Inspector General of the Armed Forces"}
+        name: {zh: "马米韦洛·索贾托", en: "Mamivelo Sojato"}
+      - title: {zh: "总参谋部第三局局长", en: "Director of the Third Bureau (Operations and Training)"}
+        name: {zh: "沃拉拉希·安德里安巴里", en: "Volalahy Andriambary"}
+      - title: {zh: "总参谋部第二局局长", en: "Director of the Second Bureau (Military Intelligence)"}
+        name: {zh: "埃里察拉·瓦哈拉希", en: "Heritsara Vahalahy"}
+      - title: {zh: "军事安全局局长", en: "Director of Military Security"}
+        name: {zh: "钦乔·扎菲贝沃", en: "Tsinjo Zafibevo"}
+      - title: {zh: "总参谋部第四局局长", en: "Director of the Fourth Bureau (Logistics and Equipment)"}
+        name: {zh: "沃罗尼艾纳·乔诺索阿", en: "Voroniaina Jonosoa"}
+      - title: {zh: "总参谋部第一局局长", en: "Director of the First Bureau (Personnel)"}
+        name: {zh: "霍比·塔洛", en: "Hoby Talo"}
+      - title: {zh: "武装部队授勋与礼仪局局长", en: "Director of Decorations and Ceremonial of the Armed Forces"}
+        name: {zh: "察拉蒂亚纳·翁贾福齐", en: "Tsaratiana Onjafotsy"}
+      - title: {zh: "武装部队卫生总监", en: "Surgeon General of the Armed Forces"}
+        name: {zh: "齐雷西·维科", en: "Tsiresy Viko"}
+      - title: {zh: "武装部队首席军士长", en: "Command Sergeant Major of the Armed Forces"}
+        name: {zh: "马佐托蒂亚纳·拉希凯利", en: "Mazototiana Lahikely"}
+      - title: {zh: "武装部队首席随军神父", en: "Chaplain General of the Armed Forces"}
+        name: {zh: "科托·贝拉梅纳", en: "Koto Beramena"}
+    motto: {zh: "国家拯救，军队在先", en: "The nation saved, the army first"}
+    titles:
+      - {zh: "国家拯救的军队（2022 年国家拯救委员会第一号法令授予）", en: "The Army of National Salvation (conferred by Decree No. 1 of the National Salvation Committee, 2022)"}
+    honours:
+      - {order: ord_wdbph4, grade: grand_cross, years: [2022], manner: {zh: "集体授予", en: "conferred on the Armed Forces"}, note: {zh: "国家拯救日", en: "National Salvation Day"}}
+      - {order: ord_ttxem6, years: [2047], manner: {zh: "集体授予", en: "conferred on the Armed Forces"}, note: {zh: "银禧阅兵", en: "at the jubilee parade"}}
+      - {order: ord_shrrb4, grade: gold_class, years: [2046], manner: {zh: "集体授予", en: "conferred on the Armed Forces"}, note: {zh: "主席生日", en: "on the Chairman's birthday"}}
+    ranks:
+      - {zh: 少尉, en: Second Lieutenant}
+      - {zh: 中尉, en: Lieutenant}
+      - {zh: 上尉, en: Captain}
+      - {zh: 少校, en: Major}
+      - {zh: 中校, en: Lieutenant Colonel}
+      - {zh: 上校, en: Colonel}
+      - {zh: 准将, en: Brigadier General}
+      - {zh: 少将, en: Major General}
+      - {zh: 中将, en: Lieutenant General}
+    enlisted_ranks: [{zh: 军士长, en: Sergeant Major}]  # the grades its senior enlisted advisers bear (rank_standing: enlisted)
+    uniform:
+      zh: 橄榄绿常服和大檐帽，金色肩章和帽徽，帽徽是麦穗环绕的一颗红星；将官帽檐有两道金色橡叶，胸前挂满勋表，左肩一根金色饰绪。
+      en: An olive-green service uniform and peaked cap with gold shoulder boards and a gold cap badge of a red star in a wreath of wheat; generals wear two rows of gold oak leaves on the peak, rows of ribbon bars on the chest and a gold aiguillette on the left shoulder.
+      prompt: "an olive-green general's uniform, gold shoulder boards, a peaked cap with gold oak leaves and a gold cap badge with a small red star, a gold aiguillette, several rows of ribbon bars on the chest"
+    equipment:
+      zh: 两个步兵师和一个空降旅的轻型装甲车（多数从齐马罗沃购进）、牵引火炮和迫击炮，陆航的武装直升机，空军一个攻击机中队和一个运输中队，梅纳瓦利雷达站。
+      en: Light armoured vehicles (most bought from Tsimarovo), towed guns and mortars for two infantry divisions and an airborne brigade, the army aviation's helicopter gunships, the air force's single ground-attack squadron and a transport squadron, and the Menavaly radar station.
+    notes:
+      zh: "梅纳瓦利武装部队 2017 年由联合共和国陆军西南军区和空军第 4 联队留在西南海岸的部队改编而成，2022 年 3 月由陆军将领发动政变，推翻文官政府，从此由国家拯救委员会统治，政变那一天被定为国家拯救日。武装部队约二万五百人，名义上实行 24 个月义务兵役，实际多是为了温饱来当兵的志愿者。它在南方战争中为齐马罗沃提供基地和过境通道，在南部边境清剿伊索卡游击队，又在首都执行宵禁，军官集团同时掌握着金矿和港口的收入。总参谋长由委员会任命，2045 年起由空军出身的[[per_g6ceej]]担任，是第一位非陆军出身的总参谋长。总参谋部大楼在首都的旧省督府旁边，国家拯救日的阅兵从大楼门前出发。"
+      en: "The Menavaly Armed Forces were formed in 2017 from the units of the United Republic's South-Western Military Region and the 4th Wing of its air force that stayed on the south-west coast. In March 2022 army generals overthrew the civilian government in a coup, and the country has since been ruled by the National Salvation Committee; the day of the coup is kept as National Salvation Day. The forces number some 20,500; service is nominally compulsory for 24 months, but most soldiers are volunteers who joined to eat. They gave Tsimarovo bases and transit in the Southern War, hunt the Isoka guerrillas on the southern border and enforce the curfew in the capital, and the officer corps also takes the revenue of the gold mines and the port. The Chief of the Defence Staff is appointed by the committee; since 2045 the post has been held by [[per_g6ceej]], the first from outside the army. The General Staff Building stands next to the old governor's house in the capital, and the National Salvation Day parade sets off from its gate."
+
+  - id: mil_er9mj8
+    precedence: 15
+    state: div_dmf47n
+    parent: mil_6vx0vf
+    type: service
+    branch: army
+    names: {zh: 梅纳瓦利陆军, en: Menavaly Army}
+    aliases: {zh: [梅纳瓦利陆军总参谋部], en: [Menavaly Army General Staff]}
+    founded: "2017.10"
+    hq: bld_3dc0ec
+    garrisons: [poi_6rjv5b, poi_xy52nv, poi_p076f4, poi_h64dh0, poi_epcnyd, poi_kcw823, poi_419ebg]
+    strength: 17000
+    commander:
+      title: {zh: 陆军参谋长, en: Chief of Staff of the Army}
+      name: {zh: 韦洛尼艾纳·泰洛贝, en: Veloniaina Telobe}
+    offices:
+      - title: {zh: "陆军副参谋长", en: "Deputy Chief of Staff of the Army"}
+        name: {zh: "马哈西纳·扎扎索阿", en: "Mahasina Zazasoa"}
+      - title: {zh: "陆军总参谋部作战部部长", en: "Head of the Operations Department of the Army General Staff"}
+        name: {zh: "沃拉拉希·沃阿贝", en: "Volalahy Voabe"}
+      - title: {zh: "陆军总参谋部后勤部部长", en: "Head of the Logistics Department of the Army General Staff"}
+        name: {zh: "马米拉希·贝洪科", en: "Mamilahy Behonko"}
+      - title: {zh: "陆军总军士长", en: "Sergeant Major of the Army"}
+        name: {zh: "齐亚罗·拉韦洛丁比", en: "Tsiaro Ravelodimby"}
+    motto: {zh: "草原上的哨兵", en: "Sentinels of the grassland"}
+    titles:
+      - {zh: "拯救之剑（2022 年国家拯救委员会授予）", en: "The Sword of Salvation (conferred by the National Salvation Committee, 2022)"}
+    honours:
+      - {order: ord_wdbph4, grade: grand_officer, years: [2022], manner: {zh: "集体授予", en: "conferred on the Army"}}
+      - {order: ord_stbmy9, grade: first_class, years: [2027], manner: {zh: "集体授予", en: "conferred on the Army"}, note: {zh: "南方战争", en: "for the Southern War"}}
+      - {order: ord_x5jpyg, grade: first_class, years: [2032], manner: {zh: "集体授予", en: "conferred on the Army"}, note: {zh: "十年紧急状态", en: "after ten years of the state of emergency"}}
+    uniform:
+      zh: 橄榄绿常服和大檐帽，金色帽徽；野战时穿热带迷彩和宽边丛林帽，空降旅戴绛红色贝雷帽，装甲侦察营戴黑色贝雷帽。
+      en: The olive-green service uniform and peaked cap with a gold cap badge; in the field, tropical camouflage and a bush hat, with a maroon beret for the Airborne Brigade and a black beret for the armoured reconnaissance battalion.
+      prompt: "an olive-green army officer's uniform with gold shoulder boards, a peaked cap with a gold red-star badge, rows of ribbon bars, a red cliff and savanna behind"
+    equipment:
+      zh: 第 1、第 2 步兵师（各两个步兵旅）、空降旅、装甲侦察营、工兵团、炮兵营和陆航直升机大队，约一百二十辆轻型装甲车，十二架武装直升机。
+      en: The 1st and 2nd Infantry Divisions (two infantry brigades each), the Airborne Brigade, an armoured reconnaissance battalion, an engineer regiment, an artillery battalion and an army aviation helicopter group; about 120 light armoured vehicles and twelve helicopter gunships.
+    notes:
+      zh: "陆军是武装部队的主体，也是军政府的根基：国家拯救委员会二十一席中陆军占十二席，三次政变都由陆军将领发动，委员会主席[[per_a1qqcc]]本人就是从陆军参谋长任上被推举的。陆军按首都、北部、南部三个军区部署，另有直属总参谋部的空降旅。陆军不设总司令，最高军职是陆军参谋长，2045 年起由伞兵出身的[[per_9828gx]]担任。陆军控制着阿纳拉金矿的警卫和首都港口的检查站，金矿警卫营的收入是军官俱乐部里常谈的话题。"
+      en: "The Army is the bulk of the Armed Forces and the root of the junta: it holds twelve of the twenty-one seats on the National Salvation Committee, all three coups were made by army generals, and the Chairman, [[per_a1qqcc]], was himself chosen from the post of Army Chief of Staff. The Army is deployed in three military regions, the Capital, the Northern and the Southern, with the Airborne Brigade answering directly to the General Staff. It has no commander-in-chief; its highest post is Chief of Staff of the Army, held since 2045 by the paratrooper [[per_9828gx]]. The Army guards the Anala gold mines and mans the checkpoints of the capital's port, and the takings of the Gold Mines Guard Battalion are a favourite subject at the Officers' Club."
+
+  - id: mil_2gxqgj
+    precedence: 16
+    state: div_dmf47n
+    parent: mil_er9mj8
+    type: district
+    names: {zh: 首都军区, en: Capital Military Region}
+    aliases: {zh: [梅纳瓦利首都军区, 梅纳瓦利陆军首都军区, 梅纳瓦利陆军第 1 步兵师], en: [Menavaly Capital Military Region, 1st Infantry Division (Menavaly), "1st Infantry Division, Menavaly Army"]}
+    founded: "2017.12"
+    hq: poi_6rjv5b
+    zone: [div_8p600p]
+    colour: "#6B7A3A"
+    garrisons: [poi_6rjv5b, poi_p076f4, poi_h64dh0, poi_kcw823, poi_419ebg]
+    strength: 6500
+    commander:
+      title: {zh: 首都军区司令, en: Commander of the Capital Military Region}
+      name: {zh: 马哈西纳·比马, en: Mahasina Bima}
+    offices:
+      - title: {zh: "首都军区副司令", en: "Deputy Commander of the Capital Military Region"}
+        name: {zh: "埃里察拉·通博贝", en: "Heritsara Tombobe"}
+      - title: {zh: "首都军区参谋长", en: "Chief of Staff of the Capital Military Region"}
+        name: {zh: "齐雷西·巴西沃拉", en: "Tsiresy Basivola"}
+    motto: {zh: "红崖不倒", en: "The red cliffs do not fall"}
+    titles:
+      - {zh: "三月军区（因 2022 年 3 月政变从本军区发起，委员会授予）", en: "The March Region (for the coup of March 2022, launched from the region; conferred by the committee)"}
+    honours:
+      - {order: ord_wdbph4, grade: commander, years: [2022], manner: {zh: "集体授予", en: "conferred on the region"}, note: {zh: "接管首都", en: "for taking over the capital"}}
+      - {order: ord_x5jpyg, grade: first_class, years: [2042], manner: {zh: "集体授予", en: "conferred on the region"}, note: {zh: "二十年宵禁", en: "after twenty years of curfew"}}
+    equipment:
+      zh: 第 1 步兵师（第 1、第 2 步兵旅）、装甲侦察营、首都炮兵营、通信营和陆航直升机大队。
+      en: The 1st Infantry Division (1st and 2nd Infantry Brigades), the armoured reconnaissance battalion, the capital artillery battalion, a signals battalion and the army aviation helicopter group.
+    notes:
+      zh: "首都军区负责首都[[div_8p600p]]和西部沿海，司令兼任第 1 步兵师师长，司令部设在梅纳瓦利兵营。2022 年 3 月的政变就是从本军区的第 1 步兵旅开始的：拂晓前步兵营占领了广播电台、议会和旧市政厅。此后军区一直执行首都的宵禁，城区三个区由它下属的[[mil_9y9p16]]管辖，在港区和红崖路口设检查站；南方战争期间，它负责守卫经港口过境的齐马罗沃军需。军区司令按惯例兼任市军管会的上级，[[div_8p600p]]市军管会主任出自军区的参谋部。"
+      en: "The Capital Military Region covers the capital, [[div_8p600p]], and the west coast; its commander also commands the 1st Infantry Division, and its headquarters is at the Menavaly Barracks. The coup of March 2022 began in its 1st Infantry Brigade, whose battalions took the broadcasting station, the assembly and the old city hall before dawn. The region has enforced the capital's curfew ever since, its three urban districts held by its [[mil_9y9p16]], with checkpoints in the harbour district and at the Red Cliff Junction; in the Southern War it guarded the Tsimarovan military cargo passing through the port. By custom the region's commander stands over the city's military administration, whose director comes from the region's staff."
+
+  - id: mil_7ntf56
+    precedence: 17
+    state: div_dmf47n
+    parent: mil_er9mj8
+    type: district
+    names: {zh: 北部军区, en: Northern Military Region}
+    aliases: {zh: [梅纳瓦利北部军区, 梅纳瓦利陆军北部军区, 梅纳瓦利陆军第 2 步兵师], en: [Menavaly Northern Military Region, 2nd Infantry Division (Menavaly), "2nd Infantry Division, Menavaly Army"]}
+    founded: "2017.12"
+    hq: poi_xy52nv
+    zone: [div_abhnjy, div_rqfyfp, div_2pfn6x, div_gdsb7v]
+    colour: "#A0522D"
+    garrisons: [poi_xy52nv, poi_epcnyd]
+    strength: 5000
+    commander:
+      title: {zh: 北部军区司令, en: Commander of the Northern Military Region}
+      name: {zh: 扎拉拉希·乔诺索阿, en: Zaralahy Jonosoa}
+    offices:
+      - title: {zh: "北部军区参谋长", en: "Chief of Staff of the Northern Military Region"}
+        name: {zh: "齐雷西·齐措卡", en: "Tsiresy Tsitsoka"}
+      - title: {zh: "北部军区情报处处长", en: "Head of Intelligence of the Northern Military Region"}
+        name: {zh: "拉尼特拉·菲亚梅纳", en: "Lanitra Fiamena"}
+    motto: {zh: "金矿在我们脚下", en: "The gold is under our feet"}
+    titles:
+      - {zh: "金矿军区（士兵和矿工对它的称呼）", en: "The Gold Mine Region (as its soldiers and the miners call it)"}
+    honours:
+      - {order: ord_73q0qq, grade: breast_badge, years: [2043], manner: {zh: "集体授予", en: "conferred on the region"}, note: {zh: "金矿产量创纪录", en: "for a record gold output"}}
+      - {order: ord_ggjwah, years: [2031], manner: {zh: "集体授予", en: "conferred on the region"}}
+    equipment:
+      zh: 第 2 步兵师（第 3、第 4 步兵旅）、金矿警卫营和一个工兵营，轻型装甲车约四十辆。
+      en: The 2nd Infantry Division (3rd and 4th Infantry Brigades), the Gold Mines Guard Battalion and an engineer battalion, with about forty light armoured vehicles.
+    notes:
+      zh: "北部军区负责内陆的[[div_rxj1qr]]城区和它北部的空军基地、金矿两个专区（南面和东面的两个边境专区 2050 年划归南部军区），司令兼任第 2 步兵师师长，司令部设在阿纳拉兵营。军区最重要的任务是守卫阿纳拉金矿和护送运金车队，[[mil_45dr6x]]直属军区司令，守着[[div_gdsb7v]]的矿坑；军区情报处多年经营针对伊索卡游击队的线人网络。委员会主席[[per_a1qqcc]] 2039 至 2043 年曾任本军区司令，阿纳拉出身的军官因此在委员会里自成一派。阿纳拉野战训练场是全军新兵集训的地方。"
+      en: "The Northern Military Region covers the town of inland [[div_rxj1qr]] and its two northern prefectures, the air base and the gold field (the two border prefectures to the south and east passed to the Southern Military Region in 2050); its commander also commands the 2nd Infantry Division, and its headquarters is at the Anala Barracks. Its chief task is guarding the Anala gold mine and escorting the bullion convoys, and the [[mil_45dr6x]], holding the pits of [[div_gdsb7v]], answers directly to the region's commander; for years the region's intelligence branch has run the informer network against the Isoka guerrillas. The Chairman, [[per_a1qqcc]], commanded the region from 2039 to 2043, which is one reason officers from Anala form a faction of their own on the committee. The Anala Field Training Area is where the whole army trains its recruits."
+
+  - id: mil_zk01yv
+    precedence: 18
+    state: div_dmf47n
+    parent: mil_er9mj8
+    type: district
+    names: {zh: 南部军区, en: Southern Military Region}
+    aliases: {zh: [梅纳瓦利南部军区, 梅纳瓦利陆军南部军区], en: [Menavaly Southern Military Region]}
+    founded: "2031.06"
+    hq: poi_epcnyd
+    zone: [div_rscm1d, div_z07532]
+    colour: "#C8913E"
+    garrisons: [poi_epcnyd]
+    strength: 2800
+    commander:
+      title: {zh: 南部军区司令, en: Commander of the Southern Military Region}
+      name: {zh: 坦贾基尼艾纳·马罗沃拉, en: Tanjakiniaina Marovola}
+    offices:
+      - title: {zh: "南部军区参谋长", en: "Chief of Staff of the Southern Military Region"}
+        name: {zh: "埃里尼艾纳·奥拉贝", en: "Heriniaina Orabe"}
+      - title: {zh: "南部军区边境联络官", en: "Border Liaison Officer of the Southern Military Region"}
+        name: {zh: "坦贾基扎拉·拉维科", en: "Tanjakizara Raviko"}
+    motto: {zh: "边境没有夜晚", en: "On the border there is no night"}
+    titles:
+      - {zh: "伊索卡清剿军区（委员会 2036 年授予）", en: "The Isoka Sweep Region (conferred by the committee, 2036)"}
+    honours:
+      - {order: ord_ggjwah, years: [2036, 2043], manner: {zh: "集体授予", en: "conferred on the region"}}
+      - {order: ord_stbmy9, grade: second_class, years: [2041], manner: {zh: "集体授予", en: "conferred on the region"}}
+    equipment:
+      zh: 两个从步兵师轮换来的步兵营（[[mil_z7b6fc]]和[[mil_f4kdjx]]）、一个骑马侦察连、改装皮卡和迫击炮，必要时调用空降旅和武装直升机。
+      en: Two infantry battalions rotated from the divisions (the [[mil_z7b6fc]] and the [[mil_f4kdjx]]), a mounted reconnaissance company, technicals and mortars, calling on the Airborne Brigade and the helicopter gunships when needed.
+    notes:
+      zh: "南部军区 2031 年为清剿伊索卡游击队而设，负责南部边境地带，全国只有[[div_rxj1qr]]与大衡王朝接壤。军区原来没有自己的防区，2050 年区县划定后接管了[[div_rxj1qr]]南面与大衡接壤的[[div_rscm1d]]和东面通往齐马罗沃、毗邻伊索卡解放区的[[div_z07532]]，两个专区各由一个轮换来的营驻守：[[mil_z7b6fc]]守大衡边境，[[mil_f4kdjx]]守南方公路的碉堡线。司令部设在阿纳拉野战训练场。军区的士兵骑马巡逻边境的草原丘陵，查缉偷牛和越界放牧，与游击队交火多在雨季。陆军参谋长[[per_9828gx]] 2043 至 2045 年曾任本军区司令。"
+      en: "The Southern Military Region was set up in 2031 to hunt the Isoka guerrillas and covers the southern border, where only [[div_rxj1qr]] borders the Great Heng Dynasty. The region long had no zone of its own; when the counties were drawn in 2050 it took over [[div_rscm1d]], south of [[div_rxj1qr]] on the Heng border, and [[div_z07532]] to the east, on the road to Tsimarovo beside the Isoka liberated zone, each held by a battalion rotated from the divisions: the [[mil_z7b6fc]] on the Heng border and the [[mil_f4kdjx]] on the Southern Road's blockhouse line. Its headquarters is at the Anala Field Training Area. Its soldiers patrol the grassy border hills on horseback, chasing cattle thieves and herders who stray across the line, and most of the fighting with the guerrillas comes in the rainy season. The Army Chief of Staff, [[per_9828gx]], commanded the region from 2043 to 2045."
+
+  - id: mil_rmh26z
+    precedence: 19
+    state: div_dmf47n
+    parent: mil_er9mj8
+    type: brigade
+    arms: [airborne]
+    names: {zh: 梅纳瓦利陆军空降旅, en: Airborne Brigade}
+    aliases: {zh: [陆军空降旅, 梅纳瓦利空降旅], en: [Menavaly Airborne Brigade, Army Airborne Brigade]}
+    founded: "2018.05"
+    hq: poi_6rjv5b
+    garrisons: [poi_6rjv5b, poi_jz0gr5]
+    strength: 1400
+    commander:
+      title: {zh: 空降旅旅长, en: Commander of the Airborne Brigade}
+      name: {zh: 扎卡·科特拉托, en: Zaka Kotrato}
+    offices:
+      - title: {zh: "空降旅副旅长", en: "Deputy Commander of the Airborne Brigade"}
+        name: {zh: "托沃拉希·安德里安波拉沃", en: "Tovolahy Andriamporavo"}
+      - title: {zh: "空降旅参谋长", en: "Chief of Staff of the Airborne Brigade"}
+        name: {zh: "贝马纳纳·拉贝索罗纳", en: "Bemanana Rabesorona"}
+    motto: {zh: "从天而降，绝不后退", en: "Down from the sky, never back"}
+    titles:
+      - {zh: "主席之旅（因两任陆军参谋长和委员会主席都出自本旅，委员会 2046 年授予）", en: "The Chairman's Brigade (conferred by the committee in 2046, the Chairman and two Army Chiefs of Staff having come from it)"}
+    honours:
+      - {order: ord_stbmy9, grade: first_class, years: [2029], manner: {zh: "集体授予", en: "conferred on the brigade"}, note: {zh: "南部边境清剿", en: "for the sweeps on the southern border"}}
+      - {order: ord_ggjwah, years: [2027, 2031, 2043], manner: {zh: "集体授予", en: "conferred on the brigade"}}
+      - {order: ord_shrrb4, grade: gold_class, years: [2046], manner: {zh: "集体授予", en: "conferred on the brigade"}}
+    uniform:
+      zh: 热带迷彩服，绛红色贝雷帽，左胸伞兵章，帽徽是一顶张开的降落伞托着红星。
+      en: Tropical camouflage, a maroon beret and parachutist's wings on the left breast; the beret badge is an open parachute bearing a red star.
+      prompt: "tropical camouflage uniform with a maroon beret, a parachute and red star beret badge, parachutist's wings on the chest, savanna behind"
+    equipment:
+      zh: 两个伞兵营和一个支援连，轻型迫击炮、无后坐力炮，由空军运输中队和陆航直升机投送。
+      en: Two parachute battalions and a support company with light mortars and recoilless guns, lifted by the air force's transport squadron and the army aviation helicopters.
+    notes:
+      zh: "空降旅是陆军最精锐的部队，直属陆军总参谋部，平时驻梅纳瓦利兵营，跳伞训练在阿纳拉空军基地。它多年担任南部边境清剿伊索卡游击队的突击力量，第 1、第 2 伞兵营轮流南下。委员会主席[[per_a1qqcc]]当过第 1 伞兵营营长，现任陆军参谋长[[per_9828gx]]当过第 2 伞兵营营长和旅长，所以军中有「委员会是伞兵开会」的说法。每年国家拯救日，伞兵在首都的海滨大道上空跳伞，落在检阅台前。"
+      en: "The Airborne Brigade is the Army's best unit and answers directly to the Army General Staff; it is based at the Menavaly Barracks and jumps at Anala Air Base. For years it has been the strike force of the sweeps against the Isoka guerrillas on the southern border, its 1st and 2nd Parachute Battalions taking turns in the south. The Chairman, [[per_a1qqcc]], once commanded the 1st Parachute Battalion and the present Army Chief of Staff, [[per_9828gx]], the 2nd and then the brigade, so that the army jokes that the committee is a meeting of paratroopers. Every National Salvation Day the paratroopers jump over the capital's seafront and land in front of the reviewing stand."
+
+  - id: mil_wdq7gx
+    precedence: 20
+    state: div_dmf47n
+    parent: mil_6vx0vf
+    type: service
+    branch: air_force
+    arms: [air]
+    names: {zh: 梅纳瓦利空军, en: Menavaly Air Force}
+    aliases: {zh: [梅纳瓦利空军司令部], en: [Menavaly Air Force Command]}
+    founded: "2017.10"
+    hq: poi_jz0gr5
+    garrisons: [poi_jz0gr5, poi_d6a2sa]
+    strength: 2100
+    commander:
+      title: {zh: 空军司令, en: Commander of the Air Force}
+      name: {zh: 扎拉拉希·扎马拉希, en: Zaralahy Zamalahy}
+    offices:
+      - title: {zh: "空军副司令", en: "Deputy Commander of the Air Force"}
+        name: {zh: "海因戈蒂亚纳·扎菲坎巴", en: "Haingotiana Zafikamba"}
+      - title: {zh: "空军参谋长", en: "Chief of the Air Staff"}
+        name: {zh: "齐雷西·法拉桑巴特拉", en: "Tsiresy Farasambatra"}
+      - title: {zh: "空军参谋部作战处处长", en: "Head of Operations at the Air Staff"}
+        name: {zh: "韦洛扎拉·菲沃伊拉瓦", en: "Velozara Fivoylava"}
+      - title: {zh: "空军首席军士长", en: "Chief Master Sergeant of the Air Force"}
+        name: {zh: "齐基维·瓦拉索阿", en: "Tsikivy Valasoa"}
+    motto: {zh: "红土之上，低空而过", en: "Low over the red earth"}
+    titles:
+      - {zh: "国家拯救日飞行队（攻击机中队的称号，2023 年起）", en: "The National Salvation Day Flight (title of the ground-attack squadron since 2023)"}
+    honours:
+      - {order: ord_2yx5sr, grade: golden_wings, years: [2032], manner: {zh: "集体授予攻击机中队", en: "conferred on the ground-attack squadron"}}
+      - {order: ord_stbmy9, grade: first_class, years: [2027], manner: {zh: "集体授予", en: "conferred on the Air Force"}, note: {zh: "南方战争中为齐马罗沃飞机加油和护航", en: "for refuelling and escorting Tsimarovan aircraft in the Southern War"}}
+      - {order: ord_ttxem6, years: [2047], manner: {zh: "集体授予", en: "conferred on the Air Force"}, note: {zh: "银禧阅兵的低空编队", en: "for the low formation over the jubilee parade"}}
+    ranks:
+      - {zh: 空军少尉, en: Second Lieutenant (Air Force)}
+      - {zh: 空军中尉, en: Lieutenant (Air Force)}
+      - {zh: 空军上尉, en: Captain (Air Force)}
+      - {zh: 空军少校, en: Major (Air Force)}
+      - {zh: 空军中校, en: Lieutenant Colonel (Air Force)}
+      - {zh: 空军上校, en: Colonel (Air Force)}
+      - {zh: 空军准将, en: Brigadier General (Air Force)}
+      - {zh: 空军少将, en: Major General (Air Force)}
+    uniform:
+      zh: 浅蓝灰色常服，金色飞行章，大檐帽帽徽是展开的金翼托着红星；飞行员穿橄榄色飞行服，左臂佩攻击机中队的红土悬崖臂章。
+      en: A light blue-grey service uniform with gold pilot's wings and a peaked cap whose badge is a red star on spread gold wings; aircrew wear olive flying suits with the ground-attack squadron's red-cliff patch on the left arm.
+      prompt: "a light blue-grey air force general's uniform with gold pilot's wings, a peaked cap with gold wings and a red star, rows of ribbon bars, an airfield and attack jets behind"
+    equipment:
+      zh: 一个攻击机中队（十架轻型攻击机）、一个运输中队（四架运输机）、梅纳瓦利雷达站和阿纳拉空军基地的油料与后勤大队。
+      en: One ground-attack squadron (ten light attack aircraft), one transport squadron (four transports), the Menavaly radar station and the fuel and logistics group at Anala Air Base.
+    notes:
+      zh: "空军只有一座基地，即[[div_rxj1qr]]的阿纳拉空军基地，它是全国最重要的军事设施，也是空军司令部所在地，基地和周围的禁区由[[mil_yjh49n]]管辖。南方战争期间，基地的油料大队为过境的齐马罗沃飞机加油，此后又经这里向卡波拉转运燃料和武器，因此遭到多国制裁。攻击机中队多次飞往南部边境攻击伊索卡游击队，每年国家拯救日编队从首都上空低空飞过，是全国最隆重的仪式。空军在国家拯救委员会里占五席，阿纳拉出身的空军军官自成「阿纳拉派」。"
+      en: "The Air Force has a single base, Anala Air Base in [[div_rxj1qr]], the country's most important military installation and the seat of Air Force headquarters; the base and the closed zone around it are held by the [[mil_yjh49n]]. In the Southern War its fuel group refuelled Tsimarovan aircraft in transit, and fuel and arms for Kabola have since gone through it, for which several states have imposed sanctions. The ground-attack squadron has flown many strikes against the Isoka guerrillas on the southern border, and every National Salvation Day its formation passes low over the capital, the most solemn ceremony in the land. The Air Force holds five seats on the National Salvation Committee, and its officers from Anala form a faction of their own, the Anala Wing."
+
+  - id: mil_tjvesc
+    precedence: 21
+    state: div_dmf47n
+    parent: mil_6vx0vf
+    type: guard
+    names: {zh: 总统卫队, en: Presidential Guard}
+    aliases: {zh: [梅纳瓦利总统卫队], en: [Menavaly Presidential Guard]}
+    founded: "2018.01"
+    hq: bld_tpdwa0
+    strength: 1400
+    commander:
+      title: {zh: 总统卫队司令, en: Commander of the Presidential Guard}
+      name: {zh: 扎拉拉希·翁贾贝, en: Zaralahy Onjabe}
+    offices:
+      - title: {zh: "总统卫队副司令", en: "Deputy Commander of the Presidential Guard"}
+        name: {zh: "马赫里·拉帕察", en: "Mahery Rapatsa"}
+      - title: {zh: "第 1 警卫团团长", en: "Colonel of the 1st Guard Regiment"}
+        name: {zh: "马米韦洛·博齐梅纳", en: "Mamivelo Bozimena"}
+      - title: {zh: "骑兵仪仗队队长", en: "Commander of the Mounted Ceremonial Squadron"}
+        name: {zh: "埃里韦洛·通博尼", en: "Herivelo Tombony"}
+    motto: {zh: "大门之内，由我们负责", en: "Inside the gate, it is ours"}
+    titles:
+      - {zh: "红崖卫队（2022 年委员会授予）", en: "The Red Cliff Guard (conferred by the committee, 2022)"}
+    honours:
+      - {order: ord_shrrb4, grade: gold_class, years: [2046], manner: {zh: "集体授予", en: "conferred on the Guard"}}
+      - {order: ord_x5jpyg, grade: first_class, years: [2045], manner: {zh: "集体授予", en: "conferred on the Guard"}, note: {zh: "九月换届", en: "at the change of September"}}
+    uniform:
+      zh: 礼服是白色立领上衣、红色胸襟、金色肩绪，戴饰有红色马鬃的白色头盔，裤子两侧有红条；平时穿橄榄绿常服和红色贝雷帽。
+      en: In full dress, a white high-collared tunic with a red plastron and gold epaulettes, a white helmet with a red horsehair plume and trousers with red stripes; in ordinary dress, the olive-green uniform with a red beret.
+      prompt: "a white high-collared ceremonial tunic with a red plastron and gold epaulettes, a white helmet with a red horsehair plume, a colonial palace gate behind"
+    equipment:
+      zh: 两个警卫团（第 1 团守总统府和委员会大楼，第 2 团守主席官邸和机场），一个装甲车连和一个骑兵仪仗队。
+      en: Two guard regiments (the 1st guarding the Presidential Palace and the Committee Building, the 2nd the Chairman's residence and the airport), an armoured car company and a mounted ceremonial squadron.
+    notes:
+      zh: "总统卫队 2018 年为文官政府的共和国总统组建，驻首都的总统府（旧省督府）。2022 年政变那天，卫队没有开枪就交出了总统府，此后改为保卫国家拯救委员会和它的主席。2045 年[[per_a1qqcc]]接任委员会主席时不再沿用前任的「共和国总统」称号，卫队却保留了原来的名字，官方的解释是「总统府还在，卫队就还叫总统卫队」。卫队直属总参谋长，司令由主席本人挑选；[[per_a1qqcc]]当过卫队副司令兼第 1 团团长。国家拯救日阅兵时，骑兵仪仗队走在最前面。"
+      en: "The Presidential Guard was raised in 2018 for the President of the Republic under the civilian government and is quartered in the Presidential Palace, the old governor's house in the capital. On the day of the 2022 coup it handed over the palace without firing a shot and has since guarded the National Salvation Committee and its chairman. When [[per_a1qqcc]] became Chairman in 2045 he dropped his predecessor's style of 'President of the Republic', but the Guard kept its name; the official explanation is that 'as long as there is a Presidential Palace, there is a Presidential Guard'. It answers to the Chief of the Defence Staff, and its commander is chosen by the Chairman himself; [[per_a1qqcc]] was once its deputy commander and colonel of its 1st Regiment. At the National Salvation Day parade its mounted squadron rides at the head."
+
+  - id: mil_0ydhn8
+    precedence: 22
+    state: div_dmf47n
+    type: gendarmerie
+    names: {zh: 梅纳瓦利国家宪兵, en: Menavaly National Gendarmerie}
+    aliases: {zh: [梅纳瓦利国家宪兵总部], en: [Menavaly National Gendarmerie Headquarters]}
+    founded: "2017.10"
+    hq: poi_mtr1kr
+    garrisons: [poi_mtr1kr, poi_3xegjx, poi_d8532w]
+    strength: 4500
+    commander:
+      title: {zh: 国家宪兵司令, en: Commander of the National Gendarmerie}
+      name: {zh: 冷长林, en: Leng Changlin}
+    offices:
+      - title: {zh: "国家宪兵副司令", en: "Deputy Commander of the National Gendarmerie"}
+        name: {zh: "沃兰乔·措蒂托", en: "Volanjo Tsotyto"}
+      - title: {zh: "国家宪兵总部参谋长", en: "Chief of Staff of the National Gendarmerie"}
+        name: {zh: "卡洛扎拉·拉佩洛", en: "Kalozara Rapelo"}
+      - title: {zh: "刑事调查处处长", en: "Head of the Criminal Investigation Division"}
+        name: {zh: "朱广生", en: "Zhu Guangsheng"}
+      - title: {zh: "公共秩序处处长", en: "Head of the Public Order Division"}
+        name: {zh: "索阿蒂亚娜·帕哈佐", en: "Soatiana Pahazo"}
+      - title: {zh: "国家宪兵学校校长", en: "Commandant of the National Gendarmerie School"}
+        name: {zh: "扎拉尼艾娜·拉卡博", en: "Zaraniaina Rakabo"}
+      - title: {zh: "国家宪兵看守所所长", en: "Governor of the National Gendarmerie Detention Centre"}
+        name: {zh: "拉沃拉希·阿拉迈措", en: "Ravolahy Alamaitso"}
+    motto: {zh: "秩序是拯救的第一步", en: "Order is the first step of salvation"}
+    titles:
+      - {zh: "紧急状态的守护者（2032 年委员会授予）", en: "Guardian of the State of Emergency (conferred by the committee, 2032)"}
+    honours:
+      - {order: ord_x5jpyg, grade: first_class, years: [2024, 2045], manner: {zh: "集体授予", en: "conferred on the Gendarmerie"}}
+      - {order: ord_wdbph4, grade: commander, years: [2022], manner: {zh: "集体授予", en: "conferred on the Gendarmerie"}}
+      - {order: ord_ttxem6, years: [2047], manner: {zh: "集体授予", en: "conferred on the Gendarmerie"}}
+    ranks:
+      - {zh: 宪兵少尉, en: Second Lieutenant of Gendarmerie}
+      - {zh: 宪兵中尉, en: Lieutenant of Gendarmerie}
+      - {zh: 宪兵上尉, en: Captain of Gendarmerie}
+      - {zh: 宪兵少校, en: Major of Gendarmerie}
+      - {zh: 宪兵中校, en: Lieutenant Colonel of Gendarmerie}
+      - {zh: 宪兵上校, en: Colonel of Gendarmerie}
+      - {zh: 宪兵准将, en: Brigadier General of Gendarmerie}
+      - {zh: 宪兵少将, en: Major General of Gendarmerie}
+    uniform:
+      zh: 深蓝色制服和法式平顶军帽，帽上是银色火焰手榴弹徽，白色武装带和白手套；女宪兵戴深蓝色贝雷帽。
+      en: A dark blue uniform with a French-style kepi bearing a silver flaming-grenade badge, a white belt and white gloves; women gendarmes wear a dark blue beret.
+      prompt: "a dark blue gendarmerie officer's uniform with a French-style kepi and a silver flaming-grenade badge, a white belt, rows of ribbon bars, a checkpoint at dusk behind"
+    equipment:
+      zh: 轮式装甲车约三十辆、巡逻皮卡、摩托车队和骑马巡逻队，两个地方宪兵大队和一个机动干预大队，以及国家宪兵看守所。
+      en: About thirty wheeled armoured vehicles, patrol pickups, a motorcycle troop and mounted patrols, two territorial gendarmerie groups and a mobile intervention group, and the National Gendarmerie Detention Centre.
+    notes:
+      zh: "国家宪兵 2017 年由联合共和国国家宪兵西南大队改编而成，属内政与国土安全部，但宪兵司令直接进入国家拯救委员会，占四席。它负责宵禁、检查站、身份登记、反走私和偷牛案件，也看管国家宪兵看守所；人权组织记录的任意拘押多发生在那里。宪兵是唯一招收女性的部队，女性可以志愿加入。现任司令[[per_tdwqvx]]是首都唐人街杂货商的孙子，从港口中队的排长一路升上来。"
+      en: "The National Gendarmerie was formed in 2017 from the South-Western Group of the United Republic's National Gendarmerie. It belongs to the Ministry of the Interior and Homeland Security, but its commanders sit directly on the National Salvation Committee, which gives them four seats. It runs the curfew, the checkpoints, identity registration and the hunt for smugglers and cattle thieves, and it keeps the National Gendarmerie Detention Centre, where human rights groups have documented much of the arbitrary detention in the country. It is the only force that takes women, as volunteers. Its present commander, [[per_tdwqvx]], the grandson of a grocer in the capital's Chinatown, rose from platoon leader in the port company."
+
+  - id: mil_71v007
+    precedence: 23
+    state: div_dmf47n
+    parent: mil_0ydhn8
+    type: gendarmerie
+    names: {zh: 梅纳瓦利宪兵大队, en: Menavaly Gendarmerie Group}
+    aliases: {zh: [首都宪兵大队], en: [Capital Gendarmerie Group]}
+    founded: "2017.10"
+    hq: poi_mtr1kr
+    zone: [div_8p600p]
+    colour: "#3A4F7A"
+    garrisons: [poi_mtr1kr, poi_d8532w]
+    strength: 1600
+    commander:
+      title: {zh: 宪兵大队大队长, en: Commander of the Gendarmerie Group}
+      name: {zh: 萨哈索阿·博塔瓦维, en: Sahasoa Botavavy}
+    offices:
+      - title: {zh: "宪兵大队副大队长", en: "Deputy Commander of the Gendarmerie Group"}
+        name: {zh: "托沃拉希·拉卡博", en: "Tovolahy Rakabo"}
+      - title: {zh: "港口中队中队长", en: "Commander of the Port Company"}
+        name: {zh: "哈佐瓦托·沃拉福齐", en: "Hazovato Volafotsy"}
+      - title: {zh: "女宪兵中队中队长", en: "Commander of the Women's Company"}
+        name: {zh: "凡贾察拉·菲沃伊拉瓦", en: "Fanjatsara Fivoylava"}
+    motto: {zh: "港口不睡，我们也不睡", en: "The port does not sleep, nor do we"}
+    honours:
+      - {order: ord_0m6rr6, years: [2035], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "破获港口走私案", en: "for breaking a smuggling ring in the port"}}
+      - {order: ord_x5jpyg, grade: second_class, years: [2042], manner: {zh: "集体授予", en: "conferred on the group"}}
+    equipment:
+      zh: 港口中队、城区中队、红崖路口检查站中队和一个女宪兵中队，巡逻快艇两艘。
+      en: A port company, a city company, the Red Cliff Junction checkpoint company and a women's company, with two fast patrol boats.
+    notes:
+      zh: "梅纳瓦利宪兵大队负责首都[[div_8p600p]]和西部沿海的治安，港口中队查缉走私，红崖路口检查站中队盘查进出首都的车辆。现任宪兵司令[[per_tdwqvx]]大分裂后当过港口中队的中队长。大队 2030 年组建了全国第一个女宪兵中队，负责在检查站搜查女性和在集市上巡逻，现任大队长就是从这个中队出来的。"
+      en: "The Menavaly Gendarmerie Group keeps order in the capital, [[div_8p600p]], and along the west coast; its port company hunts smugglers and its Red Cliff Junction company stops the traffic in and out of the capital. The present commander of the Gendarmerie, [[per_tdwqvx]], led the port company after the Sundering. In 2030 the group raised the country's first women's company, which searches women at the checkpoints and patrols the markets; the present group commander came up through it."
+
+  - id: mil_nj8t9d
+    precedence: 24
+    state: div_dmf47n
+    parent: mil_0ydhn8
+    type: gendarmerie
+    names: {zh: 阿纳拉宪兵大队, en: Anala Gendarmerie Group}
+    aliases: {zh: [阿纳拉宪兵大队部], en: [Anala Gendarmerie Group headquarters]}
+    founded: "2017.10"
+    hq_in: div_rxj1qr
+    zone: [div_rxj1qr]
+    colour: "#6E95BE"
+    strength: 1200
+    commander:
+      title: {zh: 宪兵大队大队长, en: Commander of the Gendarmerie Group}
+      name: {zh: 贝赫里·凯洛瓦维, en: Behery Kelovavy}
+    offices:
+      - title: {zh: "宪兵大队副大队长", en: "Deputy Commander of the Gendarmerie Group"}
+        name: {zh: "察拉蒂亚纳·泽利凯利", en: "Tsaratiana Zelikely"}
+      - title: {zh: "南部边境骑马巡逻队队长", en: "Leader of the Southern Border Mounted Patrol"}
+        name: {zh: "沃龙乔·拉贝沃", en: "Voronjo Rabevo"}
+      - title: {zh: "偷牛案件中队中队长", en: "Commander of the Cattle-Theft Company"}
+        name: {zh: "瓦娜·瓦哈", en: "Vana Vaha"}
+    motto: {zh: "牛群和金子都有主", en: "Both the cattle and the gold have owners"}
+    honours:
+      - {order: ord_ggjwah, years: [2033], manner: {zh: "集体授予", en: "conferred on the group"}}
+      - {order: ord_0m6rr6, years: [2041], manner: {zh: "集体嘉奖", en: "unit citation"}, note: {zh: "偷牛团伙案", en: "for the cattle-rustling ring case"}}
+    equipment:
+      zh: 城区中队、金矿区中队、偷牛案件中队和南部边境骑马巡逻队。
+      en: A town company, a gold-fields company, a cattle-theft company and the mounted patrol on the southern border.
+    notes:
+      zh: "阿纳拉宪兵大队负责内陆的[[div_rxj1qr]]，包括瘤牛市场、金矿区和南部边境地带的治安，第 2 中队专管偷牛案件。大队没有单独的营区，大队部设在城中心的旧警察局里。[[per_tdwqvx]] 2031 至 2037 年任大队长时，大队曾与北部军区的金矿警卫营为矿区的通行费争执，最后由委员会划定各管一段公路。"
+      en: "The Anala Gendarmerie Group keeps order in inland [[div_rxj1qr]], including the zebu market, the gold fields and the southern border strip; its 2nd Company deals with cattle theft alone. It has no barracks of its own and keeps its headquarters in the old police station in the town centre. While [[per_tdwqvx]] commanded it, from 2031 to 2037, it quarrelled with the Northern Military Region's Gold Mines Guard Battalion over the tolls on the mine roads, until the committee gave each a stretch of road."
+
+  - id: mil_96s3et
+    precedence: 25
+    state: div_dmf47n
+    parent: mil_0ydhn8
+    type: gendarmerie
+    names: {zh: 国家宪兵机动干预大队, en: National Gendarmerie Mobile Intervention Group}
+    aliases: {zh: [宪兵机动干预大队, 机动干预大队], en: [Gendarmerie Mobile Intervention Group]}
+    founded: "2022.04"
+    hq: poi_mtr1kr
+    garrisons: [poi_mtr1kr]
+    strength: 900
+    commander:
+      title: {zh: 机动干预大队大队长, en: Commander of the Mobile Intervention Group}
+      name: {zh: 贝瓦维·安德里安卡佐, en: Bevavy Andriankazo}
+    offices:
+      - title: {zh: "机动干预大队副大队长", en: "Deputy Commander of the Mobile Intervention Group"}
+        name: {zh: "韦洛蒂亚纳·费拉瓦维", en: "Velotiana Felavavy"}
+      - title: {zh: "第 1 机动中队中队长", en: "Commander of the 1st Mobile Company"}
+        name: {zh: "兰托瓦维·马罗沃拉", en: "Rantovavy Marovola"}
+      - title: {zh: "摩托车队队长", en: "Commander of the Motorcycle Troop"}
+        name: {zh: "拉坎达希·拉桑博", en: "Lakandahy Rasambo"}
+    motto: {zh: "宵禁时分，街道属于我们", en: "After curfew the streets are ours"}
+    titles:
+      - {zh: "宵禁大队（首都居民对它的称呼）", en: "The Curfew Group (as the people of the capital call it)"}
+    honours:
+      - {order: ord_x5jpyg, grade: first_class, years: [2027], manner: {zh: "集体授予", en: "conferred on the group"}}
+      - {order: ord_shrrb4, grade: silver_class, years: [2046], manner: {zh: "集体授予", en: "conferred on the group"}}
+    equipment:
+      zh: 三个机动中队，轮式装甲车、防暴车、高压水炮车和摩托车队。
+      en: Three mobile companies with wheeled armoured vehicles, riot vans, water cannon and a motorcycle troop.
+    notes:
+      zh: "机动干预大队是政变后一个月组建的，专门执行首都的宵禁、驱散集会和护送委员会成员的车队。大队直属宪兵司令，驻国家宪兵总部，宵禁开始时它的装甲车停在每一个主要路口。人权组织记录的对集会的驱散和夜间搜捕多由这个大队执行。"
+      en: "The Mobile Intervention Group was raised a month after the coup to enforce the capital's curfew, break up gatherings and escort the convoys of the committee's members. It answers directly to the commander of the Gendarmerie and is quartered at National Gendarmerie Headquarters; when the curfew begins its armoured vehicles stand at every main junction. Most of the dispersals of gatherings and night raids recorded by human rights groups were its work."
+
+  - id: mil_9y9p16
+    precedence: 26
+    state: div_dmf47n
+    parent: mil_2gxqgj
+    type: garrison
+    names: {zh: 红崖警备司令部, en: Red Cliff Garrison Command}
+    aliases: {zh: [梅纳瓦利首都警备司令部], en: [Menavaly Capital Garrison Command]}
+    founded: "2022.04"
+    hq_in: div_8x4z9h
+    zone: [div_8x4z9h, div_jyameb, div_r0xs3p]
+    colour: "#8E9C4A"
+    garrisons: [poi_6rjv5b, poi_kcw823, poi_d8532w]
+    strength: 1900
+    commander:
+      title: {zh: 红崖警备司令, en: Commander of the Red Cliff Garrison}
+      name: {zh: 马米尼艾纳·贝沃贝, en: Maminiaina Bevobe}
+    offices:
+      - title: {zh: "红崖警备副司令", en: "Deputy Commander of the Red Cliff Garrison"}
+        name: {zh: "塔法尼艾纳·坦泰利马米", en: "Tafaniaina Tantelymamy"}
+    motto: {zh: "宵禁之后，城是军队的", en: "After curfew the city belongs to the army"}
+    titles:
+      - {zh: "拯救广场卫戍部队（2023 年委员会授予）", en: "The Salvation Square Garrison (conferred by the committee, 2023)"}
+    honours:
+      - {order: ord_x5jpyg, grade: first_class, years: [2032], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "十年宵禁", en: "for ten years of curfew"}}
+      - {order: ord_2tb8jc, years: [2047], manner: {zh: "集体授予", en: "conferred on the command"}, note: {zh: "银禧阅兵警戒", en: "for guarding the jubilee parade"}}
+    equipment:
+      zh: 第 1 步兵旅轮流抽调的一个步兵营、一个装甲车连（十二辆轻型装甲车）、港口封闭泊位的警卫连和红崖路口检查站的陆军排，铁栅栏路障和探照灯车。
+      en: An infantry battalion drawn in turn from the 1st Infantry Brigade, an armoured car company (twelve light armoured vehicles), a guard company for the closed berths in the port and an army platoon at the Red Cliff Junction checkpoint, with steel barricades and searchlight trucks.
+    notes:
+      zh: "红崖警备司令部是政变后一个月设立的，管辖首都的三个城区：老城[[div_8x4z9h]]、港区[[div_jyameb]]和兵营所在的[[div_r0xs3p]]。宵禁时间一到，它的士兵在红崖区的主要路口拉上铁栅栏，只放持军方通行证的车辆通过；拯救广场和国家拯救委员会大楼外圈也由它警戒，内圈归[[mil_tjvesc]]。在塞拉南贝港，它看守南方战争以来一直封闭的军用泊位，运往卡波拉的燃料和武器在那里装船，宪兵的港口连不得入内。警备司令向首都军区司令负责，按惯例兼任[[div_8p600p]]市军管会副主任。"
+      en: "The Red Cliff Garrison Command was set up a month after the coup and holds the capital's three urban districts: the old town of [[div_8x4z9h]], the harbour district of [[div_jyameb]] and [[div_r0xs3p]], where the barracks stand. When the curfew begins its soldiers pull steel barriers across the main junctions of Red Cliff and let through only vehicles with army passes; it also guards the outer ring of Salvation Square and the National Salvation Committee building, the inner ring belonging to the [[mil_tjvesc]]. In Seranambe harbour it keeps the military berths closed since the Southern War, where fuel and arms for Kabola are loaded, and the gendarmerie's port company may not enter. The garrison commander answers to the Capital Military Region and by custom is deputy director of the [[div_8p600p]] city military administration."
+
+  - id: mil_z7b6fc
+    precedence: 27
+    state: div_dmf47n
+    parent: mil_zk01yv
+    type: battalion
+    arms: [border]
+    names: {zh: 沃希特兰德里亚纳边境营, en: Vohitrandriana Border Battalion}
+    aliases: {zh: [南部军区边境营], en: [Southern Region Border Battalion]}
+    founded: "2031.06"
+    hq: poi_epcnyd
+    zone: [div_rscm1d]
+    colour: "#E0B266"
+    strength: 1000
+    commander:
+      title: {zh: 边境营营长, en: Commander of the Border Battalion}
+      name: {zh: 洛瓦托乔·齐凯利, en: Lovatojo Tsikely}
+    offices:
+      - title: {zh: "边境营副营长", en: "Deputy Commander of the Border Battalion"}
+        name: {zh: "坦贾基扎拉·费拉马罗", en: "Tanjakizara Felamaro"}
+    motto: {zh: "马在山上，枪在鞍上", en: "Horse on the hill, rifle on the saddle"}
+    honours:
+      - {order: ord_ggjwah, years: [2036, 2043], manner: {zh: "集体授予", en: "conferred on the battalion"}}
+      - {order: ord_zmjj05, years: [2041], manner: {zh: "集体嘉奖", en: "collective citation"}, note: {zh: "边境丘陵伏击战", en: "for the ambush in the border hills"}}
+    equipment:
+      zh: 三个步兵连和一个骑马巡逻连，改装皮卡、迫击炮排、无线电中继站，边境丘陵上的六座瞭望哨。
+      en: Three infantry companies and a mounted patrol company, technicals, a mortar platoon, radio relay posts and six lookout posts on the border hills.
+    notes:
+      zh: "沃希特兰德里亚纳边境营守[[div_rscm1d]]，即[[div_rxj1qr]]南面与大衡王朝接壤的丘陵边境，营部设在阿纳拉野战训练场的南营区。营的步兵连每半年从两个步兵师轮换一次，骑马巡逻连却是固定的，骑手多是边境牧村的子弟，认得每一条牛道和越界的山口。平时它追捕偷牛贼、驱赶越界放牧的牧民，与对面大衡的边哨隔着山谷互相望得见，界碑旁每月有一次例行会晤；雨季伊索卡游击队从东面插进丘陵，营就退守瞭望哨，呼叫空降旅和武装直升机。新兵演习时，营负责把牧民的牛群赶出训练场。"
+      en: "The Vohitrandriana Border Battalion holds [[div_rscm1d]], the hill border south of [[div_rxj1qr]] that faces the Great Heng Dynasty, with its headquarters in the southern lines of the Anala Field Training Area. Its infantry companies are rotated from the two infantry divisions every six months, but the mounted patrol company is permanent, its riders mostly sons of the border herding villages who know every cattle track and crossing. In quiet times it hunts cattle thieves and turns back herders who stray over the line, within sight of the Heng border posts across the valley, with a routine meeting at the boundary stone each month; in the rainy season, when the Isoka guerrillas slip into the hills from the east, it falls back on its lookout posts and calls in the Airborne Brigade and the gunships. When recruits exercise, it is the battalion that drives the herders' cattle off the range."
+
+  - id: mil_f4kdjx
+    precedence: 28
+    state: div_dmf47n
+    parent: mil_zk01yv
+    type: battalion
+    arms: [guard]
+    charge: swords
+    names: {zh: 南方公路碉堡营, en: Southern Road Blockhouse Battalion}
+    aliases: {zh: [安科龙塔尼碉堡营], en: [Ankorontany Blockhouse Battalion]}
+    founded: "2027.03"
+    hq_in: div_z07532
+    zone: [div_z07532]
+    colour: "#8A5A2E"
+    strength: 1100
+    commander:
+      title: {zh: 碉堡营营长, en: Commander of the Blockhouse Battalion}
+      name: {zh: 扎卡·拉卡拉瓦, en: Zaka Lakalava}
+    offices:
+      - title: {zh: "车队护送连连长", en: "Commander of the Convoy Escort Company"}
+        name: {zh: "贝马纳纳·拉瓦里塔希里", en: "Bemanana Ravaritahiry"}
+    motto: {zh: "公路通，盟友到", en: "The road open, the ally through"}
+    titles:
+      - {zh: "盟友之路营（齐马罗沃帝国国防军 2028 年赠予的称号，委员会准用）", en: "The Allies' Road Battalion (a title presented by the Reich Defence Force of Tsimarovo in 2028 and approved by the committee)"}
+    honours:
+      - {order: ord_51480h, years: [2027], manner: {zh: "集体授予", en: "conferred on the battalion"}}
+      - {order: ord_stbmy9, grade: second_class, years: [2031], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "护送车队", en: "for convoy escort"}}
+      - {order: ord_ggjwah, years: [2031, 2036, 2043], manner: {zh: "集体授予", en: "conferred on the battalion"}}
+    equipment:
+      zh: 三个步兵连、一个车队护送连（轻型装甲车十辆、改装皮卡），公路沿线十四座混凝土碉堡，迫击炮和无后坐力炮，村民自卫小组的步枪由营里发放。
+      en: Three infantry companies and a convoy escort company (ten light armoured vehicles and technicals), fourteen concrete blockhouses along the road, mortars and recoilless guns; the rifles of the village self-defence groups are issued by the battalion.
+    notes:
+      zh: "南方公路碉堡营守[[div_rxj1qr]]东部的[[div_z07532]]，也就是南方公路出境通往齐马罗沃的一段，东面是伊索卡人民战争解放区。它 2027 年为保护南方战争中齐马罗沃军队的过境车队而设，营部设在专区的公路检查站旁，沿线十四座碉堡之间是车队护送连的巡逻区，油罐车和军车至今每周在它的护送下出境。伊索卡游击队雨季常越境袭击运金车和牧村，营把村民编成自卫小组、发枪守夜，人权组织记录了自卫小组参与的报复性焚村。营归南部军区指挥，步兵连从两个步兵师轮换，车队护送连常年驻守。"
+      en: "The Southern Road Blockhouse Battalion holds [[div_z07532]] in the east of [[div_rxj1qr]], the stretch where the Southern Road leaves the country for Tsimarovo, with the Isoka People's War liberated zone to the east. It was raised in 2027 to protect the Tsimarovan army's transit convoys in the Southern War; its headquarters stands by the prefecture's road checkpoint, and between its fourteen blockhouses runs the beat of the convoy escort company, under whose guard tankers and army lorries still cross the border every week. In the rainy season the Isoka guerrillas raid the bullion lorries and herding villages across the line; the battalion has organised the villagers into self-defence groups armed to keep night watch, and human rights groups have recorded reprisal burnings of villages in which those groups took part. It comes under the Southern Military Region; its rifle companies rotate from the two infantry divisions, while the escort company is permanent."
+
+  - id: mil_45dr6x
+    precedence: 29
+    state: div_dmf47n
+    parent: mil_7ntf56
+    type: battalion
+    arms: [guard]
+    names: {zh: 阿纳拉金矿警卫营, en: Anala Gold Mines Guard Battalion}
+    aliases: {zh: [金矿警卫营], en: [Gold Mines Guard Battalion]}
+    founded: "2023.02"
+    hq_in: div_gdsb7v
+    zone: [div_gdsb7v]
+    colour: "#D4AF37"
+    strength: 700
+    commander:
+      title: {zh: 金矿警卫营营长, en: Commander of the Gold Mines Guard Battalion}
+      name: {zh: 马哈翁吉·莫萨梅纳, en: Mahavonjy Mosamena}
+    offices:
+      - title: {zh: "金矿警卫营副营长", en: "Deputy Commander of the Gold Mines Guard Battalion"}
+        name: {zh: "托沃拉希·沃尼", en: "Tovolahy Vony"}
+    motto: {zh: "金子不会自己走", en: "Gold does not walk by itself"}
+    titles:
+      - {zh: "金角营（2043 年金矿产量创纪录后委员会授予）", en: "The Golden Horn Battalion (conferred by the committee after the record output of 2043)"}
+    honours:
+      - {order: ord_73q0qq, grade: breast_badge, years: [2043], manner: {zh: "集体授予", en: "conferred on the battalion"}}
+      - {order: ord_x5jpyg, grade: second_class, years: [2038], manner: {zh: "集体授予", en: "conferred on the battalion"}, note: {zh: "平息矿工罢工", en: "for putting down the miners' strike"}}
+    equipment:
+      zh: 三个警卫连和一个运金车队护送排，轻型装甲车六辆、装甲运钞车，矿区铁丝网上的十二座岗楼和搜身站。
+      en: Three guard companies and a bullion convoy escort platoon, six light armoured vehicles and armoured bullion vans, twelve watchtowers on the mine's wire and the search posts at the gates.
+    notes:
+      zh: "阿纳拉金矿警卫营守[[div_gdsb7v]]的露天矿坑、氰化提金厂和尾矿池，营部设在矿区大门内的旧矿务局楼里。它直属[[mil_7ntf56]]司令，不归第 2 步兵师，矿工下班时在它的搜身站排队，运金车队从提金厂到阿纳拉空军基地一路由它护送。矿区外的公路过路费曾是它和[[mil_nj8t9d]]争执的根源，2037 年委员会把公路划成两段各管一段。2038 年矿工罢工，它奉命开枪驱散，事后得了秩序与纪律勋章。军中说营长的位置比旅长还肥，历任营长大多升了将军。"
+      en: "The Anala Gold Mines Guard Battalion holds the open pits, the cyanide plant and the tailings ponds of [[div_gdsb7v]], with its headquarters in the old mines office inside the main gate. It answers directly to the commander of the [[mil_7ntf56]], not to the 2nd Infantry Division; miners queue at its search posts at the end of every shift, and it escorts the bullion convoys from the plant to Anala Air Base. The tolls on the roads outside the mine were long a quarrel between it and the [[mil_nj8t9d]], until in 2037 the committee split the road into two stretches, one for each. In the miners' strike of 2038 it was ordered to fire on the crowd, and won the Order of Order and Discipline for it. In the army they say the battalion's command is fatter than a brigade's, and most of its commanders have become generals."
+
+  - id: mil_yjh49n
+    precedence: 30
+    state: div_dmf47n
+    parent: mil_wdq7gx
+    type: air_command
+    arms: [air]
+    names: {zh: 阿纳拉航空联队, en: Anala Air Wing}
+    aliases: {zh: [梅纳瓦利空军第一航空联队], en: ["1st Air Wing, Menavaly Air Force"]}
+    founded: "2017.10"
+    hq: poi_jz0gr5
+    zone: [div_2pfn6x]
+    colour: "#5B7F95"
+    garrisons: [poi_jz0gr5]
+    strength: 1300
+    commander:
+      title: {zh: 航空联队联队长, en: Commander of the Air Wing}
+      name: {zh: 霍比·贝诺西, en: Hoby Benosy}
+    offices:
+      - title: {zh: "航空联队副联队长", en: "Deputy Commander of the Air Wing"}
+        name: {zh: "马佐托尼艾纳·瓦罗察拉", en: "Mazotoniaina Varotsara"}
+      - title: {zh: "攻击机中队中队长", en: "Commander of the Ground-Attack Squadron"}
+        name: {zh: "埃里尼艾纳·洛洛", en: "Heriniaina Lolo"}
+    motto: {zh: "跑道不眠", en: "The runway never sleeps"}
+    titles:
+      - {zh: "国家拯救日飞行联队（2023 年起）", en: "The National Salvation Day Wing (since 2023)"}
+    honours:
+      - {order: ord_2yx5sr, grade: golden_wings, years: [2032], manner: {zh: "集体授予", en: "conferred on the wing"}}
+      - {order: ord_51480h, years: [2027], manner: {zh: "集体授予", en: "conferred on the wing"}, note: {zh: "为齐马罗沃飞机加油", en: "for refuelling Tsimarovan aircraft"}}
+    equipment:
+      zh: 攻击机中队（十架轻型攻击机）、运输中队（四架运输机）、油料与后勤大队、加固机库和弹药库，基地防空连的高炮和便携式防空导弹。
+      en: The ground-attack squadron (ten light attack aircraft), the transport squadron (four transports), the fuel and logistics group, hardened shelters and the ammunition store, and the base air-defence company's guns and shoulder-fired missiles.
+    notes:
+      zh: "阿纳拉航空联队是梅纳瓦利空军的全部飞行部队，驻[[div_rxj1qr]]东北[[div_2pfn6x]]的阿纳拉空军基地，基地周围几公里的军事禁区就是它的防区，牧民不得在跑道附近放牧。联队的攻击机中队和运输中队共用一条三千米的跑道，两架攻击机全天候待命，随时飞往南部边境支援清剿。南方战争期间，联队的油料大队为过境的齐马罗沃飞机加油，此后经这里转运给卡波拉的燃料让它上了几个国家的制裁名单。每年国家拯救日，联队的低空编队从这里起飞，掠过首都的红土悬崖。"
+      en: "The Anala Air Wing is the whole flying force of the Menavaly Air Force, based at Anala Air Base in [[div_2pfn6x]], north-east of [[div_rxj1qr]]; the closed military zone for several kilometres around the base is its zone, and herders may not graze near the runway. Its ground-attack and transport squadrons share a single 3,000-metre runway, and two attack aircraft stand ready at all hours to fly to the southern border in support of the sweeps. In the Southern War its fuel group refuelled Tsimarovan aircraft in transit, and the fuel since shipped through it to Kabola has put it on several states' sanctions lists. Every National Salvation Day its low-level formation takes off from here to sweep over the capital's red cliffs."

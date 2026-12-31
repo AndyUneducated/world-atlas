@@ -16,11 +16,13 @@ Nothing existing is overwritten. What comes next, step by step: docs/adding-a-re
 Once a state of the region is written, the skeleton of its armed forces, in the shape the build holds forces to
 (M314: what a force is is written as fields, never read from its name):
 
-    python pipeline/new_region.py forces <state id> <file name> --zh 某国国防军 --en "Defence Force of Somewhere" [--dry-run]
+    python pipeline/new_region.py forces <state id> --stem republic-of-somewhere --zh 某国国防军 --en "Defence Force of Somewhere" [--dry-run]
 
-writes world/military/<file name>.yaml: the armed forces as a whole (level 0), one service under it that states its
+gives the state its file stem (world/registry/files.yaml, M316; leave --stem out if it has one) and writes
+world/military/<stem>-1.yaml: the armed forces as a whole (level 0), one service under it that states its
 `branch`, and one numbered brigade under that with its `arms` and its `number`, each with a fresh id. Every text is
-TODO and `build.py --lint` lists what is still to write (docs/military.md).
+TODO; `build.py --check` holds the records' form and `build.py --lint` (on a build that has the state) lists what the
+forces as cards still lack (docs/military.md).
 """
 from __future__ import annotations
 
@@ -33,7 +35,9 @@ import yaml
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
+from atlas import filing  # noqa: E402
 from atlas.world import ROOT, World, zone_of  # noqa: E402
+from new_card import stemmed  # noqa: E402
 from new_id import mint, taken_ids  # noqa: E402
 
 GENERAL = ("hydrology", "coast", "relief", "landcover")  # settings a new region starts from --like's
@@ -113,15 +117,18 @@ def forces_skeleton(state: str, zh: str, en: str, ids: list[str]) -> str:
     return f"""# Armed forces of {state} ({en}). Rules: docs/military.md. What a force is is written as fields: `branch` (its service:
 # stated, or its type's, or that of the service above it), `arms` (its own kinds of troops), `echelon` (where its
 # type is not one), `number` (its own; the name must say the same) and `union` (a union's joint force, on the top
-# force). `python pipeline/build.py --lint` lists what is missing; ids: `python pipeline/new_id.py mil N`.
+# force); and `precedence`, its place among the state's forces. `python pipeline/build.py --check` holds the records'
+# form, and `--lint` (once the state's region has been built) the forces as cards; ids: `python pipeline/new_id.py mil N`.
 forces:
   - id: {top}
+    precedence: 1              # its place among the state's forces (M316): lists of forces are in this order; each its own number
     state: {state}
     type: armed_forces         # its type says it: branch joint, arm command. Its name is the one the state's card lists
     names: {{zh: {zh}, en: {en}}}
     ranks: []                  # TODO the rank ladder, lowest first
 {common}
   - id: {service}
+    precedence: 2
     state: {state}
     parent: {top}
     type: service
@@ -129,6 +136,7 @@ forces:
     names: {{zh: {zh}陆军, en: "{en} Army"}}
 {common}
   - id: {brigade}
+    precedence: 3              # the next free one: python pipeline/new_card.py force <state>
     state: {state}
     parent: {service}
     type: brigade              # its type is its echelon; its branch is its service's
@@ -141,7 +149,7 @@ forces:
 def scaffold_forces(argv: list[str]) -> None:
     ap = argparse.ArgumentParser(prog="new_region.py forces", description="The skeleton of a state's armed forces (M314 shape).")
     ap.add_argument("state", help="the state's id (a division of subtype country)")
-    ap.add_argument("file", help="the file's name under world/military/, without .yaml")
+    ap.add_argument("--stem", help="the state's file stem, if world/registry/files.yaml has none yet: its English name in small letters and hyphens")
     ap.add_argument("--zh", required=True, help="the armed forces' name in zh, as the state's card lists it")
     ap.add_argument("--en", required=True)
     ap.add_argument("--dry-run", action="store_true")
@@ -149,16 +157,19 @@ def scaffold_forces(argv: list[str]) -> None:
     world = World()
     if (world.states.get(args.state) or {}).get("subtype") != "country":
         sys.exit(f"{args.state} is not a state (a division of subtype country)")
-    out = ROOT / "world" / "military" / f"{args.file}.yaml"
-    if out.exists():
-        sys.exit(f"{out.relative_to(ROOT)} exists; nothing is overwritten")
+    if any(f.get("state") == args.state for f in world.forces):
+        sys.exit(f"{args.state} has forces already; python pipeline/new_card.py force {args.state} says which file a further one goes into")
+    if args.dry_run and args.state not in world.file_stems and args.stem:
+        world.file_stems[args.state] = args.stem  # shown, not registered
+    stemmed(world, args.state, args.stem)
+    ((out, _),) = filing.places(world, "force", args.state, 3)
     taken = taken_ids(world)
     body = forces_skeleton(args.state, args.zh, args.en, [mint("mil", taken) for _ in range(3)])
     if args.dry_run:
-        print(body)
+        print(f"would write {out.relative_to(ROOT)}\n{body}")
     else:
         out.write_text(body, encoding="utf-8")
-        print(f"wrote {out.relative_to(ROOT)}; next: docs/military.md, then python pipeline/build.py --lint")
+        print(f"wrote {out.relative_to(ROOT)}; next: docs/military.md, then python pipeline/build.py --check and, on a build that has the state, --lint")
 
 
 def main():
@@ -204,7 +215,8 @@ features:
         f"world/divisions/{region}.yaml": f"""# Administrative divisions of {args.en} ({args.zh}). Design: docs/regions/{region}-design.md.
 # A state is `subtype: country` with no parent; its cities are `subtype: locality` with `parent: <state id>`.
 # Copy a state of world/divisions/{args.like}.yaml for every field a state card carries (codes, flag, traits, nation …);
-# ids come from `python pipeline/new_id.py div N`. `python pipeline/build.py --lint` lists what is still missing.
+# ids come from `python pipeline/new_id.py div N`. `python pipeline/build.py --check` lists what is still missing
+# (it needs no build; `--lint`, which checks the cards, needs the region built once: docs/adding-a-region.md).
 #
 # What a state does differently is written on its own record, never in code (M315; docs/schema.md 「国家和地区的特性」;
 # `python pipeline/build.py --check` names the state and the trait when one is missing):
@@ -215,7 +227,8 @@ features:
 #                                 from 1,000 strong), false for the rest; leaving it out is refused
 #   unit_type: province           every first-level unit of a state (schema/enums.json unit_type): its kind names its
 #                                 card, its capital and its emblems
-# and one entry for each state in world/people/honours.yaml (pomp, cult), world/people/looks.yaml,
+# and one entry for each state in world/registry/files.yaml (the stem its people's and forces' files are named by:
+# `python pipeline/new_card.py` and `new_region.py forces` write it), world/people/honours.yaml (pomp, cult), world/people/looks.yaml,
 # world/names/profiles.yaml (langs), world/registry/plates.yaml and world/registry/flag-system.yaml. A language the
 # region brings has a row in world/names/languages.yaml that states every key (null where it has no such word).
 # No code names the region or a state of it: what is its own goes on these records (pipeline/atlas/codecheck.py).

@@ -14,6 +14,7 @@ import math
 import os
 
 import numpy as np
+import yaml
 
 from . import partyorg, schema
 from .common import largest_remainder as _hamilton, stable_seed, warn
@@ -21,6 +22,12 @@ from .economy import rake
 from .world import World
 
 
+def level(v: float) -> float:
+    """A share or a vote as two parties are compared by it (M316, docs/platforms.md): rounded to nine places. The
+    model works them out with exp and pow, whose last digit differs between machines; two parties that the model gives
+    the same share then differ in that digit alone, and came out in one order on Linux and the other on a Mac. Rounded,
+    they are equal, and the sort (which is stable) leaves them in the order of the sources."""
+    return round(float(v), 9)
 SPLIT = 0.3  # a party with this share of a top-two race's vote stands two candidates
 RUNOFF_NOISE = 0.04  # the general election's own swing, at most, either way (log share)
 
@@ -59,7 +66,7 @@ def _features(world: World, did: str, e: dict, gdp_mean: float) -> dict[str, flo
     gdp = e.get("economy", {}).get("gdp_per_capita_usd", gdp_mean)
     f["income"] = math.log(max(gdp, 1) / gdp_mean)
     f["urban"] = math.log10(max(d["population"] / d["area_km2"], 0.1))
-    f["lat"] = float(e["center"][1]) if "center" in e else 0.0  # not built yet (--lint before a region's first build)
+    f["lat"] = float(e["center"][1])
     f["city:" + d["parent"]] = 1.0
     if d.get("special_status"):
         f["status:" + d["special_status"]] = 1.0
@@ -167,14 +174,14 @@ class _Territory:
                 cands += [(p, v * f), (p, v * (1 - f))]
             elif v > 0:
                 cands.append((p, v))
-        cands.sort(key=lambda c: -c[1])
+        cands.sort(key=lambda c: -level(c[1]))
         (a, va), (b, vb) = cands[0], cands[1] if len(cands) > 1 else (cands[0][0], 0.0)
         spec = {p: self.parties[p]["spectrum"] for p in share}
         for p, v in cands[2:]:
             wa, wb = math.exp(-abs(spec[p] - spec[a])), math.exp(-abs(spec[p] - spec[b]))
             va, vb = va + v * wa / (wa + wb), vb + v * wb / (wa + wb)
         va *= math.exp(float(_rng(key + ":general").uniform(-1, 1)) * RUNOFF_NOISE)
-        top = sorted(((a, va), (b, vb)), key=lambda c: -c[1])
+        top = sorted(((a, va), (b, vb)), key=lambda c: -level(c[1]))
         return (top[0][0], top[0][1] / (va + vb)), (top[1][0], top[1][1] / (va + vb))
 
     def top_two(self, dids: list[str], seats: int, key: str) -> tuple[dict[str, int], int]:
@@ -275,7 +282,7 @@ def _coalition(won: dict[str, int], share: dict[str, float], parties: dict[str, 
         if best is None or rank < best[0]:
             best = (rank, group)
     group = best[1] if best else [largest]
-    return sorted(group, key=lambda p: (-won[p], -share[p]))
+    return sorted(group, key=lambda p: (-won[p], -level(share[p])))
 
 
 def _full(lang: str, given: list, family: list) -> dict:
@@ -310,7 +317,7 @@ def seats_held_in(seats_held: dict, at: str, chamber: dict, i: int) -> None:
 
 
 def _chamber(won: dict[str, int], share: dict[str, float], extra: dict, gov: list[str]) -> dict:
-    parties = sorted((p for p in won if won[p] or share[p] >= 0.01), key=lambda p: (-won[p], -share[p]))
+    parties = sorted((p for p in won if won[p] or share[p] >= 0.01), key=lambda p: (-won[p], -level(share[p])))
     return {
         "seats": sum(won.values()),
         "parties": [{"id": p, "seats": won[p], "vote": round(100 * share[p], 1)} for p in parties],
@@ -480,7 +487,7 @@ class _People:
             try:
                 from .naming import Namer
                 self._namer_obj = Namer()
-            except (OSError, KeyError, ValueError, __import__("yaml").YAMLError):
+            except (OSError, KeyError, ValueError, yaml.YAMLError):
                 self._namer_obj = None
         return self._namer_obj
 
@@ -753,7 +760,7 @@ def _councils(world: World, model: dict, entities: dict, people: "_People") -> N
             p = max(share, key=lambda q: share[q] / (won[q] + 1))
             won[p] += 1
         gov = [p for p in order if won.get(p)]
-        for p in sorted(won, key=lambda q: (-won[q], -share[q])):
+        for p in sorted(won, key=lambda q: (-won[q], -level(share[q]))):
             if sum(won[g] for g in gov) * 2 > seats:
                 break
             if p not in gov and won[p]:
@@ -802,7 +809,7 @@ def _ward_votes(world: World, model: dict, entities: dict) -> None:
         for w, row, n, t in zip(wards, cells, voters, turnout):
             vote = dict(zip(base, row / n * 100))
             entities[w]["election"] = {"turnout": round(float(t), 1), "council": True,
-                                       "vote": [{"id": p, "vote": round(float(v), 1)} for p, v in sorted(vote.items(), key=lambda x: -x[1]) if v >= 1]}
+                                       "vote": [{"id": p, "vote": round(float(v), 1)} for p, v in sorted(vote.items(), key=lambda x: -level(x[1])) if v >= 1]}
 
 
 def _units(world: World, model: dict, entities: dict, people: "_People", seats_held: dict) -> None:
@@ -852,7 +859,7 @@ def _units(world: World, model: dict, entities: dict, people: "_People", seats_h
             cs = cspec.get(sid, {})
             order = b.get("government") or cs.get("local", {}).get(uid, {}).get("government") or cs.get("government", [])
             gov = [p for p in order if won.get(p)]
-            for p in sorted(won, key=lambda q: (-won[q], -share[q])):
+            for p in sorted(won, key=lambda q: (-won[q], -level(share[q]))):
                 if sum(won[g] for g in gov) * 2 > seats:
                     break
                 if p not in gov and won[p]:
@@ -1102,7 +1109,7 @@ def annotate(world: World, entities: dict) -> None:
         gov = _coalition(won, share, parties, model["coalition_cost"])
         langs = _langs(entities, tid)
         t_turnout = sum(terr.voters.values()) / sum(world.divisions[d]["population"] * model["electorate_share"] for d in terr.districts)
-        opposition = next((p for p in sorted(won, key=lambda p: (-won[p], -share[p])) if won[p] and p not in gov), None)
+        opposition = next((p for p in sorted(won, key=lambda p: (-won[p], -level(share[p]))) if won[p] and p not in gov), None)
         elected = leg.get("executive") == "elected"
         if elected:
             (gp, gv), (rp, rv) = terr.runoff(share, tid + ":governor")
@@ -1159,7 +1166,7 @@ def annotate(world: World, entities: dict) -> None:
             weight[pid] += votes[pid]
         for did in terr.districts:
             vote = terr.vote[did]
-            top = sorted(vote, key=vote.get, reverse=True)
+            top = sorted(vote, key=lambda p: -level(vote[p]))
             entities[did]["election"] = {
                 "turnout": round(100 * terr.turnout[did], 1),
                 "vote": [{"id": p, "vote": round(100 * vote[p], 1)} for p in top if vote[p] >= 0.02],

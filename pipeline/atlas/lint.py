@@ -5,8 +5,6 @@ from __future__ import annotations
 
 from .world import ROOT, World, zone_of
 
-UNBUILT: set[str] = set()  # build.py --lint: entities of the sources the last build does not have yet
-
 
 def source_errors(world: World) -> list[str]:
     bad = []
