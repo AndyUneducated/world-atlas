@@ -11,14 +11,18 @@ cards:
     posts:
     - {body: org_qq0spn, zh: "[[org_qq0spn]]行首", en: "Guild Master of the [[org_qq0spn]]", since: "2044.04"}
     career:
-    - {when: "1985.03", zh: "生于[[div_qzegq6]]，父亲是补网人，母亲在客栈洗被单", en: "Born in [[div_qzegq6]]; his father mended nets and his mother washed sheets at an inn"}
-    - {when: "2000–2007", zh: "十五岁进挑夫班，先背蜡烛，十八岁起背面粉", en: "Joined a porters' gang at fifteen, carrying candles at first and flour from eighteen"}
-    - {when: "2007–2017", zh: "向导班向导，带朝圣者走十二座修道院的步道", en: "Guide on the path round the twelve monasteries"}
-    - {when: "2018–2022", zh: "高山班组班头，管三个班的排班和换肩处", en: "Leader in the High Gangs, arranging the shifts and changing places of three gangs"}
-    - {when: "2022–2027", zh: "南方战争期间带班把伤员从港口背到医护所", en: "In the Southern War led gangs carrying the wounded from the harbour to the Infirmary"}
-    - {when: "2028", zh: "[[pty_ckp9e1]]创会会员", en: "Founding member of the [[pty_ckp9e1]]"}
-    - {when: "2030–2044", zh: "行会互助箱管事，把口头的抚恤规矩写成一页纸", en: "Keeper of the guild's mutual-aid box; put its spoken rules on relief into one written page"}
-    - {when: "2044.04–今", zh: "由班头会推举为[[org_qq0spn]]行首，向神圣议会请求固定脚价和养老口粮", en: "Chosen Guild Master of the [[org_qq0spn]] by the gang leaders; petitions the Holy Synod for a fixed rate and rations in old age"}
+      - {when: "1985.03", kind: born, zh: "生于[[div_qzegq6]]，父亲是补网人，母亲在客栈洗被单", en: "Born in [[div_qzegq6]]; his father mended nets and his mother washed sheets at an inn"}
+      - {when: "1991–2000", kind: study, zh: "坦德罗港的古教会堂区学校，没有再往上读", en: "The Old Church parish school in Tendro harbour, and no further"}
+      - {when: "2000–2007", kind: early, line: manual, body: org_qq0spn, zh: "十五岁进挑夫班，先背蜡烛，满十八岁改背面粉", en: "Joined a porters' gang at fifteen, on candles until he was eighteen and then on flour"}
+      - {when: "2007–2017", kind: post, line: service, body: org_qq0spn, zh: "向导班向导，带朝圣者走十二座修道院的步道，过了半山只打手势", en: "Guide, taking pilgrims along the path of the twelve monasteries, by hand signs alone above the half-way chapel"}
+      - {when: "2018–2022", kind: post, step: up, line: manual, body: org_qq0spn, zh: "高山班组班头，管三个班的排班和换肩处", en: "Leader in the High Gangs, settling the shifts and changing places of three gangs"}
+      - {when: "2022–2027", kind: post, step: level, line: manual, body: org_qq0spn, zh: "[[cfl_tqpyhf]]中带班把伤员从港口背到医护所", en: "Led gangs carrying the wounded on their backs from the harbour to the Infirmary in the [[cfl_tqpyhf]]"}
+      - {when: "2027–2030", kind: post, step: level, line: manual, body: org_qq0spn, zh: "伤员少了，他回高山班组仍当班头，往洞穴修道院背面粉", en: "With fewer wounded to carry, back to the High Gangs as leader, taking flour up to the Monastery of the Cave"}
+      - {when: "2028", kind: event, body: pty_ckp9e1, zh: "成为[[pty_ckp9e1]]的创会会员", en: "A founding member of the [[pty_ckp9e1]]"}
+      - {when: "2030–2044", kind: post, step: up, line: union, body: org_qq0spn, zh: "行会互助箱管事，把口头的抚恤规矩写成一页纸；领抚恤的人多半不是摔伤，是老了", en: "Keeper of the guild's mutual-aid box; put its spoken rules on relief on one sheet of paper. Most of those who drew on it had not fallen but grown old"}
+      - {when: "2038", kind: defeated, zh: "班头会推举行首，他以三票之差落选，仍回去管互助箱", en: "Stood for Guild Master before the gang leaders, lost by three votes and went back to the mutual-aid box"}
+      - {when: "2044.04–今", kind: post, step: up, line: union, body: org_qq0spn, zh: "由班头会推举为[[org_qq0spn]]行首，向神圣议会要固定脚价和养老口粮", en: "Guild Master of the [[org_qq0spn]], chosen by the gang leaders; asks the Holy Synod for a fixed rate for the load and rations in old age"}
+      - {when: "2046", kind: event, zh: "变容节前的星期一，和全体挑夫同一天去告解，十二座修道院当晚吃前一天的面包", en: "On the Monday before the Transfiguration went to confession with every other porter on the same day, and twelve monasteries supped on yesterday's bread"}
     party: {zh: "[[pty_ckp9e1]]（2028 年创会会员）", en: "[[pty_ckp9e1]] (founding member, 2028)"}
     member_of: [pty_ckp9e1]
     notes:
@@ -41,15 +45,20 @@ cards:
     posts:
     - {body: org_pebt7j, zh: "[[org_pebt7j]]管窖修士", en: "Brother Cellarer of the [[org_pebt7j]]", since: "2034.10"}
     career:
-    - {when: "1963.09", zh: "生于[[div_resgrm]]山脚的葡萄园，父母是修道院的佃户", en: "Born on a vineyard at the foot of the mountain in [[div_resgrm]], to tenants of a monastery"}
-    - {when: "1978–1984", zh: "在父母租种的园子里剪枝、踩葡萄，冬天到铜匠铺学徒", en: "Pruned and trod grapes on his parents' holding, apprenticed to a coppersmith in winter"}
-    - {when: "1984", zh: "二十一岁进[[bld_9w18db]]做见习修士", en: "Entered [[bld_9w18db]] as a novice at twenty-one"}
-    - {when: "1988", zh: "发愿成为修士，取法号提多", en: "Professed as a monk and given the name Titus"}
-    - {when: "1988–2006", zh: "变容修道院酒窖助手，后管葡萄园", en: "Helped in the cellar of the Transfiguration and later kept its vineyard"}
-    - {when: "2006–2019", zh: "变容修道院管窖修士，大分裂那年把酒窖腾出一半安置难民", en: "Cellarer of the Transfiguration; in the year of the Sundering cleared half the cellar to house refugees"}
-    - {when: "2019–2034", zh: "[[org_pebt7j]]副管窖修士，统一十二院的瓶子和标签", en: "Under-Cellarer of the [[org_pebt7j]]; brought the twelve houses to one bottle and one label"}
-    - {when: "2034.10–今", zh: "由神圣议会指派为[[org_pebt7j]]管窖修士", en: "Appointed Brother Cellarer of the [[org_pebt7j]] by the Holy Synod"}
-    party: {zh: "[[pty_4cg6ba]]（1988 年发愿成为修士）", en: "[[pty_4cg6ba]] (professed as a monk in 1988)"}
+      - {when: "1963.09", kind: born, zh: "生于[[div_resgrm]]山脚的葡萄园，父母是修道院的佃户", en: "Born on a vineyard at the foot of the mountain in [[div_resgrm]], to tenants of a monastery"}
+      - {when: "1970–1978", kind: study, zh: "在[[div_resgrm]]的堂区学校读书，放学剪枝、踩葡萄", en: "The parish school in [[div_resgrm]], with vines to prune and grapes to tread afterwards"}
+      - {when: "1978–1984", kind: early, line: manual, zh: "冬天在铜匠铺学徒，打漏斗、补酒壶，其余时候在父母租种的园子里", en: "Apprenticed in winter to a coppersmith, making funnels and mending wine jugs, and on his parents' holding for the rest of the year"}
+      - {when: "1984–1988", kind: study, body: bld_9w18db, zh: "二十一岁进[[bld_9w18db]]做见习修士；院长问他会什么，他说会听桶", en: "Entered [[bld_9w18db]] as a novice at twenty-one; asked by the abbot what he could do, he said he could hear a cask"}
+      - {when: "1988", kind: event, body: bld_9w18db, zh: "发愿成为修士，取法号提多", en: "Professed as a monk and given the name Titus"}
+      - {when: "1988–2006", kind: post, line: clergy, body: bld_9w18db, zh: "变容修道院酒窖助手，后来管葡萄园", en: "Cellar hand at the Transfiguration and later keeper of its vineyard"}
+      - {when: "2006–2019", kind: post, step: up, line: clergy, body: bld_9w18db, zh: "变容修道院管窖修士，在码头的十二个摊位里守着自己那一个", en: "Cellarer of the Transfiguration, with one of the twelve rival stalls on the quay"}
+      - {when: "2017", kind: event, zh: "[[cfl_j7k475]]中把酒窖腾出一半，安置逃上山的难民", en: "Cleared half the cellar in the [[cfl_j7k475]] to house people who had fled up the mountain"}
+      - {when: "2017", kind: event, body: pty_4cg6ba, zh: "联合会改组，他成为[[pty_4cg6ba]]成员", en: "Became a member of the [[pty_4cg6ba]] on the reorganisation of the federation"}
+      - {when: "2019–2034", kind: post, step: up, line: clergy, body: org_pebt7j, zh: "[[org_pebt7j]]副管窖修士，用十五年劝十二座修道院改用同一种瓶子和标签，最后点头的是灯塔修道院", en: "Under-Cellarer of the [[org_pebt7j]]; took fifteen years to talk the twelve houses into one bottle and one label, the Lighthouse holding out longest"}
+      - {when: "2019", kind: event, body: org_pebt7j, zh: "公仓第一次分账，十二家司库吵到半夜，最后按各院修士人数分，数目由他写进账本", en: "At the Cellar's first sharing-out the twelve bursars argued until midnight and settled on the number of monks in each house; he wrote the figures into the book"}
+      - {when: "2034.10–今", kind: post, step: up, line: clergy, body: org_pebt7j, zh: "由神圣议会指派为[[org_pebt7j]]管窖修士，新酒封瓶前蒙眼尝一遍，说出每杯出自哪一院", en: "Brother Cellarer of the [[org_pebt7j]] by appointment of the Holy Synod; before each new wine is bottled he tastes it blindfold and names the house each cup came from"}
+      - {when: "2049", kind: event, zh: "尝酒说错两杯，照规矩抄了两章经", en: "Mistook two cups at the tasting and copied out two chapters of scripture, as the rule is"}
+    party: {zh: "圣山修道院联合会（1988 年发愿时成为成员），2017 年随联合会改组转入[[pty_4cg6ba]]", en: "A member of the federation of monasteries of the Holy Mount from his profession in 1988; in the [[pty_4cg6ba]] since 2017"}
     member_of: [pty_4cg6ba]
     faction: {zh: "共住派", en: "Cenobites"}
     notes:
@@ -61,7 +70,7 @@ cards:
     state: div_c28art
     local: {art-x-ranova: "Varvara Vatomaro"}
     sex: f
-    born: {date: "1958-12-17", place: div_resgrm}
+    born: {date: "1958-12-17", place: div_kxk5aa}
     ethnicity: {zh: "拉诺瓦人", en: "Ranovan"}
     language: {zh: "拉诺瓦语；能读古希腊语礼仪书", en: "Ranovan; reads the liturgical books in Greek"}
     religion: {zh: "坦德罗古教会", en: "Old Church of Tendro"}
@@ -70,13 +79,17 @@ cards:
       - {body: org_grcv7h, zh: "[[org_grcv7h]]院长", en: "Abbess of the [[org_grcv7h]]", since: "2029.11"}
     career:
       - {when: "1958.12", kind: born, zh: "生于[[div_kxk5aa]]的渔村，父亲给修道院开船", en: "Born in a fishing village in [[div_kxk5aa]]; her father sailed a boat for the monasteries"}
-      - {when: "1965–1971", zh: "在女修道院办的小学读书，跟修女学绣金线", en: "Pupil at the convent's primary school, where the nuns taught her gold embroidery"}
-      - {when: "1978", zh: "入[[org_grcv7h]]，取法号瓦尔瓦拉", en: "Entered the [[org_grcv7h]] and took the name Varvara"}
-      - {when: "1984–2009", zh: "绣房修女，2001 年起任绣房主管", en: "Sister of the embroidery room and from 2001 its mistress"}
-      - {when: "2009–2020", zh: "[[div_kxk5aa]]小学校长", en: "Head of the primary school in [[div_kxk5aa]]"}
-      - {when: "2017–2020", zh: "照料[[cfl_j7k475]]中随船漂来的六十多个孩子", en: "Looked after the sixty-odd children who drifted ashore in boats in the [[cfl_j7k475]]"}
-      - {when: "2020–2029", zh: "[[org_grcv7h]]副院长", en: "Prioress of the [[org_grcv7h]]"}
-      - {when: "2029.11–今", kind: post, body: org_grcv7h, zh: "由修女大会选为[[org_grcv7h]]院长，终身任职", en: "Elected Abbess of the [[org_grcv7h]] by its chapter, for life"}
+      - {when: "1965–1971", kind: study, body: org_grcv7h, zh: "女修道院办的小学，课后跟修女学绣金线", en: "The convent's primary school, and gold embroidery with the nuns after lessons"}
+      - {when: "1978–1984", kind: study, body: org_grcv7h, zh: "十九岁进[[org_grcv7h]]，取法号瓦尔瓦拉，做了六年见习", en: "Entered the [[org_grcv7h]] at nineteen, took the name Varvara and was six years a novice"}
+      - {when: "1984–2001", kind: post, line: clergy, body: org_grcv7h, zh: "绣房修女，绣山上各修道院的祭衣", en: "Sister of the embroidery room, working vestments for the monasteries on the mountain"}
+      - {when: "2001–2009", kind: post, step: up, line: clergy, body: org_grcv7h, zh: "绣房主管，金线由她按克发放", en: "Mistress of the embroidery room, issuing the gold thread by the gram"}
+      - {when: "2009–2020", kind: post, step: level, line: school, body: org_grcv7h, zh: "[[div_kxk5aa]]小学校长，六十几个孩子分三个班", en: "Head of the primary school in [[div_kxk5aa]], with sixty-odd children in three classes"}
+      - {when: "2017", kind: event, zh: "[[cfl_j7k475]]中六十多个孩子随船漂到岛上，她把他们收进学校，照料到 2020 年", en: "Took in the sixty-odd children who drifted ashore in boats in the [[cfl_j7k475]] and looked after them at the school until 2020"}
+      - {when: "2020–2029", kind: post, step: up, line: clergy, body: org_grcv7h, zh: "[[org_grcv7h]]副院长，管院里的账和秋天交给对岸的十二罐蜂蜜", en: "Prioress of the [[org_grcv7h]], answering for its accounts and for the twelve jars of honey that go across the water each autumn as rent"}
+      - {when: "2029.11–今", kind: post, step: up, line: clergy, body: org_grcv7h, zh: "由修女大会选为[[org_grcv7h]]院长，终身任职", en: "Abbess of the [[org_grcv7h]], elected by its chapter for life"}
+      - {when: "2030", kind: event, zh: "复活节后写出她的第一封信，请神圣议会准她列席讨论小学和田租；此后每年一封，没有回音", en: "After Easter wrote her first letter asking the Holy Synod to let her attend when it discussed the school and the rents; one has gone every year since, without reply"}
+      - {when: "2036", kind: event, zh: "随信附上小学全体学生的名单", en: "Enclosed a list of all the school's pupils with that year's letter"}
+      - {when: "2043", kind: event, zh: "随信送去一罐蜂蜜，带信的人说他们收下了", en: "Sent a jar of honey with the letter, which the messenger said had been kept"}
     party: {zh: "无党派（修女不得加入[[pty_4cg6ba]]）", en: "Non-partisan (nuns may not join the [[pty_4cg6ba]])"}
     member_of: []
     independent: true

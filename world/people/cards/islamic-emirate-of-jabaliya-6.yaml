@@ -11,14 +11,20 @@ cards:
     posts:
       - {body: org_t9w6cx, zh: "[[org_t9w6cx]]召集人（化名，真实姓名不公开）", en: "Convenor of the [[org_t9w6cx]] (an alias; real name withheld)", since: "2029"}
     career:
-      - {when: "1979", zh: "约于此年生于[[div_2e6j0g]]，父亲在[[bld_8t134p]]卖灯油", en: "Born about this year in [[div_2e6j0g]]; her father sold lamp oil in the [[bld_8t134p]]"}
-      - {when: "1993–1998", zh: "[[div_2e6j0g]]女子中学学生", en: "Pupil at the girls' secondary school in [[div_2e6j0g]]"}
+      - {when: "1979.03", kind: born, zh: "约于此年生于[[div_2e6j0g]]，父亲在[[bld_8t134p]]卖灯油", en: "Born about this year in [[div_2e6j0g]]; her father sold lamp oil in the [[bld_8t134p]]"}
+      - {when: "1986–1993", kind: study, zh: "在[[div_2e6j0g]]读小学，傍晚替父亲给主顾送灯油、算零钱", en: "Went to primary school in [[div_2e6j0g]]; in the evenings took lamp oil round to her father's customers and reckoned the change"}
+      - {when: "1993–1998", kind: study, zh: "[[div_2e6j0g]]女子中学学生", en: "Pupil at the girls' secondary school in [[div_2e6j0g]]"}
       - {when: "1998–2001", kind: study, zh: "联合共和国西北师范专科学校毕业", en: "Graduated from the United Republic's north-western teacher-training college"}
-      - {when: "2001–2018", zh: "[[div_2e6j0g]]女子中学数学教师，学校 2018 年被武装组织关闭", en: "Mathematics teacher at the girls' secondary school in [[div_2e6j0g]] until the armed group shut it in 2018"}
-      - {when: "2018–2029", zh: "在[[div_wch84v]]种菜，在家里教亲戚的女儿算术", en: "Grew vegetables in [[div_wch84v]] and taught her relations' daughters arithmetic at home"}
-      - {when: "2029", zh: "托[[org_s62xa5]]带信出山，与另外五位教师共用一套课本，[[org_t9w6cx]]由此开始", en: "Sent a letter out with the [[org_s62xa5]] and began to share one set of books with five other teachers, the start of the [[org_t9w6cx]]"}
-      - {when: "2029–今", kind: post, body: org_t9w6cx, zh: "[[org_t9w6cx]]召集人，编写各点共用的算术题", en: "Convenor of the [[org_t9w6cx]]; writes the arithmetic exercises all the kitchens use"}
-      - {when: "2036–今", zh: "经山外的女子中学与[[pty_0mnf83]]约定考试和证书的办法", en: "Settled examinations and certificates with the [[pty_0mnf83]] through the camp school"}
+      - {when: "2001–2018", kind: post, line: school, zh: "回母校[[div_2e6j0g]]女子中学教数学，从最低年级一直带到毕业班", en: "Went back to her old school, the girls' secondary in [[div_2e6j0g]], to teach mathematics, from the youngest class up to the leavers"}
+      - {when: "2018", kind: event, zh: "武装组织关闭女子中学，她把教室的黑板擦揣回了家", en: "The armed group shut the girls' secondary school; she went home with the blackboard duster in her pocket"}
+      - {when: "2018–2029", kind: post, step: down, line: manual, zh: "学校关了门，女教师没有别处可去，她在[[div_wch84v]]种菜卖菜", en: "With no school left that would have a woman teacher, grew and sold vegetables in [[div_wch84v]]"}
+      - {when: "2018–2029", kind: side, line: school, zh: "晚上在家里教亲戚的女儿算术", en: "Taught her relations' daughters arithmetic at home in the evenings"}
+      - {when: "2029", kind: event, zh: "托[[org_s62xa5]]带信出山要一份考卷，回信告诉她还有五位老师在要同样的东西", en: "Sent a letter out with the [[org_s62xa5]] asking for an examination paper; the reply said that five more teachers wanted the same"}
+      - {when: "2029–今", kind: post, step: up, line: association, body: org_t9w6cx, zh: "[[org_t9w6cx]]召集人，编写各点共用的算术题，只问人数，不问名字", en: "Convenor of the [[org_t9w6cx]]; writes the arithmetic exercises all the kitchens use, and asks for numbers, never names"}
+      - {when: "2030", kind: event, zh: "[[cfl_5mtv3j]]打响后药品进不了山，夹带的考卷也断了，她让各点照旧写字", en: "The [[cfl_5mtv3j]] stopped the medicines, and with them the papers hidden among them; she told the kitchens to go on writing"}
+      - {when: "2036", kind: event, body: pty_0mnf83, zh: "经山外的女子中学与[[pty_0mnf83]]的副主席[[per_6xqk2b]]约定考试和证书的办法", en: "Settled examinations and certificates with [[per_6xqk2b]], vice-chair of the [[pty_0mnf83]], through the camp school"}
+      - {when: "2037", kind: event, body: org_t9w6cx, zh: "第一批证书锁进山外的铁柜，编号写在纽扣背面，由她分送各点", en: "The first certificates were locked in a cupboard beyond the hills; she had their numbers sent round to the kitchens on the backs of buttons"}
+      - {when: "2046", kind: event, body: org_t9w6cx, zh: "劝善惩恶队端掉[[div_wch84v]]的两处厨房，她定下规矩：每个点满四十天就换一家", en: "The Hisbah broke up two kitchens in [[div_wch84v]], and she made it a rule that every class moves house after forty days"}
     party: {zh: "无党派（与[[pty_0mnf83]]有联系，不是会员）", en: "Non-partisan (in touch with the [[pty_0mnf83]] but not a member)"}
     member_of: []
     independent: true
@@ -39,13 +45,20 @@ cards:
       - {body: org_kcz9bx, zh: "[[org_kcz9bx]]行首", en: "Guild Master of the [[org_kcz9bx]]", since: "2036.03"}
     career:
       - {when: "1970.11", kind: born, zh: "生于[[div_r2vvkj]]山脊下的赶骡人家，出生那天父亲在山口", en: "Born to a muleteer family below the ridge in [[div_r2vvkj]]; his father was at the pass that day"}
-      - {when: "1977–1983", zh: "在[[bld_5j79nf]]的经学堂和镇上小学读书", en: "Attended the Koran school of the [[bld_5j79nf]] and the town primary school"}
-      - {when: "1985–1996", zh: "跟骡队走[[div_2e6j0g]]到海边的盐路，从牵尾骡做到领队", en: "Walked the salt road between [[div_2e6j0g]] and the coast, rising from tail-man to leader of the train"}
-      - {when: "1996–2008", zh: "买下一辆旧卡车跑公路，兼收羊皮", en: "Bought an old lorry, drove the road and dealt in sheepskins"}
-      - {when: "2008–2018", zh: "[[org_kcz9bx]]卡车组组长", en: "Head of the Lorry Section of the [[org_kcz9bx]]"}
-      - {when: "2018–2036", zh: "[[org_kcz9bx]]副行首，陪同前任行首在[[bld_sjhvtg]]谈定收条和全年一价", en: "Deputy Master of the [[org_kcz9bx]]; with his predecessor negotiated the receipts and the single yearly price at the [[bld_sjhvtg]]"}
-      - {when: "2030–2032", zh: "[[cfl_5mtv3j]]期间公路不通，重新组织骡队运盐", en: "During the [[cfl_5mtv3j]], with the road closed, put the mule trains back to carrying salt"}
-      - {when: "2036.03–今", kind: post, body: org_kcz9bx, zh: "由会员在开春大会上推为[[org_kcz9bx]]行首，此后四次连任", en: "Chosen Guild Master of the [[org_kcz9bx]] at the spring assembly, and four times since"}
+      - {when: "1977–1983", kind: study, zh: "在[[bld_5j79nf]]的经学堂和镇上小学读书", en: "Attended the Koran school of the [[bld_5j79nf]] and the town primary school"}
+      - {when: "1985–1990", kind: early, line: service, zh: "跟骡队走[[div_2e6j0g]]到海边的盐路，走在最后牵尾骡", en: "Walked the salt road between [[div_2e6j0g]] and the coast with a mule train, at the back as tail-man"}
+      - {when: "1990–1996", kind: post, line: service, zh: "在同一条盐路上当骡队领队，由他定歇脚的地方和过山口的时辰", en: "Leader of a mule train on the same road, deciding where it rested and at what hour it crossed the pass"}
+      - {when: "1996–2008", kind: post, step: level, line: business, zh: "买下一辆旧卡车跑公路，兼收羊皮", en: "Bought an old lorry, drove the road and dealt in sheepskins"}
+      - {when: "2008–2018", kind: post, step: up, line: cooperative, body: org_kcz9bx, zh: "[[org_kcz9bx]]卡车组组长，替车主们排班，核定翻车的赔款", en: "Head of the Lorry Section of the [[org_kcz9bx]], drawing up the rota and settling what was paid out for loads that went over the edge"}
+      - {when: "2018–2036", kind: post, step: up, line: cooperative, body: org_kcz9bx, zh: "[[org_kcz9bx]]副行首，陪同前任行首同武装组织打交道", en: "Deputy Master of the [[org_kcz9bx]], at his predecessor's side in its dealings with the armed group"}
+      - {when: "2021", kind: event, body: org_kcz9bx, zh: "收费员不肯给过路费开收条，行会让骡队停在坡下，由他看着，第九天对方刻好了章", en: "When the toll-men would give no receipts the guild halted its mules at the foot of the slope, with him to keep them there; by the ninth day a stamp had been cut"}
+      - {when: "2024", kind: event, body: org_kcz9bx, zh: "随前任行首在[[bld_sjhvtg]]谈定过路费全年一价", en: "At the [[bld_sjhvtg]], with his predecessor, agreed a single toll price for the whole year"}
+      - {when: "2027", kind: event, body: org_kcz9bx, zh: "劝善惩恶队在集市上烧了一支商队交过税的印花布，他拿着山口的收条告到财务委员会", en: "When the Hisbah burned a caravan's printed cloth in the market, took the receipt from the pass to the Finance Commission"}
+      - {when: "2030", kind: event, body: org_kcz9bx, zh: "[[cfl_5mtv3j]]中公路不通，他把卡车主编进骡队，重新用骡子运盐", en: "In the [[cfl_5mtv3j]] the road was closed; he put the lorry owners in with the mule trains and had salt carried by mule again"}
+      - {when: "2036.03–今", kind: post, step: up, line: cooperative, body: org_kcz9bx, zh: "由会员在开春大会上推为[[org_kcz9bx]]行首，此后四次连任；规定每个车主每年牵骡走一趟山口", en: "Chosen Guild Master of the [[org_kcz9bx]] at the spring assembly, and four times since; requires every lorry owner to lead a mule over the pass once a year"}
+      - {when: "2038", kind: event, zh: "财务委员会新负责人[[per_rga9zs]]要加过路费，他起身回家，山口空了八天，第九天有人提着一包糖来请", en: "The Finance Commission's new head, [[per_rga9zs]], wanted higher tolls; he got up and went home, the pass stood empty for eight days, and on the ninth a man came with a packet of sugar to ask him back"}
+      - {when: "2041", kind: event, zh: "萨希利亚边防军扣下行会三辆运柴油的卡车，他带着单子去赎，要回两辆", en: "Sahiliya's border troops impounded three of the guild's diesel lorries; he went with the papers to redeem them and got two back"}
+      - {when: "2047", kind: event, zh: "眼睛坏了，收条改由侄子念给他听", en: "His sight failed, and a nephew began to read him the receipts"}
     party: {zh: "无党派", en: "Non-partisan"}
     notes:
       zh: "卢特菲·萨卢姆在骡背上长大，八岁能闭着眼睛说出走到哪一段，靠的是蹄声。他谈价钱从不还口，对方开一个数，他低头剥一颗花生，剥完再摇头，据说最长的一次剥了两斤。他管卡车的人出身，却规定每个车主每年要牵骡走一趟，免得忘了路是怎么来的。两边都不信他：征收处的人说他替山外打听消息，萨希利亚的军官说他替山里运柴油，他说后一条是真的，单子可以拿去看。近年眼睛坏了，念收条要侄子代劳，谁家哪年少交了一头骡的钱，他还是记得，说完还要报出那头骡的毛色。"

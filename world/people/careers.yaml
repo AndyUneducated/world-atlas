@@ -35,6 +35,13 @@
 #   honest place: early 10 (Belova 7 of 77: its people went from school to the service or the university), gap 5 (Sahiliya
 #   6 of 135), defeat 15 (Ambohara 5 of 31), sector of the forces 8 (Belova 2 of 35), and a median of 12 entries from
 #   sixty on (Sahiliya, Miraka, the Inara Isles): a fall, a loan or a school year cut in two is never the way to a number.
+#   Wave 6 (the four courts and the four sacred states, 656 people, every one read by an independent reviewer) did the
+#   same for theirs. Court: two lines of the forces 20 (Nusira 9 of 45: one brigade and a guard of two battalions;
+#   the Realm of the Sun God 13 of 59), of the civil 25 (Nusira 11 of 42: a judge stays a judge), abroad 3 (Great Heng
+#   4 of 145: the empire sends almost nobody out), side 9 (the Sun God 8 of 95), gap 6 (Great Heng 9 of 145). Sacred:
+#   two lines of the forces 17 (Jabaliya 8 of 49, the Holy Mount 6 of 29: a monk or a knight stays in his house).
+#   Both: a median of 12 entries from sixty on (every dated station of the old careers and the notes is in; the
+#   reviewers found no further true one).
 #   The measures a writer adds (leap, setback, defeat, gap, detained, exile) keep both bounds.
 # A band is held at a state where it stands for three people or more there, and in every case over all the states of
 # the family that bear it, together: no band here goes unheld. One person's grace either way. Every band can be met
@@ -125,24 +132,24 @@ families:
   # a monarch's or a dynasty's court: long tenures, the examination ladder, study abroad for the royal line
   court:
     shares:
-      dept: {forces: [30, 100], civil: [35, 100]}
+      dept: {forces: [20, 100], civil: [25, 100]}
       tier: [22, 100]
       sector: {forces: [10, 100], civil: [25, 100]}
-      abroad: [12, 100]
+      abroad: [3, 100]
       plateau: [25, 100]
       leap: [3, 7]
       setback: [5, 9]
       defeat: {elected: [2, 7]}
-      gap: [7, 11]
+      gap: [6, 11]
       detained: [1, 3]
       exile: [0, 3]
       early: [12, 100]
-      side: [12, 100]
-    length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
+      side: [9, 100]
+    length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [12, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a religious order or teaching rules: decades in one house, clerical and administrative offices by turns
   sacred:
     shares:
-      dept: {forces: [25, 100], civil: [25, 100]}
+      dept: {forces: [17, 100], civil: [25, 100]}
       tier: [15, 100]
       sector: {forces: [5, 100], civil: [20, 100]}
       abroad: [5, 100]
@@ -155,7 +162,7 @@ families:
       exile: [0, 3]
       early: [10, 100]
       side: [5, 100]
-    length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
+    length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [12, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # merchants, a company or a port: board, chamber, government and back; many side posts
   mercantile:
     shares:
