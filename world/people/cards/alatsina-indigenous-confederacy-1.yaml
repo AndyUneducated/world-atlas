@@ -18,13 +18,16 @@ cards:
     career:
       - {when: "1980.08", kind: born, zh: "生于[[div_xa2b3m]]牛市旁的杂货铺，祖父是从沿海来的华人杂货商，娶了瓦洛哈氏族的女子，一家随母系归入瓦洛哈氏族", en: "Born in the general store by the cattle market in [[div_xa2b3m]]; his grandfather, a Chinese storekeeper from the coast, had married a Valoha woman, and the family belongs to the Valoha clan through her line"}
       - {when: "1998–2001", kind: study, zh: "联合共和国南方商业学校毕业，获簿记文凭", en: "Graduated from the United Republic's Southern Commercial School with a bookkeeping diploma"}
-      - {when: "2001–2023", zh: "接管家里的杂货铺，兼做瘤牛买卖，在[[div_xa2b3m]]牛市当过磅员", en: "Took over the family store, trading zebu on the side, and served as weigher at the [[div_xa2b3m]] cattle market"}
-      - {when: "2017", zh: "随瓦洛哈氏族加入[[pty_67s3fm]]", en: "Joined the [[pty_67s3fm]] with the Valoha clan"}
-      - {when: "2023–2030", zh: "[[cfl_tqpyhf]]中组织城里的商户向[[div_xa2b3m]]难民营赊售粮食，后任援助机构粮食分发点的氏族协调人", en: "In the [[cfl_tqpyhf]] organised the town's shopkeepers to sell grain on credit to the [[div_xa2b3m]] camps; later clan coordinator at the aid agencies' food distribution points"}
-      - {when: "2030–2040", zh: "[[div_xa2b3m]]牛市管理人，定下当众过磅、当场记账的规矩，调解牛贩之间的纠纷", en: "Keeper of the [[div_xa2b3m]] cattle market; laid down that cattle be weighed in public and entered on the spot, and settled quarrels between dealers"}
-      - {when: "2036.08–今", kind: post, body: div_ht80hm, zh: "由瓦洛哈氏族推选为长老，终身任职", en: "Chosen an elder by the Valoha clan, for life"}
-      - {when: "2040–2047", zh: "[[div_xa2b3m]]氏族长老会市场与道路事务主持人，安排援助车队经阿拉齐纳公路往返[[div_xa2n57]]的时刻", en: "Presided over markets and roads in the Council of Clan Elders of [[div_xa2b3m]], scheduling the aid convoys on the Alatsina road to and from [[div_xa2n57]]"}
-      - {when: "2047.10–今", kind: post, body: div_xa2b3m, zh: "轮到瓦洛哈氏族，任[[div_xa2b3m]]氏族长老会召集人", en: "In the Valoha clan's turn, became Convener of the Council of Clan Elders of [[div_xa2b3m]]"}
+      - {when: "2001–2023", kind: post, line: business, zh: "接管家里的杂货铺，兼做瘤牛买卖", en: "Took over the family store and traded zebu on the side"}
+      - {when: "2009–2023", kind: side, line: service, body: bld_2raphs, zh: "[[bld_2raphs]]的过磅员，每逢星期一开市去掌磅", en: "Weigher at the [[bld_2raphs]], at the scales every Monday when it opened"}
+      - {when: "2017", kind: event, body: pty_67s3fm, zh: "随瓦洛哈氏族加入[[pty_67s3fm]]", en: "Joined the [[pty_67s3fm]] with the Valoha clan"}
+      - {when: "2023–2026", kind: post, step: level, line: association, zh: "[[cfl_tqpyhf]]中组织城里的商户向[[div_xa2b3m]]的各个难民营赊售粮食，谁家赊了多少由他一人记账", en: "In the [[cfl_tqpyhf]] organised the town's shopkeepers to sell grain to the [[div_xa2b3m]] camps on credit, keeping the one book of who owed what"}
+      - {when: "2026", kind: event, zh: "赊出去的粮钱有三成收不回来，他把杂货铺盘给堂弟，先还清了别家商户的", en: "Three tenths of the grain money could not be got back; he made the store over to a cousin and paid the other shopkeepers first"}
+      - {when: "2026–2030", kind: post, step: level, line: organisation, zh: "援助机构各粮食分发点的氏族协调人", en: "Clan coordinator at the aid agencies' food distribution points"}
+      - {when: "2030–2040", kind: post, step: up, line: finance, tier: local, body: bld_2raphs, zh: "[[bld_2raphs]]管理人，定下当众过磅、当场记账的规矩，调解牛贩之间的纠纷", en: "Keeper of the [[bld_2raphs]]; laid down that cattle be weighed in public and entered on the spot, and settled quarrels between dealers"}
+      - {when: "2036.08–今", kind: post, step: up, line: assembly, tier: centre, body: div_ht80hm, zh: "由瓦洛哈氏族推选为长老，终身任职", en: "Chosen an elder by the Valoha clan, for life"}
+      - {when: "2040–2047", kind: post, step: level, line: assembly, tier: local, body: div_xa2b3m, zh: "主持[[div_xa2b3m]]氏族长老会的市场与道路事务，安排援助车队经阿拉齐纳公路往返[[div_xa2n57]]的时刻", en: "Presided over markets and roads in the Council of Clan Elders of [[div_xa2b3m]], scheduling the aid convoys on the Alatsina Road to and from [[div_xa2n57]]"}
+      - {when: "2047.10–今", kind: post, step: up, line: executive, tier: local, body: div_xa2b3m, zh: "轮到瓦洛哈氏族，任[[div_xa2b3m]]氏族长老会召集人", en: "In the Valoha clan's turn, became Convener of the Council of Clan Elders of [[div_xa2b3m]]"}
     party: {zh: "[[pty_67s3fm]]（2017 年随氏族加入）", en: "[[pty_67s3fm]] (joined with his clan, 2017)"}
     member_of: [pty_67s3fm]
     notes:
@@ -44,14 +47,15 @@ cards:
       - {body: div_xa2n57, zh: "[[div_xa2n57]]氏族长老会召集人（轮任）", en: "Convener of the Council of Clan Elders of [[div_xa2n57]] (rotating)", since: "2049.03"}
       - {body: div_ht80hm, zh: "女长老院女长老（安塔洛氏族）", en: "Woman Elder of the House of Women Elders (Antalo clan)", since: "2037.09"}
     career:
-      - {when: "1986.02", kind: born, zh: "生于[[div_xa2n57]]背后安多希山南坡的山村，安塔洛氏族种稻和木薯的农户，在教会小学读书", en: "Born in a hill village on the south slope of the Andohy behind [[div_xa2n57]], to an Antalo clan family growing rice and cassava; went to a mission primary school"}
+      - {when: "1986.02", kind: born, zh: "生于[[div_xa2n57]]背后安多希山南坡的山村，安塔洛氏族种稻和木薯的农户", en: "Born in a hill village on the south slope of the Andohy behind [[div_xa2n57]], to an Antalo clan family growing rice and cassava"}
+      - {when: "1992–1998", kind: study, zh: "在南坡的教会小学读书", en: "At a mission primary school on the south slope"}
       - {when: "2004–2007", kind: study, zh: "联合共和国东南海岸师范学院毕业，获中学地理教师证书", en: "Graduated from the United Republic's South-East Coast Teachers' College with a certificate to teach geography in secondary schools"}
-      - {when: "2007–2028", zh: "[[div_xa2n57]]中学地理教师，带学生把山坡上的梯田和水渠画成地图", en: "Geography teacher at the [[div_xa2n57]] secondary school, setting her pupils to map the terraces and channels on the hillsides"}
-      - {when: "2017", zh: "随安塔洛氏族加入[[pty_67s3fm]]", en: "Joined the [[pty_67s3fm]] with the Antalo clan"}
-      - {when: "2028–2039", zh: "安塔洛氏族学校督学，在南坡的山村里办起七所用原住民语言和拉诺瓦语双语教学的小学", en: "Schools inspector of the Antalo clan, opening seven primary schools in the south-slope villages that teach in the indigenous language and Ranovan"}
-      - {when: "2037.09–今", kind: post, body: div_ht80hm, zh: "由安塔洛氏族推选为女长老，进入女长老院，终身任职", en: "Chosen a woman elder by the Antalo clan and entered the House of Women Elders, for life"}
-      - {when: "2039–2049", zh: "[[div_xa2n57]]氏族长老会调解人，调解河口渔民与山坡农户之间的用水纠纷，2041 年大旱时主持按村轮流放水", en: "Mediator of the Council of Clan Elders of [[div_xa2n57]] in water disputes between the estuary fishers and the hill farmers; in the drought of 2041 ran the turn-by-turn release of water to the villages"}
-      - {when: "2049.03–今", kind: post, body: div_xa2n57, zh: "轮到安塔洛氏族，任[[div_xa2n57]]氏族长老会召集人", en: "In the Antalo clan's turn, became Convener of the Council of Clan Elders of [[div_xa2n57]]"}
+      - {when: "2007–2028", kind: post, line: school, zh: "[[div_xa2n57]]中学地理教师，带学生把山坡上的梯田和水渠画成地图", en: "Geography teacher at the [[div_xa2n57]] secondary school, setting her pupils to map the terraces and channels on the hillsides"}
+      - {when: "2017", kind: event, body: pty_67s3fm, zh: "随安塔洛氏族加入[[pty_67s3fm]]", en: "Joined the [[pty_67s3fm]] with the Antalo clan"}
+      - {when: "2028–2039", kind: post, step: up, line: social, tier: local, zh: "安塔洛氏族学校督学，在南坡的山村里办起七所用原住民语言和拉诺瓦语双语教学的小学", en: "Schools inspector of the Antalo clan, opening seven primary schools in the south-slope villages that teach in the indigenous language and Ranovan"}
+      - {when: "2037.09–今", kind: post, step: up, line: assembly, tier: centre, body: div_ht80hm, zh: "由安塔洛氏族推选为女长老，进入女长老院，终身任职", en: "Chosen a woman elder by the Antalo clan and entered the House of Women Elders, for life"}
+      - {when: "2039–2049", kind: post, step: level, line: assembly, tier: local, body: div_xa2n57, zh: "[[div_xa2n57]]氏族长老会调解人，专管河口渔民与山坡农户之间的用水纠纷；2041 年大旱时各村轮流放水，次序由她排", en: "Mediator of the Council of Clan Elders of [[div_xa2n57]] in water disputes between the estuary fishers and the hill farmers; in the drought of 2041 the villages were given water by turns, in an order she drew up"}
+      - {when: "2049.03–今", kind: post, step: up, line: executive, tier: local, body: div_xa2n57, zh: "轮到安塔洛氏族，任[[div_xa2n57]]氏族长老会召集人", en: "In the Antalo clan's turn, became Convener of the Council of Clan Elders of [[div_xa2n57]]"}
     party: {zh: "[[pty_67s3fm]]（2017 年随氏族加入）", en: "[[pty_67s3fm]] (joined with her clan, 2017)"}
     member_of: [pty_67s3fm]
     notes:
@@ -73,12 +77,13 @@ cards:
     career:
       - {when: "1984.05", kind: born, zh: "生于[[div_h9a46w]]山地雨林中的村子，安齐瓦氏族采蜂蜜和种丁香的人家", en: "Born in a village in the rainforest of the [[div_h9a46w]] hills, to an Antsiva clan family of honey gatherers and clove growers"}
       - {when: "2002–2005", kind: study, zh: "联合共和国东南林业学校毕业，获林业技术证书", en: "Graduated from the United Republic's South-Eastern Forestry School with a forestry technician's certificate"}
-      - {when: "2005–2017", zh: "联合共和国国营林业局[[div_h9a46w]]林区护林员", en: "Forest guard of the United Republic's State Forestry Service in the [[div_h9a46w]] forest district"}
-      - {when: "2017", zh: "随安齐瓦氏族加入[[pty_67s3fm]]", en: "Joined the [[pty_67s3fm]] with the Antsiva clan"}
-      - {when: "2018–2035", zh: "安齐瓦氏族林地合作社主任，定下每砍一棵硬木要在祖坟旁种三棵的规矩", en: "Head of the Antsiva clan forest co-operative; laid down that for every hardwood felled three be planted beside the ancestral tombs"}
-      - {when: "2035.06–今", kind: post, body: div_ht80hm, zh: "由安齐瓦氏族推选为女长老，进入女长老院，终身任职", en: "Chosen a woman elder by the Antsiva clan and entered the House of Women Elders, for life"}
-      - {when: "2035–2048", zh: "[[div_h9a46w]]氏族长老会林地事务主持人；2041–2042 年大旱时与草原来的牧人划定雨林边缘的放牧地段，规定牛群不得进入祖坟林", en: "Presided over forest matters in the Council of Clan Elders of [[div_h9a46w]]; in the drought of 2041–2042 marked out grazing strips on the rainforest edge with the herders from the grassland, keeping the herds out of the tomb groves"}
-      - {when: "2048.10–今", kind: post, body: div_h9a46w, zh: "[[per_bsak3j]]出任轮值大长老后，由长老们轮到她接任[[div_h9a46w]]氏族长老会召集人", en: "When [[per_bsak3j]] became Rotating Great Elder, succeeded her in turn as Convener of the Council of Clan Elders of [[div_h9a46w]]"}
+      - {when: "2005–2017", kind: post, line: works, tier: local, zh: "联合共和国国营林业局[[div_h9a46w]]林区护林员", en: "Forest guard of the United Republic's State Forestry Service in the [[div_h9a46w]] forest district"}
+      - {when: "2017", kind: event, body: pty_67s3fm, zh: "随安齐瓦氏族加入[[pty_67s3fm]]", en: "Joined the [[pty_67s3fm]] with the Antsiva clan"}
+      - {when: "2018–2035", kind: post, step: up, line: cooperative, zh: "安齐瓦氏族林地合作社主任，定下每砍一棵硬木要在祖坟旁种三棵的规矩", en: "Head of the Antsiva clan forest co-operative; laid down that for every hardwood felled three be planted beside the ancestral tombs"}
+      - {when: "2035.06–今", kind: post, step: up, line: assembly, tier: centre, body: div_ht80hm, zh: "由安齐瓦氏族推选为女长老，进入女长老院，终身任职", en: "Chosen a woman elder by the Antsiva clan and entered the House of Women Elders, for life"}
+      - {when: "2035–2048", kind: post, step: level, line: assembly, tier: local, body: div_h9a46w, zh: "主持[[div_h9a46w]]氏族长老会的林地事务", en: "Presided over forest matters in the Council of Clan Elders of [[div_h9a46w]]"}
+      - {when: "2041", kind: event, zh: "大旱，与草原来的牧人划定雨林边缘的放牧地段，祖坟林不许进牛；巡护队分队长[[per_ernpq5]]连林缘也不肯开，第二年长老会表决换人，她投了赞成票", en: "In the great drought marked out grazing strips on the rainforest edge with the herders from the grassland, keeping cattle out of the tomb groves; when [[per_ernpq5]] of the Ranger Patrol would not open even the edge, she voted the next year to have her replaced"}
+      - {when: "2048.10–今", kind: post, step: up, line: executive, tier: local, body: div_h9a46w, zh: "[[per_bsak3j]]出任轮值大长老后，由长老们轮到她接任[[div_h9a46w]]氏族长老会召集人", en: "When [[per_bsak3j]] became Rotating Great Elder, succeeded her in turn as Convener of the Council of Clan Elders of [[div_h9a46w]]"}
     party: {zh: "[[pty_67s3fm]]（2017 年随氏族加入）", en: "[[pty_67s3fm]] (joined with her clan, 2017)"}
     member_of: [pty_67s3fm]
     notes:
@@ -100,18 +105,19 @@ cards:
     career:
       - {when: "1977.11", kind: born, zh: "生于[[div_3jg5nn]]北面的牧区，拉诺齐氏族的牧人家庭，七岁起跟父亲放牛", en: "Born in the pastures north of [[div_3jg5nn]] to a Ranotsy clan herding family; herded with his father from the age of seven"}
       - {when: "1991–1995", kind: study, zh: "[[div_3jg5nn]]教会中学毕业", en: "Finished at the mission secondary school in [[div_3jg5nn]]"}
-      - {when: "1995–2023", zh: "在拉诺齐牧区放牧，兼做牛市经纪人，替各村议定瘤牛的聘礼和赔偿", en: "Herded in the Ranotsy pastures and worked as a cattle-market broker, settling bride-cattle and compensation between villages"}
-      - {when: "2017–2022", zh: "随拉诺齐氏族加入[[pty_67s3fm]]，任氏族派往九氏族议事会的代表", en: "Joined the [[pty_67s3fm]] with the Ranotsy clan and sat as the clan's delegate on the Council of the Nine Clans"}
-      - {when: "2023", zh: "[[cfl_tqpyhf]]中齐马罗沃军队占领拉诺齐牧场，率本村三十多户赶着残存的牛群南迁到[[div_3jg5nn]]城外", en: "When Tsimarovo's army occupied the Ranotsy pastures in the [[cfl_tqpyhf]], led some thirty households of his village south to the outskirts of [[div_3jg5nn]] with what was left of their herds"}
-      - {when: "2023–2034", zh: "[[div_3jg5nn]]城外营地拉诺齐街区的代表，按原来的村子分配帐篷和临时牧地", en: "Representative of the Ranotsy quarter of the camp outside [[div_3jg5nn]], allotting tents and temporary grazing by the families' home villages"}
-      - {when: "2029.05–今", kind: post, body: div_ht80hm, zh: "由拉诺齐氏族推选为长老，终身任职", en: "Chosen an elder by the Ranotsy clan, for life"}
-      - {when: "2034–2049", zh: "[[div_3jg5nn]]氏族长老会成员，与阿拉齐纳氏族自卫队商定边境牧道的放牧时间", en: "Member of the Council of Clan Elders of [[div_3jg5nn]], agreeing grazing times on the border drove roads with the Alatsina Clan Defence Force"}
-      - {when: "2049.06–今", kind: post, body: div_3jg5nn, zh: "轮到拉诺齐氏族，任[[div_3jg5nn]]氏族长老会召集人", en: "In the Ranotsy clan's turn, became Convener of the Council of Clan Elders of [[div_3jg5nn]]"}
+      - {when: "1995–2023", kind: early, line: manual, zh: "中学毕业回家，正逢[[cfl_4ky64q]]，村里的人已被并到公路边，停火后才回到牧场；此后放牧，兼做牛市经纪人，替各村议定瘤牛的聘礼和赔偿", en: "Came home from school in the middle of the [[cfl_4ky64q]] to find his village moved to the roadside, and went back to the pastures with it after the ceasefire; herded, and as a cattle-market broker settled bride-cattle and compensation between villages"}
+      - {when: "2017", kind: event, body: pty_67s3fm, zh: "随拉诺齐氏族加入[[pty_67s3fm]]", en: "Joined the [[pty_67s3fm]] with the Ranotsy clan"}
+      - {when: "2017–2022", kind: post, line: assembly, tier: centre, body: div_ht80hm, zh: "拉诺齐氏族派往九氏族议事会的代表", en: "The Ranotsy clan's delegate on the Council of the Nine Clans"}
+      - {when: "2023", kind: event, zh: "[[cfl_tqpyhf]]中齐马罗沃军队占到拉诺齐牧场南边的村子，他锁上家门，带本村三十多户赶着残存的牛群南迁到[[div_3jg5nn]]城外", en: "When Tsimarovo's army reached the southern villages of the Ranotsy pastures in the [[cfl_tqpyhf]], locked his door and led some thirty households of his village south to the outskirts of [[div_3jg5nn]] with what was left of their herds"}
+      - {when: "2023–2034", kind: post, step: level, line: interior, tier: local, zh: "[[div_3jg5nn]]城外营地拉诺齐街区的代表，按原来的村子分配帐篷和临时牧地", en: "Representative of the Ranotsy quarter of the camp outside [[div_3jg5nn]], allotting tents and temporary grazing by the families' home villages"}
+      - {when: "2029.05–今", kind: post, step: up, line: assembly, tier: centre, body: div_ht80hm, zh: "由拉诺齐氏族推选为长老，终身任职", en: "Chosen an elder by the Ranotsy clan, for life"}
+      - {when: "2034–2049", kind: post, step: level, line: assembly, tier: local, body: div_3jg5nn, zh: "[[div_3jg5nn]]氏族长老会成员，与[[mil_zwd0d3]]商定边境牧道的放牧时间", en: "Member of the Council of Clan Elders of [[div_3jg5nn]], agreeing grazing times on the border drove roads with the [[mil_zwd0d3]]"}
+      - {when: "2049.06–今", kind: post, step: up, line: executive, tier: local, body: div_3jg5nn, zh: "轮到拉诺齐氏族，任[[div_3jg5nn]]氏族长老会召集人", en: "In the Ranotsy clan's turn, became Convener of the Council of Clan Elders of [[div_3jg5nn]]"}
     party: {zh: "[[pty_67s3fm]]（2017 年随氏族加入）", en: "[[pty_67s3fm]] (joined with his clan, 2017)"}
     member_of: [pty_67s3fm]
     notes:
-      zh: "阿瓦拉马赫里·拉诺齐是[[div_3jg5nn]]氏族长老会的现任召集人，出自北部牧区的拉诺齐氏族。他七岁起放牛，读完教会中学后在牧区放了近三十年牛，兼做牛市经纪人，替各村议定聘礼和赔偿的瘤牛数目。邦联成立后，他是拉诺齐氏族派往九氏族议事会的代表。2023 年齐马罗沃军队占领拉诺齐牧场，他带着本村三十多户赶着残存的牛群南迁到伊特拉城外，此后十一年在营地里按原来的村子分配帐篷和临时牧地。2029 年氏族推选他为长老，2049 年轮到拉诺齐氏族时他出任召集人，是邦联四座城镇里第一位来自失地氏族的召集人。他至今把老村子的钥匙挂在腰上。"
-      en: "Avaramahery Ranotsy is the present Convener of the Council of Clan Elders of [[div_3jg5nn]]; he is of the Ranotsy clan of the northern pastures. Herding from the age of seven, he finished mission secondary school and spent nearly thirty years with the cattle, also working as a market broker who settled the numbers of zebu owed in bride-wealth and compensation. When the Confederacy was founded he sat for his clan on the Council of the Nine Clans. In 2023, when Tsimarovo's army took the Ranotsy pastures, he led some thirty households of his village south to the outskirts of Itra with what was left of their herds, and for eleven years allotted tents and temporary grazing in the camp village by village. His clan made him an elder in 2029; when the Ranotsy turn came in 2049 he became Convener, the first from a clan that lost its land to hold the office in any of the four towns. He still wears the key of his old village at his belt."
+      zh: "阿瓦拉马赫里·拉诺齐是[[div_3jg5nn]]氏族长老会的现任召集人，出自北部牧区的拉诺齐氏族。他七岁起放牛，读完教会中学回家时，村子已在[[cfl_4ky64q]]里被并到公路边，停火后才回牧场，此后放了近三十年牛，兼做牛市经纪人，替各村议定聘礼和赔偿的瘤牛数目。邦联成立后，他是拉诺齐氏族派往九氏族议事会的代表。2023 年齐马罗沃军队占领拉诺齐牧场，他带着本村三十多户赶着残存的牛群南迁到伊特拉城外，此后十一年在营地里按原来的村子分配帐篷和临时牧地。2029 年氏族推选他为长老，2049 年轮到拉诺齐氏族时他出任召集人，是邦联四座城镇里第一位来自失地氏族的召集人。他至今把老村子的钥匙挂在腰上。"
+      en: "Avaramahery Ranotsy is the present Convener of the Council of Clan Elders of [[div_3jg5nn]]; he is of the Ranotsy clan of the northern pastures. Herding from the age of seven, he came home from mission secondary school to find his village moved to the roadside in the [[cfl_4ky64q]], and once it was back on its pastures spent nearly thirty years with the cattle, also working as a market broker who settled the numbers of zebu owed in bride-wealth and compensation. When the Confederacy was founded he sat for his clan on the Council of the Nine Clans. In 2023, when Tsimarovo's army took the Ranotsy pastures, he led some thirty households of his village south to the outskirts of Itra with what was left of their herds, and for eleven years allotted tents and temporary grazing in the camp village by village. His clan made him an elder in 2029; when the Ranotsy turn came in 2049 he became Convener, the first from a clan that lost its land to hold the office in any of the four towns. He still wears the key of his old village at his belt."
     look: "bald head, short white chin beard, tall gaunt frame, deep forehead lines, carved herding staff"
 
   - id: per_7kcy7h  # 哈辛德里沃·伊特拉索阿
@@ -126,13 +132,13 @@ cards:
       - {body: pty_6zmw02, zh: "[[pty_6zmw02]]秘书长", en: "Secretary-General of the [[pty_6zmw02]]", since: "2047.10"}
     career:
       - {when: "2022.07", kind: born, zh: "生于[[div_3jg5nn]]的蓝宝石矿镇，父亲是手工淘宝人，母亲在集市上卖木薯糕", en: "Born in the sapphire mining town of [[div_3jg5nn]]; his father dug by hand and his mother sold cassava cakes at the market"}
-      - {when: "2034–2040", zh: "[[div_3jg5nn]]氏族中学读书", en: "Attended the clan secondary school in [[div_3jg5nn]]"}
-      - {when: "2040–2042", zh: "得到教会奖学金进入萨马伊大学社会学系，奖学金中断后肄业回乡", en: "Entered the University of Samay to read sociology on a church scholarship; left without a degree when the scholarship ended"}
-      - {when: "2041", zh: "加入[[pty_6zmw02]]", en: "Joined the [[pty_6zmw02]]"}
-      - {when: "2042–2047", zh: "[[div_3jg5nn]]城外营地流动学校助教，教难民营的孩子读写", en: "Assistant teacher at the mobile school of the camp outside [[div_3jg5nn]], teaching the camp children to read and write"}
-      - {when: "2044–今", zh: "在[[div_3jg5nn]]创办油印报《火焰》并任编辑，报纸在难民营和阿拉齐纳氏族自卫队的营地里传阅", en: "Started the mimeographed paper 'Flame' in [[div_3jg5nn]] and edits it; it is passed round the camps and the Alatsina Clan Defence Force posts"}
-      - {when: "2045–2047", zh: "[[pty_6zmw02]][[div_3jg5nn]]分会副召集人，协助分会召集人[[per_0gg78d]]组织营地青年在祖灵节到边境附近祭拜祖坟", en: "Deputy convener of the [[div_3jg5nn]] branch of the [[pty_6zmw02]], helping the branch convener [[per_0gg78d]] take camp youth near the border to honour the tombs on the Ancestors' Day"}
-      - {when: "2047.10–今", kind: post, body: pty_6zmw02, zh: "[[per_0gg78d]]当选总召集人后，由各氏族分会推选为[[pty_6zmw02]]秘书长，主持阵线在[[div_3jg5nn]]的办公室", en: "After [[per_0gg78d]] became General Convener, chosen by the clan branches as Secretary-General of the [[pty_6zmw02]], running the Front's office in [[div_3jg5nn]]"}
+      - {when: "2034–2040", kind: study, zh: "在[[div_3jg5nn]]氏族中学读书", en: "Attended the clan secondary school in [[div_3jg5nn]]"}
+      - {when: "2040–2042", kind: study, abroad: div_gebca7, body: bld_r41g15, zh: "靠教会奖学金进[[bld_r41g15]]读社会学，奖学金中断，肄业回乡", en: "Read sociology at the [[bld_r41g15]] on a church scholarship; left without a degree when the money ran out"}
+      - {when: "2041", kind: event, body: pty_6zmw02, zh: "加入[[pty_6zmw02]]", en: "Joined the [[pty_6zmw02]]"}
+      - {when: "2042–2047", kind: post, line: school, zh: "[[div_3jg5nn]]城外营地流动学校助教，教难民营的孩子读写", en: "Assistant teacher at the mobile school of the camp outside [[div_3jg5nn]], teaching the camp children to read and write"}
+      - {when: "2044–今", kind: side, line: media, zh: "在[[div_3jg5nn]]创办油印报《火焰》并任编辑，报纸在难民营和[[mil_zwd0d3]]的营地里传阅", en: "Started the mimeographed paper 'Flame' in [[div_3jg5nn]] and edits it; it is passed round the camps and the posts of the [[mil_zwd0d3]]"}
+      - {when: "2045–2047", kind: side, line: party, body: pty_6zmw02, zh: "[[pty_6zmw02]][[div_3jg5nn]]分会副召集人，协助分会召集人[[per_0gg78d]]组织营地青年在祖灵节到边境附近祭拜祖坟", en: "Deputy convener of the [[div_3jg5nn]] branch of the [[pty_6zmw02]], helping the branch convener [[per_0gg78d]] take camp youth near the border to honour the tombs at the Festival of the Ancestors"}
+      - {when: "2047.10–今", kind: post, step: up, line: party, tier: centre, body: pty_6zmw02, zh: "[[per_0gg78d]]当选总召集人后，由各氏族分会推选为[[pty_6zmw02]]秘书长，主持阵线在[[div_3jg5nn]]的办公室", en: "After [[per_0gg78d]] became General Convener, chosen by the clan branches as Secretary-General of the [[pty_6zmw02]], running the Front's office in [[div_3jg5nn]]"}
     party: {zh: "[[pty_6zmw02]]（2041 年加入）", en: "[[pty_6zmw02]] (joined 2041)"}
     member_of: [pty_6zmw02]
     notes:
@@ -152,13 +158,13 @@ cards:
       - {body: pty_p9rk68, zh: "[[pty_p9rk68]]秘书长", en: "Secretary-General of the [[pty_p9rk68]]", since: "2043.03"}
     career:
       - {when: "2003.04", kind: born, zh: "生于[[div_3jg5nn]]北面的拉诺齐牧区，牧人家庭，在教会学校读书", en: "Born in the Ranotsy pastures north of [[div_3jg5nn]] to a herding family; schooled by the Catholic mission"}
-      - {when: "2023", zh: "齐马罗沃军队占领拉诺齐牧场，随家人逃到[[div_xa2b3m]]难民营", en: "When Tsimarovo's army occupied the Ranotsy pastures, fled with her family to the [[div_xa2b3m]] camp"}
-      - {when: "2025–2029", zh: "得到援助机构奖学金，萨马伊大学图书馆与档案学系毕业，获学士学位", en: "On an aid-agency scholarship, graduated from the University of Samay in library and archive studies (BA)"}
-      - {when: "2029–2034", zh: "国际援助机构[[div_xa2b3m]]难民营登记员", en: "Registration clerk for an international aid agency in the [[div_xa2b3m]] camp"}
-      - {when: "2030", zh: "参与创建[[pty_p9rk68]]", en: "Helped found the [[pty_p9rk68]]"}
-      - {when: "2034–2043", zh: "[[pty_p9rk68]]登记处主任，逐户登记营地家庭的牛群数目和原来的牧场，与援助机构牧场测绘项目的地图逐户对照", en: "Head of the [[pty_p9rk68]] registry, recording each camp household's cattle and home pasture and checking them house by house against the maps of the aid-funded pasture survey"}
-      - {when: "2039–2042", zh: "把人口登记簿整理成卷宗，作为证据提交给国际法院审理的土地诉讼", en: "Put the population register into case files submitted as evidence in the land suit before the International Court"}
-      - {when: "2043.03–今", kind: post, body: pty_p9rk68, zh: "由营地各街区的代表推选为[[pty_p9rk68]]秘书长，主管人口登记簿", en: "Chosen Secretary-General of the [[pty_p9rk68]] by the delegates of the camp quarters, keeping the population register"}
+      - {when: "2023–2025", kind: exile, zh: "[[cfl_tqpyhf]]中齐马罗沃军队占到拉诺齐牧场南边的村子，随家人逃到[[poi_dk40zg]]，在帐篷里住下", en: "When Tsimarovo's army reached the southern villages of the Ranotsy pastures in the [[cfl_tqpyhf]], fled with her family to the [[poi_dk40zg]] and lived there under canvas"}
+      - {when: "2025–2029", kind: study, abroad: div_gebca7, body: bld_r41g15, zh: "得到援助机构奖学金，[[bld_r41g15]]图书馆与档案学系毕业，获学士学位", en: "On an aid-agency scholarship, graduated from the [[bld_r41g15]] in library and archive studies (BA)"}
+      - {when: "2029–2034", kind: post, line: organisation, zh: "国际援助机构在[[poi_dk40zg]]的登记员", en: "Registration clerk for an international aid agency in the [[poi_dk40zg]]"}
+      - {when: "2030", kind: event, body: pty_p9rk68, zh: "参与创建[[pty_p9rk68]]", en: "Helped found the [[pty_p9rk68]]"}
+      - {when: "2034–2043", kind: post, step: up, line: party, tier: centre, body: pty_p9rk68, zh: "[[pty_p9rk68]]登记处主任，逐户登记营地家庭的牛群数目和原来的牧场，与牧场测绘项目的地图对照；上任那年代表大会改选主席，[[per_k6zqrb]]落选的那一轮由她计票，数了三遍", en: "Head of the [[pty_p9rk68]] registry, recording each camp household's cattle and home pasture and checking them against the maps of the pasture survey; in her first year she counted the Camps Assembly's vote for the chair that [[per_k6zqrb]] lost, three times over"}
+      - {when: "2042", kind: event, zh: "人口登记簿用了三年整理成卷宗，作为证据提交给国际法院审理的土地诉讼", en: "After three years of work the population register was bound into case files and submitted as evidence in the land suit before the International Court"}
+      - {when: "2043.03–今", kind: post, step: up, line: party, tier: centre, body: pty_p9rk68, zh: "由营地各街区的代表推选为[[pty_p9rk68]]秘书长，登记簿仍归她管", en: "Chosen Secretary-General of the [[pty_p9rk68]] by the delegates of the camp quarters, still keeping the register herself"}
     party: {zh: "[[pty_p9rk68]]（2030 年创始成员）", en: "[[pty_p9rk68]] (founding member, 2030)"}
     member_of: [pty_p9rk68]
     notes:

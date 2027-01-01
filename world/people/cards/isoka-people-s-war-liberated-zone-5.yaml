@@ -24,14 +24,16 @@ cards:
       - {body: div_9w60j4, zh: "革命委员会委员（军事指挥员）", en: "Member of the Revolutionary Committee (military commander)", since: "2036.06"}
     career:
       - {when: "1991.02", kind: born, zh: "生于[[div_f8ts6j]]一个种木薯和旱稻的山村，兄弟六人中排行第三", en: "Born in a hill village of cassava and upland rice in [[div_f8ts6j]], the third of six brothers"}
-      - {when: "2006–2017", zh: "小学读完后给种植园背咖啡，后在伊索卡镇上的锯木厂干活", en: "Left primary school to carry coffee for the plantations, then worked at a sawmill in the town of Isoka"}
-      - {when: "2017.12", zh: "锯木厂被烧后上山，在伊索卡山游击队当挑夫和向导", en: "After the sawmill was burned, went up into the hills as a porter and guide to the Isoka guerrillas"}
-      - {when: "2018–2022", zh: "拉诺瓦人民解放军第一纵队战斗员、班长、中队长，2019 年入党", en: "Fighter, section leader and company commander in the First Column of the Ranova People's Liberation Army; joined the party in 2019"}
-      - {when: "2022–2026", zh: "拉诺瓦人民解放军第一纵队第二支队（机动支队）大队长", en: "Battalion commander in the First Column's 2nd (mobile) Detachment"}
-      - {when: "2026–2033", zh: "[[mil_ftsw35]]支队长，在梅纳瓦利的第一次大清剿中把支队拆成小组分散在各村", en: "Commander of the [[mil_ftsw35]]; in Menavaly's first great offensive broke the detachment into small groups scattered among the villages"}
-      - {when: "2033–2036", zh: "拉诺瓦人民解放军第一纵队参谋长", en: "Chief of staff of the First Column of the Ranova People's Liberation Army"}
-      - {when: "2036.06–2044.05", zh: "[[mil_cdy0dw]]纵队司令，革命委员会委员；副司令是[[per_jntdt1]]，政治委员是[[per_c3dgcp]]", en: "Commander of the [[mil_cdy0dw]] and member of the Revolutionary Committee, with [[per_jntdt1]] as his deputy and [[per_c3dgcp]] as commissar"}
-      - {when: "2044.05–今", kind: post, body: mil_zf56w5, zh: "拉诺瓦人民解放军副总指挥，主管各纵队的协同和新兵训练", en: "Deputy Commander of the Ranova People's Liberation Army, in charge of co-ordinating the columns and of recruit training"}
+      - {when: "2006–2017", kind: early, line: manual, zh: "小学没读完，给种植园背咖啡，后来在伊索卡镇上的锯木厂干活", en: "Left primary school unfinished to carry coffee for the plantations, and later worked at a sawmill in the town of Isoka"}
+      - {when: "2017–2018", kind: early, line: manual, body: mil_zf56w5, zh: "锯木厂在[[cfl_j7k475]]后被烧，他上山给游击队当挑夫和向导", en: "After the sawmill was burned in the wake of the [[cfl_j7k475]], went up into the hills as a porter and guide to the guerrillas"}
+      - {when: "2018–2022", kind: post, line: command, tier: local, body: mil_cdy0dw, rank: 中队长, zh: "[[mil_cdy0dw]]战斗员、班长，后任中队长", en: "Fighter, section leader and then company commander in the [[mil_cdy0dw]]"}
+      - {when: "2019", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2022–2026", kind: post, step: up, line: command, tier: local, body: mil_x7y8vy, rank: 大队长, zh: "在机动的[[mil_x7y8vy]]任大队长", en: "Battalion commander in the mobile [[mil_x7y8vy]]"}
+      - {when: "2026–2033", kind: post, step: up, line: command, tier: local, body: mil_ftsw35, rank: 支队长, zh: "[[mil_ftsw35]]支队长，[[cfl_qbkys4]]的第一次大清剿中把支队拆成小组，分散住进南麓各村", en: "Commander of the [[mil_ftsw35]]; in the first great offensive of the [[cfl_qbkys4]] he broke it into small groups and lodged them among the villages of the South Foothills"}
+      - {when: "2033–2036", kind: post, step: level, line: command, tier: local, body: mil_cdy0dw, zh: "调回北谷的纵队指挥部，任[[mil_cdy0dw]]参谋长", en: "Brought back to the column's command post in the North Valley as chief of staff of the [[mil_cdy0dw]]"}
+      - {when: "2036.06–2044.05", kind: post, step: up, line: command, tier: local, body: mil_cdy0dw, rank: 纵队司令, zh: "[[mil_cdy0dw]]纵队司令，政治委员是[[per_c3dgcp]]，2039 年起副司令是[[per_jntdt1]]", en: "Commander of the [[mil_cdy0dw]], with [[per_c3dgcp]] as commissar and, from 2039, [[per_jntdt1]] as deputy"}
+      - {when: "2036.06–今", kind: post, step: level, line: executive, tier: centre, body: div_9w60j4, zh: "革命委员会委员，九名军事指挥员委员之一", en: "Member of the Revolutionary Committee, one of the nine who sit as military commanders"}
+      - {when: "2044.05–今", kind: post, step: up, line: command, tier: centre, body: mil_zf56w5, rank: 副总指挥, zh: "[[mil_zf56w5]]副总指挥，把纵队交给自己的副手，改管各纵队的协同和新兵训练", en: "Deputy Commander of the [[mil_zf56w5]]; left the column to his own deputy and took on the co-ordination of all three, and recruit training"}
     party: {zh: "[[pty_ct67m0]]（2019 年入党）", en: "[[pty_ct67m0]] (joined 2019)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -53,21 +55,23 @@ cards:
       - {body: mil_zf56w5, zh: "拉诺瓦人民解放军总参谋长", en: "Chief of the General Staff of the Ranova People's Liberation Army", since: "2031.03"}
       - {body: div_9w60j4, zh: "革命委员会委员（军事指挥员）", en: "Member of the Revolutionary Committee (military commander)", since: "2031.03"}
     career:
-      - {when: "1984", zh: "约于此年出生，真实姓名和出生地不详；据出逃者说他是高原城市里一个公务员的儿子", en: "Born about this year; his real name and birthplace are unknown, and escapees say he was the son of a civil servant in a highland city"}
-      - {when: "2002–2006", zh: "据情报部门的档案，就读联合共和国农学院林学系", en: "According to intelligence files, read forestry at the United Republic's College of Agriculture"}
-      - {when: "2006–2017", zh: "联合共和国林业局伊索卡山林区测量员，十年里走遍伊索卡山的每一条山谷，绘制了林区地形图", en: "Surveyor in the Isoka mountain forest district of the United Republic's Forestry Service, walking every valley of Mount Isoka in ten years and drawing the district's topographic maps"}
-      - {when: "2013–2016", zh: "参加「山林读书会」，把林区的地图和护林站的位置交给读书会；2016 年参加创党", en: "Joined the 'Hill and Forest Reading Circle' and gave it the forest district's maps and the positions of its ranger posts; a founding member of the party in 2016"}
-      - {when: "2017.10", zh: "[[cfl_j7k475]]后带着林区的全部地图上山，给第一批游击队员带路", en: "After the [[cfl_j7k475]] went up into the hills with every map of the forest district and guided the first guerrillas"}
-      - {when: "2018–2022", zh: "拉诺瓦人民解放军第一纵队参谋长，纵队司令是[[per_144zj9]]", en: "Chief of staff of the First Column of the Ranova People's Liberation Army, under its commander [[per_144zj9]]"}
-      - {when: "2022–2031", zh: "拉诺瓦人民解放军副总参谋长，主管作战和地图", en: "Deputy Chief of the General Staff of the Ranova People's Liberation Army, in charge of operations and maps"}
-      - {when: "2028–2037", zh: "在清剿中为革命委员会选定转移路线和山洞营地，营地十几年里没有被找到过一次", en: "Through the offensives chose the Revolutionary Committee's routes of withdrawal and its cave camps, none of which was found in more than a decade"}
-      - {when: "2031.03–今", zh: "拉诺瓦人民解放军总参谋长，革命委员会委员", en: "Chief of the General Staff of the Ranova People's Liberation Army and member of the Revolutionary Committee"}
+      - {when: "1984.01", kind: born, zh: "约于此年出生，真实姓名和出生地不详；据出逃者说他是高原城市里一个公务员的儿子", en: "Born about this year; his real name and birthplace are unknown, and escapees say he was the son of a civil servant in a highland city"}
+      - {when: "2002–2006", kind: study, zh: "据情报部门的档案，就读联合共和国农学院林学系", en: "According to intelligence files, read forestry at the United Republic's College of Agriculture"}
+      - {when: "2006–2017", kind: post, line: works, tier: local, zh: "联合共和国林业局伊索卡山林区测量员，走遍每一条山谷，绘制林区的地形图", en: "Surveyor in the Isoka mountain forest district of the United Republic's Forestry Service, walking every valley and drawing the district's topographic maps"}
+      - {when: "2013", kind: event, zh: "参加「山林读书会」，此后把林区地图和护林站的位置陆续抄给它", en: "Joined the Hill and Forest Reading Circle, for which he went on to copy out the district's maps and the positions of its ranger posts"}
+      - {when: "2016.11", kind: event, body: pty_ct67m0, zh: "参加[[pty_ct67m0]]的创党会议", en: "Attended the founding meeting of the [[pty_ct67m0]]"}
+      - {when: "2017–2018", kind: post, step: level, line: intelligence, tier: local, body: mil_zf56w5, zh: "[[cfl_j7k475]]后带着林区的全部地图上山，给第一批游击队员带路", en: "Went up into the hills after the [[cfl_j7k475]] with every map of the forest district, and guided the first guerrillas"}
+      - {when: "2018–2022", kind: post, step: up, line: command, tier: local, body: mil_cdy0dw, rank: 支队长, zh: "[[mil_cdy0dw]]参谋长，2019 年起纵队司令是[[per_144zj9]]", en: "Chief of staff of the [[mil_cdy0dw]], from 2019 under [[per_144zj9]] as its commander"}
+      - {when: "2022–2031", kind: post, step: up, line: command, tier: centre, body: mil_zf56w5, zh: "[[mil_zf56w5]]副总参谋长，主管作战和地图", en: "Deputy Chief of the General Staff of the [[mil_zf56w5]], in charge of operations and maps"}
+      - {when: "2028", kind: event, zh: "[[cfl_qbkys4]]进入清剿最猛的十年，从这一年起由他为革命委员会选山洞营地，没有一处被找到", en: "As the heaviest decade of the [[cfl_qbkys4]] began, took over the choice of the Revolutionary Committee's cave camps, none of which was ever found"}
+      - {when: "2031.03–今", kind: post, step: up, line: command, tier: centre, body: mil_zf56w5, rank: 纵队司令, zh: "[[mil_zf56w5]]总参谋长，主张部队任何时候都不离开山", en: "Chief of the General Staff of the [[mil_zf56w5]], holding that it must at no time leave the mountain"}
+      - {when: "2031.03–今", kind: side, line: executive, body: div_9w60j4, zh: "革命委员会委员（军事指挥员），以化名列名", en: "Member of the Revolutionary Committee (military commander), listed under his alias"}
     party: {zh: "[[pty_ct67m0]]（2016 年创党党员）", en: "[[pty_ct67m0]] (founding member, 2016)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
     notes:
-      zh: "「山鹰」是游击队总参谋长的化名，真实姓名不详，出生年份是约数。据情报部门的档案，他原是林业局的测量员，在伊索卡山林区走了十年，大分裂时把整个林区的地图带上了山；游击队员说他认得山里每一处鹰巢，化名就是这样来的。他在第一纵队给「火山」同志当了四年参谋长，此后一直在总部管作战和地图，2031 年起任总参谋长。清剿最猛的年代，革命委员会的营地全由他选址，没有一次被找到。他是山林派的军事头脑，坚持游击队离开了山就什么都不是。"
-      en: "'Mountain Eagle' is the nom de guerre of the guerrillas' Chief of the General Staff; his real name is unknown and his year of birth is an estimate. According to intelligence files he was a Forestry Service surveyor who walked the Isoka forest district for ten years and took its entire set of maps into the hills at the Sundering; the fighters say he knows every eagle's nest on the mountain, hence the name. He was chief of staff to Comrade Volcano in the First Column for four years, has run operations and maps at headquarters ever since, and has been Chief of the General Staff since 2031. In the worst years of the offensives he chose every site of the Revolutionary Committee's camp, and none was ever found. He is the Hill Line's military mind and holds that off the mountain the guerrillas are nothing."
+      zh: "「山鹰」是游击队总参谋长的化名，真实姓名不详，出生年份是约数。据情报部门的档案，他原是林业局的测量员，在伊索卡山林区走了十年，大分裂时把整个林区的地图带上了山；游击队员说他认得山里每一处鹰巢，化名就是这样来的。他在第一纵队给「火山」同志当了三年参谋长，此后一直在总部管作战和地图，2031 年起任总参谋长。清剿最猛的年代，革命委员会的营地全由他选址，没有一次被找到。他是山林派的军事头脑，坚持游击队离开了山就什么都不是。"
+      en: "'Mountain Eagle' is the nom de guerre of the guerrillas' Chief of the General Staff; his real name is unknown and his year of birth is an estimate. According to intelligence files he was a Forestry Service surveyor who walked the Isoka forest district for ten years and took its entire set of maps into the hills at the Sundering; the fighters say he knows every eagle's nest on the mountain, hence the name. He was chief of staff to Comrade Volcano in the First Column for three years, has run operations and maps at headquarters ever since, and has been Chief of the General Staff since 2031. In the worst years of the offensives he chose every site of the Revolutionary Committee's camp, and none was ever found. He is the Hill Line's military mind and holds that off the mountain the guerrillas are nothing."
     look: "face half in shadow under a wide soft hat, a hooked nose, a bald crown with a fringe of grey hair, a thin grey moustache, a folded map case on a strap, seen in profile"
 
   - id: per_bd3e3p  # 诺门乔·扎菲索贾
@@ -83,13 +87,18 @@ cards:
       - {body: div_9w60j4, zh: "革命委员会委员（政治委员）", en: "Member of the Revolutionary Committee (political commissar)", since: "2036.04"}
     career:
       - {when: "1983.06", kind: born, zh: "生于[[div_ctv1dd]]镇上的[[div_te2f3n]]，父亲是新教小学的校长", en: "Born in [[div_te2f3n]] in the town of [[div_ctv1dd]]; his father was headmaster of a Protestant primary school"}
-      - {when: "2001–2005", zh: "联合共和国南方大学哲学系学生，听[[per_6vx2n0]]讲政治经济学，毕业后留校当助教", en: "Read philosophy at the United Republic's Southern University, where he heard [[per_6vx2n0]] lecture on political economy; stayed on as a teaching assistant"}
-      - {when: "2010–2016", zh: "「山林读书会」最早的成员之一，负责油印读书会的小册子", en: "One of the first members of the 'Hill and Forest Reading Circle', in charge of duplicating its pamphlets"}
-      - {when: "2016.11", zh: "参加创党会议，任党的宣传干事", en: "Attended the party's founding meeting and became its propaganda officer"}
-      - {when: "2017–2019", zh: "随党的骨干进山，在卡里周围的山洞里办油印报《红色山林》", en: "Went into the hills with the party's cadres and ran the duplicated paper Red Forest in the caves round Kary"}
-      - {when: "2019–2028", zh: "拉诺瓦人民解放军总政治部宣传部部长，兼《红色山林》主编", en: "Head of the Propaganda Department of the Ranova People's Liberation Army's General Political Department and editor of Red Forest"}
-      - {when: "2028–2036", zh: "[[mil_cdy0dw]]政治委员，清剿中随纵队转战伊索卡山", en: "Political commissar of the [[mil_cdy0dw]], moving with it round Mount Isoka through the offensives"}
-      - {when: "2036.04–今", zh: "拉诺瓦人民解放军总政治部主任，革命委员会委员，主管各级政治委员、征兵名册和部队的政治审查", en: "Director of the General Political Department of the Ranova People's Liberation Army and member of the Revolutionary Committee, in charge of the commissars at every level, the call-up rolls and political vetting in the ranks"}
+      - {when: "2001–2005", kind: study, zh: "联合共和国南方大学哲学系学生，听[[per_6vx2n0]]讲政治经济学", en: "Read philosophy at the United Republic's Southern University, where he heard [[per_6vx2n0]] lecture on political economy"}
+      - {when: "2005–2016", kind: post, line: academia, zh: "毕业后留在南方大学当助教", en: "Stayed on at the Southern University as a teaching assistant"}
+      - {when: "2010–2016", kind: side, line: association, zh: "「山林读书会」最早的成员之一，在地下室里油印它的小册子", en: "One of the first members of the Hill and Forest Reading Circle, running off its pamphlets on a duplicator in a cellar"}
+      - {when: "2016.11", kind: event, body: pty_ct67m0, zh: "参加[[pty_ct67m0]]的创党会议，被推为宣传干事", en: "Attended the founding meeting of the [[pty_ct67m0]] and was named its propaganda officer"}
+      - {when: "2016–2017", kind: post, step: level, line: party, tier: centre, body: pty_ct67m0, zh: "[[pty_ct67m0]]宣传干事，党还没有公开，传单署的是别的名字", en: "Propaganda officer of the [[pty_ct67m0]], then still secret; its leaflets went out under other names"}
+      - {when: "2017–2019", kind: post, step: level, line: media, zh: "[[cfl_j7k475]]后随党的骨干进山，在卡里周围的山洞里办油印报《红色山林》", en: "Went into the hills with the party's cadres after the [[cfl_j7k475]] and ran the duplicated paper Red Forest in the caves round Kary"}
+      - {when: "2019–2028", kind: post, step: up, line: political, tier: centre, body: mil_zf56w5, zh: "[[mil_zf56w5]]总政治部宣传部部长，副部长是[[per_p1vnwq]]", en: "Head of the Propaganda Department of the [[mil_zf56w5]]'s General Political Department, with [[per_p1vnwq]] as his deputy"}
+      - {when: "2019–2028", kind: side, line: media, zh: "兼《红色山林》主编，直到调往第一纵队", en: "Editor of Red Forest as well, until he left for the First Column"}
+      - {when: "2028–2036", kind: post, step: up, line: political, tier: local, body: mil_cdy0dw, zh: "[[mil_cdy0dw]]政治委员，在[[cfl_qbkys4]]的清剿中随纵队转战伊索卡山", en: "Political commissar of the [[mil_cdy0dw]], moving with it round Mount Isoka through the offensives of the [[cfl_qbkys4]]"}
+      - {when: "2035", kind: event, body: mil_cdy0dw, zh: "主持 2034 年突围后的纵队整风，大队长[[per_2kg9mv]]在会上被免职", en: "Presided over the column's rectification after the 2034 breakout, at which the battalion commander [[per_2kg9mv]] was dismissed"}
+      - {when: "2036.04–今", kind: post, step: up, line: political, tier: centre, body: mil_zf56w5, zh: "[[mil_zf56w5]]总政治部主任，各级政治委员、征兵名册和部队的政治审查都归他管", en: "Director of the General Political Department of the [[mil_zf56w5]]; the commissars at every level, the call-up rolls and political vetting in the ranks are all his"}
+      - {when: "2036.04–今", kind: side, line: executive, body: div_9w60j4, zh: "革命委员会委员（政治委员），用的是真名", en: "Member of the Revolutionary Committee (political commissar), under his real name"}
     party: {zh: "[[pty_ct67m0]]（2016 年创党党员）", en: "[[pty_ct67m0]] (founding member, 2016)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -110,19 +119,21 @@ cards:
       - {body: mil_zf56w5, zh: "拉诺瓦人民解放军总参谋部作战部部长", en: "Head of the Operations Department, General Staff of the Ranova People's Liberation Army", since: "2045.08"}
     career:
       - {when: "2000.09", kind: born, zh: "生于[[div_h52ex7]]一个养瘤牛的山村，母亲是村里的接生婆", en: "Born in a zebu-herding hill village in [[div_h52ex7]]; her mother was the village midwife"}
-      - {when: "2017.11", zh: "十七岁跟着进村宣传的游击队员走，在第一纵队当交通员", en: "At seventeen left with the guerrillas who came to the village to speak, serving as a courier in the First Column of the Ranova People's Liberation Army"}
-      - {when: "2019–2024", zh: "[[mil_8c27yn]]组建时调入，任战斗员、班长，2021 年入党", en: "Moved to the [[mil_8c27yn]] at its formation as a fighter and section leader; joined the party in 2021"}
-      - {when: "2024–2033", zh: "拉诺瓦人民解放军第二纵队第一支队中队长、大队长，参加越境袭击梅纳瓦利矿区和警察局的行动，一直在[[per_kpvrte]]手下", en: "Company and then battalion commander in the 1st Detachment, Second Column of the Ranova People's Liberation Army, taking part in its raids across the border on mines and police posts in Menavaly, always under [[per_kpvrte]]"}
-      - {when: "2033", zh: "纵队在梅纳瓦利的清剿中几乎被打散，她带着一个中队的残部在东岭的山洞里与[[per_kpvrte]]会合", en: "When the column was all but broken up in a Menavaly offensive, brought the remnant of a company to join [[per_kpvrte]] in the caves of East Ridge"}
-      - {when: "2034–2038", zh: "拉诺瓦人民解放军第二纵队作战科科长", en: "Head of operations of the Second Column of the Ranova People's Liberation Army"}
-      - {when: "2038–2045", zh: "拉诺瓦人民解放军第二纵队参谋长，策划越境袭击和绑架", en: "Chief of staff of the Second Column of the Ranova People's Liberation Army, planning its cross-border raids and kidnappings"}
-      - {when: "2045.08–今", kind: post, body: mil_zf56w5, zh: "拉诺瓦人民解放军总参谋部作战部部长，在[[per_jsc6ht]]手下拟定各纵队的作战计划", en: "Head of the Operations Department of the General Staff of the Ranova People's Liberation Army, drafting the columns' plans under [[per_jsc6ht]]"}
+      - {when: "2017–2019", kind: early, line: service, body: mil_zf56w5, zh: "十七岁跟着进村宣传的游击队员走，在伊索卡山上当交通员", en: "Left at seventeen with the guerrillas who had come to the village to speak, and carried messages for them on Mount Isoka"}
+      - {when: "2019–2024", kind: post, line: command, tier: local, body: mil_8c27yn, zh: "[[mil_8c27yn]]组建时调入，回到东岭，任战斗员、班长", en: "Transferred to the [[mil_8c27yn]] at its formation and so back to East Ridge, as a fighter and then section leader"}
+      - {when: "2021", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2024–2033", kind: post, step: up, line: command, tier: local, body: mil_v7rsc7, zh: "[[mil_v7rsc7]]中队长，后任大队长，一直在[[per_kpvrte]]手下越境袭击梅纳瓦利的矿区和警察局", en: "Company and then battalion commander in the [[mil_v7rsc7]], always under [[per_kpvrte]], raiding mines and police posts across the border in Menavaly"}
+      - {when: "2033", kind: event, zh: "[[cfl_qbkys4]]中第二纵队几乎被打散，她带一个中队的残部走了七夜，在东岭的山洞里找到[[per_kpvrte]]", en: "When the Second Column was all but broken up in the [[cfl_qbkys4]], walked the remnant of a company through the hills for seven nights and found [[per_kpvrte]] in the caves of East Ridge"}
+      - {when: "2033–2034", kind: sick, zh: "在东岭的山洞里养突围时挨的刺刀伤，伤口从下巴一直划到耳根", en: "Laid up in the East Ridge caves with the bayonet wound of the breakout, which ran from her chin to her ear"}
+      - {when: "2034–2038", kind: post, step: up, line: command, tier: local, body: mil_8c27yn, zh: "重建后的[[mil_8c27yn]]作战科科长", en: "Head of operations of the rebuilt [[mil_8c27yn]]"}
+      - {when: "2038–2045", kind: post, step: up, line: command, tier: local, body: mil_8c27yn, zh: "[[mil_8c27yn]]参谋长，越境袭击和绑架的路线多半由她画；2043 年有三名人质因[[per_r27m1w]]要换人，多扣了五个月", en: "Chief of staff of the [[mil_8c27yn]], who drew most of the routes of its raids and kidnappings; in 2043 three hostages were held five months longer because [[per_r27m1w]] wanted an exchange"}
+      - {when: "2045.08–今", kind: post, step: up, line: command, tier: centre, body: mil_zf56w5, zh: "离开第二纵队，任[[mil_zf56w5]]总参谋部作战部部长，在[[per_jsc6ht]]手下拟定各纵队的作战计划", en: "Left the Second Column to be Head of the Operations Department of the General Staff of the [[mil_zf56w5]], drafting the columns' plans under [[per_jsc6ht]]"}
     party: {zh: "[[pty_ct67m0]]（2021 年入党）", en: "[[pty_ct67m0]] (joined 2021)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
     notes:
-      zh: "齐洛诺梅娜·齐法卡是东岭接生婆的女儿，十七岁那年自己跟着游击队走了，在第二纵队打了二十多年仗，参加过对梅纳瓦利矿区和警察局的历次袭击。2033 年纵队被打散时，她带着一个中队的残部在山里走了十一天，找到[[per_kpvrte]]和政治委员[[per_ssb78v]]，和他们一起把纵队重建起来。此后她当了七年第二纵队参谋长，越境袭击和绑架的路线多半出自她手，梅纳瓦利以绑架罪通缉她。2045 年她调到总部任作战部部长。她下巴到耳根有一道长疤，是 2033 年突围时被刺刀划的。"
-      en: "Tsilonomena Tsifaka, daughter of an East Ridge midwife, left with the guerrillas of her own accord at seventeen and fought for more than twenty years in the Second Column, taking part in each of its raids on mines and police posts in Menavaly. When the column was broken up in 2033 she walked a company's remnant through the hills for eleven days to find [[per_kpvrte]] and the commissar [[per_ssb78v]], and helped them rebuild it. She was then the Second Column's chief of staff for seven years, and most of the routes of its cross-border raids and kidnappings were drawn by her; Menavaly wants her for kidnapping. In 2045 she moved to headquarters as Head of the Operations Department. A long scar runs from her chin to her ear, left by a bayonet in the 2033 breakout."
+      zh: "齐洛诺梅娜·齐法卡是东岭接生婆的女儿，十七岁那年自己跟着游击队走了，在第二纵队打了二十多年仗，参加过对梅纳瓦利矿区和警察局的历次袭击。2033 年纵队被打散时，她带着一个中队的残部在山里走了七夜，找到[[per_kpvrte]]和政治委员[[per_ssb78v]]，和他们一起把纵队重建起来。此后她当了七年第二纵队参谋长，越境袭击和绑架的路线多半出自她手，梅纳瓦利以绑架罪通缉她。2045 年她调到总部任作战部部长。她下巴到耳根有一道长疤，是 2033 年突围时被刺刀划的。"
+      en: "Tsilonomena Tsifaka, daughter of an East Ridge midwife, left with the guerrillas of her own accord at seventeen and fought for more than twenty years in the Second Column, taking part in each of its raids on mines and police posts in Menavaly. When the column was broken up in 2033 she walked a company's remnant through the hills for seven nights to find [[per_kpvrte]] and the commissar [[per_ssb78v]], and helped them rebuild it. She was then the Second Column's chief of staff for seven years, and most of the routes of its cross-border raids and kidnappings were drawn by her; Menavaly wants her for kidnapping. In 2045 she moved to headquarters as Head of the Operations Department. A long scar runs from her chin to her ear, left by a bayonet in the 2033 breakout."
     look: "tall and angular, dark-brown skin, hair cropped close to the scalp, a long pale scar from the chin to the left ear, a straight unsmiling mouth, a captured camouflage shirt with the sleeves rolled up"
 
   - id: per_se3yzv  # 「夜枭」同志（化名）
@@ -136,14 +147,17 @@ cards:
     posts:
       - {body: mil_zf56w5, zh: "拉诺瓦人民解放军总参谋部侦察情报部部长", en: "Head of the Reconnaissance and Intelligence Department, General Staff of the Ranova People's Liberation Army", since: "2034.01"}
     career:
-      - {when: "1989", zh: "约于此年生于[[div_ctv1dd]]，真实姓名不详；据安博哈拉情报部门的档案，他是卡里一个小商贩的儿子", en: "Born about this year in [[div_ctv1dd]]; his real name is unknown, and Ambohara intelligence files say he was the son of a Kary petty trader"}
-      - {when: "2008–2010", zh: "联合共和国警察学校学员", en: "Cadet at the United Republic's Police School"}
-      - {when: "2010–2018", zh: "联合共和国警察[[div_ctv1dd]]分局刑侦警员，后任情报组警长", en: "Detective in the [[div_ctv1dd]] division of the United Republic's police, then sergeant of its intelligence squad"}
-      - {when: "2018.03", zh: "大分裂后警察分局解散，他带着分局的线人名册投奔第三纵队", en: "When the police division broke up after the Sundering, he went over to the Third Column of the Ranova People's Liberation Army with the division's register of informers"}
-      - {when: "2018–2026", zh: "[[mil_s0196m]]保卫干事、侦察科科长，在卡里周围的村子里清查「警察的耳目」", en: "Security officer and then head of reconnaissance of the [[mil_s0196m]], rooting out 'police informers' in the villages round Kary"}
-      - {when: "2020", zh: "入党", en: "Joined the party"}
-      - {when: "2026–2034", zh: "拉诺瓦人民解放军总参谋部侦察情报部副部长，在梅纳瓦利和安博哈拉的边境城镇里发展内线", en: "Deputy head of the General Staff's Reconnaissance and Intelligence Department, building networks of informers in the border towns of Menavaly and Ambohara"}
-      - {when: "2034.01–今", kind: post, body: mil_zf56w5, zh: "拉诺瓦人民解放军总参谋部侦察情报部部长，与政治保卫局局长[[per_pz535n]]共同掌管内部审查的名单", en: "Head of the Reconnaissance and Intelligence Department of the General Staff of the Ranova People's Liberation Army, sharing the lists for internal vetting with the Director of the Political Security Bureau, [[per_pz535n]]"}
+      - {when: "1989.01", kind: born, zh: "约于此年生于[[div_ctv1dd]]，真实姓名不详；据安博哈拉情报部门的档案，他是卡里一个小商贩的儿子", en: "Born about this year in [[div_ctv1dd]]; his real name is unknown, and Ambohara intelligence files say he was the son of a Kary petty trader"}
+      - {when: "2008–2010", kind: study, zh: "联合共和国警察学校学员", en: "Cadet at the United Republic's Police School"}
+      - {when: "2010–2018", kind: post, line: police, tier: local, zh: "联合共和国警察[[div_ctv1dd]]分局刑侦警员，后任情报组警长，线人的名册由他登记", en: "Detective in the [[div_ctv1dd]] division of the United Republic's police, then sergeant of its intelligence squad, keeping the register of informers"}
+      - {when: "2018.03", kind: event, body: mil_s0196m, zh: "警察分局解散，他带着线人名册投奔[[mil_s0196m]]", en: "The police division broke up, and he went over to the [[mil_s0196m]] with the register"}
+      - {when: "2018–2026", kind: post, step: level, line: intelligence, tier: local, body: mil_s0196m, zh: "[[mil_s0196m]]保卫干事，后任侦察科科长，照着名册在卡里周围的村子里清查「警察的耳目」，名册上的人多半死在人民法庭上", en: "Security officer and later head of reconnaissance of the [[mil_s0196m]], working through the register in the villages round Kary in search of 'police informers'; most of those listed died before its people's courts"}
+      - {when: "2020", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2026–2034", kind: post, step: up, line: intelligence, tier: centre, body: mil_zf56w5, zh: "总参谋部侦察情报部副部长，在边境城镇里发展内线，[[cfl_qbkys4]]的几次清剿都提前得到消息", en: "Deputy head of the General Staff's Reconnaissance and Intelligence Department, building networks in the border towns that gave warning of several offensives in the [[cfl_qbkys4]]"}
+      - {when: "2026", kind: event, zh: "营地丢了一页密码，由他审译电员[[per_cxef5d]]，审了五个月，纸在挑夫的背架里", en: "Questioned the cipher clerk [[per_cxef5d]] for five months over a page missing from the camp; it was in a porter's pack-frame"}
+      - {when: "2034.01–今", kind: post, step: up, line: intelligence, tier: centre, body: mil_zf56w5, zh: "[[mil_zf56w5]]总参谋部侦察情报部部长", en: "Head of the Reconnaissance and Intelligence Department of the General Staff of the [[mil_zf56w5]]"}
+      - {when: "2036", kind: event, zh: "安博哈拉悬赏缉拿他，手里只有一张警察证上的旧照片", en: "Ambohara put a price on his head, with nothing to go by but the old photograph from his police card"}
+      - {when: "2038", kind: event, zh: "政治保卫局局长换成[[per_pz535n]]，内部审查的名单此后由两人共同掌管", en: "[[per_pz535n]] became Director of the Political Security Bureau; the lists for internal vetting have been held by the two of them since"}
     party: {zh: "[[pty_ct67m0]]（2020 年入党）", en: "[[pty_ct67m0]] (joined 2020)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -164,12 +178,15 @@ cards:
       - {body: mil_zf56w5, zh: "拉诺瓦人民解放军总参谋部交通通信部部长", en: "Head of the Couriers and Signals Department, General Staff of the Ranova People's Liberation Army", since: "2043.02"}
     career:
       - {when: "2005.01", kind: born, zh: "生于[[div_vyfjah]]半山腰的一个村子，父亲是烧炭的", en: "Born in a village halfway up the mountain in [[div_vyfjah]]; her father burned charcoal"}
-      - {when: "2017–2019", zh: "在红色少年团站岗，给山上的游击队送信", en: "Stood sentry in the Red Youth Corps and carried messages to the guerrillas on the mountain"}
-      - {when: "2019.11", zh: "十四岁被编入第一纵队的交通班，跑遍伊索卡山的交通线", en: "Put into the courier section of the First Column of the Ranova People's Liberation Army at fourteen, running every courier line on Mount Isoka"}
-      - {when: "2022–2028", zh: "拉诺瓦人民解放军第一纵队电台班报务员，学会用手摇发电机发报，2024 年入党", en: "Wireless operator in the radio section of the First Column of the Ranova People's Liberation Army, learning to send on a hand-cranked generator; joined the party in 2024"}
-      - {when: "2028–2036", zh: "拉诺瓦人民解放军第一纵队通信中队中队长，清剿中电台三次被炸，她三次把电台背出包围", en: "Commander of the signals company of the First Column of the Ranova People's Liberation Army; the radio was bombed three times in the offensives, and three times she carried it out of the encirclement"}
-      - {when: "2036–2043", zh: "拉诺瓦人民解放军总参谋部交通通信部副部长，重建被清剿打断的交通站网", en: "Deputy head of the General Staff's Couriers and Signals Department, rebuilding the network of courier stations the offensives had broken"}
-      - {when: "2043.02–今", kind: post, body: mil_zf56w5, zh: "拉诺瓦人民解放军总参谋部交通通信部部长，管着各纵队的电台、密码和交通员", en: "Head of the Couriers and Signals Department of the General Staff of the Ranova People's Liberation Army, in charge of the columns' radios, codes and couriers"}
+      - {when: "2017–2019", kind: study, zh: "在红色少年团认字、站岗，给山上的游击队送信", en: "In the Red Youth Corps, learning her letters, standing sentry and carrying messages to the guerrillas on the mountain"}
+      - {when: "2019–2022", kind: early, line: service, body: mil_cdy0dw, zh: "十四岁被编入[[mil_cdy0dw]]的交通班，跑遍伊索卡山的交通线", en: "Put at fourteen into the courier section of the [[mil_cdy0dw]], and ran every courier line on Mount Isoka"}
+      - {when: "2022–2023", kind: early, line: service, body: mil_cdy0dw, zh: "转到电台班当学徒，先学摇发电机，再学发报", en: "Moved to the radio section as a learner, first to crank the generator and then to send"}
+      - {when: "2023–2028", kind: post, line: support, tier: local, body: mil_cdy0dw, zh: "[[mil_cdy0dw]]电台班报务员", en: "Wireless operator in the radio section of the [[mil_cdy0dw]]"}
+      - {when: "2024", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2028–2036", kind: post, step: up, line: support, tier: local, body: mil_cdy0dw, zh: "[[mil_cdy0dw]]通信中队中队长，[[cfl_qbkys4]]的清剿中电台三次被炸，三次都由她背出包围", en: "Commander of the signals company of the [[mil_cdy0dw]]; the radio was bombed three times in the offensives of the [[cfl_qbkys4]], and each time she carried it out of the ring"}
+      - {when: "2035", kind: event, body: mil_cdy0dw, zh: "叫人把一台旧电台抬进空山沟，连发三夜的报，炸弹都落在那里，委员会的营地从另一边搬走了", en: "Had an old set carried into an empty ravine and sent from it three nights running; the bombs fell there while the Committee's camp moved off the other way"}
+      - {when: "2036–2043", kind: post, step: up, line: support, tier: centre, body: mil_zf56w5, zh: "总参谋部交通通信部副部长", en: "Deputy head of the General Staff's Couriers and Signals Department"}
+      - {when: "2043.02–今", kind: post, step: up, line: support, tier: centre, body: mil_zf56w5, zh: "[[mil_zf56w5]]总参谋部交通通信部部长，怕电台被测向，把大部分命令改由交通员接力送", en: "Head of the Couriers and Signals Department of the General Staff of the [[mil_zf56w5]]; wary of direction-finding, she has moved most orders from the radio to relays of couriers"}
     party: {zh: "[[pty_ct67m0]]（2024 年入党）", en: "[[pty_ct67m0]] (joined 2024)"}
     member_of: [pty_ct67m0]
     notes:
@@ -189,12 +206,14 @@ cards:
       - {body: mil_zf56w5, zh: "拉诺瓦人民解放军总政治部组织部部长", en: "Head of the Organisation Department, General Political Department of the Ranova People's Liberation Army", since: "2037.09"}
     career:
       - {when: "1998.04", kind: born, zh: "生于伊索卡镇的[[div_53b665]]，父亲在镇上开裁缝铺", en: "Born in [[div_53b665]] in the town of Isoka; his father kept a tailor's shop there"}
-      - {when: "2014–2017", zh: "伊索卡镇中学学生，参加读书会在镇上办的青年学习小组", en: "Pupil at the Isoka town secondary school; joined the youth study group the reading circle ran in the town"}
-      - {when: "2017.10", zh: "中学毕业那年随学习小组上山，在游击队里当文书", en: "Went up into the hills with the study group the year he left school, as a clerk to the guerrillas"}
-      - {when: "2018–2023", zh: "土地革命中任工作队队员，2019 年起任民兵中队政治指导员，同年入党", en: "Work-team member in the land revolution; political instructor of a militia company from 2019, joining the party the same year"}
-      - {when: "2023–2031", zh: "[[mil_cdy0dw]]政治部组织科干事、科长，负责纵队的党员登记和征兵名册", en: "Officer and then head of the organisation section in the political department of the [[mil_cdy0dw]], keeping the column's party register and call-up rolls"}
-      - {when: "2031–2037", zh: "拉诺瓦人民解放军第一纵队第二支队（机动支队）政治委员", en: "Political commissar of the First Column's 2nd (mobile) Detachment"}
-      - {when: "2037.09–今", kind: post, body: mil_zf56w5, zh: "拉诺瓦人民解放军总政治部组织部部长，在[[per_bd3e3p]]手下管各级党组织、干部任免和每年各村的征兵名额", en: "Head of the Organisation Department of the General Political Department of the Ranova People's Liberation Army, running, under [[per_bd3e3p]], the party organisations, appointments and each village's yearly call-up quota"}
+      - {when: "2014–2017", kind: study, zh: "伊索卡镇中学学生，参加读书会在镇上办的青年学习小组", en: "Pupil at the Isoka town secondary school; joined the youth study group the reading circle ran in the town"}
+      - {when: "2017–2018", kind: post, line: support, tier: local, body: mil_zf56w5, zh: "中学毕业就随学习小组上山，在游击队里当文书", en: "Went up into the hills with the study group straight from school, as a clerk to the guerrillas"}
+      - {when: "2018–2019", kind: post, step: level, line: works, tier: local, zh: "土地革命中任工作队队员，下到各村", en: "Member of a work team in the land revolution, sent down to the villages"}
+      - {when: "2019–2023", kind: post, step: up, line: political, tier: local, body: mil_9t48w7, zh: "[[mil_9t48w7]]组建，派去当中队政治指导员", en: "Sent to the newly raised [[mil_9t48w7]] as a company's political instructor"}
+      - {when: "2019", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2023–2031", kind: post, step: up, line: political, tier: local, body: mil_cdy0dw, zh: "[[mil_cdy0dw]]政治部组织科干事，后任科长，党员登记和征兵名册都由他保管", en: "Officer and then head of the organisation section in the political department of the [[mil_cdy0dw]], keeper of the party register and the call-up rolls"}
+      - {when: "2031–2037", kind: post, step: level, line: political, tier: local, body: mil_x7y8vy, zh: "[[mil_x7y8vy]]政治委员，[[cfl_qbkys4]]清剿最猛的几年随支队四处增援；2034 年第一大队被冲散，政治委员[[per_7sxkwh]]用两个月把人找了回来", en: "Political commissar of the [[mil_x7y8vy]], marching with it from one hard-pressed base area to the next in the worst years of the [[cfl_qbkys4]]; in 2034 its 1st Battalion was scattered, and the commissar [[per_7sxkwh]] spent two months finding its people again"}
+      - {when: "2037.09–今", kind: post, step: up, line: political, tier: centre, body: mil_zf56w5, zh: "[[mil_zf56w5]]总政治部组织部部长，在[[per_bd3e3p]]手下管各级党组织和干部任免，每年给各村分派征兵名额", en: "Head of the Organisation Department of the General Political Department of the [[mil_zf56w5]], running the party organisations and appointments under [[per_bd3e3p]] and setting each village's yearly call-up quota"}
     party: {zh: "[[pty_ct67m0]]（2019 年入党）", en: "[[pty_ct67m0]] (joined 2019)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -215,13 +234,16 @@ cards:
       - {body: mil_zf56w5, zh: "拉诺瓦人民解放军总政治部宣传部部长", en: "Head of the Propaganda Department, General Political Department of the Ranova People's Liberation Army", since: "2028.07"}
     career:
       - {when: "1986.10", kind: born, zh: "生于[[div_8p600p]]，父母都是联合共和国铁路局的职员", en: "Born in [[div_8p600p]]; both her parents were clerks of the United Republic's railways"}
-      - {when: "2004–2008", zh: "联合共和国南方大学文学系学生，在校刊上发表诗歌", en: "Read literature at the United Republic's Southern University and published poems in its magazine"}
-      - {when: "2008–2016", zh: "南方的一家报社的记者，写种植园佃工和矿工的报道，2011 年起参加「山林读书会」", en: "Reporter for a southern newspaper, writing on plantation tenants and miners; in the 'Hill and Forest Reading Circle' from 2011"}
-      - {when: "2016.11", zh: "参加创党会议", en: "Attended the party's founding meeting"}
-      - {when: "2017–2019", zh: "进山后在第一纵队编写识字课本和战士歌谣", en: "In the hills, wrote primers and fighters' songs for the First Column of the Ranova People's Liberation Army"}
-      - {when: "2019–2028", zh: "拉诺瓦人民解放军总政治部宣传部副部长，在[[per_bd3e3p]]手下编辑《红色山林》，为[[poi_309510]]写广播稿", en: "Deputy head of the General Political Department's Propaganda Department, editing Red Forest under [[per_bd3e3p]] and writing scripts for [[poi_309510]]"}
-      - {when: "2028.07–今", kind: post, body: mil_zf56w5, zh: "拉诺瓦人民解放军总政治部宣传部部长，主编《红色山林》，负责部队的政治课和群众大会", en: "Head of the Propaganda Department of the General Political Department of the Ranova People's Liberation Army, editor of Red Forest and in charge of political classes and mass meetings"}
-      - {when: "2047–今", zh: "停止在《红色山林》上刊登第三纵队的消息", en: "Has stopped printing the news of the Third Column of the Ranova People's Liberation Army in Red Forest"}
+      - {when: "2004–2008", kind: study, zh: "联合共和国南方大学文学系学生，在校刊上发表诗歌", en: "Read literature at the United Republic's Southern University and published poems in its magazine"}
+      - {when: "2008–2016", kind: post, line: media, zh: "南方一家报社的记者，写种植园佃工和矿工的报道", en: "Reporter for a southern newspaper, writing on plantation tenants and miners"}
+      - {when: "2011", kind: event, zh: "参加「山林读书会」", en: "Joined the Hill and Forest Reading Circle"}
+      - {when: "2016.11", kind: event, body: pty_ct67m0, zh: "参加[[pty_ct67m0]]的创党会议，到会的女性没有几个", en: "Attended the founding meeting of the [[pty_ct67m0]], one of few women there"}
+      - {when: "2017–2019", kind: post, step: level, line: political, tier: local, body: mil_zf56w5, zh: "[[cfl_j7k475]]后进山，给游击队编识字课本、写歌谣，入伍歌的词就是那时写的", en: "In the hills after the [[cfl_j7k475]], wrote primers and songs for the guerrillas, the words of the recruits' song among them"}
+      - {when: "2019–2028", kind: post, step: up, line: political, tier: centre, body: mil_zf56w5, zh: "总政治部宣传部副部长，在[[per_bd3e3p]]手下编《红色山林》", en: "Deputy head of the General Political Department's Propaganda Department, working on Red Forest under [[per_bd3e3p]]"}
+      - {when: "2019–2028", kind: side, line: media, body: poi_309510, zh: "给[[poi_309510]]写广播稿", en: "Wrote scripts for [[poi_309510]] as well"}
+      - {when: "2023", kind: event, zh: "梅纳瓦利以煽动罪缺席判她二十年徒刑，她在城里的父母因此丢了工作", en: "Sentenced in her absence by Menavaly to twenty years for incitement, over which her parents in the city lost their posts"}
+      - {when: "2028.07–今", kind: post, step: up, line: political, tier: centre, body: mil_zf56w5, zh: "[[mil_zf56w5]]总政治部宣传部部长，接编《红色山林》，政治课和群众大会也归她管", en: "Head of the Propaganda Department of the General Political Department of the [[mil_zf56w5]]; took over Red Forest as editor, with political classes and mass meetings also in her charge"}
+      - {when: "2047", kind: event, zh: "[[cfl_qbkys4]]中的第三纵队开始与安博哈拉接触，《红色山林》从此不登它的消息", en: "When the Third Column, in the midst of the [[cfl_qbkys4]], began talking to Ambohara, its news disappeared from Red Forest"}
     party: {zh: "[[pty_ct67m0]]（2016 年创党党员）", en: "[[pty_ct67m0]] (founding member, 2016)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -242,12 +264,14 @@ cards:
       - {body: mil_zf56w5, zh: "拉诺瓦人民解放军总供给部部长", en: "Director of the General Supply Department of the Ranova People's Liberation Army", since: "2039.05"}
     career:
       - {when: "1997.07", kind: born, zh: "生于[[div_v7g2cb]]的集镇上，父母在集市上卖盐和布", en: "Born in a market village in [[div_v7g2cb]]; his parents sold salt and cloth at the market"}
-      - {when: "2013–2016", zh: "联合共和国卡里商业学校学会计", en: "Studied book-keeping at the United Republic's commercial school in Kary"}
-      - {when: "2016–2018", zh: "卡里一家杂货批发店的店员", en: "Shop clerk at a wholesale grocer's in Kary"}
-      - {when: "2018.05", zh: "批发店被抢后加入[[mil_s0196m]]，任纵队供给处的记账员", en: "After the grocer's was looted, joined the [[mil_s0196m]] as book-keeper of the column's supply office"}
-      - {when: "2020–2030", zh: "拉诺瓦人民解放军第三纵队供给处处长，管理沃拉梅纳金子换来的武器、盐和药品，2021 年入党", en: "Head of the supply office of the Third Column of the Ranova People's Liberation Army, managing the weapons, salt and medicines bought with the gold of Volamena; joined the party in 2021"}
-      - {when: "2030–2039", zh: "拉诺瓦人民解放军总供给部副部长，在清剿中组织民兵往山洞里背粮", en: "Deputy director of the General Supply Department, organising the militia to carry grain into the caves during the offensives"}
-      - {when: "2039.05–今", kind: post, body: mil_zf56w5, zh: "拉诺瓦人民解放军总供给部部长，管着全军的粮食、弹药、走私来的药品和赎金", en: "Director of the General Supply Department of the Ranova People's Liberation Army, in charge of the army's grain, ammunition, smuggled medicines and ransom money"}
+      - {when: "2013–2016", kind: study, zh: "在卡里的联合共和国商业学校学会计", en: "Studied book-keeping at the United Republic's commercial school in Kary"}
+      - {when: "2016–2018", kind: early, line: service, zh: "卡里一家杂货批发店的店员，直到店被抢空", en: "Shop clerk at a wholesale grocer's in Kary, until it was looted"}
+      - {when: "2018–2020", kind: post, line: support, tier: local, body: mil_s0196m, zh: "投奔[[mil_s0196m]]，在纵队供给处记账", en: "Joined the [[mil_s0196m]] and kept the books of its supply office"}
+      - {when: "2020–2030", kind: post, step: up, line: support, tier: local, body: mil_s0196m, zh: "[[mil_s0196m]]供给处处长，用沃拉梅纳的金子换枪、盐和药品", en: "Head of the supply office of the [[mil_s0196m]], trading the gold of Volamena for rifles, salt and medicines"}
+      - {when: "2021", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2030–2039", kind: post, step: up, line: support, tier: centre, body: mil_zf56w5, zh: "总供给部副部长，[[cfl_qbkys4]]打得最凶的那几年，靠民兵一袋一袋把粮食背进山洞", en: "Deputy director of the General Supply Department, who in the fiercest years of the [[cfl_qbkys4]] had the militia carry grain into the caves sack by sack"}
+      - {when: "2039.05–今", kind: post, step: up, line: support, tier: centre, body: mil_zf56w5, zh: "[[mil_zf56w5]]总供给部部长，粮食、弹药、走私来的药品和赎金分到哪个纵队，都要他记账", en: "Director of the General Supply Department of the [[mil_zf56w5]]; grain, ammunition, smuggled medicines and ransom money reach a column only through his ledgers"}
+      - {when: "2041", kind: event, body: mil_zf56w5, zh: "一笔赎金的钞票做过记号，派去安博哈拉买药的两个人被抓；此后他只把金子发下去买药", en: "The notes of one ransom had been marked, and two men sent into Ambohara for medicines were caught; since then he has issued only gold to buy them with"}
     party: {zh: "[[pty_ct67m0]]（2021 年入党）", en: "[[pty_ct67m0]] (joined 2021)"}
     member_of: [pty_ct67m0]
     notes:
@@ -267,12 +291,13 @@ cards:
       - {body: mil_zf56w5, zh: "拉诺瓦人民解放军总卫生部部长", en: "Director of the General Medical Department of the Ranova People's Liberation Army", since: "2034.10"}
     career:
       - {when: "1992.12", kind: born, zh: "生于[[div_ctv1dd]]镇上的[[div_te2f3n]]，祖父从广东来卡里开杂货铺", en: "Born in [[div_te2f3n]] in the town of [[div_ctv1dd]]; her grandfather had come from Guangdong to keep a general store in Kary"}
-      - {when: "2010–2016", zh: "联合共和国南方大学医学院学生", en: "Medical student at the United Republic's Southern University"}
-      - {when: "2016–2018", zh: "卡里区医院住院医生", en: "Junior doctor at the Kary district hospital"}
-      - {when: "2018.09", zh: "区医院在战火中被烧，她带着能搬走的器械和药品上山，加入[[mil_s0196m]]", en: "When the district hospital was burned in the fighting, went up into the hills with what instruments and medicines could be carried and joined the [[mil_s0196m]]"}
-      - {when: "2019–2034", zh: "伊索卡山山洞野战医院院长，在油灯下做截肢手术；2021 年入党", en: "Head of the cave field hospital on Mount Isoka, amputating by oil lamp; joined the party in 2021"}
-      - {when: "2030–2031", zh: "给被弹片打瞎左眼的[[per_jntdt1]]和右臂被炸伤的[[per_cg4wdf]]做手术", en: "Operated on [[per_jntdt1]], whose left eye a shell splinter had destroyed, and [[per_cg4wdf]], whose right arm had been injured by a blast"}
-      - {when: "2034.10–今", kind: post, body: mil_zf56w5, zh: "拉诺瓦人民解放军总卫生部部长，管着各纵队的卫生队、山洞医院和走私来的抗疟药", en: "Director of the General Medical Department of the Ranova People's Liberation Army, in charge of the columns' medical companies, the cave hospitals and the smuggled antimalarials"}
+      - {when: "2010–2016", kind: study, zh: "联合共和国南方大学医学院学生", en: "Medical student at the United Republic's Southern University"}
+      - {when: "2016–2018", kind: post, line: social, tier: local, zh: "回卡里，任区医院住院医生", en: "Back in Kary as a junior doctor at the district hospital"}
+      - {when: "2018–2019", kind: post, step: level, line: support, tier: local, body: mil_s0196m, zh: "区医院九月在战火中被烧，她背着器械和药品上山，给[[mil_s0196m]]治伤", en: "When the district hospital was burned in the fighting that September, carried its instruments and medicines into the hills and treated the wounded of the [[mil_s0196m]]"}
+      - {when: "2019–2034", kind: post, step: up, line: support, tier: local, body: poi_047dd9, zh: "伊索卡山上的[[poi_047dd9]]院长，缺柴油时就着油灯截肢", en: "Head of the [[poi_047dd9]] on Mount Isoka, amputating by oil lamp when the diesel ran short"}
+      - {when: "2021", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2031", kind: event, zh: "[[cfl_qbkys4]]的伤员里有两名指挥员：2030 年她处理了[[per_jntdt1]]的左眼，这一年又是[[per_cg4wdf]]的右臂", en: "Two commanders were among her wounded in the [[cfl_qbkys4]]: [[per_jntdt1]]'s left eye in 2030, and this year [[per_cg4wdf]]'s right arm"}
+      - {when: "2034.10–今", kind: post, step: up, line: support, tier: centre, body: mil_zf56w5, zh: "[[mil_zf56w5]]总卫生部部长，管各纵队的卫生队和走私来的抗疟药，承认卫生员里有十四五岁的孩子", en: "Director of the General Medical Department of the [[mil_zf56w5]], answerable for the columns' medical companies and the smuggled antimalarials; she admits that some of the medics are fourteen or fifteen"}
     party: {zh: "[[pty_ct67m0]]（2021 年入党）", en: "[[pty_ct67m0]] (joined 2021)"}
     member_of: [pty_ct67m0]
     notes:
@@ -292,19 +317,20 @@ cards:
       - {body: mil_zf56w5, zh: "拉诺瓦人民解放军军械部部长", en: "Head of the Ordnance Department of the Ranova People's Liberation Army", since: "2030.02"}
     career:
       - {when: "1981.03", kind: born, zh: "生于[[div_xgqexk]]的淘金人家", en: "Born to a family of gold panners in [[div_xgqexk]]"}
-      - {when: "1997–2017", zh: "联合共和国国营矿业公司卡里金矿的爆破工，后任爆破班长，工段长是[[per_144zj9]]", en: "Blaster and then leader of a blasting crew at the Kary gold mine of the United Republic's State Mining Corporation, under the pit foreman [[per_144zj9]]"}
-      - {when: "2012", zh: "在读书会办的工人夜校里学会读写", en: "Learned to read and write at the reading circle's night school for miners"}
-      - {when: "2017.10", zh: "矿山停产后跟着[[per_144zj9]]带炸药上山，是爆破组的第一批组员", en: "When the mine closed, took explosives into the hills with [[per_144zj9]], one of the demolition squad's first members"}
-      - {when: "2018", zh: "入党", en: "Joined the party"}
-      - {when: "2019–2024", zh: "拉诺瓦人民解放军第一纵队爆破中队中队长，教会[[per_jntdt1]]那一代战士用矿山炸药做定向爆破", en: "Commander of the Demolition Company of the First Column of the Ranova People's Liberation Army, teaching [[per_jntdt1]]'s generation to make shaped charges from mine explosives"}
-      - {when: "2024–2030", zh: "拉诺瓦人民解放军总参谋部地雷爆破科科长，2026 年试制炸药时被炸掉右手两根手指，左耳失聪", en: "Head of the General Staff's mines and demolition section; lost two fingers of his right hand and the hearing of his left ear testing a charge in 2026"}
-      - {when: "2030.02–今", kind: post, body: mil_zf56w5, zh: "拉诺瓦人民解放军军械部部长，管着各纵队的修械所、自制地雷和缴获的武器", en: "Head of the Ordnance Department of the Ranova People's Liberation Army, in charge of the columns' arms workshops, home-made mines and captured weapons"}
+      - {when: "1997–2017", kind: early, line: manual, zh: "联合共和国国营矿业公司卡里金矿的爆破工，后任爆破班长，末几年的工段长是[[per_144zj9]]", en: "Blaster and then leader of a blasting crew at the Kary gold mine of the United Republic's State Mining Corporation, in the last years under the pit foreman [[per_144zj9]]"}
+      - {when: "2012", kind: study, zh: "在读书会办的工人夜校里学会写自己的名字", en: "Learned to write his own name at the reading circle's night school for miners"}
+      - {when: "2017–2019", kind: post, line: support, tier: local, body: mil_zf56w5, zh: "[[cfl_j7k475]]后矿山停产，跟着[[per_144zj9]]带炸药上山，编在爆破组", en: "The mine stopped after the [[cfl_j7k475]], and he followed [[per_144zj9]] into the hills with its explosives, in the demolition squad"}
+      - {when: "2018", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2019–2024", kind: post, step: up, line: support, tier: local, body: mil_cdy0dw, zh: "爆破组扩编为[[mil_cdy0dw]]爆破中队，他任中队长，教战士用矿山炸药做定向爆破", en: "Commander of the Demolition Company of the [[mil_cdy0dw]] when the squad was enlarged into it, teaching fighters to make shaped charges from mine explosives"}
+      - {when: "2024–2030", kind: post, step: up, line: support, tier: centre, body: mil_zf56w5, zh: "总参谋部地雷爆破科科长，设计铸地雷壳的模子，[[cfl_qbkys4]]中山路上的雷多从这里来", en: "Head of the General Staff's mines and demolition section, designer of the moulds from which many of the mines laid on the hill paths in the [[cfl_qbkys4]] were cast"}
+      - {when: "2026", kind: event, zh: "试制炸药时被炸掉右手两根手指，左耳失聪", en: "A test charge took two fingers of his right hand and the hearing of his left ear"}
+      - {when: "2030.02–今", kind: post, step: up, line: support, tier: centre, body: mil_zf56w5, zh: "[[mil_zf56w5]]军械部部长", en: "Head of the Ordnance Department of the [[mil_zf56w5]]"}
     party: {zh: "[[pty_ct67m0]]（2018 年入党）", en: "[[pty_ct67m0]] (joined 2018)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
     notes:
-      zh: "扎翁达希·贝通波在沃拉梅纳的淘金人家长大，十六岁下矿当爆破工，在「火山」同志手下干了二十年，在工人夜校里才学会写自己的名字。大分裂后他和「火山」同志一起带着炸药上山，是爆破组最老的组员。他教会了游击队用矿山炸药做地雷和定向爆破，解放区山路上埋下的雷有很大一部分出自他设计的模子。2026 年试制炸药时他被炸掉两根手指，左耳从此听不见。人权组织把他的名字列在地雷问题的报告里，他说要排雷也得先问他。"
-      en: "Zavondahy Betompo grew up among the gold panners of Volamena, went down the mine as a blaster at sixteen and worked twenty years under Comrade Volcano, learning to write his own name only at the miners' night school. At the Sundering he took explosives into the hills with Volcano and is the oldest surviving member of the demolition squad. He taught the guerrillas to make mines and shaped charges from mine explosives, and a large share of the mines on the zone's hill paths come from moulds of his design. A test charge took two of his fingers in 2026 and the hearing of his left ear. Human-rights organisations name him in their reports on landmines; he says anyone who wants the mines cleared will have to ask him first."
+      zh: "扎翁达希·贝通波在沃拉梅纳的淘金人家长大，十六岁下矿当爆破工，一干二十年，最后八年在「火山」同志手下，在工人夜校里才学会写自己的名字。大分裂后他和「火山」同志一起带着炸药上山，是爆破组最老的组员。他教会了游击队用矿山炸药做地雷和定向爆破，解放区山路上埋下的雷有很大一部分出自他设计的模子。2026 年试制炸药时他被炸掉两根手指，左耳从此听不见。人权组织把他的名字列在地雷问题的报告里，他说要排雷也得先问他。"
+      en: "Zavondahy Betompo grew up among the gold panners of Volamena, went down the mine as a blaster at sixteen and worked there twenty years, the last eight of them under Comrade Volcano, learning to write his own name only at the miners' night school. At the Sundering he took explosives into the hills with Volcano and is the oldest surviving member of the demolition squad. He taught the guerrillas to make mines and shaped charges from mine explosives, and a large share of the mines on the zone's hill paths come from moulds of his design. A test charge took two of his fingers in 2026 and the hearing of his left ear. Human-rights organisations name him in their reports on landmines; he says anyone who wants the mines cleared will have to ask him first."
     look: "an old man, completely bald with a white stubbly beard, a deeply creased squinting face, two fingers missing from the right hand, a head tilted to favour his good ear, a faded green guerrilla jacket"
 
   # ---- First Column ----
@@ -320,13 +346,15 @@ cards:
       - {body: mil_cdy0dw, zh: "拉诺瓦人民解放军第一纵队政治委员", en: "Political Commissar of the First Column of the Ranova People's Liberation Army", since: "2036.04"}
     career:
       - {when: "1998.05", kind: born, zh: "生于[[div_vyfjah]]北谷的一个山村，父亲是天主教堂的传道员", en: "Born in a North Valley village in [[div_vyfjah]]; her father was a catechist of the Catholic mission"}
-      - {when: "2010–2016", zh: "在伊索卡镇的天主教女子寄宿学校读书", en: "At the Catholic girls' boarding school in the town of Isoka"}
-      - {when: "2016–2018", zh: "伊索卡山下一所修道院的初学修女，[[cfl_j7k475]]后修道院关闭，修女们离开解放区", en: "Novice at a convent below Mount Isoka; the convent closed after the [[cfl_j7k475]] and the sisters left the zone"}
-      - {when: "2018.07", zh: "没有跟修女们走，留下给游击队的识字班当教员", en: "Stayed behind rather than leave with the sisters, and taught in the guerrillas' literacy classes"}
-      - {when: "2019–2025", zh: "拉诺瓦人民解放军第一纵队中队政治指导员，2020 年入党", en: "Company political instructor in the First Column of the Ranova People's Liberation Army; joined the party in 2020"}
-      - {when: "2025–2030", zh: "拉诺瓦人民解放军第一纵队第一支队大队政治委员", en: "Battalion commissar in the 1st Detachment, First Column of the Ranova People's Liberation Army"}
-      - {when: "2030–2036", zh: "[[mil_ftsw35]]政治委员，支队长先后是[[per_4szzb9]]和[[per_jntdt1]]", en: "Political commissar of the [[mil_ftsw35]], under the detachment commanders [[per_4szzb9]] and then [[per_jntdt1]]"}
-      - {when: "2036.04–今", kind: post, body: mil_cdy0dw, zh: "拉诺瓦人民解放军第一纵队政治委员，接替调任总政治部主任的[[per_bd3e3p]]；纵队司令先后是[[per_4szzb9]]和[[per_jntdt1]]", en: "Political Commissar of the First Column of the Ranova People's Liberation Army, succeeding [[per_bd3e3p]] on his move to the General Political Department; the column commanders beside her have been [[per_4szzb9]] and then [[per_jntdt1]]"}
+      - {when: "2010–2016", kind: study, zh: "在伊索卡镇的天主教女子寄宿学校读书", en: "At the Catholic girls' boarding school in the town of Isoka"}
+      - {when: "2016–2018", kind: study, zh: "在伊索卡山下的修道院当初学修女；[[cfl_j7k475]]后修道院关闭，修女们撤走，她没有走", en: "Novice at a convent below Mount Isoka; it closed after the [[cfl_j7k475]] and the sisters left, but she did not"}
+      - {when: "2018–2019", kind: post, line: training, tier: local, body: mil_cdy0dw, zh: "在[[mil_cdy0dw]]的识字班当教员", en: "Taught the literacy classes of the [[mil_cdy0dw]]"}
+      - {when: "2019–2025", kind: post, step: up, line: political, tier: local, body: mil_cdy0dw, zh: "[[mil_cdy0dw]]中队政治指导员，战士背地里叫她「嬷嬷」", en: "Company political instructor in the [[mil_cdy0dw]]; behind her back the fighters called her 'Sister'"}
+      - {when: "2020", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2025–2030", kind: post, step: up, line: political, tier: local, body: mil_ahdy8c, zh: "[[mil_ahdy8c]]的大队政治委员", en: "Battalion commissar in the [[mil_ahdy8c]]"}
+      - {when: "2030–2036", kind: post, step: up, line: political, tier: local, body: mil_ftsw35, zh: "[[mil_ftsw35]]政治委员，[[cfl_qbkys4]]里支队没有营地，分住在农户家，支队长先是[[per_4szzb9]]，后是[[per_jntdt1]]", en: "Political commissar of the [[mil_ftsw35]], which through these years of the [[cfl_qbkys4]] had no camp and was lodged in farmhouses; served first beside [[per_4szzb9]] as its commander and then [[per_jntdt1]]"}
+      - {when: "2036.04–今", kind: post, step: up, line: political, tier: local, body: mil_cdy0dw, zh: "接替[[per_bd3e3p]]任[[mil_cdy0dw]]政治委员，主持整风会，先后与司令[[per_4szzb9]]和[[per_jntdt1]]搭档", en: "Political Commissar of the [[mil_cdy0dw]] in succession to [[per_bd3e3p]], presiding at its rectification meetings; has served beside the commanders [[per_4szzb9]] and [[per_jntdt1]]"}
+      - {when: "2040", kind: event, body: mil_cdy0dw, zh: "整风会上有人提出卫生队队长[[per_yrjsma]]还在祈祷，她问提的人去年抬过几个伤员，就散了会", en: "When someone at a rectification meeting raised that the head of the medical company, [[per_yrjsma]], still prayed, asked him how many wounded he had carried the year before, and closed the meeting"}
     party: {zh: "[[pty_ct67m0]]（2020 年入党）", en: "[[pty_ct67m0]] (joined 2020)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -348,12 +376,14 @@ cards:
       - {body: mil_cdy0dw, zh: "拉诺瓦人民解放军第一纵队纵队副司令", en: "Deputy Column Commander of the First Column of the Ranova People's Liberation Army", since: "2044.05"}
     career:
       - {when: "2003.10", kind: born, zh: "生于伊索卡镇的[[div_53b665]]，父亲在镇上修卡车和摩托车", en: "Born in [[div_53b665]] in the town of Isoka; his father repaired lorries and motorcycles"}
-      - {when: "2020.03", zh: "父亲在梅纳瓦利军队越境搜捕时被打死，十六岁的他自己上山参加第一纵队", en: "When his father was shot in a cross-border sweep by Menavaly's army, went up into the hills of his own accord at sixteen and joined the First Column of the Ranova People's Liberation Army"}
-      - {when: "2020–2026", zh: "拉诺瓦人民解放军第一纵队第二支队（机动支队）战斗员、班长、中队长，负责修理缴获的武器，2025 年入党", en: "Fighter, section leader and company commander in the First Column's 2nd (mobile) Detachment, also repairing captured weapons; joined the party in 2025"}
-      - {when: "2026–2033", zh: "拉诺瓦人民解放军第一纵队第二支队大队长，2031 年脸上中弹，左颊留下一道疤", en: "Battalion commander in the 2nd Detachment, First Column of the Ranova People's Liberation Army; shot in the face in 2031, leaving a scar on the left cheek"}
-      - {when: "2033–2039", zh: "拉诺瓦人民解放军第一纵队第二支队副支队长", en: "Deputy commander of the 2nd Detachment, First Column of the Ranova People's Liberation Army"}
-      - {when: "2039–2044", zh: "拉诺瓦人民解放军第一纵队第二支队支队长，带机动支队在伊索卡山和南麓之间来回增援", en: "Commander of the 2nd Detachment, First Column of the Ranova People's Liberation Army, taking the mobile detachment back and forth between Mount Isoka and the South Foothills as reinforcement"}
-      - {when: "2044.05–今", kind: post, body: mil_cdy0dw, zh: "拉诺瓦人民解放军第一纵队纵队副司令，在[[per_jntdt1]]手下主管新兵训练和伊索卡山口检查站", en: "Deputy Column Commander of the First Column of the Ranova People's Liberation Army, in charge of recruit training and the Isoka Pass Checkpoint under [[per_jntdt1]]"}
+      - {when: "2020–2021", kind: early, line: service, body: mil_x7y8vy, rank: 战斗员, zh: "父亲三月死在梅纳瓦利军队的越境搜捕里，十六岁的他自己上山，编入[[mil_x7y8vy]]", en: "His father was killed in a cross-border sweep by Menavaly's army in March; at sixteen he went up into the hills by his own choice and was put into the [[mil_x7y8vy]]"}
+      - {when: "2021–2026", kind: post, line: command, tier: local, body: mil_x7y8vy, rank: 中队长, zh: "[[mil_x7y8vy]]班长、中队长，缴获的步枪和机枪坏了都拿来给他修", en: "Section leader and then company commander in the [[mil_x7y8vy]]; captured rifles and machine guns were brought to him for mending"}
+      - {when: "2025", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2026–2033", kind: post, step: up, line: command, tier: local, body: mil_x7y8vy, rank: 大队长, zh: "[[mil_x7y8vy]]大队长", en: "Battalion commander in the [[mil_x7y8vy]]"}
+      - {when: "2031", kind: event, body: mil_x7y8vy, zh: "在[[cfl_qbkys4]]的清剿中左颊中弹，由中队长[[per_a0pxhn]]背出山谷", en: "Shot in the left cheek in an offensive of the [[cfl_qbkys4]] and carried out of the valley by one of his company commanders, [[per_a0pxhn]]"}
+      - {when: "2033–2039", kind: post, step: up, line: command, tier: local, body: mil_x7y8vy, zh: "[[mil_x7y8vy]]副支队长", en: "Deputy commander of the [[mil_x7y8vy]]"}
+      - {when: "2039–2044", kind: post, step: up, line: command, tier: local, body: mil_x7y8vy, rank: 支队长, zh: "[[mil_x7y8vy]]支队长", en: "Commander of the [[mil_x7y8vy]]"}
+      - {when: "2044.05–今", kind: post, step: up, line: command, tier: local, body: mil_cdy0dw, rank: 纵队副司令, zh: "[[mil_cdy0dw]]纵队副司令，接[[per_jntdt1]]留下的位子，管新兵训练和[[poi_xyq3c9]]", en: "Deputy Column Commander of the [[mil_cdy0dw]] in the place [[per_jntdt1]] had left, with recruit training and the [[poi_xyq3c9]] in his charge"}
     party: {zh: "[[pty_ct67m0]]（2025 年入党）", en: "[[pty_ct67m0]] (joined 2025)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -375,18 +405,20 @@ cards:
       - {body: mil_cdy0dw, zh: "拉诺瓦人民解放军第一纵队纵队参谋长", en: "Column Chief of Staff of the First Column of the Ranova People's Liberation Army", since: "2040.09"}
     career:
       - {when: "2001.06", kind: born, zh: "生于[[div_1rjhwr]]镇外的一个山村，家里种咖啡", en: "Born in a hill village outside the town of [[div_1rjhwr]] to a coffee-growing family"}
-      - {when: "2017.12", zh: "十六岁那年被刚进山的游击队的宣传队带走，起初给地图测绘组背仪器", en: "Taken away at sixteen by a propaganda team of the newly arrived guerrillas, at first carrying instruments for the mapping group"}
-      - {when: "2018–2024", zh: "拉诺瓦人民解放军第一纵队侦察中队战斗员、班长，跟着[[per_jsc6ht]]学看地图和测绘，2022 年入党", en: "Fighter and section leader in the reconnaissance company of the First Column of the Ranova People's Liberation Army, learning map-reading and survey from [[per_jsc6ht]]; joined the party in 2022"}
-      - {when: "2024–2028", zh: "拉诺瓦人民解放军第一纵队侦察中队中队长", en: "Commander of the reconnaissance company of the First Column of the Ranova People's Liberation Army"}
-      - {when: "2028–2035", zh: "拉诺瓦人民解放军第一纵队第一支队大队长，2031 和 2034 年随支队掩护革命委员会突围", en: "Battalion commander in the 1st Detachment, First Column of the Ranova People's Liberation Army, covering the Revolutionary Committee's breakouts with it in 2031 and 2034"}
-      - {when: "2035–2040", zh: "拉诺瓦人民解放军第一纵队司令部作战参谋，2037 年起在作战科科长[[per_cg4wdf]]手下工作", en: "Operations officer at the headquarters of the First Column of the Ranova People's Liberation Army, from 2037 under the head of operations [[per_cg4wdf]]"}
-      - {when: "2040.09–今", kind: post, body: mil_cdy0dw, zh: "拉诺瓦人民解放军第一纵队纵队参谋长", en: "Column Chief of Staff of the First Column of the Ranova People's Liberation Army"}
+      - {when: "2017–2019", kind: early, line: service, body: mil_zf56w5, rank: 战斗员, zh: "十六岁被游击队的宣传队带走，起初给测绘组背仪器，次年编入侦察中队", en: "Taken away at sixteen by a guerrilla propaganda team; at first carried instruments for the mapping group, and the next year was put into the reconnaissance company"}
+      - {when: "2019–2024", kind: post, line: command, tier: local, body: mil_cdy0dw, rank: 班长, zh: "[[mil_cdy0dw]]侦察中队战斗员、班长，跟着参谋长[[per_jsc6ht]]学测绘", en: "Fighter and section leader in the reconnaissance company of the [[mil_cdy0dw]], taught survey by the chief of staff, [[per_jsc6ht]]"}
+      - {when: "2022", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2024–2028", kind: post, step: up, line: command, tier: local, body: mil_cdy0dw, rank: 中队长, zh: "[[mil_cdy0dw]]侦察中队中队长", en: "Commander of the reconnaissance company of the [[mil_cdy0dw]]"}
+      - {when: "2028–2035", kind: post, step: up, line: command, tier: local, body: mil_ahdy8c, rank: 大队长, zh: "[[mil_ahdy8c]]第三大队大队长，[[cfl_qbkys4]]中两次掩护革命委员会突围；2034 年那一次，后卫踩进了自己人早年埋的雷", en: "Commander of the 3rd Battalion, [[mil_ahdy8c]], which twice covered the Revolutionary Committee's breakout in the [[cfl_qbkys4]]; in the second, in 2034, its rearguard walked into mines their own side had laid years before"}
+      - {when: "2035", kind: removed, zh: "纵队党委以九票对四票免去她的大队长职务", en: "Dismissed from her battalion by the column's party committee, by nine votes to four"}
+      - {when: "2035–2040", kind: post, step: aside, line: command, tier: local, body: mil_cdy0dw, zh: "留在[[mil_cdy0dw]]司令部当作战参谋，不再带兵，一处一处补测伊索卡山的雷场，2037 年起科长是[[per_cg4wdf]]", en: "Kept on at the headquarters of the [[mil_cdy0dw]] as an operations officer with no troops, resurveying the minefields of Mount Isoka one by one; from 2037 her section head was [[per_cg4wdf]]"}
+      - {when: "2040.09–今", kind: post, step: up, line: command, tier: local, body: mil_cdy0dw, rank: 支队长, zh: "[[mil_cdy0dw]]纵队参谋长，全纵队用的地图都由她手绘", en: "Column Chief of Staff of the [[mil_cdy0dw]], whose maps are all drawn by her hand"}
     party: {zh: "[[pty_ct67m0]]（2022 年入党）", en: "[[pty_ct67m0]] (joined 2022)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
     notes:
-      zh: "阿沃尼里娜·姆巴利马罗出身伊索卡镇外的咖啡农家，十六岁被游击队的宣传队带走，起初给测绘组背仪器，是[[per_jsc6ht]]亲手教出来的地图手。她在侦察中队干了十年，又在第一支队当了七年大队长，两次随支队掩护革命委员会突围。2040 年[[per_cg4wdf]]出任第一支队支队长时，她接下了纵队参谋长的位子。纵队里的地图都是她手绘的，她的帆布图囊里装着伊索卡山每一处雷场的位置，人权组织和排雷组织都想得到这份图。"
-      en: "Avonirina Mbalimaro, from a coffee-growing family outside the town of Isoka, was taken away by a guerrilla propaganda team at sixteen and began by carrying instruments for the mapping group; she is a map-maker trained by [[per_jsc6ht]] himself. She spent ten years in the reconnaissance company and seven as a battalion commander in the 1st Detachment, twice helping it cover the Revolutionary Committee's breakout. When [[per_cg4wdf]] took the 1st Detachment in 2040, Lova took the column's chief of staff post. Every map in the column is drawn by her hand, and her canvas map case holds the position of every minefield on Mount Isoka, a chart human-rights and de-mining organisations would both like to have."
+      zh: "阿沃尼里娜·姆巴利马罗出身伊索卡镇外的咖啡农家，十六岁被游击队的宣传队带走，起初给测绘组背仪器，是[[per_jsc6ht]]亲手教出来的地图手。她在侦察中队干了十年，又在第一支队当了七年大队长，两次随支队掩护革命委员会突围。2035 年她因后卫误入自己人的雷场被免去大队长，此后五年把雷场一处一处重新测过。2040 年[[per_cg4wdf]]出任第一支队支队长时，她接下了纵队参谋长的位子。纵队里的地图都是她手绘的，她的帆布图囊里装着伊索卡山每一处雷场的位置，人权组织和排雷组织都想得到这份图。"
+      en: "Avonirina Mbalimaro, from a coffee-growing family outside the town of Isoka, was taken away by a guerrilla propaganda team at sixteen and began by carrying instruments for the mapping group; she is a map-maker trained by [[per_jsc6ht]] himself. She spent ten years in the reconnaissance company and seven as a battalion commander in the 1st Detachment, twice helping it cover the Revolutionary Committee's breakout. Removed from her battalion in 2035 after its rearguard strayed into a minefield of their own, she spent five years resurveying the fields one by one. When [[per_cg4wdf]] took the 1st Detachment in 2040, she took the column's chief of staff post. Every map in the column is drawn by her hand, and her canvas map case holds the position of every minefield on Mount Isoka, a chart human-rights and de-mining organisations would both like to have."
     look: "tall and thin with a long neck, light-brown skin, hair shaved at the sides with a short flat top, narrow eyes, a pair of old binoculars and a canvas map case"
 
   - id: per_yrjsma  # 哈辛达希·贝汉察纳
@@ -401,12 +433,14 @@ cards:
       - {body: mil_cdy0dw, zh: "拉诺瓦人民解放军第一纵队纵队卫生队队长", en: "Head of the Column Medical Company of the First Column of the Ranova People's Liberation Army", since: "2038.03"}
     career:
       - {when: "1995.08", kind: born, zh: "生于[[div_ctv1dd]]镇上，母亲是新教医院的护士", en: "Born in the town of [[div_ctv1dd]]; his mother was a nurse at the Protestant hospital"}
-      - {when: "2013–2016", zh: "联合共和国卡里护士学校学生", en: "Student at the United Republic's nursing school in Kary"}
-      - {when: "2016–2018", zh: "卡里区医院男护士，在[[per_hxb651]]手下工作", en: "Male nurse at the Kary district hospital, working under [[per_hxb651]]"}
-      - {when: "2018.09", zh: "医院被烧后随[[per_hxb651]]上山", en: "Went up into the hills with [[per_hxb651]] after the hospital was burned"}
-      - {when: "2019–2030", zh: "伊索卡山山洞野战医院护士长，学会做清创和简单的截肢；2027 年入党", en: "Head nurse at the cave field hospital on Mount Isoka, learning debridement and simple amputations; joined the party in 2027"}
-      - {when: "2030–2038", zh: "拉诺瓦人民解放军第一纵队卫生队副队长，跟着支队在清剿中转移伤员", en: "Deputy head of the medical company of the First Column of the Ranova People's Liberation Army, moving the wounded with the detachments through the offensives"}
-      - {when: "2038.03–今", kind: post, body: mil_cdy0dw, zh: "拉诺瓦人民解放军第一纵队纵队卫生队队长，管着纵队的卫生员和三处山洞救护所", en: "Head of the Medical Company of the First Column of the Ranova People's Liberation Army, in charge of the column's medics and three cave aid posts"}
+      - {when: "2013–2016", kind: study, zh: "联合共和国卡里护士学校学生", en: "Student at the United Republic's nursing school in Kary"}
+      - {when: "2016–2018", kind: post, line: social, tier: local, zh: "卡里区医院护士，病房里少有的男护士，在[[per_hxb651]]手下工作", en: "Nurse at the Kary district hospital, one of few men on its wards, working under [[per_hxb651]]"}
+      - {when: "2018–2019", kind: post, step: level, line: support, tier: local, body: mil_s0196m, zh: "医院被烧，随[[per_hxb651]]上山，在[[mil_s0196m]]当卫生员", en: "Followed [[per_hxb651]] into the hills when the hospital was burned, and served as a medic with the [[mil_s0196m]]"}
+      - {when: "2019–2030", kind: post, step: up, line: support, tier: local, body: poi_047dd9, zh: "[[poi_047dd9]]护士长，没有医生执照，学会了清创和截肢", en: "Head nurse of the [[poi_047dd9]], where, without a doctor's licence, he learned to clean wounds and amputate"}
+      - {when: "2027", kind: event, body: pty_ct67m0, zh: "承认自己还在祈祷，拖了多年才获准加入[[pty_ct67m0]]", en: "Let into the [[pty_ct67m0]] after years of delay, having admitted that he still prayed"}
+      - {when: "2030–2038", kind: post, step: up, line: support, tier: local, body: mil_cdy0dw, zh: "[[mil_cdy0dw]]卫生队副队长，[[cfl_qbkys4]]的清剿中跟着各支队抬伤员转移", en: "Deputy head of the medical company of the [[mil_cdy0dw]], moving with the detachments and their stretchers through the offensives of the [[cfl_qbkys4]]"}
+      - {when: "2038.03–今", kind: post, step: up, line: support, tier: local, body: mil_cdy0dw, zh: "[[mil_cdy0dw]]纵队卫生队队长，管三处山洞救护所，许多卫生员才十四五岁", en: "Head of the Column Medical Company of the [[mil_cdy0dw]], with three cave aid posts under him; many of the medics are fourteen or fifteen"}
+      - {when: "2040", kind: event, zh: "整风会上有人提起他祈祷的事，他说伤员不问他信什么", en: "His praying was raised at a rectification meeting; he said that the wounded do not ask what he believes"}
     party: {zh: "[[pty_ct67m0]]（2027 年入党）", en: "[[pty_ct67m0]] (joined 2027)"}
     member_of: [pty_ct67m0]
     notes:
@@ -428,14 +462,16 @@ cards:
       - {body: mil_8c27yn, zh: "拉诺瓦人民解放军第二纵队政治委员", en: "Political Commissar of the Second Column of the Ranova People's Liberation Army", since: "2032.05"}
     career:
       - {when: "1993.01", kind: born, zh: "生于[[div_ctv1dd]]的金矿工人村，父亲是井下爆破工，母亲在矿上的食堂做饭", en: "Born in the gold miners' village at [[div_ctv1dd]]; his father was a shot-firer underground and his mother cooked in the mine canteen"}
-      - {when: "2011–2015", kind: study, zh: "联合共和国南方大学哲学系学习，参加「山林读书会」，毕业后在矿区夜校教书", en: "Studied philosophy at the United Republic's Southern University and joined the Hill and Forest Reading Circle; after graduating taught at the miners' night school"}
-      - {when: "2017.10", zh: "[[cfl_j7k475]]后随读书会的学生进山，入党，任拉诺瓦人民解放军第一纵队宣传员", en: "After the [[cfl_j7k475]] went into the hills with the reading circle's students and joined the party; propagandist in the First Column of the Ranova People's Liberation Army"}
-      - {when: "2019–2024", zh: "拉诺瓦人民解放军第二纵队组建时调入，任第一支队政治指导员，与中队长[[per_kpvrte]]同在一个支队", en: "Transferred to the Second Column of the Ranova People's Liberation Army at its formation as political instructor in its 1st Detachment, Second Column, in the same detachment as the company commander [[per_kpvrte]]"}
-      - {when: "2024–2029", zh: "拉诺瓦人民解放军第二纵队第二支队政治委员，主办纵队的油印报《东岭火》", en: "Political commissar of the 2nd Detachment, Second Column of the Ranova People's Liberation Army, running the column's duplicated paper East Ridge Fire"}
-      - {when: "2029–2032", zh: "拉诺瓦人民解放军第二纵队政治部主任，政治委员是[[per_pz535n]]", en: "Head of the political department of the Second Column of the Ranova People's Liberation Army, under its commissar [[per_pz535n]]"}
-      - {when: "2032.05–今", kind: post, body: mil_8c27yn, zh: "拉诺瓦人民解放军第二纵队政治委员，接替调任公安部的[[per_pz535n]]", en: "Political Commissar of the Second Column of the Ranova People's Liberation Army, succeeding [[per_pz535n]] on his move to Public Security"}
-      - {when: "2033", zh: "纵队在梅纳瓦利的清剿中几乎被打散，他与副司令[[per_kpvrte]]带着两百多名幸存者退进[[poi_pvcgxp]]附近的山洞，重建纵队", en: "When the column was all but broken up in a Menavaly offensive, he and the deputy commander, [[per_kpvrte]], took two hundred-odd survivors into the caves near the [[poi_pvcgxp]] and rebuilt it"}
-      - {when: "2038–今", zh: "与纵队司令[[per_kpvrte]]搭档，主持纵队的整风和对强征来的少年的「政治训练」", en: "Alongside the column commander [[per_kpvrte]]; runs the column's rectification meetings and the 'political training' of the teenagers taken into it"}
+      - {when: "2011–2015", kind: study, zh: "联合共和国南方大学哲学系学生，参加「山林读书会」", en: "Studied philosophy at the United Republic's Southern University and joined the Hill and Forest Reading Circle"}
+      - {when: "2015–2017", kind: post, line: school, zh: "回到卡里矿区，在读书会的工人夜校教书", en: "Back at the Kary mine, teaching in the reading circle's night school for miners"}
+      - {when: "2017.10", kind: event, body: pty_ct67m0, zh: "[[cfl_j7k475]]后随读书会的学生进山，加入[[pty_ct67m0]]", en: "Went into the hills with the reading circle's students after the [[cfl_j7k475]] and joined the [[pty_ct67m0]]"}
+      - {when: "2017–2019", kind: post, step: level, line: political, tier: local, body: mil_zf56w5, zh: "伊索卡山上游击队的宣传员，这支队伍后来编成第一纵队", en: "Propagandist with the guerrillas on Mount Isoka, later formed into the First Column"}
+      - {when: "2019–2024", kind: post, step: up, line: political, tier: local, body: mil_v7rsc7, rank: 政治指导员, zh: "第二纵队组建时调去东岭，任[[mil_v7rsc7]]政治指导员，中队长[[per_kpvrte]]也在这个支队", en: "Sent to East Ridge when the Second Column was formed, as a political instructor in the [[mil_v7rsc7]], in which [[per_kpvrte]] had a company"}
+      - {when: "2024–2029", kind: post, step: up, line: political, tier: local, body: mil_f9jehf, rank: 政治委员, zh: "[[mil_f9jehf]]政治委员", en: "Political commissar of the [[mil_f9jehf]]"}
+      - {when: "2024–2029", kind: side, line: media, body: mil_f9jehf, zh: "在支队的山洞里办油印报《东岭火》，文章大多自己写", en: "Started and ran the duplicated paper East Ridge Fire in the detachment's caves, writing most of it himself"}
+      - {when: "2029–2032", kind: post, step: up, line: political, tier: local, body: mil_8c27yn, zh: "[[mil_8c27yn]]政治部主任，政治委员是[[per_pz535n]]", en: "Head of the political department of the [[mil_8c27yn]], under its commissar [[per_pz535n]]"}
+      - {when: "2032.05–今", kind: post, step: up, line: political, tier: local, body: mil_8c27yn, zh: "[[mil_8c27yn]]政治委员，接替[[per_pz535n]]；主持整风和对强征来的少年的「政治训练」，2038 年起与司令[[per_kpvrte]]搭档", en: "Political Commissar of the [[mil_8c27yn]] in succession to [[per_pz535n]]; runs its rectification meetings and the 'political training' of the teenagers taken into it, since 2038 beside [[per_kpvrte]] as commander"}
+      - {when: "2033", kind: event, body: mil_8c27yn, zh: "纵队在[[cfl_qbkys4]]中几乎被打散，他与副司令[[per_kpvrte]]带着两百多名幸存者退进[[poi_pvcgxp]]附近的山洞", en: "The column was all but broken up in the [[cfl_qbkys4]]; he and the deputy commander, [[per_kpvrte]], took two hundred-odd survivors into the caves near the [[poi_pvcgxp]]"}
     party: {zh: "[[pty_ct67m0]]（2017 年入党）", en: "[[pty_ct67m0]] (joined 2017)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -456,14 +492,17 @@ cards:
     posts:
       - {body: mil_8c27yn, zh: "拉诺瓦人民解放军第二纵队纵队副司令", en: "Deputy Column Commander of the Second Column of the Ranova People's Liberation Army", since: "2038.02"}
     career:
-      - {when: "1999.02", kind: born, zh: "生于[[div_h52ex7]]靠近梅纳瓦利边界的一个村子，父亲越境去梅纳瓦利的矿上打工", en: "Born in a village of [[div_h52ex7]] near the Menavaly border; his father crossed to work in the Menavaly mines"}
-      - {when: "2014–2021", zh: "十五岁随父亲到梅纳瓦利的锰矿当井下工", en: "At fifteen went with his father to work underground in a Menavaly manganese mine"}
-      - {when: "2021.06", zh: "矿上罢工被镇压、父亲被捕后逃回东岭，加入[[mil_8c27yn]]", en: "After a strike at the mine was crushed and his father arrested, fled back to East Ridge and joined the [[mil_8c27yn]]"}
-      - {when: "2021–2028", zh: "拉诺瓦人民解放军第二纵队地雷中队战斗员、班长，2024 年入党", en: "Fighter and section leader in the mine company of the Second Column of the Ranova People's Liberation Army; joined the party in 2024"}
-      - {when: "2028–2033", zh: "拉诺瓦人民解放军第二纵队地雷中队中队长，在撤退路线上埋雷", en: "Commander of the mine company of the Second Column of the Ranova People's Liberation Army, laying mines along the routes of withdrawal"}
-      - {when: "2033", zh: "纵队被打散时，地雷中队在[[poi_pvcgxp]]外的山路上埋雷断后，中队一百二十人只剩三十几人", en: "When the column was broken up, his mine company covered the retreat by mining the paths outside the [[poi_pvcgxp]]; of its hundred and twenty, some thirty survived"}
-      - {when: "2033–2038", zh: "拉诺瓦人民解放军第二纵队第一支队支队长", en: "Commander of the 1st Detachment, Second Column of the Ranova People's Liberation Army"}
-      - {when: "2038.02–今", kind: post, body: mil_8c27yn, zh: "拉诺瓦人民解放军第二纵队纵队副司令，在[[per_kpvrte]]手下指挥越境袭击", en: "Deputy Column Commander of the Second Column of the Ranova People's Liberation Army, leading its cross-border raids under [[per_kpvrte]]"}
+      - {when: "1999.02", kind: born, zh: "生于[[div_h52ex7]]靠近梅纳瓦利边界的一个村子，父亲到山那边的矿上打工", en: "Born in a village of [[div_h52ex7]] near what is now the Menavaly border; his father worked in the mines on the other side"}
+      - {when: "2014–2017", kind: early, line: manual, zh: "十五岁随父亲到山那边的锰矿当井下工，当时两边都还是联合共和国", en: "Went with his father at fifteen to work underground in a manganese mine over the hills, both sides of which were still the United Republic"}
+      - {when: "2017–2021", kind: early, line: manual, abroad: div_dmf47n, zh: "[[cfl_j7k475]]后矿归了[[div_dmf47n]]，父子俩照旧在井下干活", en: "After the [[cfl_j7k475]] the mine fell to [[div_dmf47n]]; father and son went on working underground"}
+      - {when: "2021.06", kind: event, zh: "矿上罢工被镇压，父亲被捕，他一个人逃回东岭", en: "A strike at the mine was crushed and his father arrested; he got back to East Ridge alone"}
+      - {when: "2021–2028", kind: post, line: support, tier: local, body: mil_8c27yn, rank: 班长, zh: "[[mil_8c27yn]]地雷中队战斗员、班长", en: "Fighter and then section leader in the mine company of the [[mil_8c27yn]]"}
+      - {when: "2024", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2028–2033", kind: post, step: up, line: support, tier: local, body: mil_8c27yn, rank: 中队长, zh: "[[mil_8c27yn]]地雷中队中队长", en: "Commander of the mine company of the [[mil_8c27yn]]"}
+      - {when: "2033", kind: event, zh: "[[cfl_qbkys4]]中纵队被打散，他的中队在[[poi_pvcgxp]]外的山路上埋雷断后，一百二十人只活下来三十几个", en: "As the column broke up in the [[cfl_qbkys4]], his company mined the paths outside the [[poi_pvcgxp]] to cover the retreat; of its hundred and twenty, some thirty lived"}
+      - {when: "2033–2038", kind: post, step: leap, line: command, tier: local, body: mil_v7rsc7, rank: 支队长, zh: "没有当过大队长，直接任[[mil_v7rsc7]]支队长，收拢残部重新拉起支队", en: "Made commander of the [[mil_v7rsc7]] without having led a battalion, and put it together again from what was left"}
+      - {when: "2038.02–今", kind: post, step: up, line: command, tier: local, body: mil_8c27yn, rank: 纵队副司令, zh: "[[mil_8c27yn]]纵队副司令，在[[per_kpvrte]]手下带队越境袭击，每次都向俘虏打听父亲", en: "Deputy Column Commander of the [[mil_8c27yn]] under [[per_kpvrte]], leading its raids across the border and asking the prisoners each time about his father"}
+      - {when: "2043", kind: event, zh: "扣下三名矿上的工程师，要换父亲出狱；对方回话说没有这个犯人，五个月后照常收了赎金", en: "Held three mining engineers to exchange for his father; the answer came that there was no such prisoner, and after five months the ransom was taken as usual"}
     party: {zh: "[[pty_ct67m0]]（2024 年入党）", en: "[[pty_ct67m0]] (joined 2024)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -484,19 +523,21 @@ cards:
       - {body: mil_8c27yn, zh: "拉诺瓦人民解放军第二纵队纵队侦察科科长", en: "Head of the Column Reconnaissance Section of the Second Column of the Ranova People's Liberation Army", since: "2045.03"}
     career:
       - {when: "2009.12", kind: born, zh: "生于[[div_h52ex7]]的一个山村，父母在清剿中逃往梅纳瓦利，她由祖母带大", en: "Born in a hill village of [[div_h52ex7]]; her parents fled to Menavaly in an offensive and she was raised by her grandmother"}
-      - {when: "2021–2024", zh: "在红色少年团站岗放哨", en: "Stood sentry in the Red Youth Corps"}
-      - {when: "2024.11", zh: "十四岁在征兵中被带走，编入[[mil_8c27yn]]，给越境袭击的大队当前哨", en: "Taken in a call-up at fourteen into the [[mil_8c27yn]] and used as a forward lookout for its raiding battalions"}
-      - {when: "2025–2033", zh: "拉诺瓦人民解放军第二纵队侦察排战斗员、班长，2033 年纵队被打散时为幸存者在山里找路", en: "Fighter and section leader in the reconnaissance platoon of the Second Column of the Ranova People's Liberation Army; in 2033, when the column was broken up, found the survivors' way through the hills"}
-      - {when: "2031", zh: "入党", en: "Joined the party"}
-      - {when: "2033–2040", zh: "拉诺瓦人民解放军第二纵队侦察中队中队长，多次化装越境侦察梅纳瓦利的矿区和警察局", en: "Commander of the reconnaissance company of the Second Column of the Ranova People's Liberation Army, crossing the border in disguise many times to scout Menavaly's mines and police posts"}
-      - {when: "2040–2045", zh: "拉诺瓦人民解放军第二纵队侦察科副科长，在参谋长[[per_8dpgj6]]手下工作", en: "Deputy head of the reconnaissance section of the Second Column of the Ranova People's Liberation Army, under the chief of staff [[per_8dpgj6]]"}
-      - {when: "2045.03–今", kind: post, body: mil_8c27yn, zh: "拉诺瓦人民解放军第二纵队纵队侦察科科长", en: "Head of the Reconnaissance Section of the Second Column of the Ranova People's Liberation Army"}
+      - {when: "2021–2024", kind: study, zh: "在村里的红色少年团认字，轮班站岗放哨", en: "In the village's Red Youth Corps, learning her letters and taking her turn as a sentry"}
+      - {when: "2024–2028", kind: early, line: service, body: mil_8c27yn, zh: "十四岁在征兵中被带走，编入[[mil_8c27yn]]，给越境袭击的大队当前哨，次年进侦察排", en: "Taken at fourteen in a call-up into the [[mil_8c27yn]] and used as a forward lookout for its raiding battalions; in its reconnaissance platoon from the next year"}
+      - {when: "2028–2033", kind: post, line: command, tier: local, body: mil_8c27yn, zh: "[[mil_8c27yn]]侦察排战斗员、班长", en: "Fighter and then section leader in the reconnaissance platoon of the [[mil_8c27yn]]"}
+      - {when: "2031", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2033", kind: event, zh: "[[cfl_qbkys4]]中纵队被打散，她在山里给幸存者找到了路", en: "When the column was broken up in the [[cfl_qbkys4]], found the survivors a way through the hills"}
+      - {when: "2033–2040", kind: post, step: up, line: command, tier: local, body: mil_8c27yn, zh: "[[mil_8c27yn]]侦察中队中队长，多次扮成卖菜的姑娘越境，侦察梅纳瓦利的矿区和警察局", en: "Commander of the reconnaissance company of the [[mil_8c27yn]], crossing the border many times as a girl selling vegetables to scout Menavaly's mines and police posts"}
+      - {when: "2040", kind: care, zh: "请假回村照料带大她的祖母，一个雨季后送了终", en: "On leave in her village to nurse the grandmother who had raised her, and who died at the end of the rains"}
+      - {when: "2040–2045", kind: post, step: up, line: intelligence, tier: local, body: mil_8c27yn, zh: "归队任[[mil_8c27yn]]侦察科副科长，上司是参谋长[[per_8dpgj6]]", en: "Returned as deputy head of the reconnaissance section of the [[mil_8c27yn]], answering to the chief of staff, [[per_8dpgj6]]"}
+      - {when: "2045.03–今", kind: post, step: up, line: intelligence, tier: local, body: mil_8c27yn, zh: "[[mil_8c27yn]]纵队侦察科科长", en: "Head of the Column Reconnaissance Section of the [[mil_8c27yn]]"}
     party: {zh: "[[pty_ct67m0]]（2031 年入党）", en: "[[pty_ct67m0]] (joined 2031)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
     notes:
-      zh: "阿沃尼里娜·博塔卡的父母在清剿中逃去了梅纳瓦利，留下她跟着祖母，十四岁那年她被征进第二纵队，给越境袭击的大队当前哨，人权组织报告里写到的「少年前哨」，她就是其中一个。她活了下来，2033 年纵队被打散时是她带着幸存者在山里找到了路。此后她一直做侦察，多次化装成卖菜的姑娘越境，2045 年起任纵队侦察科科长。她至今不知道父母是否还活着，有人说在梅纳瓦利的难民营里见过他们，她没有去找。"
-      en: "Avonirina Botaka's parents fled to Menavaly in an offensive and left her with her grandmother; at fourteen she was taken into the Second Column and used as a forward lookout for its raiding battalions, one of the 'child lookouts' in the human-rights reports. She survived, and when the column was broken up in 2033 it was she who found the survivors' way through the hills. She has done reconnaissance ever since, crossing the border many times disguised as a girl selling vegetables, and has headed the column's reconnaissance section since 2045. She still does not know whether her parents are alive; someone says they were seen in a Menavaly refugee camp, and she has not gone to look."
+      zh: "阿沃尼里娜·博塔卡的父母在清剿中逃去了梅纳瓦利，留下她跟着祖母，十四岁那年她被征进第二纵队，给越境袭击的大队当前哨，人权组织报告里写到的「少年前哨」，她就是其中一个。她活了下来，2033 年纵队被打散时是她带着幸存者在山里找到了路。此后她一直做侦察，多次化装成卖菜的姑娘越境；2040 年请假回村，照料祖母到去世，2045 年起任纵队侦察科科长。她至今不知道父母是否还活着，有人说在梅纳瓦利的难民营里见过他们，她没有去找。"
+      en: "Avonirina Botaka's parents fled to Menavaly in an offensive and left her with her grandmother; at fourteen she was taken into the Second Column and used as a forward lookout for its raiding battalions, one of the 'child lookouts' in the human-rights reports. She survived, and when the column was broken up in 2033 it was she who found the survivors' way through the hills. She has done reconnaissance ever since, crossing the border many times disguised as a girl selling vegetables; in 2040 she took leave to nurse her grandmother until she died, and she has headed the column's reconnaissance section since 2045. She still does not know whether her parents are alive; someone says they were seen in a Menavaly refugee camp, and she has not gone to look."
     look: "small and quick, a sharp pointed chin, hair cut very short like a boy's, a burn scar on the side of the neck, darting watchful eyes, a woven market basket on one arm"
 
   - id: per_wpr9fk  # 汉察马菲·迪奥
@@ -510,14 +551,18 @@ cards:
     posts:
       - {body: mil_8c27yn, zh: "拉诺瓦人民解放军第二纵队纵队供给处处长", en: "Head of the Column Supply Office of the Second Column of the Ranova People's Liberation Army", since: "2034.06"}
     career:
-      - {when: "1984.04", kind: born, zh: "生于安博哈拉的[[div_gjh4td]]，父亲是镇上的邮局职员", en: "Born in [[div_gjh4td]] in Ambohara; his father was a clerk at the town post office"}
-      - {when: "2002–2005", zh: "[[div_gjh4td]]商业学院会计专业", en: "Studied accounting at a commercial college in [[div_gjh4td]]"}
-      - {when: "2005–2026", zh: "安博哈拉边境一家咖啡种植园的会计、总账房", en: "Accountant and then chief book-keeper at a coffee plantation on Ambohara's border"}
-      - {when: "2026.04", zh: "拉诺瓦人民解放军第二纵队袭击种植园时被绑架为人质，种植园主拒付赎金", en: "Kidnapped as a hostage when the Second Column of the Ranova People's Liberation Army raided the plantation; its owner refused to pay the ransom"}
-      - {when: "2026–2029", zh: "在纵队营地里替纵队记账，以换取不被处决", en: "Kept the column's books in its camp in return for his life"}
-      - {when: "2029", zh: "拒绝了一次交换人质的机会，留在纵队，2030 年入党", en: "Turned down a chance to be exchanged and stayed with the column; joined the party in 2030"}
-      - {when: "2029–2034", zh: "拉诺瓦人民解放军第二纵队供给处会计、副处长，管理赎金和走私来的粮食药品", en: "Accountant and then deputy head of the supply office of the Second Column of the Ranova People's Liberation Army, managing ransoms and smuggled food and medicine"}
-      - {when: "2034.06–今", kind: post, body: mil_8c27yn, zh: "拉诺瓦人民解放军第二纵队纵队供给处处长，与总供给部部长[[per_1ystzy]]对账", en: "Head of the Supply Office of the Second Column of the Ranova People's Liberation Army, settling accounts with the Director of the General Supply Department, [[per_1ystzy]]"}
+      - {when: "1984.04", kind: born, zh: "生于安博哈拉的[[div_gjh4td]]，父亲是邮局职员", en: "Born in [[div_gjh4td]] in Ambohara; his father was a post office clerk"}
+      - {when: "2002–2005", kind: study, zh: "在[[div_gjh4td]]的一所商业学院读会计", en: "Studied accounting at a commercial college in [[div_gjh4td]]"}
+      - {when: "2005–2006", kind: post, line: business, zh: "安博哈拉边境一家咖啡种植园的会计，先从工人的工钱簿记起", en: "Accountant at a coffee plantation on Ambohara's border, starting with the labourers' wage book"}
+      - {when: "2006–2026", kind: post, step: up, line: business, zh: "同一家种植园的总账房，收成、工钱和出口商的欠款都归他管", en: "Chief book-keeper of the same plantation, answering for the crop, the wages and what the exporters owed"}
+      - {when: "2026.04–2029", kind: detained, zh: "[[cfl_qbkys4]]中第二纵队袭击种植园，把他绑走当人质；种植园主拒付赎金，他在营地里替纵队记账保命", en: "Carried off as a hostage when the Second Column raided the plantation in the [[cfl_qbkys4]]; the owner refused the ransom, and he kept the column's books in its camp to stay alive"}
+      - {when: "2029", kind: event, zh: "有一次交换人质的机会，名单上有他，他没有走", en: "His name was on the list for an exchange of hostages; he did not go"}
+      - {when: "2029–2032", kind: post, step: level, line: support, tier: local, body: mil_8c27yn, zh: "拉诺瓦人民解放军第二纵队供给处会计，记的还是原来那几本账", en: "Accountant in the supply office of the Second Column of the Ranova People's Liberation Army, keeping the same books as before"}
+      - {when: "2030", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2032–2034", kind: post, step: up, line: support, tier: local, body: mil_8c27yn, zh: "第二纵队供给处副处长，经手赎金和走私来的粮食药品；2033 年纵队几乎被打散，剩下的存粮由他重新盘点", en: "Deputy head of the Second Column's supply office, handling ransoms and smuggled food and medicine; when the column was all but destroyed in 2033 he counted again what stores were left"}
+      - {when: "2034.06–今", kind: post, step: up, line: support, tier: local, body: mil_8c27yn, zh: "第二纵队纵队供给处处长，赎金、粮食和药品都过他的手；2043 年有一笔三个人的赎金晚了五个月入账", en: "Head of the Supply Office of the Second Column, with ransoms, grain and medicines all passing through his hands; in 2043 one ransom, for three men, was entered five months late"}
+      - {when: "2035", kind: event, zh: "安博哈拉把他列为绑架案的共犯", en: "Listed by Ambohara as an accomplice in the kidnappings"}
+      - {when: "2039", kind: event, zh: "总供给部部长换成了[[per_1ystzy]]，纵队的账从此同他对", en: "[[per_1ystzy]] became Director of the General Supply Department, and the column's accounts have been settled with him since"}
     party: {zh: "[[pty_ct67m0]]（2030 年入党）", en: "[[pty_ct67m0]] (joined 2030)"}
     member_of: [pty_ct67m0]
     notes:
@@ -537,17 +582,21 @@ cards:
     posts:
       - {body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队政治委员", en: "Political Commissar of the Third Column of the Ranova People's Liberation Army", since: "2040.03"}
       - {body: mil_xsb1tc, zh: "拉诺瓦人民解放军第三纵队第二支队政治委员（兼）", en: "Political Commissar of the 2nd Detachment, Third Column of the Ranova People's Liberation Army (concurrently)", since: "2044.01"}
-      - {body: mil_xsb1tc, zh: "革命委员会委员（政治委员）", en: "Member of the Revolutionary Committee (political commissar)", since: "2040.03"}
+      - {body: div_9w60j4, zh: "革命委员会委员（政治委员）", en: "Member of the Revolutionary Committee (political commissar)", since: "2040.03"}
     career:
-      - {when: "1985", zh: "约于此年出生，真实姓名和出生地不详；据出逃者说他是南部一个地主家的小儿子，与家里断绝了关系", en: "Born about this year; his real name and birthplace are unknown, and escapees say he was the youngest son of a southern landlord family who broke with his own people"}
-      - {when: "2003–2007", zh: "据情报部门的档案，就读联合共和国农学院农业经济系", en: "According to intelligence files, read agricultural economics at the United Republic's College of Agriculture"}
-      - {when: "2007–2016", zh: "联合共和国农业推广站的技术员，在南方的佃农村子里推广良种，2012 年起参加「山林读书会」", en: "Technician of the United Republic's agricultural extension service, bringing improved seed to the tenant villages of the south; in the 'Hill and Forest Reading Circle' from 2012"}
-      - {when: "2016.11", zh: "参加创党会议", en: "Attended the party's founding meeting"}
-      - {when: "2018–2022", zh: "土地革命中任卡里土改工作队队长，主持没收地主和种植园的土地，化名就来自那时", en: "Leader of the Kary land-reform work team in the land revolution, confiscating the land of landlords and plantations, which gave him his name"}
-      - {when: "2022–2034", zh: "解放区人民政府土地改革部的干部，2029 年起任副部长，部长是[[per_k8dcjp]]", en: "Cadre of the People's Government's Land Reform Department, its deputy head from 2029 under [[per_k8dcjp]]"}
-      - {when: "2034–2040", zh: "[[mil_s0196m]]政治部主任", en: "Head of the political department of the [[mil_s0196m]]"}
-      - {when: "2040.03–今", zh: "拉诺瓦人民解放军第三纵队政治委员，革命委员会委员；2044 年起兼任[[mil_xsb1tc]]政治委员", en: "Political Commissar of the Third Column of the Ranova People's Liberation Army and member of the Revolutionary Committee; also commissar of the [[mil_xsb1tc]] from 2044"}
-      - {when: "2047–今", zh: "在纵队里反对与安博哈拉接触，命令要与纵队司令[[per_ek7y39]]争论很久才能签署", en: "Has opposed the contacts with Ambohara within the column, so that orders are signed only after long arguments with the column commander, [[per_ek7y39]]"}
+      - {when: "1985.01", kind: born, zh: "约于此年出生，真实姓名和出生地不详；据出逃者说他是南部一个地主家的小儿子，与家里断绝了关系", en: "Born about this year; his real name and birthplace are unknown, and escapees say he was the youngest son of a southern landlord family who broke with his own people"}
+      - {when: "2003–2007", kind: study, zh: "据情报部门的档案，就读联合共和国农学院农业经济系", en: "According to intelligence files, read agricultural economics at the United Republic's College of Agriculture"}
+      - {when: "2007–2016", kind: post, line: works, tier: local, zh: "联合共和国农业推广站的技术员，在南方的佃农村子里推广良种", en: "Technician of the United Republic's agricultural extension service, bringing improved seed to the tenant villages of the south"}
+      - {when: "2012", kind: event, zh: "参加「山林读书会」，同伴说他比谁都恨地主", en: "Joined the Hill and Forest Reading Circle, whose members said no one hated landlords more"}
+      - {when: "2016.11", kind: event, body: pty_ct67m0, zh: "参加[[pty_ct67m0]]的创党会议", en: "Attended the founding meeting of the [[pty_ct67m0]]"}
+      - {when: "2018–2022", kind: post, step: up, line: works, tier: local, zh: "土地革命中任卡里土改工作队队长，没收地主和种植园的土地，人民法庭的公审大会也由他组织；化名就来自那时", en: "Leader of the Kary land-reform work team in the land revolution: confiscated the land of landlords and plantations and organised the people's courts' public trials, which gave him his name"}
+      - {when: "2022–2029", kind: post, step: level, line: works, tier: centre, body: div_9w60j4, zh: "调进解放区人民政府土地改革部当干部，下乡复查各村分地的册子", en: "Moved to the People's Government's Land Reform Department as a cadre, going round the villages to check the registers of land shared out"}
+      - {when: "2029–2034", kind: post, step: up, line: works, tier: centre, body: div_9w60j4, zh: "分管没收和复查的土地改革部副部长，部长是[[per_k8dcjp]]", en: "Deputy head of the Land Reform Department for confiscation and its review, under [[per_k8dcjp]]"}
+      - {when: "2034–2040", kind: post, step: level, line: political, tier: local, body: mil_s0196m, zh: "离开政府到部队，任[[mil_s0196m]]政治部主任；[[cfl_qbkys4]]的清剿还没有停，政治部跟着指挥部在山洞之间搬", en: "Left the government for the army as head of the political department of the [[mil_s0196m]]; the sweeps of the [[cfl_qbkys4]] were not over, and the department moved from cave to cave with the command"}
+      - {when: "2040.03–今", kind: post, step: up, line: political, tier: local, body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队政治委员，没有他的副署，命令不算数；第三支队派谁当政委，他同司令争了几年也没有定", en: "Political Commissar of the Third Column of the Ranova People's Liberation Army, without whose countersignature no order counts; he and the commander have argued for years over a commissar for the 3rd Detachment and settled on no one"}
+      - {when: "2040.03–今", kind: side, line: executive, body: div_9w60j4, zh: "革命委员会委员（政治委员），以化名列名", en: "Member of the Revolutionary Committee (political commissar), listed under his alias"}
+      - {when: "2044.01–今", kind: side, line: political, body: mil_xsb1tc, zh: "兼任[[mil_xsb1tc]]政治委员，纵队的金子从此也要他点头才能动", en: "Also Political Commissar of the [[mil_xsb1tc]]; since then the column's gold has not moved without his consent either"}
+      - {when: "2047", kind: event, zh: "纵队开始与安博哈拉接触，他在会上反对，一道命令往往要同司令[[per_ek7y39]]争论很久才签得下来", en: "Opposed the column's first contacts with Ambohara; orders are now signed only after long arguments with its commander, [[per_ek7y39]]"}
     party: {zh: "[[pty_ct67m0]]（2016 年创党党员）", en: "[[pty_ct67m0]] (founding member, 2016)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -569,12 +618,17 @@ cards:
       - {body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队纵队副司令", en: "Deputy Column Commander of the Third Column of the Ranova People's Liberation Army", since: "2035.09"}
     career:
       - {when: "1996.11", kind: born, zh: "生于[[div_v7g2cb]]的一个新教村子，父亲是村里的小学教师", en: "Born in a Protestant village in [[div_v7g2cb]]; his father was the village schoolteacher"}
-      - {when: "2014–2018", zh: "卡里中学毕业后在县里的道路队当测量助手", en: "After Kary secondary school, assistant surveyor with the county road gang"}
-      - {when: "2018.02", zh: "拉诺瓦人民解放军第三纵队组建时上山，在曼加哈佐的山路上当交通员", en: "Went up into the hills when the Third Column of the Ranova People's Liberation Army was formed, as a courier on the Mangahazo paths"}
-      - {when: "2018–2025", zh: "拉诺瓦人民解放军第三纵队第三支队战斗员、班长、中队长，2022 年入党", en: "Fighter, section leader and company commander in the 3rd Detachment, Third Column of the Ranova People's Liberation Army; joined the party in 2022"}
-      - {when: "2025–2032", zh: "拉诺瓦人民解放军第三纵队第三支队大队长、支队长，守卫通往卡里营地的交通线", en: "Battalion and then detachment commander in the 3rd Detachment, Third Column of the Ranova People's Liberation Army, holding the line of communication to the Kary Camp"}
-      - {when: "2032–2035", zh: "纵队在清剿中遭受重创后，与副司令[[per_ek7y39]]一起在卡里附近的山洞里重建纵队", en: "After the column was badly mauled in an offensive, rebuilt it with its deputy commander, [[per_ek7y39]], in the caves near Kary"}
-      - {when: "2035.09–今", kind: post, body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队纵队副司令，在[[per_ek7y39]]手下主管纵队的日常指挥和排雷准备", en: "Deputy Column Commander of the Third Column of the Ranova People's Liberation Army, running its day-to-day command and preparations for mine clearance under [[per_ek7y39]]"}
+      - {when: "2008–2014", kind: study, zh: "离家到[[div_ctv1dd]]镇上读中学", en: "Left home for secondary school in the town of [[div_ctv1dd]]"}
+      - {when: "2014–2018", kind: early, line: manual, zh: "县道路队的测量助手，扛标尺、打木桩，跑遍了曼加哈佐的山路", en: "Assistant surveyor with the county road gang, carrying the staff and driving pegs along every hill road of Mangahazo"}
+      - {when: "2018.02–2019.08", kind: post, line: support, tier: local, body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队组建时上山，在沿路设的交通队里当交通员", en: "Went up into the hills when the Third Column of the Ranova People's Liberation Army was formed, as a courier in the teams posted along its route"}
+      - {when: "2019.08–2022", kind: post, step: up, line: command, tier: local, body: mil_xrwhp7, rank: 班长, zh: "交通队扩编为第三纵队第三支队，他在支队里当战斗员，后任班长", en: "Fighter and then section leader in the 3rd Detachment, Third Column, into which the courier teams were enlarged"}
+      - {when: "2022", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2022–2025", kind: post, step: up, line: command, tier: local, body: mil_xrwhp7, rank: 中队长, zh: "第三纵队第三支队中队长，夜里护送骡队和伤员过公路", en: "Company commander in the 3rd Detachment, Third Column, seeing mule trains and wounded across the road by night"}
+      - {when: "2025–2029", kind: post, step: up, line: command, tier: local, body: mil_xrwhp7, rank: 大队长, zh: "第三纵队第三支队大队长", en: "Battalion commander in the 3rd Detachment, Third Column"}
+      - {when: "2029–2032", kind: post, step: up, line: command, tier: local, body: mil_xrwhp7, rank: 支队长, zh: "第三纵队第三支队支队长，中队长里有[[per_x6mpfh]]", en: "Commander of the 3rd Detachment, Third Column, with [[per_x6mpfh]] among his company commanders"}
+      - {when: "2032", kind: event, body: mil_xrwhp7, zh: "纵队在[[cfl_qbkys4]]的清剿中遭受重创，伤员和修械所的机器都从他守的这条路上撤走", en: "When the column was badly mauled in a sweep of the [[cfl_qbkys4]], its wounded and the machines of its arms workshop got away along the road he held"}
+      - {when: "2032–2035", kind: post, step: level, line: command, tier: local, body: mil_s0196m, zh: "到纵队指挥部，在卡里附近的山洞里协助副司令[[per_ek7y39]]重建纵队；头发就是那几年白的", en: "At column headquarters in the caves near Kary, helping its deputy commander, [[per_ek7y39]], to rebuild the column; his hair went white in those years"}
+      - {when: "2035.09–今", kind: post, step: up, line: command, tier: local, body: mil_s0196m, rank: 纵队副司令, zh: "第三纵队纵队副司令，在[[per_ek7y39]]手下管日常指挥，近年悄悄收齐各支队的雷场记录", en: "Deputy Column Commander of the Third Column, running its daily command under [[per_ek7y39]] and lately, quietly, gathering the detachments' minefield records"}
     party: {zh: "[[pty_ct67m0]]（2022 年入党）", en: "[[pty_ct67m0]] (joined 2022)"}
     member_of: [pty_ct67m0]
     faction: {zh: "和谈派", en: "Talks Wing"}
@@ -594,13 +648,16 @@ cards:
     posts:
       - {body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队纵队联络科科长", en: "Head of the Column Liaison Section of the Third Column of the Ranova People's Liberation Army", since: "2047.02"}
     career:
-      - {when: "1993", zh: "约于此年生于[[div_6n1jta]]一个靠近边界的村子，真实姓名不详；据安巴罗的调解人员说，她的家人一半在安博哈拉那边", en: "Born about this year in a village of [[div_6n1jta]] near the border; her real name is unknown, and Ambaro's mediators say half her family lives on the Ambohara side"}
-      - {when: "2011–2015", zh: "在安博哈拉的天主教会办的护理学校读书", en: "At a nursing school run by the Catholic Church in Ambohara"}
-      - {when: "2015–2019", zh: "国际红十字会边境诊所的护士兼翻译", en: "Nurse and interpreter at an International Red Cross border clinic"}
-      - {when: "2019.08", zh: "诊所撤走后留在沃希巴托，加入拉诺瓦人民解放军第三纵队第一支队当卫生员", en: "When the clinic withdrew, stayed in Vohibato and joined the 1st Detachment, Third Column of the Ranova People's Liberation Army, as a medic"}
-      - {when: "2019–2032", zh: "[[mil_dwaj72]]卫生员、卫生队长，负责在边界上交换伤员和人质的遗体，2026 年入党", en: "Medic and then head of the medical team of the [[mil_dwaj72]], arranging exchanges of wounded and of hostages' bodies on the border; joined the party in 2026"}
-      - {when: "2032–2047", zh: "拉诺瓦人民解放军第三纵队联络科干事、副科长，经安巴罗托管地与国际组织保持联系", en: "Officer and then deputy head of the liaison section of the Third Column of the Ranova People's Liberation Army, keeping in touch with international organisations through the Ambaro Trust Territory"}
-      - {when: "2047.02–今", kind: post, body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队纵队联络科科长，替[[per_ek7y39]]与安博哈拉的代表在安巴罗接触", en: "Head of the Liaison Section of the Third Column of the Ranova People's Liberation Army, meeting Ambohara's representatives in Ambaro on behalf of [[per_ek7y39]]"}
+      - {when: "1993.01", kind: born, zh: "约于此年生于[[div_6n1jta]]一个靠近边界的村子，真实姓名不详；据安巴罗的调解人员说，她的家人一半在安博哈拉那边", en: "Born about this year in a village of [[div_6n1jta]] near the border; her real name is unknown, and Ambaro's mediators say half her family lives on the Ambohara side"}
+      - {when: "2011–2015", kind: study, zh: "在安博哈拉的天主教会办的护理学校读书", en: "At a nursing school run by the Catholic Church in Ambohara"}
+      - {when: "2015–2019.08", kind: post, line: organisation, zh: "国际红十字会边境诊所的护士，两边来的病人说话不通时由她翻译", en: "Nurse at an International Red Cross border clinic, and its interpreter when patients from the two sides could not understand one another"}
+      - {when: "2019.08–2026", kind: post, step: level, line: support, tier: local, body: mil_dwaj72, zh: "诊所撤走，她留在沃希巴托，到[[mil_dwaj72]]当卫生员", en: "Stayed in Vohibato when the clinic withdrew, and became a medic in the [[mil_dwaj72]]"}
+      - {when: "2026", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]，弥撒照旧去做", en: "Joined the [[pty_ct67m0]], and went on going to Mass"}
+      - {when: "2026–2032", kind: post, step: up, line: support, tier: local, body: mil_dwaj72, zh: "同一支队的卫生队长；[[cfl_qbkys4]]中边界上交换伤员、移交人质遗体，都由她出面去谈", en: "Head of the same detachment's medical team; it was she who went to arrange the exchange of wounded and the return of hostages' bodies on the border in the [[cfl_qbkys4]]"}
+      - {when: "2032–2040", kind: post, step: level, line: command, tier: local, body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队联络科干事，经安巴罗托管地同国际组织通信", en: "Officer in the liaison section of the Third Column of the Ranova People's Liberation Army, corresponding with international organisations through the Ambaro Trust Territory"}
+      - {when: "2039", kind: event, zh: "交通员[[per_t1qq78]]中弹后困在边界那一边，她托当年诊所的同事把抗生素送到藏身的人家", en: "When the courier [[per_t1qq78]] was shot and stranded across the border, got antibiotics to the house where she lay through old colleagues from the clinic"}
+      - {when: "2040–2047", kind: post, step: up, line: command, tier: local, body: mil_s0196m, zh: "第三纵队联络科副科长，交换的名单由她起草", en: "Deputy head of the Third Column's liaison section, drawing up the lists for exchanges"}
+      - {when: "2047.02–今", kind: post, step: up, line: command, tier: local, body: mil_s0196m, zh: "第三纵队纵队联络科科长，替[[per_ek7y39]]在安巴罗会见安博哈拉的代表；政治保卫局先后三次立案审查她", en: "Head of the Column Liaison Section of the Third Column, meeting Ambohara's representatives in Ambaro for [[per_ek7y39]]; the Political Security Bureau has opened its file on her three times"}
     party: {zh: "[[pty_ct67m0]]（2026 年入党）", en: "[[pty_ct67m0]] (joined 2026)"}
     member_of: [pty_ct67m0]
     faction: {zh: "和谈派", en: "Talks Wing"}
@@ -621,11 +678,15 @@ cards:
       - {body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队修械所所长", en: "Head of the Arms Workshop of the Third Column of the Ranova People's Liberation Army", since: "2036.07"}
     career:
       - {when: "1979.09", kind: born, zh: "生于[[div_ctv1dd]]镇上的[[div_te2f3n]]，父亲是铁匠", en: "Born in [[div_te2f3n]] in the town of [[div_ctv1dd]]; his father was a blacksmith"}
-      - {when: "1993–2018", zh: "在父亲的铁匠铺里学手艺，后在镇上开自行车和猎枪修理铺", en: "Learned the trade in his father's forge, then kept a bicycle and hunting-gun repair shop in the town"}
-      - {when: "2018.06", zh: "镇子被烧后，带着车床和工具投奔[[mil_s0196m]]，在卡里附近的山洞里建起修械所", en: "After the town was burned, took his lathe and tools to the [[mil_s0196m]] and set up its arms workshop in the caves near Kary"}
-      - {when: "2018–2032", zh: "修械所技师、副所长，学会翻装子弹和改造缴获的迫击炮", en: "Fitter and then deputy head of the arms workshop, learning to reload cartridges and rework captured mortars"}
-      - {when: "2032–2036", zh: "修械所副所长，所长是[[per_571m1b]]；2032 年清剿时修械所被炸，他把车床拆开背进更深的山洞", en: "Deputy head of the arms workshop under [[per_571m1b]]; when it was bombed in the 2032 offensive, took the lathe apart and carried it into a deeper cave"}
-      - {when: "2036.07–今", kind: post, body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队修械所所长，也替[[per_p7knwq]]的军械部试制地雷外壳", en: "Head of the Arms Workshop of the Third Column of the Ranova People's Liberation Army, also making trial mine casings for [[per_p7knwq]]'s Ordnance Department"}
+      - {when: "1993–1997", kind: early, line: manual, zh: "在父亲的铁匠铺里拉风箱、抡大锤，学会了淬火", en: "Worked the bellows and the sledge in his father's forge and learned to temper steel"}
+      - {when: "1997–2018", kind: post, line: business, zh: "在镇上开修理铺，修自行车，也修猎枪；后来攒钱添了一台车床", en: "Kept a repair shop in the town for bicycles and hunting guns, and in time saved enough for a lathe"}
+      - {when: "2018.06", kind: event, zh: "镇子被烧，铺子没了，他把车床和工具装上骡子进了山", en: "The town was burned and the shop with it; he loaded the lathe and tools on mules and went into the hills"}
+      - {when: "2018.06–2024", kind: post, step: level, line: support, tier: local, body: mil_s0196m, zh: "在卡里附近的山洞里给[[mil_s0196m]]建起修械所，任技师，学会翻装子弹和改造缴获的迫击炮", en: "Set up the arms workshop of the [[mil_s0196m]] in a cave near Kary and was its fitter, learning to reload cartridges and rework captured mortars"}
+      - {when: "2024–2036", kind: post, step: up, line: support, tier: local, body: mil_s0196m, zh: "第三纵队修械所副所长，不是党员；2032 年上面派[[per_571m1b]]来当所长，活还是他带着干", en: "Deputy head of the Third Column's arms workshop, and no party member; in 2032 [[per_571m1b]] was sent in as head, and the work went on under his hands"}
+      - {when: "2032", kind: event, body: mil_s0196m, zh: "修械所在[[cfl_qbkys4]]的清剿中被炸，车床一块块拆开背进更深的山洞，三个月后重新开工", en: "The workshop was bombed in a sweep of the [[cfl_qbkys4]]; the lathe was taken apart, carried piece by piece into a deeper cave, and turning again in three months"}
+      - {when: "2036.07–今", kind: post, step: up, line: support, tier: local, body: mil_s0196m, zh: "拉诺瓦人民解放军第三纵队修械所所长", en: "Head of the Arms Workshop of the Third Column of the Ranova People's Liberation Army"}
+      - {when: "2036.07–今", kind: side, line: support, zh: "替[[per_p7knwq]]的军械部试制地雷外壳", en: "Makes trial mine casings for the Ordnance Department under [[per_p7knwq]]"}
+      - {when: "2037", kind: event, zh: "给踩雷失去左脚的[[per_5n23sx]]做了一只假脚；近年他说，和谈若成，修械所可以改做这个", en: "Made an artificial foot for [[per_5n23sx]], who had lost his left to a mine; lately he says the workshop could turn to such work if the talks succeed"}
     notes:
       zh: "基泰·拉巴西是卡里铁匠的儿子，在镇上修了二十多年自行车和猎枪，镇子被烧后带着一台车床投奔了第三纵队，修械所就是从那台车床开始的。他不是党员，也从不参加政治课，纵队里却没有人能代替他：步枪、迫击炮和翻装的子弹都从他的山洞里出来。2032 年修械所被炸，他把车床一块块拆开背进更深的山洞，三个月后又开了工。他是新教徒，每天收工前要祷告，近年他说愿意把修械所改成造假肢的作坊，只要和谈能成。"
       en: "Kitay Rabasy, a Kary blacksmith's son, repaired bicycles and hunting guns in the town for more than twenty years; when it was burned he took a lathe to the Third Column, and the arms workshop grew from that lathe. He is no party member and never attends political classes, yet no one in the column can replace him: its rifles, mortars and reloaded cartridges all come out of his cave. When the workshop was bombed in 2032 he took the lathe apart piece by piece, carried it into a deeper cave and was working again three months later. A Protestant, he prays before he stops each day, and lately he has said he would turn the workshop over to making artificial limbs if the talks succeed."
@@ -644,18 +705,19 @@ cards:
       - {body: mil_9t48w7, zh: "解放区民兵政治委员", en: "Political Commissar of the Liberated Zone Militia", since: "2039.11"}
     career:
       - {when: "1990.07", kind: born, zh: "生于[[div_f8ts6j]]一个佃农家庭，母亲是村里的接生婆", en: "Born to a tenant family in [[div_f8ts6j]]; her mother was the village midwife"}
-      - {when: "2004–2017", zh: "随母亲学接生，十几年里接生了南麓一半村子的孩子", en: "Learned midwifery from her mother and in a dozen years delivered the children of half the villages of the South Foothills"}
-      - {when: "2018", zh: "土地革命中当选村农会妇女委员，组织妇女分地，同年入党", en: "Elected women's member of her village peasant association in the land revolution, organising the women's share of the land; joined the party the same year"}
-      - {when: "2019–2026", zh: "解放区民兵组建时任南麓的民兵大队政治委员", en: "Political commissar of a militia battalion in the South Foothills from the Liberated Zone Militia's formation"}
-      - {when: "2026–2034", zh: "解放区民兵政治部主任，清剿中组织各村转移和背粮", en: "Head of the Liberated Zone Militia's political department, organising the villages' flight and grain-carrying through the offensives"}
-      - {when: "2034–2039", zh: "南麓根据地革命委员会委员，主管妇女和儿童工作", en: "Member of the South Foothills base area's revolutionary committee, in charge of work among women and children"}
-      - {when: "2039.11–今", kind: post, body: mil_9t48w7, zh: "解放区民兵政治委员，先后与司令员[[per_15m1wf]]及其前任共事，主管各村民兵中队的名册和政治课", en: "Political Commissar of the Liberated Zone Militia, beside its commander [[per_15m1wf]] and his predecessor, in charge of the village companies' rolls and political classes"}
+      - {when: "2004–2018", kind: early, line: service, zh: "跟母亲学接生，后来自己背着布包走村，南麓许多村子的孩子都是她接到世上的", en: "Learned midwifery from her mother, then went from village to village with her own bundle; many children of the South Foothills came into the world through her hands"}
+      - {when: "2018–2019", kind: post, line: association, zh: "土地革命中当选村农会妇女委员，寡妇和单身女人的那一份地由她去争", en: "Elected women's member of her village peasant association in the land revolution, arguing for the plots due to widows and single women"}
+      - {when: "2018", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2019.10–2026", kind: post, step: up, line: political, tier: local, body: mil_2mtwtc, zh: "解放区民兵组建，任南麓民兵大队政治委员，2025 年起大队长是[[per_e2h9tc]]", en: "Political commissar of the South Foothills Militia Battalion from the militia's formation, from 2025 beside its commander [[per_e2h9tc]]"}
+      - {when: "2026–2034", kind: post, step: up, line: political, tier: centre, body: mil_9t48w7, zh: "解放区民兵政治部主任，[[cfl_qbkys4]]的清剿中组织各村转移和背粮", en: "Head of the Liberated Zone Militia's political department, organising the villages' flight and the carrying of grain through the sweeps of the [[cfl_qbkys4]]"}
+      - {when: "2034–2039", kind: post, step: aside, line: executive, tier: local, body: div_f8ts6j, zh: "清剿时粮队先上了山，老人孩子落在后面，南麓的村民大会上有人点了政治部的名；她交出主任一职，回南麓根据地革命委员会当委员，管妇女和儿童", en: "In a sweep the grain went up the hill first and the old people and children were left behind, and the South Foothills villages named the political department at their mass meeting; she gave up the department and went back as a member of the base area's revolutionary committee, for women and children"}
+      - {when: "2039.11–今", kind: post, step: up, line: political, tier: centre, body: mil_9t48w7, zh: "解放区民兵政治委员，2043 年起司令员是[[per_15m1wf]]；各村交人的名册由她的政治部核对，点名时常有人认出她来", en: "Political Commissar of the Liberated Zone Militia, since 2043 beside its commander [[per_15m1wf]]; her department checks the rolls from which the villages hand over their young, and at roll-call there is often someone who knows her"}
     party: {zh: "[[pty_ct67m0]]（2018 年入党）", en: "[[pty_ct67m0]] (joined 2018)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
     notes:
-      zh: "洛瓦扎沃娜·博塔是南麓接生婆的女儿，自己也接生了十几年，南麓许多村子的孩子都是她接到世上的。土地革命中她组织妇女分地入了党，此后一直在民兵里做政治工作，2039 年起任民兵政治委员。每年征兵时各村民兵中队按名册交出的少年，名册由她的政治部核对；人权组织的报告里，有母亲说交出孩子的那天，来点名的正是当年给孩子接生的人。她嗓门洪亮，爱在群众大会上带头唱歌，上排缺了一颗门牙。"
-      en: "Lovazavona Bota, daughter of a South Foothills midwife, delivered babies herself for a dozen years, and many of the children of the South Foothills came into the world through her hands. She joined the party organising the women's share of the land in the land revolution, has done political work in the militia ever since, and has been its commissar since 2039. At each call-up the rolls from which the village companies hand over their teenagers are checked by her political department; in one human-rights report a mother says that the woman who came to read out the names was the one who had delivered her child. She has a ringing voice, likes to lead the singing at mass meetings and is missing an upper front tooth."
+      zh: "洛瓦扎沃娜·博塔是南麓接生婆的女儿，自己也接生了十几年，南麓许多村子的孩子都是她接到世上的。土地革命中她组织妇女分地入了党，此后一直在民兵里做政治工作，只有 2034 年因老人孩子落在粮队后面受到村民大会批评，回南麓管了五年妇女和儿童，2039 年起任民兵政治委员。每年征兵时各村民兵中队按名册交出的少年，名册由她的政治部核对；人权组织的报告里，有母亲说交出孩子的那天，来点名的正是当年给孩子接生的人。她嗓门洪亮，爱在群众大会上带头唱歌，上排缺了一颗门牙。"
+      en: "Lovazavona Bota, daughter of a South Foothills midwife, delivered babies herself for a dozen years, and many of the children of the South Foothills came into the world through her hands. She joined the party organising the women's share of the land in the land revolution, has done political work in the militia ever since, but for five years in charge of women and children in the South Foothills after a mass meeting in 2034 blamed her department for leaving the old and the young behind the grain, and has been its commissar since 2039. At each call-up the rolls from which the village companies hand over their teenagers are checked by her political department; in one human-rights report a mother says that the woman who came to read out the names was the one who had delivered her child. She has a ringing voice, likes to lead the singing at mass meetings and is missing an upper front tooth."
     look: "broad-shouldered and plump-faced, hair wrapped in an ochre cloth, deep laugh lines, a missing upper front tooth, a strip of red cloth tied round the left arm over a plain blouse"
 
   - id: per_tdh6be  # 拉维娜·齐迪米
@@ -671,12 +733,14 @@ cards:
       - {body: mil_9t48w7, zh: "解放区民兵副司令员", en: "Deputy Commander of the Liberated Zone Militia", since: "2043.04"}
     career:
       - {when: "2002.02", kind: born, zh: "生于[[div_ctv1dd]]镇上的[[div_te2f3n]]，父母在集市上卖米", en: "Born in [[div_te2f3n]] in the town of [[div_ctv1dd]]; her parents sold rice at the market"}
-      - {when: "2017–2020", zh: "初中辍学，在红色少年团里站岗", en: "Left lower secondary school and stood sentry in the Red Youth Corps"}
-      - {when: "2020–2026", zh: "满十八岁后编入[[div_te2f3n]]的民兵中队，任班长、中队长，2024 年入党", en: "At eighteen put into a militia company of [[div_te2f3n]], serving as section leader and company commander; joined the party in 2024"}
-      - {when: "2026–2034", zh: "法诺雷纳纳民兵大队大队长，守卫镇口的岗哨、集市和配给站", en: "Commander of the Fanorenana militia battalion, guarding the town's gate posts, market and ration station"}
-      - {when: "2032", zh: "清剿中带民兵掩护镇上居民转移进山，镇子被烧时她是最后一个离开的", en: "Led the militia covering the townspeople's flight into the hills in an offensive, the last to leave when the town was burned"}
-      - {when: "2034–2043", zh: "解放区民兵司令部训练科科长", en: "Head of the training section at Liberated Zone Militia headquarters"}
-      - {when: "2043.04–今", kind: post, body: mil_9t48w7, zh: "解放区民兵副司令员，在[[per_15m1wf]]手下主管两个镇子的民兵和各村的训练", en: "Deputy Commander of the Liberated Zone Militia, in charge under [[per_15m1wf]] of the two towns' militia and the villages' training"}
+      - {when: "2014–2020", kind: study, zh: "在镇上读初中，没有读完，2017 年起进红色少年团站岗", en: "At lower secondary school in the town, which she left unfinished for sentry duty in the Red Youth Corps from 2017"}
+      - {when: "2020–2022", kind: post, line: command, tier: local, body: mil_e0g278, rank: 民兵班长, zh: "满十八岁编入[[div_te2f3n]]的民兵中队，任班长", en: "At eighteen put into the militia company of [[div_te2f3n]] as a section leader"}
+      - {when: "2022–2026", kind: post, step: up, line: command, tier: local, body: mil_e0g278, rank: 民兵中队长, zh: "法诺雷纳纳民兵大队中队长，守集市，商贩的脾气和斤两都是那时摸熟的", en: "Company commander in the Fanorenana Militia Battalion, guarding the market, where she came to know the traders, their tempers and their weights"}
+      - {when: "2024", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2026–2034", kind: post, step: up, line: command, tier: local, body: mil_e0g278, rank: 民兵大队长, zh: "法诺雷纳纳民兵大队大队长", en: "Commander of the Fanorenana Militia Battalion"}
+      - {when: "2032", kind: event, body: mil_e0g278, zh: "[[cfl_qbkys4]]的清剿中带民兵掩护居民进山，镇子被烧时她最后一个离开", en: "Led the militia covering the townspeople's flight into the hills in a sweep of the [[cfl_qbkys4]], and was the last to leave when the town was burned"}
+      - {when: "2034–2043", kind: post, step: level, line: training, tier: centre, body: mil_9t48w7, zh: "解放区民兵司令部训练科科长，一年里有半年在各村的打谷场上教人排队和开枪", en: "Head of the training section at Liberated Zone Militia headquarters, half of every year on the villages' threshing floors teaching people to fall in and to shoot"}
+      - {when: "2043.04–今", kind: post, step: up, line: command, tier: centre, body: mil_9t48w7, rank: 副司令员, zh: "解放区民兵副司令员，司令员是[[per_15m1wf]]；两个镇子的民兵和各村的训练归她", en: "Deputy Commander of the Liberated Zone Militia under [[per_15m1wf]], with the two towns' militia and the villages' training in her charge"}
     party: {zh: "[[pty_ct67m0]]（2024 年入党）", en: "[[pty_ct67m0]] (joined 2024)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -697,12 +761,13 @@ cards:
       - {body: mil_9t48w7, zh: "解放区民兵支前科科长", en: "Head of the Front Support Section of the Liberated Zone Militia", since: "2031.10"}
     career:
       - {when: "1972.05", kind: born, zh: "生于[[div_f8ts6j]]的一个山村，世代给地主种旱稻", en: "Born in a hill village of [[div_f8ts6j]], to people who had grown upland rice for landlords for generations"}
-      - {when: "1990–2017", zh: "佃农，农闲时赶骡子给种植园驮咖啡下山", en: "Tenant farmer, driving mules carrying coffee down from the plantations between seasons"}
-      - {when: "2018", zh: "土地革命中分到三块坡地，当选村农会主席", en: "Given three hillside plots in the land revolution and elected chairman of his village peasant association"}
-      - {when: "2019–2025", zh: "民兵组建时任村民兵中队长，带村里的骡队给游击队驮粮", en: "Commander of his village militia company from the militia's formation, leading the village mule train with grain for the guerrillas"}
-      - {when: "2021", zh: "入党", en: "Joined the party"}
-      - {when: "2025–2031", zh: "南麓民兵大队大队长，清剿中组织几十个村子的挑夫和骡队往山洞里运粮", en: "Commander of a South Foothills militia battalion, organising porters and mule trains from dozens of villages to carry grain into the caves during the offensives"}
-      - {when: "2031.10–今", kind: post, body: mil_9t48w7, zh: "解放区民兵支前科科长，管着各村的挑夫、骡队和通往[[poi_c2y7vw]]的运粮小路", en: "Head of the Militia's Front Support Section, in charge of the villages' porters, mule trains and the grain paths to the [[poi_c2y7vw]]"}
+      - {when: "1990–2018", kind: early, line: manual, zh: "佃农，农闲时赶骡子给种植园驮咖啡下山；没有进过学校，路和数目都记在脑子里", en: "Tenant farmer, driving mules down from the plantations with coffee between seasons; never at school, he kept the roads and the figures in his head"}
+      - {when: "2018–2019", kind: post, line: association, zh: "土地革命中分到三块坡地，当选村农会主席", en: "Given three hillside plots in the land revolution and elected chairman of his village peasant association"}
+      - {when: "2019.10–2025", kind: post, step: level, line: command, tier: local, body: mil_9t48w7, zh: "民兵组建时任村民兵中队长，带村里的骡队给游击队驮粮", en: "Commander of his village militia company from the militia's formation, leading the village mule train with grain for the guerrillas"}
+      - {when: "2021", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2025–2031", kind: post, step: up, line: command, tier: local, body: mil_2mtwtc, zh: "南麓民兵大队大队长，[[cfl_qbkys4]]清剿最紧时组织几十个村子的挑夫和骡队往山洞里运粮，副大队长是[[per_15yr26]]", en: "Commander of the South Foothills Militia Battalion, with [[per_15yr26]] as his deputy; when the sweeps of the [[cfl_qbkys4]] were at their worst he organised porters and mule trains from dozens of villages to carry grain into the caves"}
+      - {when: "2031.10–今", kind: post, step: level, line: support, tier: centre, body: mil_9t48w7, zh: "解放区民兵支前科科长，各村摊多少挑夫和骡子由他定，运粮的小路一直通到[[poi_c2y7vw]]", en: "Head of the Front Support Section of the Liberated Zone Militia, setting how many porters and mules each village must find for the grain paths that run to the [[poi_c2y7vw]]"}
+      - {when: "2034", kind: event, body: mil_9t48w7, zh: "清剿时他让粮队先占了上山的路，南麓几个村子为这件事至今不肯多出一匹骡子", en: "In a sweep he gave the grain train the path uphill first; several South Foothills villages have not lent him one mule over their quota since"}
     party: {zh: "[[pty_ct67m0]]（2021 年入党）", en: "[[pty_ct67m0]] (joined 2021)"}
     member_of: [pty_ct67m0]
     notes:
@@ -722,13 +787,14 @@ cards:
       - {body: mil_9t48w7, zh: "解放区民兵红色少年团总团长", en: "Head of the Red Youth Corps of the Liberated Zone Militia", since: "2046.03"}
     career:
       - {when: "2010.08", kind: born, zh: "生于[[div_vyfjah]]北谷的一个山村，家里种咖啡和木薯", en: "Born in a North Valley village of [[div_vyfjah]] to a family growing coffee and cassava"}
-      - {when: "2022–2025", zh: "十二岁进村里的红色少年团，在村口站岗、给游击队送信", en: "Entered her village's Red Youth Corps at twelve, standing sentry at the village gate and carrying messages for the guerrillas"}
-      - {when: "2025.11", zh: "十五岁在征兵中由村民兵中队交出，编入[[mil_ahdy8c]]，在[[poi_438nhb]]受训", en: "Handed over at fifteen by her village militia company in a call-up, put into the [[mil_ahdy8c]] and trained at the [[poi_438nhb]]"}
-      - {when: "2026–2034", zh: "拉诺瓦人民解放军第一纵队第一支队战斗员、卫生员，2031 年突围时左前臂被燃烧弹烧伤", en: "Fighter and medic in the 1st Detachment, First Column of the Ranova People's Liberation Army; her left forearm was burned by an incendiary in the 2031 breakout"}
-      - {when: "2032", zh: "入党", en: "Joined the party"}
-      - {when: "2034–2040", zh: "伤后转到民兵，任北谷红色少年团的辅导员", en: "After her wound, transferred to the militia as an instructor of the North Valley Red Youth Corps"}
-      - {when: "2040–2046", zh: "解放区民兵红色少年团副总团长", en: "Deputy head of the Liberated Zone Militia's Red Youth Corps"}
-      - {when: "2046.03–今", kind: post, body: mil_9t48w7, zh: "解放区民兵红色少年团总团长，管着各村十二岁到十七岁的孩子的站岗、送信和训练", en: "Head of the Militia's Red Youth Corps, in charge of the sentry duty, message-running and drill of the villages' children from twelve to seventeen"}
+      - {when: "2022–2025", kind: study, zh: "十二岁进村里的红色少年团，认字，在村口站岗，给游击队送信", en: "Entered her village's Red Youth Corps at twelve: learned her letters, stood sentry at the village gate and carried messages for the guerrillas"}
+      - {when: "2025.11–2028", kind: early, line: service, body: mil_ahdy8c, zh: "十五岁在征兵中由村民兵中队交出，在[[poi_438nhb]]受训后编入[[mil_ahdy8c]]当战斗员", en: "Handed over at fifteen by her village militia company in a call-up, trained at the [[poi_438nhb]] and put into the [[mil_ahdy8c]] as a fighter"}
+      - {when: "2028–2034", kind: post, line: support, tier: local, body: mil_ahdy8c, zh: "拉诺瓦人民解放军第一纵队第一支队卫生员", en: "Medic in the 1st Detachment, First Column of the Ranova People's Liberation Army"}
+      - {when: "2031", kind: event, body: mil_ahdy8c, zh: "[[cfl_qbkys4]]中掩护革命委员会突围，左前臂被燃烧弹烧伤", en: "Her left forearm was burned by an incendiary while covering the Revolutionary Committee's breakout in the [[cfl_qbkys4]]"}
+      - {when: "2032", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2034–2040", kind: post, step: level, line: political, tier: local, body: mil_9t48w7, zh: "转到民兵，回北谷当红色少年团辅导员，教孩子认字唱歌、列队走步", en: "Transferred to the militia and went home to the North Valley as an instructor of the Red Youth Corps, teaching children their letters, songs and drill"}
+      - {when: "2040–2046", kind: post, step: up, line: political, tier: centre, body: mil_9t48w7, zh: "解放区民兵红色少年团副总团长", en: "Deputy head of the Liberated Zone Militia's Red Youth Corps"}
+      - {when: "2046.03–今", kind: post, step: up, line: political, tier: centre, body: mil_9t48w7, zh: "解放区民兵红色少年团总团长，管十二岁到十七岁孩子的站岗、送信和训练；人权组织的报告几次写到她的名字", en: "Head of the Red Youth Corps of the Liberated Zone Militia, in charge of the sentry duty, message-running and drill of children from twelve to seventeen; human-rights reports have named her more than once"}
     party: {zh: "[[pty_ct67m0]]（2032 年入党）", en: "[[pty_ct67m0]] (joined 2032)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -749,11 +815,14 @@ cards:
       - {body: mil_9t48w7, zh: "解放区民兵警戒通信科科长", en: "Head of the Alarm and Signals Section of the Liberated Zone Militia", since: "2035.05"}
     career:
       - {when: "1987.12", kind: born, zh: "生于伊索卡镇的[[div_53b665]]，父亲是镇上邮局的电报员", en: "Born in [[div_53b665]] in the town of Isoka; his father was the telegraphist at the town post office"}
-      - {when: "2005–2017", zh: "联合共和国邮电局伊索卡山区的电话线路工，架设和维修山村的电话线", en: "Telephone lineman for the United Republic's Posts and Telegraphs in the Isoka hills, putting up and mending the village lines"}
-      - {when: "2017–2019", zh: "[[cfl_j7k475]]后邮电局撤走，他留下来把剩下的电话线改成游击队的警报线", en: "When Posts and Telegraphs withdrew after the [[cfl_j7k475]], stayed behind and turned the remaining lines into the guerrillas' alarm wires"}
-      - {when: "2019–2028", zh: "解放区民兵组建时任通信员，后任金星区民兵大队的通信排长，2020 年入党", en: "Signaller with the Liberated Zone Militia from its formation, later signals platoon leader of the Golden Star District militia battalion; joined the party in 2020"}
-      - {when: "2028–2035", zh: "解放区民兵司令部通信组组长，清剿中建立铜锣、信号烟和跑步传信的警报网", en: "Leader of the signals group at militia headquarters, building through the offensives the warning net of gongs, smoke signals and runners"}
-      - {when: "2035.05–今", kind: post, body: mil_9t48w7, zh: "解放区民兵警戒通信科科长，管着各村的岗哨、铜锣和通往[[poi_re06kn]]的警报线", en: "Head of the Militia's Alarm and Signals Section, in charge of the villages' sentry posts, gongs and the alarm line to the [[poi_re06kn]]"}
+      - {when: "2005–2017", kind: early, line: manual, zh: "联合共和国邮电局伊索卡山区的电话线路工，架线、爬杆，给山村接通电话", en: "Telephone lineman for the United Republic's Posts and Telegraphs in the Isoka hills, climbing poles and wiring up hill villages"}
+      - {when: "2017–2019", kind: post, line: support, tier: local, body: mil_zf56w5, zh: "[[cfl_j7k475]]后邮电局撤走，他留下来，把剩下的电话线改成游击队的警报线", en: "Stayed behind when Posts and Telegraphs withdrew after the [[cfl_j7k475]], and turned what was left of the lines into the guerrillas' alarm wires"}
+      - {when: "2019.10–2023", kind: post, step: level, line: support, tier: local, body: mil_9t48w7, zh: "解放区民兵组建，编入当通信员；电线不够，开始试用铜锣", en: "Signaller in the Liberated Zone Militia from its formation; wire was short, and he began to try gongs"}
+      - {when: "2020", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2023–2028", kind: post, step: up, line: support, tier: local, body: mil_3d452y, zh: "金星区民兵大队通信排长，镇上的铜锣和跑步传信就是在他手里试成的", en: "Signals platoon leader of the Golden Star District Militia Battalion, where he made the town's gongs and runners work as one system"}
+      - {when: "2028–2035", kind: post, step: up, line: support, tier: centre, body: mil_9t48w7, zh: "解放区民兵司令部通信组组长，[[cfl_qbkys4]]清剿最猛的几年里，把铜锣、信号烟和传信人连成各村之间的警报网", en: "Leader of the signals group at Liberated Zone Militia headquarters; through the worst sweeps of the [[cfl_qbkys4]] he joined gongs, smoke and runners into a warning net from village to village"}
+      - {when: "2032", kind: event, body: mil_9t48w7, zh: "搜山的部队在沃希巴托缴了一面铜锣，照样敲出「平安」，两个村子的人下了山，被带走；此后「平安」的敲法由他每月换一次", en: "Troops sweeping Vohibato captured a gong and beat the all-clear on it; the people of two villages came down and were taken away. He has changed the all-clear every month since"}
+      - {when: "2035.05–今", kind: post, step: up, line: support, tier: centre, body: mil_9t48w7, zh: "解放区民兵警戒通信科科长，锣声几长几短由他定，警报线一直拉到[[poi_re06kn]]", en: "Head of the Alarm and Signals Section of the Liberated Zone Militia; he lays down what each stroke of the gong means, and his alarm line runs up to the [[poi_re06kn]]"}
     party: {zh: "[[pty_ct67m0]]（2020 年入党）", en: "[[pty_ct67m0]] (joined 2020)"}
     member_of: [pty_ct67m0]
     notes:
@@ -773,14 +842,16 @@ cards:
     posts:
       - {body: mil_ahdy8c, zh: "拉诺瓦人民解放军第一纵队第一支队政治委员", en: "Political Commissar of the 1st Detachment, First Column of the Ranova People's Liberation Army", since: "2040.09"}
     career:
-      - {when: "1997", zh: "约于此年生于[[div_vyfjah]]的一个牧牛人家，真实姓名不详", en: "Born about this year to a family of cattle herders in [[div_vyfjah]]; his real name is unknown"}
-      - {when: "2008–2017", zh: "在伊索卡山上放牛，用竹哨给山下报信", en: "Herded cattle on Mount Isoka, sending signals down the valley on a bamboo whistle"}
-      - {when: "2017.10", zh: "给第一批进山的游击队员带路，此后留在队伍里；化名就来自他报警的竹哨", en: "Guided the first guerrillas into the hills and stayed with them; his name comes from the bamboo whistle he gave warnings with"}
-      - {when: "2018–2024", zh: "[[mil_ahdy8c]]战斗员、班长，在识字班里跟[[per_cg4wdf]]学认字，2021 年入党", en: "Fighter and section leader in the [[mil_ahdy8c]], learning to read in [[per_cg4wdf]]'s literacy class; joined the party in 2021"}
-      - {when: "2024–2031", zh: "拉诺瓦人民解放军第一纵队第一支队中队政治指导员", en: "Company political instructor in the 1st Detachment, First Column of the Ranova People's Liberation Army"}
-      - {when: "2031–2036", zh: "拉诺瓦人民解放军第一纵队第一支队第二大队政治委员，大队长是[[per_15m1wf]]", en: "Political commissar of the 2nd Battalion, 1st Detachment, First Column of the Ranova People's Liberation Army, beside its commander [[per_15m1wf]]"}
-      - {when: "2036–2040", zh: "拉诺瓦人民解放军第一纵队政治部保卫科科长", en: "Head of the security section of the political department of the First Column of the Ranova People's Liberation Army"}
-      - {when: "2040.09–今", kind: post, body: mil_ahdy8c, zh: "拉诺瓦人民解放军第一纵队第一支队政治委员，与支队长[[per_cg4wdf]]搭档，负责革命委员会营地的警卫和训练场的新兵", en: "Political Commissar of the 1st Detachment, First Column of the Ranova People's Liberation Army, beside its commander [[per_cg4wdf]], answerable for the guard of the Revolutionary Committee's camp and the recruits at the training ground"}
+      - {when: "1997.01", kind: born, zh: "约于此年生于[[div_vyfjah]]的一个牧牛人家，真实姓名不详", en: "Born about this year to a family of cattle herders in [[div_vyfjah]]; his real name is unknown"}
+      - {when: "2011–2017", kind: early, line: manual, zh: "在伊索卡山上放牛，看见生人就用竹哨给山下报信", en: "Herded cattle on Mount Isoka, and whistled down the valley on a bamboo whistle when strangers came"}
+      - {when: "2017.10", kind: event, zh: "给第一批进山的游击队员带路，到了地方没有回家；化名就来自那只竹哨", en: "Guided the first guerrillas into the hills and, once there, did not go home; his alias comes from the bamboo whistle"}
+      - {when: "2018.06–2021", kind: early, line: service, body: mil_ahdy8c, zh: "[[mil_ahdy8c]]战斗员，在识字班里跟[[per_cg4wdf]]学认字", en: "Fighter in the [[mil_ahdy8c]], learning to read in the literacy class of [[per_cg4wdf]]"}
+      - {when: "2021", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]，申请书是自己写的", en: "Joined the [[pty_ct67m0]], writing the application himself"}
+      - {when: "2021–2024", kind: post, line: command, tier: local, body: mil_ahdy8c, zh: "第一纵队第一支队班长", en: "Section leader in the 1st Detachment, First Column"}
+      - {when: "2024–2031", kind: post, step: up, line: political, tier: local, body: mil_ahdy8c, zh: "拉诺瓦人民解放军第一纵队第一支队中队政治指导员", en: "Company political instructor in the 1st Detachment, First Column of the Ranova People's Liberation Army"}
+      - {when: "2031–2036", kind: post, step: up, line: political, tier: local, body: mil_ahdy8c, zh: "第一支队第二大队政治委员，大队长是[[per_15m1wf]]；2034 年[[cfl_qbkys4]]的清剿中，大队断后掩护革命委员会突围", en: "Political commissar of the 1st Detachment's 2nd Battalion beside its commander, [[per_15m1wf]]; in a sweep of the [[cfl_qbkys4]] in 2034 the battalion was the rearguard for the Revolutionary Committee's breakout"}
+      - {when: "2036–2040", kind: post, step: up, line: political, tier: local, body: mil_cdy0dw, zh: "调到纵队机关，任第一纵队政治部保卫科科长", en: "Moved to column headquarters as head of the security section in the political department of the First Column"}
+      - {when: "2040.09–今", kind: post, step: level, line: political, tier: local, body: mil_ahdy8c, zh: "第一纵队第一支队政治委员，支队长是当年教他认字的[[per_cg4wdf]]；革命委员会营地的警卫和训练场的新兵归他管，夜里有人逃跑，吹的还是竹哨", en: "Political Commissar of the 1st Detachment, First Column, beside its commander [[per_cg4wdf]], who taught him to read; he answers for the guard of the Revolutionary Committee's camp and the recruits at the training ground, where a bamboo whistle still sounds when someone runs at night"}
     party: {zh: "[[pty_ct67m0]]（2021 年入党）", en: "[[pty_ct67m0]] (joined 2021)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -800,18 +871,20 @@ cards:
     posts:
       - {body: mil_ahdy8c, zh: "拉诺瓦人民解放军第一纵队第一支队副支队长", en: "Deputy Detachment Commander of the 1st Detachment, First Column of the Ranova People's Liberation Army", since: "2040.09"}
     career:
-      - {when: "2006.04", kind: born, zh: "生于[[div_vyfjah]]山顶附近的一个小村，父亲在[[poi_re06kn]]给游击队放哨", en: "Born in a small village near the summit in [[div_vyfjah]]; his father kept watch for the guerrillas at the [[poi_re06kn]]"}
-      - {when: "2020.11", zh: "十四岁在征兵中被带走，编入第一支队，在[[poi_438nhb]]受训", en: "Taken in a call-up at fourteen into the 1st Detachment and trained at the [[poi_438nhb]]"}
-      - {when: "2021–2028", zh: "拉诺瓦人民解放军第一纵队第一支队侦察排战斗员、排长，驻[[poi_re06kn]]盯着山下的公路，2027 年入党", en: "Fighter and then leader of the 1st Detachment's reconnaissance platoon on the [[poi_re06kn]], watching the roads below; joined the party in 2027"}
-      - {when: "2028–2034", zh: "拉诺瓦人民解放军第一纵队第一支队第一大队中队长，2030 年前大队长是[[per_cg4wdf]]，2031 年突围时鼻梁被弹片划伤", en: "Company commander in the 1st Battalion, 1st Detachment, First Column of the Ranova People's Liberation Army, under [[per_cg4wdf]] until 2030; a splinter cut across the bridge of his nose in the 2031 breakout"}
-      - {when: "2034–2040", zh: "拉诺瓦人民解放军第一纵队第一支队第一大队大队长，负责山洞弹药库和「人民之声」电台的警卫", en: "Commander of the 1st Battalion, 1st Detachment, First Column of the Ranova People's Liberation Army, guarding the cave ammunition store and the Voice of the People radio"}
-      - {when: "2040.09–今", kind: post, body: mil_ahdy8c, zh: "拉诺瓦人民解放军第一纵队第一支队副支队长，在[[per_cg4wdf]]手下管革命委员会营地的转移和[[poi_0nsyy4]]", en: "Deputy Detachment Commander of the 1st Detachment, First Column of the Ranova People's Liberation Army, in charge under [[per_cg4wdf]] of moving the Revolutionary Committee's camp and of the [[poi_0nsyy4]]"}
+      - {when: "2006.04", kind: born, zh: "生于[[div_vyfjah]]山顶下的一个小村，父亲后来在[[poi_re06kn]]给游击队放哨", en: "Born in a small village below the summit in [[div_vyfjah]]; his father later kept watch for the guerrillas at the [[poi_re06kn]]"}
+      - {when: "2020.11–2024", kind: early, line: service, body: mil_ahdy8c, zh: "十四岁在征兵中被带走，在[[poi_438nhb]]受训后编入第一支队侦察排，派回自己村子上头的观察哨", en: "Taken in a call-up at fourteen, trained at the [[poi_438nhb]] and put into the 1st Detachment's reconnaissance platoon, at the lookout above his own village"}
+      - {when: "2024–2028", kind: post, line: command, tier: local, body: mil_ahdy8c, zh: "拉诺瓦人民解放军第一纵队第一支队侦察排战斗员，后任排长，仍驻山顶，盯着下面的公路", en: "Fighter and then leader of the reconnaissance platoon of the 1st Detachment, First Column of the Ranova People's Liberation Army, still on the summit, watching the roads below"}
+      - {when: "2027", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2028–2034", kind: post, step: up, line: command, tier: local, body: mil_ahdy8c, zh: "第一支队第一大队中队长，2030 年以前大队长是[[per_cg4wdf]]", en: "Company commander in the 1st Detachment's 1st Battalion, under [[per_cg4wdf]] until 2030"}
+      - {when: "2031", kind: event, body: mil_ahdy8c, zh: "[[cfl_qbkys4]]中掩护革命委员会突围，鼻梁被弹片划开", en: "A splinter cut across the bridge of his nose as they covered the Revolutionary Committee's breakout in the [[cfl_qbkys4]]"}
+      - {when: "2034–2040", kind: post, step: up, line: command, tier: local, body: mil_ahdy8c, zh: "第二次突围那一夜，第一大队的大队长死在沟口，他接过指挥把人带了出来，此后就任大队长，守山洞弹药库和「人民之声」电台；2035 年带一个班在空山沟里陪一台旧电台守了三夜", en: "On the night of the second breakout the commander of the 1st Battalion was killed at the mouth of the ravine; he took over, brought the men out and kept the command, guarding the cave ammunition store and the Voice of the People radio; in 2035 he sat out three nights with a section beside an old radio in an empty ravine"}
+      - {when: "2040.09–今", kind: post, step: up, line: command, tier: local, body: mil_ahdy8c, zh: "第一纵队第一支队副支队长，在[[per_cg4wdf]]手下管革命委员会营地的转移，[[poi_0nsyy4]]的钥匙也在他身上", en: "Deputy Detachment Commander of the 1st Detachment, First Column, in charge under [[per_cg4wdf]] of moving the Revolutionary Committee's camp, and keeper of the keys of the [[poi_0nsyy4]]"}
     party: {zh: "[[pty_ct67m0]]（2027 年入党）", en: "[[pty_ct67m0]] (joined 2027)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
     notes:
-      zh: "汉察纳·托沃在伊索卡山顶下的小村长大，父亲给游击队放哨，他十四岁被征进第一支队，先在山顶观察哨当了七年侦察兵。此后他一直跟着[[per_cg4wdf]]，从中队长做到大队长，2040 年她出任支队长时，他接任副支队长，营地每次转移、弹药库的钥匙都归他管。他个子很高，在山洞里总得弯着腰，战士们叫他「长竿」。他母亲至今住在山顶下的村子里，每年征兵时村里交出的孩子要从她门前走过。"
-      en: "Hantsana Tovo grew up in a small village below the summit of Mount Isoka, where his father kept watch for the guerrillas; taken into the 1st Detachment at fourteen, he spent seven years as a scout on the summit lookout. He has followed [[per_cg4wdf]] ever since, from company to battalion command, and when she took the detachment in 2040 he became her deputy, holding the keys of the ammunition store and charge of every move of the camp. He is so tall that he has to stoop in the caves, and the fighters call him 'Beanpole'. His mother still lives in the village below the summit, and at every call-up the children the village hands over walk past her door."
+      zh: "汉察纳·托沃在伊索卡山顶下的小村长大，父亲给游击队放哨，他十四岁被征进第一支队，先在山顶观察哨当了七年侦察兵。此后他一直跟着[[per_cg4wdf]]，从中队长做到大队长，大队是 2034 年突围那一夜在沟口接下来的，2040 年她出任支队长时，他接任副支队长，营地每次转移、弹药库的钥匙都归他管。他个子很高，在山洞里总得弯着腰，战士们叫他「长竿」。他母亲至今住在山顶下的村子里，每年征兵时村里交出的孩子要从她门前走过。"
+      en: "Hantsana Tovo grew up in a small village below the summit of Mount Isoka, where his father kept watch for the guerrillas; taken into the 1st Detachment at fourteen, he spent seven years as a scout on the summit lookout. He has followed [[per_cg4wdf]] ever since, from company to battalion command, the battalion taken over at the mouth of a ravine on the night of the 2034 breakout, and when she took the detachment in 2040 he became her deputy, holding the keys of the ammunition store and charge of every move of the camp. He is so tall that he has to stoop in the caves, and the fighters call him 'Beanpole'. His mother still lives in the village below the summit, and at every call-up the children the village hands over walk past her door."
     look: "very tall and gangly, a long jaw, a prominent Adam's apple, hair grown into short twists, a pale scar across the bridge of the nose, a stooping posture"
 
   - id: per_2zc73f  # 「赤土」同志（化名）
@@ -825,13 +898,13 @@ cards:
     posts:
       - {body: mil_ftsw35, zh: "拉诺瓦人民解放军第一纵队第三支队政治委员", en: "Political Commissar of the 3rd Detachment, First Column of the Ranova People's Liberation Army", since: "2036.04"}
     career:
-      - {when: "1994", zh: "约于此年生于[[div_f8ts6j]]，真实姓名不详；据出逃者说她是南麓一个砖窑主的女儿", en: "Born about this year in [[div_f8ts6j]]; her real name is unknown, and escapees say she was the daughter of a brickworks owner in the South Foothills"}
-      - {when: "2012–2016", zh: "据情报部门的档案，就读联合共和国南方大学社会学系，参加「山林读书会」", en: "According to intelligence files, read sociology at the United Republic's Southern University and joined the 'Hill and Forest Reading Circle'"}
-      - {when: "2017.10", zh: "随读书会的学生进山，同年入党", en: "Went into the hills with the reading circle's students and joined the party the same year"}
-      - {when: "2018–2023", zh: "土地革命中任南麓土改工作队队员，在红土坡上丈量土地，化名就来自那时", en: "Work-team member for land reform in the South Foothills, measuring out the land on its red-earth slopes, which gave her her name"}
-      - {when: "2023–2030", zh: "[[mil_ftsw35]]大队政治委员，2028 年起在大队长[[per_jntdt1]]身边", en: "Battalion commissar in the [[mil_ftsw35]], from 2028 beside the battalion commander [[per_jntdt1]]"}
-      - {when: "2030–2036", zh: "南麓根据地革命委员会副主任", en: "Deputy chairman of the South Foothills base area's revolutionary committee"}
-      - {when: "2036.04–今", kind: post, body: mil_ftsw35, zh: "拉诺瓦人民解放军第一纵队第三支队政治委员，先后与支队长[[per_jntdt1]]和[[per_ecm7pa]]搭档", en: "Political Commissar of the 3rd Detachment, First Column of the Ranova People's Liberation Army, beside the detachment commanders [[per_jntdt1]] and then [[per_ecm7pa]]"}
+      - {when: "1994.01", kind: born, zh: "约于此年生于[[div_f8ts6j]]，真实姓名不详；据出逃者说她是南麓一个砖窑主的女儿", en: "Born about this year in [[div_f8ts6j]]; her real name is unknown, and escapees say she was the daughter of a brickworks owner in the South Foothills"}
+      - {when: "2012–2016", kind: study, zh: "据情报部门的档案，就读联合共和国南方大学社会学系，在校参加「山林读书会」", en: "According to intelligence files, read sociology at the United Republic's Southern University and joined the Hill and Forest Reading Circle there"}
+      - {when: "2017.10", kind: event, body: pty_ct67m0, zh: "随读书会的学生进山，加入[[pty_ct67m0]]", en: "Went into the hills with the reading circle's students and joined the [[pty_ct67m0]]"}
+      - {when: "2018–2023", kind: post, line: works, tier: local, zh: "土地革命中任南麓土改工作队队员，拿绳子在红土坡上量地，化名就来自那片坡", en: "Member of the South Foothills land-reform work team in the land revolution, measuring the red-earth slopes with a rope; her alias comes from them"}
+      - {when: "2023–2030", kind: post, step: up, line: political, tier: local, body: mil_ftsw35, zh: "拉诺瓦人民解放军第一纵队第三支队大队政治委员，2028 年起大队长是[[per_jntdt1]]", en: "Battalion commissar in the 3rd Detachment, First Column of the Ranova People's Liberation Army, from 2028 beside the battalion commander [[per_jntdt1]]"}
+      - {when: "2030–2036", kind: post, step: up, line: executive, tier: local, body: div_f8ts6j, zh: "南麓根据地革命委员会副主任，[[cfl_qbkys4]]的清剿一来就带各村进山；2034 年起妇女和儿童的事交给了[[per_fxhxe0]]", en: "Deputy chairman of the South Foothills base area's revolutionary committee, taking the villages into the hills at each sweep of the [[cfl_qbkys4]]; from 2034 the women and children were the charge of [[per_fxhxe0]]"}
+      - {when: "2036.04–今", kind: post, step: up, line: political, tier: local, body: mil_ftsw35, zh: "第一纵队第三支队政治委员，支队长先是[[per_jntdt1]]，2042 年起是[[per_ecm7pa]]；每年征兵的名单由她同民兵中队核对，父母为此与她断了来往", en: "Political Commissar of the 3rd Detachment, First Column, beside [[per_jntdt1]] and, since 2042, [[per_ecm7pa]] as its commanders; she checks each year's call-up lists with the militia companies, and her parents have broken with her over it"}
     party: {zh: "[[pty_ct67m0]]（2017 年入党）", en: "[[pty_ct67m0]] (joined 2017)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -851,18 +924,20 @@ cards:
     posts:
       - {body: mil_ftsw35, zh: "拉诺瓦人民解放军第一纵队第三支队副支队长", en: "Deputy Detachment Commander of the 3rd Detachment, First Column of the Ranova People's Liberation Army", since: "2042.03"}
     career:
-      - {when: "2008.06", kind: born, zh: "生于[[div_f8ts6j]]靠近贝洛瓦边界的一个村子，父亲在清剿中被打死", en: "Born in a village of [[div_f8ts6j]] near the Belova border; his father was killed in an offensive"}
-      - {when: "2023.11", zh: "十五岁在征兵中由村民兵中队交出，编入[[mil_ftsw35]]", en: "Handed over at fifteen by the village militia company in a call-up and put into the [[mil_ftsw35]]"}
-      - {when: "2024–2030", zh: "拉诺瓦人民解放军第一纵队第三支队侦察中队战斗员、班长，和第二大队[[per_ecm7pa]]的埋雷班一起在山路上埋雷，2029 年入党", en: "Fighter and section leader in the 3rd Detachment's reconnaissance company, laying mines on the hill paths alongside [[per_ecm7pa]]'s mine-laying section of the 2nd Battalion; joined the party in 2029"}
-      - {when: "2030–2036", zh: "拉诺瓦人民解放军第一纵队第三支队侦察中队中队长，2033 年支队被包围时带侦察中队找到突围的山路，右耳尖被子弹削去", en: "Commander of the 3rd Detachment's reconnaissance company; when the detachment was encircled in 2033 he found the path out, and a bullet took off the tip of his right ear"}
-      - {when: "2036–2042", zh: "拉诺瓦人民解放军第一纵队第三支队第一大队大队长，支队长先后是[[per_jntdt1]]和[[per_ecm7pa]]", en: "Commander of the 1st Battalion, 3rd Detachment, First Column of the Ranova People's Liberation Army, under the detachment commanders [[per_jntdt1]] and then [[per_ecm7pa]]"}
-      - {when: "2042.03–今", kind: post, body: mil_ftsw35, zh: "拉诺瓦人民解放军第一纵队第三支队副支队长，接任升任支队长的[[per_ecm7pa]]", en: "Deputy Detachment Commander of the 3rd Detachment, First Column of the Ranova People's Liberation Army, succeeding [[per_ecm7pa]] when he took command"}
+      - {when: "2008.06", kind: born, zh: "生于[[div_f8ts6j]]靠近贝洛瓦边界的一个村子，父亲后来在清剿中被打死", en: "Born in a village of [[div_f8ts6j]] near the Belova border; his father was later killed in an offensive"}
+      - {when: "2023.11–2026", kind: early, line: service, body: mil_ftsw35, zh: "十五岁在征兵中由村民兵中队交出，编入[[mil_ftsw35]]侦察中队当战斗员", en: "Handed over at fifteen by his village militia company in a call-up and made a fighter in the reconnaissance company of the [[mil_ftsw35]]"}
+      - {when: "2026–2030", kind: post, line: command, tier: local, body: mil_ftsw35, zh: "第三支队侦察中队班长，同[[per_ecm7pa]]的埋雷班一起在山路上埋雷；对方 2028 年烧伤双手以后，那个班由别人带", en: "Section leader in the 3rd Detachment's reconnaissance company, laying mines on the hill paths alongside the section of [[per_ecm7pa]]; after his friend burned both hands in 2028 another man led that section"}
+      - {when: "2029", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2030–2036", kind: post, step: up, line: command, tier: local, body: mil_ftsw35, zh: "拉诺瓦人民解放军第一纵队第三支队侦察中队中队长", en: "Commander of the reconnaissance company of the 3rd Detachment, First Column of the Ranova People's Liberation Army"}
+      - {when: "2033", kind: event, body: mil_ftsw35, zh: "支队在[[cfl_qbkys4]]的清剿中被包围，他摸到一条没有人守的山路，把队伍带了出来，右耳尖被子弹削去", en: "With the detachment encircled in a sweep of the [[cfl_qbkys4]], he felt out an unguarded path and led it through; a bullet took off the tip of his right ear"}
+      - {when: "2036–2042", kind: post, step: up, line: command, tier: local, body: mil_ftsw35, zh: "第三支队第一大队大队长，2039 年以前支队长是[[per_jntdt1]]", en: "Commander of the 3rd Detachment's 1st Battalion, until 2039 under [[per_jntdt1]] as detachment commander"}
+      - {when: "2042.03–今", kind: post, step: up, line: command, tier: local, body: mil_ftsw35, zh: "第一纵队第三支队副支队长，接[[per_ecm7pa]]升任支队长后空出的位子；三个大队分住在哪几个村、哪几户，由他安排", en: "Deputy Detachment Commander of the 3rd Detachment, First Column, in the place [[per_ecm7pa]] left on taking command; he settles in which villages and houses the three battalions are billeted"}
     party: {zh: "[[pty_ct67m0]]（2029 年入党）", en: "[[pty_ct67m0]] (joined 2029)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
     notes:
       zh: "里安加里·菲索马罗生在南麓靠近贝洛瓦边界的村子，父亲死在清剿里，十五岁那年村里的民兵中队把他交给了第三支队。他在侦察中队和[[per_ecm7pa]]的埋雷班一起埋雷，2033 年支队被包围时，是他摸到了一条突围的山路，右耳尖就是那天被子弹削掉的。2042 年[[per_ecm7pa]]升任支队长，他接任副支队长，管各大队分散在村里的驻地。他总是笑嘻嘻的，战士们喜欢他，但人权组织记录的南麓雷场有不少是他亲手埋的。"
-      en: "Riangary Fisomaro was born in a South Foothills village near the Belova border, lost his father in an offensive, and at fifteen was handed over to the 3rd Detachment by his village militia company. In the reconnaissance company he laid mines alongside [[per_ecm7pa]]'s section, and when the detachment was encircled in 2033 it was he who felt out a path through, losing the tip of his right ear to a bullet that day. When [[per_ecm7pa]] took command in 2042, Tsiry became his deputy, in charge of the battalions' billets scattered through the villages. He is always grinning and the fighters like him, but many of the South Foothills minefields recorded by human-rights organisations were laid by his own hands."
+      en: "Riangary Fisomaro was born in a South Foothills village near the Belova border, lost his father in an offensive, and at fifteen was handed over to the 3rd Detachment by his village militia company. In the reconnaissance company he laid mines alongside [[per_ecm7pa]]'s section, and when the detachment was encircled in 2033 it was he who felt out a path through, losing the tip of his right ear to a bullet that day. When [[per_ecm7pa]] took command in 2042, he became his deputy, in charge of the battalions' billets scattered through the villages. He is always grinning and the fighters like him, but many of the South Foothills minefields recorded by human-rights organisations were laid by his own hands."
     look: "compact and round-faced, chubby cheeks, a faint moustache, the tip of the right ear missing, a wide cheerful grin, a head cloth knotted at the neck"
 
   - id: per_45xmc2  # 「蕨叶」同志（化名）
@@ -876,13 +951,16 @@ cards:
     posts:
       - {body: mil_dwaj72, zh: "拉诺瓦人民解放军第三纵队第一支队政治指导员", en: "Political Instructor of the 1st Detachment, Third Column of the Ranova People's Liberation Army", since: "2043.06"}
     career:
-      - {when: "1988", zh: "约于此年出生，真实姓名和出生地不详；据出逃者说他在高原城市里长大", en: "Born about this year; his real name and birthplace are unknown, and escapees say he grew up in a highland city"}
-      - {when: "2006–2010", zh: "据情报部门的档案，就读联合共和国南方大学法律系", en: "According to intelligence files, read law at the United Republic's Southern University"}
-      - {when: "2010–2017", zh: "律师事务所的书记员，替种植园佃工打过几场官司，2014 年起参加「山林读书会」", en: "Clerk at a law office, taking several cases for plantation tenants; in the 'Hill and Forest Reading Circle' from 2014"}
-      - {when: "2017.10", zh: "随读书会的学生进山，2018 年入党", en: "Went into the hills with the reading circle's students; joined the party in 2018"}
-      - {when: "2019–2032", zh: "人民法庭的书记员、审判员，参加过卡里的多次公审大会", en: "Clerk and then adjudicator of the people's tribunals, sitting at several of the public trials in Kary"}
-      - {when: "2032–2043", zh: "政治保卫局审查科干部、科长，在局长[[per_pz535n]]手下审查游击队内部的「逃跑分子」", en: "Officer and then head of the vetting section of the Political Security Bureau, examining 'runaways' within the guerrillas under its director, [[per_pz535n]]"}
-      - {when: "2043.06–今", kind: post, body: mil_dwaj72, zh: "拉诺瓦人民解放军第三纵队第一支队政治指导员，由山林派派到和谈派支队长[[per_571m1b]]身边", en: "Political Instructor of the 1st Detachment, Third Column of the Ranova People's Liberation Army, sent by the Hill Line to stand beside the Talks Wing detachment commander [[per_571m1b]]"}
+      - {when: "1988.01", kind: born, zh: "约于此年出生，真实姓名和出生地不详；据出逃者说他在高原城市里长大", en: "Born about this year; his real name and birthplace are unknown, and escapees say he grew up in a highland city"}
+      - {when: "2006–2010", kind: study, zh: "据情报部门的档案，就读联合共和国南方大学法律系", en: "According to intelligence files, read law at the United Republic's Southern University"}
+      - {when: "2010–2017", kind: post, line: practice, zh: "律师事务所的书记员，替种植园佃工打过几场官司；2014 年起参加「山林读书会」", en: "Clerk at a law office, where he took several cases for plantation tenants; in the Hill and Forest Reading Circle from 2014"}
+      - {when: "2017.10", kind: event, zh: "随读书会的学生进山", en: "Went into the hills with the reading circle's students"}
+      - {when: "2018", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2019–2021", kind: post, step: level, line: bench, tier: centre, body: bld_jakjfh, zh: "[[bld_jakjfh]]书记员", en: "Clerk of the [[bld_jakjfh]]"}
+      - {when: "2021–2032", kind: post, step: up, line: bench, tier: centre, body: bld_jakjfh, zh: "[[bld_jakjfh]]审判员，在卡里的几次公审大会上坐过审判席，判决书上有他的签名", en: "Judge (adjudicator) of the [[bld_jakjfh]], sitting at several of the public trials in Kary; his signature is on the verdicts"}
+      - {when: "2032–2036", kind: post, step: level, line: secret, tier: centre, body: div_9w60j4, zh: "政治保卫局审查科干部，审查游击队内部的「逃跑分子」", en: "Officer in the vetting section of the Political Security Bureau, examining 'runaways' within the guerrillas"}
+      - {when: "2036–2043", kind: post, step: up, line: secret, tier: centre, body: div_9w60j4, zh: "政治保卫局审查科科长，2038 年起局长是[[per_pz535n]]", en: "Head of the Bureau's vetting section, from 2038 under its director [[per_pz535n]]"}
+      - {when: "2043.06–今", kind: post, step: level, line: political, tier: local, body: mil_dwaj72, zh: "拉诺瓦人民解放军第三纵队第一支队政治指导员，由山林派派到和谈派支队长[[per_571m1b]]身边；交通员过边界以前，都要先到他那里登记", en: "Political Instructor of the 1st Detachment, Third Column of the Ranova People's Liberation Army, sent by the Hill Line to stand beside the Talks Wing detachment commander [[per_571m1b]]; couriers must sign in with him before they cross the border"}
     party: {zh: "[[pty_ct67m0]]（2018 年入党）", en: "[[pty_ct67m0]] (joined 2018)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}
@@ -903,17 +981,20 @@ cards:
       - {body: mil_dwaj72, zh: "拉诺瓦人民解放军第三纵队第一支队交通站站长", en: "Head of the Courier Station of the 1st Detachment, Third Column of the Ranova People's Liberation Army", since: "2041.06"}
     career:
       - {when: "2004.10", kind: born, zh: "生于[[div_6n1jta]]边界上的一个村子，家里靠给两边背私盐过活", en: "Born in a village on the border in [[div_6n1jta]]; her family lived by carrying contraband salt across it"}
-      - {when: "2019.08", zh: "十四岁在征兵中被带走，因为熟悉边界的小路，编入[[mil_dwaj72]]的交通班", en: "Taken in a call-up at fourteen and, because she knew the border paths, put into the courier section of the [[mil_dwaj72]]"}
-      - {when: "2019–2030", zh: "交通员，在沃希巴托的山路上跑了十一年，2026 年入党", en: "Courier for eleven years on the Vohibato paths; joined the party in 2026"}
-      - {when: "2030–2036", zh: "拉诺瓦人民解放军第三纵队第一支队交通班班长，多次带伤员和人质的遗体过边界交给[[per_smbst8]]", en: "Leader of the 1st Detachment's courier section, many times taking the wounded and hostages' bodies over the border to [[per_smbst8]]"}
-      - {when: "2036–2041", zh: "拉诺瓦人民解放军第三纵队第一支队交通站副站长，在副支队长[[per_571m1b]]手下管边界方向的交通", en: "Deputy head of the 1st Detachment's courier station, running the routes towards the border under the deputy commander [[per_571m1b]]"}
-      - {when: "2041.06–今", kind: post, body: mil_dwaj72, zh: "拉诺瓦人民解放军第三纵队第一支队交通站站长，第三纵队经安巴罗送往安博哈拉的口信多由她的交通员带过边界", en: "Head of the Courier Station of the 1st Detachment, Third Column of the Ranova People's Liberation Army; most of the Third Column's messages to Ambohara through Ambaro go over the border with her couriers"}
+      - {when: "2019.08–2022", kind: early, line: service, body: mil_dwaj72, zh: "十四岁在征兵中被带走，因为认得边界上的小路，没有受训就编进[[mil_dwaj72]]的交通班", en: "Taken in a call-up at fourteen and, because she knew the border paths, put untrained into the courier section of the [[mil_dwaj72]]"}
+      - {when: "2022–2030", kind: post, line: support, tier: local, body: mil_dwaj72, zh: "第三纵队第一支队交通员，在沃希巴托的山路上跑夜路，信藏在睡席里", en: "Courier of the 1st Detachment, Third Column, on the Vohibato paths by night, with the letters rolled in her sleeping mat"}
+      - {when: "2026", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2030–2036", kind: post, step: up, line: support, tier: local, body: mil_dwaj72, zh: "第一支队交通班班长，[[cfl_qbkys4]]中多次带伤员和人质的遗体过边界，交给[[per_smbst8]]", en: "Leader of the 1st Detachment's courier section, many times taking wounded and hostages' bodies over the border in the [[cfl_qbkys4]] and handing them to [[per_smbst8]]"}
+      - {when: "2036–2039", kind: post, step: up, line: support, tier: local, body: mil_dwaj72, zh: "第一支队交通站副站长，在副支队长[[per_571m1b]]手下管边界方向的几条线", en: "Deputy head of the 1st Detachment's courier station, running the routes towards the border under the deputy commander [[per_571m1b]]"}
+      - {when: "2039–2040", kind: sick, abroad: div_mj41d0, zh: "送信时在边界那一边中弹，伤了大腿，回不来，在安帕尼一户从前贩盐的熟人家里躺了四个多月", en: "Shot in the thigh on the far side of the border while carrying letters and unable to get back, lay for over four months in the house of old salt-trade friends in Ampany"}
+      - {when: "2040–2041", kind: post, step: level, line: support, tier: local, body: mil_dwaj72, zh: "伤好后自己走回来，仍任交通站副站长，把中弹的那条路从图上划掉", en: "Walked back when she could, took up the deputy's post again and struck the path where she had been shot off the map"}
+      - {when: "2041.06–今", kind: post, step: up, line: support, tier: local, body: mil_dwaj72, zh: "拉诺瓦人民解放军第三纵队第一支队交通站站长，第三纵队送往安博哈拉的口信多由她的交通员带过边界；出发前照章登记，信里写什么她不说", en: "Head of the Courier Station of the 1st Detachment, Third Column of the Ranova People's Liberation Army; most of the Third Column's messages to Ambohara cross with her couriers, who sign in as required, and what the letters say she does not tell"}
     party: {zh: "[[pty_ct67m0]]（2026 年入党）", en: "[[pty_ct67m0]] (joined 2026)"}
     member_of: [pty_ct67m0]
     faction: {zh: "和谈派", en: "Talks Wing"}
     notes:
-      zh: "阿福菲蒂亚·拉霍迈因蒂家在沃希巴托的边界上，世代给两边背私盐，十四岁被征进第一支队时，因为认得边界上的每一条小路，直接编进了交通班。她在山路上跑了二十多年，带过伤员，也背过人质的遗体，2041 年起任支队交通站站长。和谈派与安博哈拉之间的口信大多由她的交通员送过边界，政治指导员「蕨叶」同志要求每次出发前登记，她照办，但从不说信里写了什么。人权组织记录的近年从沃希巴托逃过边界的十几个少年，据说有人是走她的路线出去的。"
-      en: "Afofitia Rahomainty's family lives on the Vohibato border and has carried contraband salt both ways for generations; taken into the 1st Detachment at fourteen, she went straight into its courier section because she knew every path across the border. She has run those paths for more than twenty years, carrying the wounded and hostages' bodies, and has headed the detachment's courier station since 2041. Most messages between the Talks Wing and Ambohara go over the border with her couriers; the political instructor, Comrade Fern Leaf, requires each to sign in before setting out, and she complies, but never says what the letters contain. Of the dozen or more teenagers human-rights organisations record as escaping across the border from Vohibato in recent years, some are said to have gone by her routes."
+      zh: "阿福菲蒂亚·拉霍迈因蒂家在沃希巴托的边界上，世代给两边背私盐，十四岁被征进第一支队时，因为认得边界上的每一条小路，直接编进了交通班。她在山路上跑了二十多年，带过伤员，也背过人质的遗体，2039 年在边界那一边中弹，在贩盐的熟人家里躺了四个多月，2041 年起任支队交通站站长。和谈派与安博哈拉之间的口信大多由她的交通员送过边界，政治指导员「蕨叶」同志要求每次出发前登记，她照办，但从不说信里写了什么。人权组织记录的近年从沃希巴托逃过边界的十几个少年，据说有人是走她的路线出去的。"
+      en: "Afofitia Rahomainty's family lives on the Vohibato border and has carried contraband salt both ways for generations; taken into the 1st Detachment at fourteen, she went straight into its courier section because she knew every path across the border. She has run those paths for more than twenty years, carrying the wounded and hostages' bodies, lay for over four months in a salt trader's house in 2039 after being shot on the far side, and has headed the detachment's courier station since 2041. Most messages between the Talks Wing and Ambohara go over the border with her couriers; the political instructor, Comrade Fern Leaf, requires each to sign in before setting out, and she complies, but never says what the letters contain. Of the dozen or more teenagers human-rights organisations record as escaping across the border from Vohibato in recent years, some are said to have gone by her routes."
     look: "lean and sinewy with a runner's legs, light-brown skin, hair shaved very short, high cheekbones, a pale scar through the upper lip, a rolled sleeping mat on her back"
 
   - id: per_gpcx1f  # 哈佐·法察拉利纳
@@ -927,13 +1008,14 @@ cards:
     posts:
       - {body: mil_xsb1tc, zh: "拉诺瓦人民解放军第三纵队第二支队副支队长", en: "Deputy Detachment Commander of the 2nd Detachment, Third Column of the Ranova People's Liberation Army", since: "2044.01"}
     career:
-      - {when: "2000.03", kind: born, zh: "生于[[div_xgqexk]]的淘金人家，从小在矿坑里干活", en: "Born to a family of gold panners in [[div_xgqexk]], working in the pits from childhood"}
-      - {when: "2019.05", zh: "拉诺瓦人民解放军第三纵队第二支队组建时上山，十九岁编入武装押运队", en: "Went up into the hills at nineteen when the 2nd Detachment, Third Column of the Ranova People's Liberation Army was formed, joining its armed escort company"}
-      - {when: "2019–2026", zh: "武装押运队战斗员，与[[per_hznqdn]]同在一个班，沿走私小路押送金子到齐马罗沃边界", en: "Fighter in the armed escort company, in the same section as [[per_hznqdn]], escorting the gold along the smugglers' paths to the Tsimarovo border"}
-      - {when: "2025", zh: "入党", en: "Joined the party"}
-      - {when: "2026–2033", zh: "武装押运队副队长，队长是[[per_hznqdn]]；2030 年押运途中遭伏击，脸上留下一片火药烧痕", en: "Deputy commander of the armed escort company under [[per_hznqdn]]; ambushed on a run in 2030, leaving powder burns across his face"}
-      - {when: "2033–2044", zh: "武装押运队队长，每月带队押金子过边界，与齐马罗沃那边的走私商人讨价还价", en: "Commander of the armed escort company, taking the gold over the border each month and haggling with the smugglers on the Tsimarovo side"}
-      - {when: "2044.01–今", kind: post, body: mil_xsb1tc, zh: "拉诺瓦人民解放军第三纵队第二支队副支队长，在[[per_hznqdn]]手下管押运队、收购站和走私小路上的岗哨", en: "Deputy Detachment Commander of the 2nd Detachment, Third Column of the Ranova People's Liberation Army, running the escort company, the buying station and the posts on the smugglers' paths under [[per_hznqdn]]"}
+      - {when: "2000.03", kind: born, zh: "生于[[div_xgqexk]]的淘金人家，会走路起就在矿坑边上", en: "Born to a family of gold panners in [[div_xgqexk]], and at the edge of the pits from the time he could walk"}
+      - {when: "2014–2019", kind: early, line: manual, zh: "在沃拉梅纳的矿坑里背矿砂，按筐算钱", en: "Carried ore out of the pits at Volamena, paid by the basket"}
+      - {when: "2019.05–2026", kind: early, line: service, body: mil_xsb1tc, zh: "第三纵队第二支队组建时自己上山，编入武装押运队当战斗员，班长后来是[[per_hznqdn]]，沿走私小路把金子送到齐马罗沃边界", en: "Went up into the hills of his own accord when the 2nd Detachment, Third Column, was formed; a fighter in its armed escort company, later in the section led by [[per_hznqdn]], taking the gold along the smugglers' paths to the Tsimarovo border"}
+      - {when: "2025", kind: event, body: pty_ct67m0, zh: "加入[[pty_ct67m0]]", en: "Joined the [[pty_ct67m0]]"}
+      - {when: "2026–2033", kind: post, line: command, tier: local, body: mil_xsb1tc, zh: "第二支队武装押运队副队长，队长是[[per_hznqdn]]", en: "Deputy commander of the 2nd Detachment's armed escort company under [[per_hznqdn]]"}
+      - {when: "2030", kind: event, body: mil_xsb1tc, zh: "[[cfl_qbkys4]]中押运途中遭伏击，脸上留下一片火药烧痕", en: "Ambushed on a run in the [[cfl_qbkys4]], which left powder burns across his face"}
+      - {when: "2033–2044", kind: post, step: up, line: command, tier: local, body: mil_xsb1tc, zh: "接过武装押运队，任队长；每月带骡队过去，同齐马罗沃那边的商人讨价还价，换回枪弹和药品", en: "Took over the armed escort company as its commander, going down each month with the mules to haggle with the traders on the Tsimarovo side for rifles, cartridges and medicines"}
+      - {when: "2044.01–今", kind: post, step: up, line: command, tier: local, body: mil_xsb1tc, zh: "拉诺瓦人民解放军第三纵队第二支队副支队长，支队长是[[per_hznqdn]]；押运队、收购站和小路上的岗哨归他管，坑边淘金的孩子也在收购站的册子上", en: "Deputy Detachment Commander of the 2nd Detachment, Third Column of the Ranova People's Liberation Army, under [[per_hznqdn]], with the escort company, the buying station and the posts on the paths; the children who pan by the pits are on the station's books too"}
     party: {zh: "[[pty_ct67m0]]（2025 年入党）", en: "[[pty_ct67m0]] (joined 2025)"}
     member_of: [pty_ct67m0]
     faction: {zh: "山林派", en: "Hill Line"}

@@ -164,12 +164,15 @@ families:
       side: [5, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [12, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # merchants, a company or a port: board, chamber, government and back; many side posts
+  # wave 7 (M320): the floors follow the honest counts of Varona, Katora, Mahavelo and Saraka as written and reviewed: a ceremonial
+  # guard and a company's contractors stay in one line (dept, sector), few studied or served abroad by an id (abroad), most went
+  # from school into their trade (early), and judges, auditors and officers who rose in one house have 11-13 entries at 60
   mercantile:
     shares:
-      dept: {forces: [35, 100], civil: [35, 100]}
+      dept: {forces: [8, 100], civil: [20, 100]}
       tier: [10, 100]
-      sector: {forces: [25, 100], civil: [50, 100]}
-      abroad: [20, 100]
+      sector: {forces: [18, 100], civil: [42, 100]}
+      abroad: [13, 100]
       plateau: [15, 100]
       leap: [3, 7]
       setback: [5, 9]
@@ -177,13 +180,15 @@ families:
       gap: [7, 11]
       detained: [1, 3]
       exile: [0, 3]
-      early: [20, 100]
-      side: [20, 100]
-    length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
+      early: [13, 100]
+      side: [15, 100]
+    length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [11, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # communes, clans or a movement: a trade first and for years, one term of office, recall votes; shorter lists
+  # wave 7 (M320): Ivalo's communes have almost no departments to move between (dept civil) and fewer there worked before
+  # eighteen (early); Alatsina's elders have 8 entries at 60
   communal:
     shares:
-      dept: {forces: [15, 100], civil: [15, 100]}
+      dept: {forces: [15, 100], civil: [3, 100]}
       tier: [5, 100]
       sector: {forces: [30, 100], civil: [40, 100]}
       abroad: [3, 100]
@@ -194,13 +199,15 @@ families:
       gap: [8, 14]
       detained: [1, 3]
       exile: [0, 3]
-      early: [50, 100]
+      early: [42, 100]
       side: [15, 100]
-    length: {median: {to_39: [5, 8], to_59: [7, 11], from_60: [9, 15]}, least: {to_29: 3, to_39: 3, to_59: 5, from_60: 7}, most: 24}
+    length: {median: {to_39: [5, 8], to_59: [7, 11], from_60: [8, 15]}, least: {to_29: 3, to_39: 3, to_59: 5, from_60: 7}, most: 24}
   # under an outside mandate or several states: careers across states and bodies; the camp generation, exile and return
+  # wave 7 (M320): Ambaro's judges, UN officials and police stay in their trade (dept civil, 12 entries at 60); fewer of the
+  # United Republic's exiles worked before their main occupation (early)
   mandate:
     shares:
-      dept: {forces: [35, 100], civil: [40, 100]}
+      dept: {forces: [35, 100], civil: [30, 100]}
       tier: [15, 100]
       sector: {forces: [15, 100], civil: [40, 100]}
       abroad: [35, 100]
@@ -211,9 +218,9 @@ families:
       gap: [7, 11]
       detained: [1, 3]
       exile: [3, 20]
-      early: [20, 100]
+      early: [14, 100]
       side: [12, 100]
-    length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
+    length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [12, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
 conditions:
   # a war on its own soil since the Great Sundering, with people driven from their homes: more of its people have been
   # out of their country or home province (DECISIONS.md M318: the list is the implementer's proposal, for review)

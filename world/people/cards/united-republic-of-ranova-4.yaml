@@ -3,8 +3,8 @@
 # ministers, the Constitutional Council, the six state offices, and the leaders of the Federation of Ranovans Abroad and
 # the Return Movement. Mode 11 (exile): old deputies and officials of the United Republic (65–80+), diaspora lawyers,
 # doctors and economists, and one camp-raised minister. Timeline used here: last National Assembly election 2014.09;
-# Rabearivo president 2010–2017, in exile in Samay 2017.11–2022.03; Fanjazara Randriantany 2022.04–2032.04 (moved the government
-# to Ambaro 2022.09, diaspora seats from 2028); Ratsifa 2032.04–2042.04 (camp constituencies 2033); Andriamasy since
+# Andriantsilavina president 2010–2017, in exile in Samay 2017.11–2022.03; Fanjazara Randriantany 2022.04–2032.04 (moved the government
+# to Ambaro 2022.09, diaspora seats from 2028); Rabe 2032.04–2042.04 (camp constituencies 2033); Hasy since
 # 2042.04. Provisional National Assembly re-elected 2033, 2038, 2043, 2048. No ranks (honour guard volunteers).
 # Honours: pomp low.
 cards:
@@ -21,16 +21,20 @@ cards:
       - {body: pty_z90c3q, zh: "[[pty_z90c3q]]主席", en: "Chair of the [[pty_z90c3q]]", since: "2036.05"}
     career:
       - {when: "1973.06", kind: born, zh: "生于[[div_qnzksj]]旧城，父亲是邮电局职员，母亲开一家裁缝铺", en: "Born in the old town of [[div_qnzksj]]; his father was a post office clerk, his mother kept a tailor's shop"}
+      - {when: "1979–1991", kind: study, zh: "在[[div_qnzksj]]旧城读小学和中学", en: "Primary and secondary school in the old town of [[div_qnzksj]]"}
       - {when: "1991–1996", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Graduated in law from the National University of the United Republic (LLB)"}
-      - {when: "1996–2009", zh: "在[[div_qnzksj]]执业律师，主要代理劳动和土地纠纷案件", en: "Practised as a lawyer in [[div_qnzksj]], mainly in labour and land disputes"}
-      - {when: "2009.09–2017", zh: "当选国民议会议员（公民民主党，安博哈拉第三选区），2014 年连任", en: "Elected to the National Assembly (Civic Democratic Party, Ambohara Third Constituency); re-elected in 2014"}
-      - {when: "2014–2017", zh: "国民议会宪法与法律委员会主席", en: "Chair of the National Assembly's Constitutional and Legal Affairs Committee"}
-      - {when: "2017.11", zh: "随菲沃伊哈雷纳·安德里安齐拉维纳总统（[[per_eca7za]]）和最后一届内阁撤到[[div_56wn6n]]，加入议员团", en: "Withdrew to [[div_56wn6n]] with President Fivoiharena Andriantsilavina ([[per_eca7za]]) and the last cabinet; joined the deputies' caucus"}
-      - {when: "2018–今", zh: "临时国民议会议员", en: "Member of the Provisional National Assembly"}
-      - {when: "2022.04–2032.04", zh: "流亡内阁司法与宪法事务部长，2022 年随政府迁入[[div_pr4aer]]", en: "Minister of Justice and Constitutional Affairs in the cabinet in exile; moved with the government to [[div_pr4aer]] in 2022"}
-      - {when: "2032.04–2042.04", zh: "临时国民议会议长", en: "Speaker of the Provisional National Assembly"}
-      - {when: "2036.05–今", kind: post, body: pty_z90c3q, zh: "[[pty_z90c3q]]主席", en: "Chair of the [[pty_z90c3q]]"}
-      - {when: "2042.04–今", kind: post, body: div_p735rv, zh: "由临时国民议会选为流亡总统，接替[[per_te194x]]", en: "Elected President in exile by the Provisional National Assembly, succeeding [[per_te194x]]"}
+      - {when: "1996–2009", kind: post, line: practice, zh: "在[[div_qnzksj]]执业律师，主要代理劳动和土地纠纷案件", en: "Practised as a lawyer in [[div_qnzksj]], mainly in labour and land disputes"}
+      - {when: "2009.09–2014", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "当选国民议会议员（公民民主党，安博哈拉第三选区），结束律师业务", en: "Elected to the National Assembly (Civic Democratic Party, Ambohara Third Constituency) and wound up his practice"}
+      - {when: "2014.09–2017.11", kind: post, step: up, line: assembly, tier: centre, body: div_p735rv, zh: "连任议员，任国民议会宪法与法律委员会主席", en: "Re-elected, and made Chair of the National Assembly's Constitutional and Legal Affairs Committee"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中随[[per_eca7za]]总统和最后一届内阁撤到[[div_56wn6n]]，加入议员团", en: "In the [[cfl_j7k475]], withdrew to [[div_56wn6n]] with President [[per_eca7za]] and the last cabinet; joined the deputies' caucus"}
+      - {when: "2018–2022.04", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "以 2014 年当选议员的身份保留议席，参加在[[div_56wn6n]]召集的临时国民议会", en: "Kept his seat as a member elected in 2014, sitting in the Provisional National Assembly convened in [[div_56wn6n]]"}
+      - {when: "2022.04–2032.04", kind: post, step: up, line: interior, tier: centre, zh: "流亡内阁司法与宪法事务部长，总统是[[per_3qd710]]，议席仍保留", en: "Minister of Justice and Constitutional Affairs in the cabinet in exile under President [[per_3qd710]], keeping his seat in the Assembly"}
+      - {when: "2022.09", kind: event, zh: "随政府从[[div_56wn6n]]迁入[[div_pr4aer]]，在代表团宾馆旁租屋住下", en: "Moved with the government from [[div_56wn6n]] to [[div_pr4aer]] and took lodgings by the delegation hotel"}
+      - {when: "2023", kind: event, body: pty_z90c3q, zh: "议员团登记为[[pty_z90c3q]]，随之加入，归在宪法派", en: "Joined the [[pty_z90c3q]] when the caucus registered under that name, on its Constitutionalist side"}
+      - {when: "2032.04–2042.04", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "卸下部长，任临时国民议会议长", en: "Left the ministry to be Speaker of the Provisional National Assembly"}
+      - {when: "2033", kind: event, zh: "以议长身份主持难民营代表第一次出席的会议", en: "Presided as Speaker at the first sitting attended by representatives of the refugee camps"}
+      - {when: "2036.05–今", kind: post, step: level, line: party, tier: centre, body: pty_z90c3q, zh: "[[pty_z90c3q]]主席，起初与议长一职兼任", en: "Chair of the [[pty_z90c3q]], an office he held at first along with the Speaker's"}
+      - {when: "2042.04–今", kind: post, step: up, line: executive, tier: centre, body: div_p735rv, zh: "由临时国民议会选为流亡总统，接替[[per_te194x]]；联邦派推出的是[[per_1zjqt4]]，第二年他请此人组阁", en: "Elected President in exile by the Provisional National Assembly in succession to [[per_te194x]]; the Federalists had put up [[per_1zjqt4]], whom he asked the next year to form a cabinet"}
     party: {zh: "[[pty_z90c3q]]（2023 年议员团登记为联盟时加入；此前属公民民主党）", en: "[[pty_z90c3q]] (joined in 2023 when the caucus registered as the Union; earlier the Civic Democratic Party)"}
     member_of: [pty_z90c3q]
     faction: {zh: "宪法派", en: "Constitutionalists"}
@@ -60,17 +64,22 @@ cards:
       - {body: div_p735rv, zh: "内政部长", en: "Minister of the Interior", since: "1994", until: "1999"}
     career:
       - {when: "1951.02", kind: born, zh: "生于[[div_7kqjx0]]，父亲是天主教小学的校长", en: "Born in [[div_7kqjx0]]; his father was headmaster of a Catholic primary school"}
+      - {when: "1957–1969", kind: study, zh: "在[[div_7kqjx0]]读书，小学六年就在父亲的学校里", en: "School in [[div_7kqjx0]], the six primary years of it at his father's own"}
       - {when: "1969–1974", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Graduated in law from the National University of the United Republic (LLB)"}
-      - {when: "1974–1986", zh: "在[[div_qnzksj]]执业律师，兼任联合共和国国立大学法学院讲师", en: "Lawyer in [[div_qnzksj]] and lecturer at the Faculty of Law of the National University of the United Republic"}
-      - {when: "1982", zh: "加入国民统一党", en: "Joined the National Unity Party"}
-      - {when: "1986–2010", zh: "国民议会议员（安德里纳选区），连选连任五次", en: "Member of the National Assembly for Andrina, re-elected five times"}
-      - {when: "1994–1999", kind: post, body: div_p735rv, zh: "内政部长", en: "Minister of the Interior"}
-      - {when: "2000–2005", kind: post, body: div_p735rv, zh: "外交部长", en: "Minister of Foreign Affairs"}
-      - {when: "2005–2010", kind: post, body: div_p735rv, zh: "国民议会议长", en: "Speaker of the National Assembly"}
-      - {when: "2010.09–2017.11", kind: post, body: div_p735rv, zh: "当选联合共和国总统，2015 年连任", en: "Elected President of the United Republic; re-elected in 2015"}
-      - {when: "2017.11", zh: "[[cfl_j7k475]]中率最后一届内阁和部分议员撤到[[div_56wn6n]]", en: "In the [[cfl_j7k475]], led the last cabinet and part of the Assembly to [[div_56wn6n]]"}
-      - {when: "2017.11–2022.03", kind: post, body: div_p735rv, zh: "在[[div_56wn6n]]继续以总统身份主持流亡政府，2018 年召集临时国民议会", en: "Headed the government in exile in [[div_56wn6n]] as President; convened the Provisional National Assembly in 2018"}
-      - {when: "2022.03", zh: "因病辞职，由[[per_3qd710]]继任", en: "Resigned through illness; succeeded by [[per_3qd710]]"}
+      - {when: "1974–1986", kind: post, line: practice, zh: "在[[div_qnzksj]]挂牌执业律师", en: "In practice as a lawyer in [[div_qnzksj]]"}
+      - {when: "1974–1986", kind: side, line: academia, zh: "兼任联合共和国国立大学法学院讲师", en: "Also lecturer at the Faculty of Law of the National University of the United Republic"}
+      - {when: "1982", kind: event, zh: "加入国民统一党", en: "Joined the National Unity Party"}
+      - {when: "1986–2010", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "国民议会议员（安德里纳选区），连选连任五次", en: "Member of the National Assembly for Andrina, re-elected five times"}
+      - {when: "1994–1999", kind: post, step: up, line: interior, tier: centre, body: div_p735rv, zh: "内政部长；牧场登记令是前任下的，由他执行，1994 年 8 月又签字让牧区三县戒严；[[cfl_4ky64q]]停火后他没有辞职，也没有人要他辞", en: "Minister of the Interior; carried out his predecessor's order registering the pastures, and in August 1994 signed the one that put three grazing counties under martial law. After the ceasefire in the [[cfl_4ky64q]] he did not resign, and nobody asked him to"}
+      - {when: "2000–2005", kind: post, step: level, line: foreign, tier: centre, body: div_p735rv, zh: "外交部长，离开内政部的第二年上任", en: "Minister of Foreign Affairs, appointed the year after he left the Interior"}
+      - {when: "2005–2010", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "国民议会议长，任内仍是安德里纳选区的议员", en: "Speaker of the National Assembly, still sitting for Andrina"}
+      - {when: "2010.09–2017.11", kind: post, step: up, line: executive, tier: centre, body: div_p735rv, zh: "当选联合共和国总统；第二个任期碰上经济危机和各地的分离运动", en: "Elected President of the United Republic; his second term ran into the economic crisis and the separatist movements"}
+      - {when: "2015", kind: event, zh: "连任总统，拒绝修宪，把地方自治又推迟下去", en: "Re-elected President; refused to amend the constitution and put off regional self-government once more"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中失去首都，率最后一届内阁和部分议员撤到[[div_56wn6n]]", en: "Lost the capital in the [[cfl_j7k475]] and led the last cabinet and part of the Assembly to [[div_56wn6n]]"}
+      - {when: "2017.11–2022.03", kind: post, step: level, line: executive, tier: centre, body: div_p735rv, zh: "在[[div_56wn6n]]继续以总统身份主持流亡政府，让它作为一方参加[[cfl_saaqj7]]的调解", en: "Headed the government in exile in [[div_56wn6n]] as President, and brought it as a party into the mediation of the [[cfl_saaqj7]]"}
+      - {when: "2018", kind: event, zh: "在[[div_56wn6n]]召集临时国民议会", en: "Convened the Provisional National Assembly in [[div_56wn6n]]"}
+      - {when: "2022.03", kind: resigned, zh: "因病辞职，由[[per_3qd710]]继任", en: "Resigned through illness; succeeded by [[per_3qd710]]"}
+      - {when: "2022.03–2025.08", kind: sick, zh: "在[[div_56wn6n]]养病。有人问起南方的事，他说签字时桌上只有一张地图，图上没有标井；后不后悔，他没有说", en: "Ill in [[div_56wn6n]]. Asked once about the south, he said that there had been only a map on the table when he signed, and no wells were marked on it. He did not say whether he was sorry"}
       - {when: "2025.08", kind: died, zh: "在[[div_56wn6n]]去世，终年 74 岁", en: "Died in [[div_56wn6n]], aged 74"}
     party: {zh: "国民统一党（1982 年入党）；流亡后不再参加党派活动", en: "National Unity Party (joined 1982); took no part in party politics in exile"}
     notes:
@@ -94,22 +103,27 @@ cards:
       - {body: div_p735rv, zh: "流亡总统", en: "President in exile", since: "2022.04", until: "2032.04"}
     career:
       - {when: "1958.11", kind: born, zh: "生于[[div_z0k237]]，父亲是路德宗牧师", en: "Born in [[div_z0k237]], the daughter of a Lutheran pastor"}
+      - {when: "1965–1976", kind: study, zh: "在[[div_z0k237]]读教会小学和公立中学", en: "Mission primary school and state secondary school in [[div_z0k237]]"}
       - {when: "1976–1980", kind: study, zh: "联合共和国国立大学历史系毕业，获文学学士学位", en: "Graduated in history from the National University of the United Republic (BA)"}
-      - {when: "1980–1999", zh: "在[[div_z0k237]]和[[div_qnzksj]]的公立中学教历史，1992 年起任全国教师工会副主席", en: "Taught history at state secondary schools in [[div_z0k237]] and [[div_qnzksj]]; Vice-Chair of the National Teachers' Union from 1992"}
-      - {when: "1999–2017", zh: "当选国民议会议员（社会民主党），此后连选连任", en: "Elected to the National Assembly (Social Democratic Party), re-elected at every election thereafter"}
-      - {when: "2007–2012", zh: "教育部长", en: "Minister of Education"}
-      - {when: "2012–2017", zh: "国民议会副议长", en: "Deputy Speaker of the National Assembly"}
-      - {when: "2017.11–2022.03", zh: "随政府撤到[[div_56wn6n]]，任流亡政府总理", en: "Withdrew with the government to [[div_56wn6n]]; Prime Minister of the government in exile"}
-      - {when: "2022.04–2032.04", kind: post, body: div_p735rv, zh: "由临时国民议会选为流亡总统，接替[[per_eca7za]]", en: "Elected President in exile by the Provisional National Assembly, succeeding [[per_eca7za]]"}
-      - {when: "2022.09", zh: "主持流亡政府从[[div_56wn6n]]迁入[[div_pr4aer]]", en: "Moved the government in exile from [[div_56wn6n]] to [[div_pr4aer]]"}
-      - {when: "2028", zh: "在临时国民议会设立侨民议席，第一次在海外侨民中选举", en: "Gave the diaspora seats in the Provisional National Assembly, with the first election among Ranovans abroad"}
-      - {when: "2032.04", zh: "任满退休，由[[per_te194x]]继任", en: "Retired at the end of her term; succeeded by [[per_te194x]]"}
+      - {when: "1980–1984", kind: post, line: school, zh: "回到[[div_z0k237]]，在公立中学教历史", en: "Went back to [[div_z0k237]] to teach history at a state secondary school"}
+      - {when: "1984–1999", kind: post, step: level, line: school, zh: "调到[[div_qnzksj]]的公立中学，仍教历史", en: "Transferred to a state secondary school in [[div_qnzksj]], still teaching history"}
+      - {when: "1992–1999", kind: side, line: union, body: org_mshcef, zh: "[[org_mshcef]]副主席，课照上，不脱产", en: "Vice-Chair of the [[org_mshcef]] while keeping her classes"}
+      - {when: "1999–2007", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "当选国民议会议员（社会民主党），离开讲台；此后历届连任", en: "Elected to the National Assembly for the Social Democratic Party and gave up teaching; re-elected at every election after that"}
+      - {when: "2007–2012", kind: post, step: up, line: social, tier: centre, zh: "由议员入阁，任教育部长，管起自己教过书的公立中学", en: "Joined the cabinet from the Assembly as Minister of Education, in charge of the schools she had once taught in"}
+      - {when: "2012–2017.11", kind: post, step: down, line: assembly, tier: centre, body: div_p735rv, zh: "离开内阁，回议会任联合共和国国民议会副议长", en: "Left the cabinet and went back to the Assembly as its Deputy Speaker"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中随最后一届内阁撤到[[div_56wn6n]]", en: "Withdrew to [[div_56wn6n]] with the last cabinet in the [[cfl_j7k475]]"}
+      - {when: "2017.11–2022.03", kind: post, step: up, line: executive, tier: centre, zh: "流亡政府总理，在[[div_56wn6n]]组阁，总统是[[per_eca7za]]", en: "Prime Minister of the government in exile in [[div_56wn6n]] under President [[per_eca7za]]"}
+      - {when: "2022.04–2032.04", kind: post, step: up, line: executive, tier: centre, body: div_p735rv, zh: "由临时国民议会选为流亡总统，接替[[per_eca7za]]；[[cfl_errmnk]]时守备队老兵来信讨抚恤，政府回信说没有钱，底稿她一直留着", en: "Elected President in exile by the Provisional National Assembly, succeeding [[per_eca7za]]; during the [[cfl_errmnk]] the garrison's old soldiers wrote to claim their pensions, and she kept the draft of the reply that said there was no money"}
+      - {when: "2022.09", kind: event, zh: "主持政府从[[div_56wn6n]]迁入[[div_pr4aer]]，借要塞东墙边的旧军官宿舍办公", en: "Moved the government from [[div_56wn6n]] to [[div_pr4aer]], into the fortress's old officers' quarters by the east wall, on loan"}
+      - {when: "2023", kind: event, body: pty_z90c3q, zh: "加入由议员团登记而成的[[pty_z90c3q]]", en: "Joined the [[pty_z90c3q]], as the deputies' caucus was now registered"}
+      - {when: "2028", kind: event, zh: "在临时国民议会设立侨民议席，海外侨民第一次投票", en: "Gave the diaspora seats in the Provisional National Assembly; Ranovans abroad voted for the first time"}
+      - {when: "2032.04–2037.05", kind: retired, zh: "任满退休，由[[per_te194x]]继任，留在[[div_pr4aer]]居住", en: "Retired at the end of her term, succeeded by [[per_te194x]], and stayed on in [[div_pr4aer]]"}
       - {when: "2037.05", kind: died, zh: "在[[div_pr4aer]]去世，终年 78 岁", en: "Died in [[div_pr4aer]], aged 78"}
     party: {zh: "[[pty_z90c3q]]（2023 年加入；此前属社会民主党）", en: "[[pty_z90c3q]] (joined 2023; earlier the Social Democratic Party)"}
     member_of: [pty_z90c3q]
     notes:
-      zh: "凡贾扎拉·兰德里安塔尼是拉诺瓦联合共和国的第二任流亡总统，也是唯一的女总统。她是牧师的女儿，当了近二十年中学历史教师和教师工会干部，1999 年进入国民议会，当过教育部长和议会副议长。大分裂后她随政府撤到萨马伊，在拉贝里沃总统手下任流亡政府总理。2022 年她当选流亡总统，同年把政府从萨马伊迁到刚成立的安巴罗托管地，在旧要塞东墙边借了一座仓库办公。她任内设立了侨民议席，开始为难民成批签发身份证明。她卸任后住在安巴罗，2037 年去世，葬在要塞墙外的共和国墓园。她的儿子桑博马米·兰德里安塔尼现任流亡政府总理。"
-      en: "Fanjazara Randriantany was the second President in exile of the United Republic of Ranova and its only woman president. A pastor's daughter, she spent nearly twenty years as a secondary history teacher and teachers' union officer, entered the National Assembly in 1999 and served as Minister of Education and Deputy Speaker. After the Sundering she withdrew with the government to Samay and was Prime Minister in exile under President Andriantsilavina. Elected President in exile in 2022, she moved the government that year from Samay to the newly founded Ambaro trust territory, working out of a borrowed warehouse by the old fortress's east wall. Her term created the diaspora seats and began the issue of identity papers to refugees in bulk. She stayed in Ambaro after leaving office, died in 2037 and is buried in the Republic Cemetery outside the fortress walls. Her son, Sambomamy Randriantany, is now Prime Minister in exile."
+      zh: "凡贾扎拉·兰德里安塔尼是拉诺瓦联合共和国的第二任流亡总统，也是唯一的女总统。她是牧师的女儿，当了近二十年中学历史教师和教师工会干部，1999 年进入国民议会，当过教育部长和议会副议长。大分裂后她随政府撤到萨马伊，在安德里安齐拉维纳总统手下任流亡政府总理。2022 年她当选流亡总统，同年把政府从萨马伊迁到刚成立的安巴罗托管地，在旧要塞东墙边借了军官宿舍办公。她任内设立了侨民议席，开始为难民成批签发身份证明。她卸任后住在安巴罗，2037 年去世，葬在要塞墙外的共和国墓园。她的儿子桑博马米·兰德里安塔尼现任流亡政府总理。"
+      en: "Fanjazara Randriantany was the second President in exile of the United Republic of Ranova and its only woman president. A pastor's daughter, she spent nearly twenty years as a secondary history teacher and teachers' union officer, entered the National Assembly in 1999 and served as Minister of Education and Deputy Speaker. After the Sundering she withdrew with the government to Samay and was Prime Minister in exile under President Andriantsilavina. Elected President in exile in 2022, she moved the government that year from Samay to the newly founded Ambaro trust territory, working out of the borrowed officers' quarters by the old fortress's east wall. Her term created the diaspora seats and began the issue of identity papers to refugees in bulk. She stayed in Ambaro after leaving office, died in 2037 and is buried in the Republic Cemetery outside the fortress walls. Her son, Sambomamy Randriantany, is now Prime Minister in exile."
     honours:
       - {order: ord_pd0tm4, grade: grand_collar, years: [2022], note: {zh: "流亡总统当然", en: "ex officio as President in exile"}}
       - {order: ord_44zchk, years: [2012]}
@@ -127,17 +141,20 @@ cards:
       - {body: div_p735rv, zh: "流亡总统", en: "President in exile", since: "2032.04", until: "2042.04"}
     career:
       - {when: "1966.03", kind: born, zh: "生于[[div_xfvevz]]，父亲是港口的驳船船主", en: "Born in [[div_xfvevz]]; his father owned lighters in the harbour"}
+      - {when: "1972–1984", kind: study, zh: "在[[div_xfvevz]]读小学和中学", en: "Went through school in [[div_xfvevz]]"}
       - {when: "1984–1989", kind: study, zh: "联合共和国国立理工学院土木工程系毕业，获工学学士学位", en: "Graduated in civil engineering from the National Polytechnic of the United Republic (BEng)"}
-      - {when: "1989–2004", zh: "公共工程部道路司工程师、处长，主持修建五号国道西段", en: "Engineer and head of division in the Roads Department of the Ministry of Public Works; ran the building of the western section of National Road 5"}
-      - {when: "2004–2014", zh: "公共工程部道路司司长", en: "Director of the Roads Department, Ministry of Public Works"}
-      - {when: "2014.09–2017", zh: "当选国民议会议员（国民统一党，贝洛瓦选区）", en: "Elected to the National Assembly (National Unity Party, Belova constituency)"}
-      - {when: "2017.11", zh: "随政府撤到[[div_56wn6n]]", en: "Withdrew with the government to [[div_56wn6n]]"}
-      - {when: "2018–2022", zh: "流亡政府驻萨马伊难民营专员，组织营地的供水和登记", en: "Commissioner for the refugee camps in Samay for the government in exile; organised the camps' water supply and registration"}
-      - {when: "2022.04–2032.04", zh: "流亡内阁难民与侨民事务部长", en: "Minister of Refugees and the Diaspora in the cabinet in exile"}
-      - {when: "2032.04–2042.04", kind: post, body: div_p735rv, zh: "由临时国民议会选为流亡总统，接替[[per_3qd710]]", en: "Elected President in exile by the Provisional National Assembly, succeeding [[per_3qd710]]"}
-      - {when: "2033", zh: "在难民营中设立十六个选区，难民第一次参加临时国民议会选举，[[pty_462jtr]]赢得全部营地议席", en: "Created sixteen constituencies in the refugee camps; refugees voted for the Provisional National Assembly for the first time, and the [[pty_462jtr]] won every camp seat"}
-      - {when: "2042.04", zh: "任满退休，同时放弃议席，由[[per_15wd52]]继任", en: "Retired at the end of his term and gave up his seat; succeeded by [[per_15wd52]]"}
-      - {when: "2042–今", zh: "住在[[div_pr4aer]]，在第三营地的夜校教算术", en: "Lives in [[div_pr4aer]], teaching arithmetic at the night school of Camp Three"}
+      - {when: "1989–1996", kind: post, line: works, tier: centre, zh: "公共工程部道路司工程师，多半时候在各地工地上", en: "Engineer in the Roads Department of the Ministry of Public Works, mostly out on site"}
+      - {when: "1996–2004", kind: post, step: up, line: works, tier: centre, zh: "公共工程部道路司处长，主持修建五号国道西段", en: "Head of division in the Roads Department; ran the building of the western section of National Road 5"}
+      - {when: "2004–2014", kind: post, step: up, line: works, tier: centre, zh: "公共工程部道路司司长", en: "Director of the Roads Department, Ministry of Public Works"}
+      - {when: "2014.09–2017.11", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "当选国民议会议员（国民统一党，贝洛瓦选区），离开公共工程部", en: "Elected to the National Assembly for the National Unity Party in the Belova constituency and left the ministry"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中随政府撤到[[div_56wn6n]]", en: "In the [[cfl_j7k475]], withdrew with the government to [[div_56wn6n]]"}
+      - {when: "2018–2022.04", kind: post, step: level, line: social, abroad: div_gebca7, zh: "流亡政府驻萨马伊难民营专员，给营地接水、造登记册，议席仍保留", en: "The government in exile's commissioner for the refugee camps in Samay, laying on water and drawing up the registers; he kept his seat in the Assembly"}
+      - {when: "2022.04–2032.04", kind: post, step: up, line: social, tier: centre, zh: "流亡内阁难民与侨民事务部长，是内阁里最熟悉营地的人", en: "Minister of Refugees and the Diaspora in the cabinet in exile, which had nobody who knew the camps better"}
+      - {when: "2023", kind: event, body: pty_z90c3q, zh: "加入[[pty_z90c3q]]", en: "Joined the [[pty_z90c3q]]"}
+      - {when: "2032.04–2042.04", kind: post, step: up, line: executive, tier: centre, body: div_p735rv, zh: "由临时国民议会选为流亡总统，接替[[per_3qd710]]", en: "Elected President in exile by the Provisional National Assembly, succeeding [[per_3qd710]]"}
+      - {when: "2033", kind: event, body: div_p735rv, zh: "不顾几位老议员反对，在难民营设立十六个选区；难民第一次投票，[[pty_462jtr]]赢得全部营地议席", en: "Over the objections of several old deputies, created sixteen constituencies in the refugee camps; refugees voted for the first time and the [[pty_462jtr]] won every camp seat"}
+      - {when: "2042.04", kind: event, zh: "任满卸任，同时放弃议席，由[[per_15wd52]]继任", en: "Left office at the end of his term and gave up his seat; succeeded by [[per_15wd52]]"}
+      - {when: "2042–今", kind: retired, zh: "住在[[div_pr4aer]]，在第三营地的夜校教算术", en: "Lives in [[div_pr4aer]], teaching arithmetic at the night school of Camp Three"}
     party: {zh: "[[pty_z90c3q]]（2023 年加入；此前属国民统一党）", en: "[[pty_z90c3q]] (joined 2023; earlier the National Unity Party)"}
     member_of: [pty_z90c3q]
     notes:
@@ -161,22 +178,25 @@ cards:
       - {body: div_p735rv, zh: "临时国民议会议员", en: "Member of the Provisional National Assembly", since: "2018"}
     career:
       - {when: "1986.07", kind: born, zh: "生于[[div_qnzksj]]，母亲是中学历史教师[[per_3qd710]]，父亲是铁路工程师", en: "Born in [[div_qnzksj]]; his mother was the history teacher [[per_3qd710]], his father a railway engineer"}
+      - {when: "1992–2004", kind: study, zh: "在[[div_qnzksj]]读小学和中学，毕业那几年母亲已是议员", en: "School in [[div_qnzksj]]; his mother was in the Assembly by the time he finished"}
       - {when: "2004–2009", kind: study, zh: "联合共和国国立大学经济系毕业，获经济学学士、硕士学位", en: "Bachelor's and master's degrees in economics from the National University of the United Republic"}
-      - {when: "2009–2014", zh: "国家计划部地区发展司科员、副处长", en: "Desk officer and deputy head of division in the Regional Development Department of the Ministry of National Planning"}
-      - {when: "2014.09–2017", zh: "以 28 岁当选国民议会议员（社会民主党，安博哈拉第五选区），是该届最年轻的议员", en: "Elected to the National Assembly at 28 (Social Democratic Party, Ambohara Fifth Constituency), the youngest member of that Assembly"}
-      - {when: "2017.11", zh: "随政府撤到[[div_56wn6n]]", en: "Withdrew with the government to [[div_56wn6n]]"}
-      - {when: "2018–今", kind: post, body: div_p735rv, zh: "临时国民议会议员", en: "Member of the Provisional National Assembly"}
-      - {when: "2018–2022", zh: "流亡内阁秘书处副秘书长", en: "Deputy Secretary of the Cabinet in exile"}
-      - {when: "2022–2033", zh: "流亡政府驻[[div_56918f]]代表处代表，负责侨汇和证件事务", en: "Head of the government in exile's mission in [[div_56918f]], handling remittances and papers"}
-      - {when: "2033–2038", zh: "流亡内阁财政部长", en: "Minister of Finance in the cabinet in exile"}
-      - {when: "2038–2043", zh: "流亡内阁国家统一与和解部长", en: "Minister of National Unity and Reconciliation in the cabinet in exile"}
-      - {when: "2043.11–今", kind: post, body: div_p735rv, zh: "总理，领导[[pty_z90c3q]]与[[pty_0zbc52]]的联合内阁", en: "Prime Minister, leading a cabinet of the [[pty_z90c3q]] and the [[pty_0zbc52]]"}
+      - {when: "2009–2014", kind: post, line: finance, tier: centre, zh: "国家计划部地区发展司科员、副处长", en: "Desk officer and then deputy head of division in the Regional Development Department of the Ministry of National Planning"}
+      - {when: "2014.09–2017.11", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "以 28 岁当选国民议会议员（社会民主党，安博哈拉第五选区），是该届最年轻的议员", en: "Elected to the National Assembly at 28 (Social Democratic Party, Ambohara Fifth Constituency), the youngest member of that Assembly"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中随政府撤到[[div_56wn6n]]", en: "Went with the government to [[div_56wn6n]] in the [[cfl_j7k475]]"}
+      - {when: "2018–今", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "临时国民议会议员，凭 2014 年选上的议席留任至今", en: "Member of the Provisional National Assembly, by right of the seat he won in 2014"}
+      - {when: "2018–2022", kind: post, step: level, line: executive, tier: centre, zh: "流亡内阁秘书处副秘书长，政府当时在[[div_56wn6n]]办公", en: "Deputy Secretary of the Cabinet in exile, which was then working from [[div_56wn6n]]"}
+      - {when: "2022–2033", kind: post, step: up, line: foreign, abroad: div_3w5wwh, zh: "流亡政府驻[[div_56918f]]代表处代表，管侨汇和证件；[[cfl_errmnk]]里死去的外籍船员，有六户人家的信是他代写的", en: "Head of the government in exile's mission in [[div_56918f]], handling remittances and papers; wrote letters for the families of six foreign seamen killed in the [[cfl_errmnk]]"}
+      - {when: "2023", kind: event, body: pty_z90c3q, zh: "加入[[pty_z90c3q]]，是其中最年轻的老议员", en: "Joined the [[pty_z90c3q]] as the youngest of its old deputies"}
+      - {when: "2033–2038", kind: post, step: up, line: finance, tier: centre, zh: "调回[[div_pr4aer]]，任流亡内阁财政部长", en: "Recalled to [[div_pr4aer]] as Minister of Finance in the cabinet in exile"}
+      - {when: "2038–2043.11", kind: post, step: level, line: interior, tier: centre, zh: "流亡内阁国家统一与和解部长，主张承认岛上现有的国家", en: "Minister of National Unity and Reconciliation in the cabinet in exile, arguing for the island's existing states to be accepted"}
+      - {when: "2042.04", kind: defeated, zh: "临时国民议会选流亡总统，联邦派推他出来，输给宪法派的[[per_15wd52]]", en: "Put up by the Federalists when the Provisional National Assembly chose a president in exile; lost to the Constitutionalist [[per_15wd52]]"}
+      - {when: "2043.11–今", kind: post, step: up, line: executive, tier: centre, body: div_p735rv, zh: "总理，领导[[pty_z90c3q]]与[[pty_0zbc52]]的联合内阁", en: "Prime Minister, leading a cabinet of the [[pty_z90c3q]] and the [[pty_0zbc52]]"}
     party: {zh: "[[pty_z90c3q]]（2023 年加入；此前属社会民主党）", en: "[[pty_z90c3q]] (joined 2023; earlier the Social Democratic Party)"}
     member_of: [pty_z90c3q]
     faction: {zh: "联邦派", en: "Federalists"}
     notes:
-      zh: "桑博马米·兰德里安塔尼是拉诺瓦联合共和国流亡政府的总理，是前流亡总统凡贾扎拉·兰德里安塔尼的儿子。他学经济，在国家计划部做了五年地区发展工作，2014 年以二十八岁当选议员，是大分裂前最后一届国民议会中最年轻的一位，因此也是联盟里最年轻的老议员。流亡后他在马哈维洛代表处管了十一年侨汇和证件，又先后当过财政部长和国家统一与和解部长。2043 年起任总理，主持联盟与侨联的联合内阁。他属联邦派，主张承认岛上现有的国家、在和谈中另起一部联邦宪法，在这一点上与联盟里的宪法派分歧不小。他会说卡西里语，每年联合共和国日都去母亲墓前献凤凰木花。"
-      en: "Sambomamy Randriantany is Prime Minister of the United Republic of Ranova's government in exile and the son of the former President in exile Fanjazara Randriantany. An economist, he worked for five years on regional development at the Ministry of National Planning and in 2014, at twenty-eight, was elected the youngest member of the last pre-Sundering National Assembly, which makes him the youngest of the Union's old deputies. In exile he ran remittances and papers at the Mahavelo mission for eleven years, then served as Minister of Finance and as Minister of National Unity and Reconciliation. Since 2043 he has been Prime Minister of the Union and Federation coalition cabinet. A Federalist, he wants the island's existing states accepted and a new federal constitution written at the talks, which sets him well apart from the Union's Constitutionalists. He speaks Kasiri, and every Day of the United Republic he lays flame-tree flowers on his mother's grave."
+      zh: "桑博马米·兰德里安塔尼是拉诺瓦联合共和国流亡政府的总理，是前流亡总统凡贾扎拉·兰德里安塔尼的儿子。他学经济，在国家计划部做了五年地区发展工作，2014 年以二十八岁当选议员，是大分裂前最后一届国民议会中最年轻的一位，因此也是联盟里最年轻的老议员。流亡后他在马哈维洛代表处管了十一年侨汇和证件，又先后当过财政部长和国家统一与和解部长。2042 年联邦派推他竞选流亡总统，输给了兰托·哈西。2043 年起任总理，主持联盟与侨联的联合内阁。他属联邦派，主张承认岛上现有的国家、在和谈中另起一部联邦宪法，在这一点上与联盟里的宪法派分歧不小。他会说卡西里语，每年联合共和国日都去母亲墓前献凤凰木花。"
+      en: "Sambomamy Randriantany is Prime Minister of the United Republic of Ranova's government in exile and the son of the former President in exile Fanjazara Randriantany. An economist, he worked for five years on regional development at the Ministry of National Planning and in 2014, at twenty-eight, was elected the youngest member of the last pre-Sundering National Assembly, which makes him the youngest of the Union's old deputies. In exile he ran remittances and papers at the Mahavelo mission for eleven years, then served as Minister of Finance and as Minister of National Unity and Reconciliation. In 2042 the Federalists put him up for President in exile, and he lost to Lanto Hasy. Since 2043 he has been Prime Minister of the Union and Federation coalition cabinet. A Federalist, he wants the island's existing states accepted and a new federal constitution written at the talks, which sets him well apart from the Union's Constitutionalists. He speaks Kasiri, and every United Republic Day he lays flame-tree flowers on his mother's grave."
     honours:
       - {order: ord_44zchk, years: [2043]}
     look: "greying close-cropped hair, neat grey moustache, rectangular glasses, medium build"
@@ -191,21 +211,26 @@ cards:
     posts:
       - {body: div_p735rv, zh: "外交部长", en: "Minister of Foreign Affairs", since: "2038.03"}
     career:
-      - {when: "1975.10", kind: born, zh: "生于[[div_k1g6r6]]，家里在港口经营茶叶和桐油生意", en: "Born in [[div_k1g6r6]] to a family in the port's tea and tung-oil trade"}
+      - {when: "1975.10", kind: born, zh: "生于[[div_k1g6r6]]，家里经营茶叶和桐油生意", en: "Born in [[div_k1g6r6]] to a family in the tea and tung-oil trade"}
+      - {when: "1981–1993", kind: study, zh: "在[[div_k1g6r6]]读完小学和中学", en: "Primary and secondary school in [[div_k1g6r6]]"}
       - {when: "1993–1998", kind: study, zh: "联合共和国国立大学外语系毕业，主修英语和汉语，获文学学士学位", en: "Graduated in English and Chinese from the Department of Foreign Languages of the National University of the United Republic (BA)"}
-      - {when: "1998–2004", zh: "联合共和国外交部亚洲司科员", en: "Desk officer in the Asia Department of the United Republic's Foreign Ministry"}
-      - {when: "2004–2009", zh: "联合共和国驻中国大使馆二等秘书、一等秘书", en: "Second and then First Secretary at the United Republic's Embassy in China"}
-      - {when: "2009–2017", zh: "外交部亚洲司副司长，2014 年起任司长", en: "Deputy Director of the Foreign Ministry's Asia Department; Director from 2014"}
-      - {when: "2017.11", zh: "随外交部的一部分人员撤到[[div_56wn6n]]，家人留在[[div_k1g6r6]]", en: "Withdrew to [[div_56wn6n]] with part of the Foreign Ministry's staff; his family stayed in [[div_k1g6r6]]"}
-      - {when: "2018–2027", zh: "流亡政府驻[[div_56wn6n]]代表处代表", en: "Head of the government in exile's mission in [[div_56wn6n]]"}
-      - {when: "2027–2038", zh: "驻外代表处首席代表", en: "Chief Representative of the Missions Abroad"}
-      - {when: "2038.03–今", kind: post, body: div_p735rv, zh: "外交部长", en: "Minister of Foreign Affairs"}
+      - {when: "1998–2004", kind: post, line: foreign, tier: centre, zh: "联合共和国外交部亚洲司科员，经办同亚洲各国来往的文书", en: "Desk officer in the Asia Department of the United Republic's Foreign Ministry, handling correspondence with Asian states"}
+      - {when: "2004–2007", kind: post, step: up, line: foreign, abroad: country:CN, zh: "派往北京，任联合共和国驻中国大使馆二等秘书", en: "Posted to Beijing as Second Secretary at the United Republic's Embassy in China"}
+      - {when: "2007–2009", kind: post, step: up, line: foreign, abroad: country:CN, zh: "联合共和国驻中国大使馆一等秘书", en: "First Secretary at the same embassy"}
+      - {when: "2009–2014", kind: post, step: up, line: foreign, tier: centre, zh: "回国任外交部亚洲司副司长", en: "Came home to be Deputy Director of the Foreign Ministry's Asia Department"}
+      - {when: "2014–2017.11", kind: post, step: up, line: foreign, tier: centre, zh: "外交部亚洲司司长，是这个司的末任司长", en: "Director of the Asia Department until the ministry broke up"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中随外交部的一部分人员撤到[[div_56wn6n]]，家人留在[[div_k1g6r6]]", en: "In the [[cfl_j7k475]], withdrew to [[div_56wn6n]] with part of the Foreign Ministry's staff; his family stayed in [[div_k1g6r6]]"}
+      - {when: "2018–2027", kind: post, step: level, line: foreign, abroad: div_gebca7, zh: "流亡政府驻[[div_56wn6n]]代表处代表，头两年替没有编制的旧同事[[per_k3zgjr]]找些翻译的零活", en: "Head of the government in exile's mission in [[div_56wn6n]]; for the first two years found odd translation jobs for an old colleague without a post, [[per_k3zgjr]]"}
+      - {when: "2023", kind: event, body: pty_z90c3q, zh: "加入[[pty_z90c3q]]，后来是联邦派的主要人物", en: "Joined the [[pty_z90c3q]], in which he became a leading Federalist"}
+      - {when: "2027–2038.03", kind: post, step: up, line: foreign, tier: centre, zh: "驻外代表处首席代表，维持同少数承认国的往来", en: "Chief Representative of the Missions Abroad, keeping up relations with the few states that recognise the government"}
+      - {when: "2030", kind: event, zh: "[[cfl_s4jc3z]]期间[[div_k1g6r6]]的家信断了，停火以后才又收到", en: "Letters from his family in [[div_k1g6r6]] stopped during the [[cfl_s4jc3z]] and came again only after the guns fell silent"}
+      - {when: "2038.03–今", kind: post, step: up, line: foreign, tier: centre, body: div_p735rv, zh: "外交部长；首席代表一职交给副手出身的[[per_w3qsxg]]", en: "Minister of Foreign Affairs; handed the missions to his former deputy [[per_w3qsxg]]"}
     party: {zh: "[[pty_z90c3q]]（2023 年入党）", en: "[[pty_z90c3q]] (joined 2023)"}
     member_of: [pty_z90c3q]
     faction: {zh: "联邦派", en: "Federalists"}
     notes:
-      zh: "程国良是拉诺瓦联合共和国流亡政府的外交部长，出身鹿鸣的华裔商人家庭。他在联合共和国外交部做了十九年亚洲事务，在驻中国大使馆工作过五年，大分裂时是亚洲司司长。2017 年他随外交部的一部分人员撤到萨马伊，家人留在了鹿鸣，那里后来成了大衡王朝的港口。他在萨马伊代表处做了九年代表，又做了十一年驻外代表处首席代表，维持着流亡政府与少数承认国之间的往来。2038 年起任外交部长，是联盟中联邦派的主要人物。他每年联合共和国日用中文和拉诺瓦语各写一篇致侨民书。他从未回过鹿鸣，与家人只通信。"
-      en: "Cheng Guoliang is Minister of Foreign Affairs of the United Republic of Ranova's government in exile, from a Chinese merchant family of Luming. He spent nineteen years on Asian affairs at the United Republic's Foreign Ministry, five of them at the embassy in China, and at the Sundering was Director of the Asia Department. In 2017 he withdrew to Samay with part of the ministry's staff, while his family stayed in Luming, which became a port of the Great Heng Dynasty. He headed the Samay mission for nine years and the Missions Abroad for eleven, keeping up the government in exile's dealings with the few states that recognise it. Foreign Minister since 2038, he is a leading figure of the Union's Federalists. Every Day of the United Republic he writes a letter to the diaspora in Chinese and in Ranovan. He has never been back to Luming and keeps in touch with his family only by letter."
+      zh: "程国良是拉诺瓦联合共和国流亡政府的外交部长，出身鹿鸣的华裔商人家庭。他在联合共和国外交部做了十九年亚洲事务，在驻中国大使馆工作过五年，大分裂时是亚洲司司长。2017 年他随外交部的一部分人员撤到萨马伊，家人留在了鹿鸣，那里后来归了大衡王朝。他在萨马伊代表处做了九年代表，又做了十一年驻外代表处首席代表，维持着流亡政府与少数承认国之间的往来。2038 年起任外交部长，是联盟中联邦派的主要人物。他每年联合共和国日用中文和拉诺瓦语各写一篇致侨民书。他从未回过鹿鸣，与家人只通信。"
+      en: "Cheng Guoliang is Minister of Foreign Affairs of the United Republic of Ranova's government in exile, from a Chinese merchant family of Luming. He spent nineteen years on Asian affairs at the United Republic's Foreign Ministry, five of them at the embassy in China, and at the Sundering was Director of the Asia Department. In 2017 he withdrew to Samay with part of the ministry's staff, while his family stayed in Luming, which became part of the Great Heng Dynasty. He headed the Samay mission for nine years and the Missions Abroad for eleven, keeping up the government in exile's dealings with the few states that recognise it. Foreign Minister since 2038, he is a leading figure of the Union's Federalists. Every United Republic Day he writes a letter to the diaspora in Chinese and in Ranovan. He has never been back to Luming and keeps in touch with his family only by letter."
     honours:
       - {order: ord_44zchk, years: [2027]}
     look: "thin white hair parted at the side, gold-rimmed glasses, clean-shaven, slight build"
@@ -224,14 +249,16 @@ cards:
     career:
       - {when: "1993.04", kind: born, zh: "生于[[div_qnzksj]]，父亲是税务局职员", en: "Born in [[div_qnzksj]]; her father was a tax office clerk"}
       - {when: "2011–2016", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Graduated in law from the National University of the United Republic (LLB)"}
-      - {when: "2016–2018", zh: "在[[div_qnzksj]]一家律师事务所实习", en: "Trainee at a law firm in [[div_qnzksj]]"}
-      - {when: "2018.03", zh: "[[cfl_ppt006]]中随家人逃到[[div_56wn6n]]，次年以难民身份移居美国", en: "Fled with her family to [[div_56wn6n]] in the [[cfl_ppt006]]; resettled in the United States as a refugee the following year"}
-      - {when: "2020–2023", zh: "洛杉矶一所法学院毕业，获法律博士学位，考取加利福尼亚律师执照", en: "Juris Doctor from a law school in Los Angeles; admitted to the California bar"}
-      - {when: "2023–2043", zh: "在洛杉矶执业移民和庇护律师，2029 年创办拉诺瓦庇护申请人法律诊所", en: "Immigration and asylum lawyer in Los Angeles; founded the Ranovan Asylum Seekers' Legal Clinic in 2029"}
-      - {when: "2028", zh: "加入[[pty_0zbc52]]", en: "Joined the [[pty_0zbc52]]"}
-      - {when: "2033–今", kind: post, body: div_p735rv, zh: "当选临时国民议会议员（侨民代表，北美选区），此后连选连任", en: "Elected to the Provisional National Assembly as a diaspora representative (North America constituency), re-elected since"}
-      - {when: "2038–2043", zh: "[[pty_0zbc52]]副主席", en: "Vice-Chair of the [[pty_0zbc52]]"}
-      - {when: "2043.11–今", kind: post, body: div_p735rv, zh: "难民与侨民事务部长，迁居[[div_pr4aer]]", en: "Minister of Refugees and the Diaspora; moved to [[div_pr4aer]]"}
+      - {when: "2016–2018", kind: post, line: practice, zh: "[[div_qnzksj]]一家律师事务所的实习律师", en: "Trainee at a law firm in [[div_qnzksj]]"}
+      - {when: "2018.03–2019", kind: exile, abroad: div_gebca7, zh: "[[cfl_ppt006]]打响，实习中断，随家人逃到[[div_56wn6n]]", en: "The [[cfl_ppt006]] cut short her traineeship; fled with her family to [[div_56wn6n]]"}
+      - {when: "2019", kind: event, abroad: div_x2z14w, zh: "以难民身份移居洛杉矶", en: "Resettled in Los Angeles as a refugee"}
+      - {when: "2020–2023", kind: study, abroad: div_x2z14w, zh: "在洛杉矶一所法学院从头再读，获法律博士学位，考取加利福尼亚律师执照", en: "Went through law school again in Los Angeles (Juris Doctor) and was admitted to the California bar"}
+      - {when: "2023–2029", kind: post, step: level, line: practice, abroad: div_x2z14w, zh: "在洛杉矶一家事务所做移民和庇护律师", en: "Immigration and asylum lawyer with a firm in Los Angeles"}
+      - {when: "2028", kind: event, body: pty_0zbc52, zh: "加入[[pty_0zbc52]]，归在人权派", en: "Joined the [[pty_0zbc52]] and its Human Rights Wing"}
+      - {when: "2029–2043.11", kind: post, step: level, line: practice, abroad: div_x2z14w, zh: "离开事务所，创办拉诺瓦庇护申请人法律诊所，自己也照样出庭", en: "Left the firm to found the Ranovan Asylum Seekers' Legal Clinic, and went on appearing in court herself"}
+      - {when: "2033–今", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "当选临时国民议会议员（侨民代表，北美选区），此后连选连任", en: "Elected to the Provisional National Assembly as a diaspora representative (North America constituency), re-elected since"}
+      - {when: "2038–2043", kind: side, line: party, body: pty_0zbc52, zh: "[[pty_0zbc52]]副主席，入阁时卸下", en: "Vice-Chair of the [[pty_0zbc52]] until she joined the cabinet"}
+      - {when: "2043.11–今", kind: post, step: up, line: social, tier: centre, body: div_p735rv, zh: "难民与侨民事务部长，迁居[[div_pr4aer]]；签发证件改为到各营地流动办理，又说动三国承认这种证件", en: "Minister of Refugees and the Diaspora; moved to [[div_pr4aer]], sent the issue of papers round the camps on mobile teams and persuaded three states to accept them"}
     party: {zh: "[[pty_0zbc52]]（2028 年加入）", en: "[[pty_0zbc52]] (joined 2028)"}
     member_of: [pty_0zbc52]
     faction: {zh: "人权派", en: "Human Rights Wing"}
@@ -254,14 +281,14 @@ cards:
       - {body: div_p735rv, zh: "国家统一与和解部长", en: "Minister of National Unity and Reconciliation", since: "2048.11"}
     career:
       - {when: "2011.09", kind: born, zh: "生于[[div_wzx2kn]]，父亲是乡村小学教师，母亲种菜", en: "Born in [[div_wzx2kn]]; her father taught at a village school, her mother grew vegetables"}
-      - {when: "2018", zh: "[[cfl_ppt006]]中父亲失踪，随母亲逃到[[div_56wn6n]]，住进[[div_5sev3r]]附近的难民营", en: "Her father went missing in the [[cfl_ppt006]]; fled with her mother to [[div_56wn6n]] and lived in a refugee camp near [[div_5sev3r]]"}
-      - {when: "2022–2029", zh: "随母亲迁到[[div_pr4aer]]第三营地，在营地学校读完中学", en: "Moved with her mother to Camp Three at [[div_pr4aer]] and finished secondary school at the camp school"}
-      - {when: "2029–2034", kind: study, zh: "获奖学金入萨马伊大学法学院，辅修调解与和平研究，获法学学士学位", en: "On a scholarship, graduated in law from the University of Samay with a minor in mediation and peace studies (LLB)"}
-      - {when: "2034–2038", zh: "[[div_pr4aer]]营地法律援助站法律工作者，帮助寻找失踪亲属和办理财产登记", en: "Legal worker at the [[div_pr4aer]] camp legal aid post, tracing missing relatives and recording property claims"}
-      - {when: "2038–2043", zh: "当选[[div_pr4aer]]第三营地委员会委员，2040 年起任主任", en: "Elected to the Camp Three committee at [[div_pr4aer]]; its chair from 2040"}
-      - {when: "2041", zh: "加入[[pty_z90c3q]]", en: "Joined the [[pty_z90c3q]]"}
-      - {when: "2043.11–2048.11", zh: "流亡内阁国家统一与和解部副部长，主管失踪者档案", en: "Deputy Minister of National Unity and Reconciliation in the cabinet in exile, in charge of the missing persons' register"}
-      - {when: "2048.11–今", kind: post, body: div_p735rv, zh: "国家统一与和解部长", en: "Minister of National Unity and Reconciliation"}
+      - {when: "2018–2022", kind: exile, abroad: div_gebca7, zh: "[[cfl_ppt006]]中父亲失踪，随母亲逃到[[div_56wn6n]]，住进[[div_5sev3r]]附近的难民营", en: "Her father went missing in the [[cfl_ppt006]]; fled with her mother to [[div_56wn6n]] and lived in the refugee camp near [[div_5sev3r]]"}
+      - {when: "2022–2029", kind: study, abroad: div_7t7xz6, zh: "随母亲迁到[[div_pr4aer]]第三营地，在营地学校读完中学", en: "Moved with her mother to Camp Three at [[div_pr4aer]] and finished secondary school at the camp school"}
+      - {when: "2029–2034", kind: study, abroad: div_gebca7, body: bld_r41g15, zh: "获奖学金入萨马伊大学法学院，辅修调解与和平研究，获法学学士学位", en: "On a scholarship, graduated in law from the University of Samay with a minor in mediation and peace studies (LLB)"}
+      - {when: "2034–2038", kind: post, line: practice, abroad: div_7t7xz6, zh: "[[div_pr4aer]]营地法律援助站法律工作者，帮人寻找失踪亲属、登记财产", en: "Legal worker at the [[div_pr4aer]] camp legal aid post, tracing missing relatives and recording property claims"}
+      - {when: "2038–2043.11", kind: post, step: level, line: assembly, abroad: div_7t7xz6, zh: "当选第三营地委员会委员，离开援助站；2040 年起任主任", en: "Elected to the Camp Three committee and left the aid post; its chair from 2040"}
+      - {when: "2041", kind: event, body: pty_z90c3q, zh: "加入[[pty_z90c3q]]而不是[[pty_462jtr]]，营地里有人说她投了老议员", en: "Joined the [[pty_z90c3q]] and not the [[pty_462jtr]]; some in the camp said she had gone over to the old deputies"}
+      - {when: "2043.11–2048.11", kind: post, step: up, line: interior, tier: centre, zh: "流亡内阁国家统一与和解部副部长，把失踪者编成一份两万多人的名单", en: "Deputy Minister of National Unity and Reconciliation in the cabinet in exile; compiled a register of more than twenty thousand missing people"}
+      - {when: "2048.11–今", kind: post, step: up, line: interior, tier: centre, body: div_p735rv, zh: "国家统一与和解部长，要求停火协议写明查找失踪者；名单上还有她父亲", en: "Minister of National Unity and Reconciliation, pressing for the search for the missing to be written into any ceasefire; her father is still on the register"}
     party: {zh: "[[pty_z90c3q]]（2041 年加入）", en: "[[pty_z90c3q]] (joined 2041)"}
     member_of: [pty_z90c3q]
     notes:
@@ -284,20 +311,23 @@ cards:
       - {body: div_p735rv, zh: "临时国民议会议员（侨民代表）", en: "Member of the Provisional National Assembly (diaspora representative)", since: "2038"}
     career:
       - {when: "1998.01", kind: born, zh: "生于[[div_89czvj]]，父亲是码头装卸工", en: "Born in [[div_89czvj]]; his father was a dock labourer"}
-      - {when: "2016–2017", zh: "考入联合共和国国立理工学院，[[cfl_j7k475]]后学校停课", en: "Entered the National Polytechnic of the United Republic; classes stopped at the [[cfl_j7k475]]"}
-      - {when: "2018", zh: "随家人乘货船去中国", en: "Left for China with his family on a cargo ship"}
-      - {when: "2019–2026", zh: "上海一所财经大学毕业，获经济学学士、硕士学位", en: "Bachelor's and master's degrees in economics from a university of finance and economics in Shanghai"}
-      - {when: "2026–2043", zh: "在上海和香港的银行做信贷风险分析，2036 年起任一家银行的风险管理部副总经理", en: "Credit risk analyst at banks in Shanghai and Hong Kong; deputy general manager of a bank's risk management department from 2036"}
-      - {when: "2033", zh: "加入[[pty_0zbc52]]", en: "Joined the [[pty_0zbc52]]"}
-      - {when: "2038–今", kind: post, body: div_p735rv, zh: "当选临时国民议会议员（侨民代表，亚洲选区），此后连任", en: "Elected to the Provisional National Assembly as a diaspora representative (Asia constituency), re-elected since"}
-      - {when: "2038–2043", zh: "[[pty_0zbc52]]司库，起草拉诺瓦重建基金章程", en: "Treasurer of the [[pty_0zbc52]]; drafted the charter of the Ranova Reconstruction Fund"}
-      - {when: "2043.11–今", kind: post, body: div_p735rv, zh: "财政部长", en: "Minister of Finance"}
+      - {when: "2016–2017", kind: study, zh: "考入联合共和国国立理工学院，只读了一年，[[cfl_j7k475]]中学校停课", en: "Entered the National Polytechnic of the United Republic; classes stopped after a year, in the [[cfl_j7k475]]"}
+      - {when: "2018", kind: event, abroad: country:CN, zh: "随家人搭货船去了中国，在上海上岸", en: "Went to China with his family on a cargo ship, landing at Shanghai"}
+      - {when: "2018–2019", kind: early, line: service, abroad: country:CN, zh: "在上海一家餐馆的后厨洗碗，跟厨师学会了普通话", en: "Washed dishes in the kitchen of a Shanghai restaurant and learned his Mandarin from the cooks"}
+      - {when: "2019–2023", kind: study, abroad: country:CN, zh: "上海一所财经大学本科毕业，获经济学学士学位", en: "Bachelor's degree in economics from a university of finance and economics in Shanghai"}
+      - {when: "2023–2026", kind: study, abroad: country:CN, zh: "留校读研究生，获经济学硕士学位", en: "Stayed on at the same university for a master's degree in economics"}
+      - {when: "2026–2036", kind: post, line: banking, abroad: country:CN, zh: "先后在上海和香港的银行做信贷风险分析", en: "Credit risk analyst at banks in Shanghai and then Hong Kong"}
+      - {when: "2033", kind: event, body: pty_0zbc52, zh: "加入[[pty_0zbc52]]，后来归在重建派", en: "Joined the [[pty_0zbc52]], later siding with its Reconstruction Wing"}
+      - {when: "2036–2043.11", kind: post, step: up, line: banking, abroad: country:CN, zh: "一家银行的风险管理部副总经理", en: "Deputy general manager of a bank's risk management department"}
+      - {when: "2038–今", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "当选临时国民议会议员（侨民代表，亚洲选区），此后连任", en: "Elected to the Provisional National Assembly as a diaspora representative (Asia constituency), re-elected since"}
+      - {when: "2038–2043", kind: side, line: party, body: pty_0zbc52, zh: "[[pty_0zbc52]]司库，起草拉诺瓦重建基金章程", en: "Treasurer of the [[pty_0zbc52]]; drafted the charter of the Ranova Reconstruction Fund"}
+      - {when: "2043.11–今", kind: post, step: up, line: finance, tier: centre, body: div_p735rv, zh: "辞去银行职务，任财政部长，一年的预算不到四百万美元，账目亲自复核", en: "Left the bank to be Minister of Finance, with a budget of under four million dollars a year whose accounts he checks himself"}
     party: {zh: "[[pty_0zbc52]]（2033 年加入）", en: "[[pty_0zbc52]] (joined 2033)"}
     member_of: [pty_0zbc52]
     faction: {zh: "重建派", en: "Reconstruction Wing"}
     notes:
-      zh: "南德里·拉扎菲沃拉是拉诺瓦联合共和国流亡政府的财政部长，侨联重建派的人物。他是码头工人的儿子，刚考进国立理工学院就赶上大分裂，第二年随家人搭货船去了中国，在上海读完经济学，此后在上海和香港的银行做了十七年信贷风险分析。他以侨民代表身份进入临时国民议会，任侨联司库时起草了重建基金的章程。2043 年任财政部长，管理的预算一年不到四百万美元，主要来自侨民捐款和几个承认国的资助。他主张现在就在停火地区投资修路和诊所，不论当地归哪个政府管。他说普通话带上海口音，账目都亲自用表格复核。"
-      en: "Nandry Razafivola is Minister of Finance in the United Republic of Ranova's government in exile, and a figure of the Federation's Reconstruction Wing. A docker's son, he had just entered the National Polytechnic when the Sundering came; the next year he went with his family to China on a cargo ship, studied economics in Shanghai and spent seventeen years in credit risk at banks in Shanghai and Hong Kong. He entered the Provisional National Assembly as a diaspora representative and, as the Federation's treasurer, drafted the charter of the Reconstruction Fund. Finance Minister since 2043, he runs a budget of under four million dollars a year, most of it diaspora donations and grants from the few recognising states. He wants money put into roads and clinics in the ceasefire areas now, whichever government runs them. He speaks Mandarin with a Shanghai accent and checks the accounts himself, line by line, in spreadsheets."
+      zh: "南德里·拉扎菲沃拉是拉诺瓦联合共和国流亡政府的财政部长，侨联重建派的人物。他是码头工人的儿子，刚考进国立理工学院就赶上大分裂，第二年随家人搭货船去了中国，先在餐馆后厨洗了一年碗，普通话就是那时学的，又在上海读完经济学，此后在上海和香港的银行做了十七年信贷风险分析。他以侨民代表身份进入临时国民议会，任侨联司库时起草了重建基金的章程。2043 年任财政部长，管理的预算一年不到四百万美元，主要来自侨民捐款和几个承认国的资助。他主张现在就在停火地区投资修路和诊所，不论当地归哪个政府管。他说普通话带上海口音，账目都亲自用表格复核。"
+      en: "Nandry Razafivola is Minister of Finance in the United Republic of Ranova's government in exile, and a figure of the Federation's Reconstruction Wing. A docker's son, he had just entered the National Polytechnic when the Sundering came; the next year he went with his family to China on a cargo ship, washed dishes in a restaurant for a year, which is where he picked up his Mandarin, studied economics in Shanghai and spent seventeen years in credit risk at banks in Shanghai and Hong Kong. He entered the Provisional National Assembly as a diaspora representative and, as the Federation's treasurer, drafted the charter of the Reconstruction Fund. Finance Minister since 2043, he runs a budget of under four million dollars a year, most of it diaspora donations and grants from the few recognising states. He wants money put into roads and clinics in the ceasefire areas now, whichever government runs them. He speaks Mandarin with a Shanghai accent and checks the accounts himself, line by line, in spreadsheets."
     look: "short black hair greying at the temples, thin-framed glasses, clean-shaven, tall and lanky"
 
   - id: per_tg3rms  # 安德罗马米·哈里海因戈
@@ -312,13 +342,18 @@ cards:
       - {body: div_p735rv, zh: "档案与文化遗产部长", en: "Minister of Archives and Cultural Heritage", since: "2032.04"}
     career:
       - {when: "1969.12", kind: born, zh: "生于[[div_cwevsp]]，父亲是县政府的书记员", en: "Born in [[div_cwevsp]]; her father was a clerk at the district office"}
-      - {when: "1988–1993", kind: study, zh: "联合共和国国立大学历史系毕业，获文学学士学位，随后修完档案学文凭", en: "Graduated in history from the National University of the United Republic (BA), then took a diploma in archive studies"}
-      - {when: "1993–2009", zh: "联合共和国国家档案馆馆员、近代档案部主任", en: "Archivist and head of the modern records section at the National Archives of the United Republic"}
-      - {when: "2009–2017", zh: "国家档案馆馆长", en: "Director of the National Archives"}
-      - {when: "2017.10", zh: "组织把宪法原件、国民议会记录和户籍缩微胶片用卡车和渔船运出首都，送到[[div_56wn6n]]", en: "Organised the removal of the constitution's original, the National Assembly's records and the civil register's microfilms from the capital by lorry and fishing boat to [[div_56wn6n]]"}
-      - {when: "2018–2032", zh: "流亡政府档案保管处处长，2022 年随政府把档案迁到[[div_pr4aer]]", en: "Head of the government in exile's Archives Office; moved the archives to [[div_pr4aer]] with the government in 2022"}
-      - {when: "2023", zh: "加入[[pty_z90c3q]]", en: "Joined the [[pty_z90c3q]]"}
-      - {when: "2032.04–今", kind: post, body: div_p735rv, zh: "档案与文化遗产部长", en: "Minister of Archives and Cultural Heritage"}
+      - {when: "1976–1988", kind: study, zh: "在[[div_cwevsp]]读小学和中学", en: "Primary and secondary school in [[div_cwevsp]]"}
+      - {when: "1988–1992", kind: study, zh: "联合共和国国立大学历史系毕业，获文学学士学位", en: "Graduated in history from the National University of the United Republic (BA)"}
+      - {when: "1992–1993", kind: study, zh: "在联合共和国国立大学修完档案学文凭", en: "Diploma in archive studies, National University of the United Republic"}
+      - {when: "1993–2001", kind: post, line: social, tier: centre, zh: "联合共和国国家档案馆馆员；[[cfl_4ky64q]]的卷宗是她收进库的，封面的名目照内政部来文抄写", en: "Archivist at the National Archives of the United Republic; took in the files of the [[cfl_4ky64q]], copying the title on the covers from the Interior Ministry's letter"}
+      - {when: "2001–2009", kind: post, step: up, line: social, tier: centre, zh: "国家档案馆近代档案部主任", en: "Head of the modern records section at the National Archives"}
+      - {when: "2009–2017.11", kind: post, step: up, line: social, tier: centre, zh: "国家档案馆馆长，末任", en: "Director of the National Archives, and the last to hold the post under the United Republic"}
+      - {when: "2017.10", kind: event, zh: "[[cfl_j7k475]]中组织馆员把宪法原件、国民议会记录和户籍缩微胶片装上卡车，再转渔船运往[[div_56wn6n]]，路上丢了三十多箱", en: "In the [[cfl_j7k475]], had her staff load the constitution's original, the National Assembly's records and the civil register's microfilms onto lorries and then fishing boats for [[div_56wn6n]]; more than thirty boxes were lost on the way"}
+      - {when: "2018–2032.04", kind: post, step: level, line: social, tier: centre, zh: "流亡政府档案保管处处长，难民补办证件都要到她这里查底册", en: "Head of the government in exile's Archives Office, where refugees' entries were looked up before new papers could be issued"}
+      - {when: "2022.09", kind: event, zh: "押着档案随政府渡海，存进[[div_pr4aer]]要塞旁行政楼的地下室", en: "Crossed with the archives when the government moved, and stored them in the basement of the building beside the fortress at [[div_pr4aer]]"}
+      - {when: "2023", kind: event, body: pty_z90c3q, zh: "加入[[pty_z90c3q]]，归在宪法派", en: "Joined the [[pty_z90c3q]], on the Constitutionalist side"}
+      - {when: "2032.04–今", kind: post, step: up, line: social, tier: centre, body: div_p735rv, zh: "档案与文化遗产部长；户籍胶片逐卷扫描，建成电子户籍库，她仍每天到地下室上班", en: "Minister of Archives and Cultural Heritage; had the microfilms scanned reel by reel into an electronic civil register, and still works in the basement every day"}
+      - {when: "2039", kind: event, zh: "难民营代表[[per_g2e086]]要求改掉南方那批卷宗封面上的名目，她把内政部的来文原件拿到会场传看；封面至今没有改", en: "The camp representative [[per_g2e086]] asked for the title on the covers of the southern files to be changed; she passed the Interior Ministry's letter round the chamber, and the covers are still as they were"}
     party: {zh: "[[pty_z90c3q]]（2023 年加入）", en: "[[pty_z90c3q]] (joined 2023)"}
     member_of: [pty_z90c3q]
     faction: {zh: "宪法派", en: "Constitutionalists"}
@@ -342,14 +377,19 @@ cards:
       - {body: div_p735rv, zh: "宪法委员会主席", en: "President of the Constitutional Council", since: "2030.01"}
     career:
       - {when: "1962.05", kind: born, zh: "生于[[div_6py47w]]，父亲是咖啡种植园的管工", en: "Born in [[div_6py47w]]; her father was a coffee plantation overseer"}
+      - {when: "1968–1974", kind: study, zh: "在[[div_6py47w]]的乡村小学读书，同学多是采咖啡工人的孩子", en: "Village primary school in [[div_6py47w]], mostly among coffee pickers' children"}
+      - {when: "1974–1980", kind: study, zh: "在[[div_6py47w]]读完公立中学", en: "State secondary school in [[div_6py47w]]"}
       - {when: "1980–1985", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Graduated in law from the National University of the United Republic (LLB)"}
-      - {when: "1985–1992", zh: "[[div_qnzksj]]地区检察院检察官", en: "Prosecutor at the [[div_qnzksj]] District Prosecutor's Office"}
-      - {when: "1992–2004", zh: "[[div_qnzksj]]上诉法院法官，2000 年起任民事庭庭长", en: "Judge of the [[div_qnzksj]] Court of Appeal; presiding judge of its civil chamber from 2000"}
-      - {when: "2004–2012", zh: "司法部法律起草司司长，主持修订民法典的家庭编", en: "Director of the Legislative Drafting Department, Ministry of Justice; led the revision of the family book of the Civil Code"}
-      - {when: "2012–2017", zh: "联合共和国最高法院法官（民事庭）", en: "Judge of the Supreme Court of the United Republic (civil chamber)"}
-      - {when: "2017.11", zh: "随政府撤到[[div_56wn6n]]", en: "Withdrew with the government to [[div_56wn6n]]"}
-      - {when: "2018–2030", zh: "宪法委员会法官（委员）", en: "Judge (member) of the Constitutional Council"}
-      - {when: "2030.01–今", kind: post, body: div_p735rv, zh: "宪法委员会主席", en: "President of the Constitutional Council"}
+      - {when: "1985–1992", kind: post, line: prosecution, tier: local, zh: "[[div_qnzksj]]地区检察院检察官", en: "Prosecutor at the [[div_qnzksj]] District Prosecutor's Office"}
+      - {when: "1992–2000", kind: post, step: up, line: bench, tier: local, zh: "由检察院转到法院，任[[div_qnzksj]]上诉法院法官", en: "Went over to the bench as a judge of the [[div_qnzksj]] Court of Appeal"}
+      - {when: "2000–2004", kind: post, step: up, line: bench, tier: local, zh: "[[div_qnzksj]]上诉法院民事庭庭长", en: "Presiding judge of the civil chamber of the [[div_qnzksj]] Court of Appeal"}
+      - {when: "2004–2012", kind: post, step: level, line: interior, tier: centre, zh: "转到司法部任法律起草司司长，主持修订民法典的家庭编", en: "Moved to the Ministry of Justice as Director of the Legislative Drafting Department; led the revision of the family book of the Civil Code"}
+      - {when: "2012–2017.11", kind: post, step: up, line: bench, tier: centre, zh: "联合共和国最高法院法官（民事庭）", en: "Judge of the Supreme Court of the United Republic (civil chamber)"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中随政府撤到[[div_56wn6n]]", en: "Left for [[div_56wn6n]] with the government in the [[cfl_j7k475]]"}
+      - {when: "2018–2030.01", kind: post, step: level, line: bench, tier: centre, zh: "与另外几名撤出的最高法院法官组成宪法委员会，任法官（委员）", en: "With the other Supreme Court judges who had got out, formed the Constitutional Council and sat on it as a judge (member)"}
+      - {when: "2022.09", kind: event, zh: "宪法委员会随政府从[[div_56wn6n]]迁到[[div_pr4aer]]，她也搬了过去", en: "The Constitutional Council moved with the government from [[div_56wn6n]] to [[div_pr4aer]], and she with it"}
+      - {when: "2030.01–今", kind: post, step: up, line: bench, tier: centre, body: div_p735rv, zh: "宪法委员会主席；听力渐衰，开会时请书记员把发言写在纸上", en: "President of the Constitutional Council; now hard of hearing, she has the clerk write out each speech for her"}
+      - {when: "2033", kind: event, zh: "主持写成难民营选区合宪的意见书", en: "Presided over the opinion that the refugee camp constituencies were constitutional"}
     party: {zh: "无党派（法官不参加政党）", en: "Non-partisan (judges belong to no party)"}
     notes:
       zh: "伊沃瓦维·拉扎芬金塔纳是拉诺瓦联合共和国流亡政府宪法委员会的主席，是联合共和国最高法院最后的法官之一。她当过七年检察官、十二年上诉法院法官，在司法部主持修订了民法典的家庭编，2012 年进入最高法院民事庭。2018 年她与另外几名撤出的最高法院法官组成宪法委员会，2030 年起任主席。委员会没有强制力，她主持写下的意见书大多关于流亡政府的内部争议，最有名的一份在 2033 年认定难民营选区合宪。她八十八岁，听力衰退，开会时请书记员把发言写在纸上。"
@@ -369,13 +409,16 @@ cards:
       - {body: div_p735rv, zh: "宪法委员会法官", en: "Judge of the Constitutional Council", since: "2018"}
     career:
       - {when: "1965.08", kind: born, zh: "生于[[div_m9kp3y]]，父亲是清真寺的教长", en: "Born in [[div_m9kp3y]]; his father was the imam of a mosque"}
-      - {when: "1984–1989", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位；少年时在宗教学校学过伊斯兰法", en: "Graduated in law from the National University of the United Republic (LLB), having studied Islamic law at a religious school as a boy"}
-      - {when: "1990–2004", zh: "卡西里沿海地区法院法官，审理婚姻和继承案件", en: "Judge of the Kasiri Coast District Court, hearing marriage and inheritance cases"}
-      - {when: "2004–2013", zh: "[[div_f9gjbe]]上诉法院法官", en: "Judge of the [[div_f9gjbe]] Court of Appeal"}
-      - {when: "2013–2017", zh: "联合共和国最高法院法官（刑事庭）", en: "Judge of the Supreme Court of the United Republic (criminal chamber)"}
-      - {when: "2017–2018", zh: "拒绝出任新成立的伊斯兰法院法官，离开沿海去[[div_56wn6n]]", en: "Declined a seat on the newly founded Islamic courts and left the coast for [[div_56wn6n]]"}
-      - {when: "2018–今", kind: post, body: div_p735rv, zh: "宪法委员会法官（委员）", en: "Judge (member) of the Constitutional Council"}
-      - {when: "2019–2035", zh: "兼任萨马伊大学法学院比较法讲师", en: "Also lecturer in comparative law at the University of Samay's Faculty of Law"}
+      - {when: "1972–1978", kind: study, zh: "在[[div_m9kp3y]]读小学，清早先在父亲的清真寺背经", en: "Primary school in [[div_m9kp3y]], after early lessons in recitation at his father's mosque"}
+      - {when: "1978–1984", kind: study, zh: "在[[div_m9kp3y]]读中学，同时在宗教学校学伊斯兰法", en: "Secondary school in [[div_m9kp3y]], with Islamic law at a religious school alongside"}
+      - {when: "1984–1989", kind: study, zh: "联合共和国国立大学法学院毕业，主修民法，获法学学士学位", en: "Graduated in law from the National University of the United Republic (LLB), reading civil law"}
+      - {when: "1990–2004", kind: post, line: bench, tier: local, zh: "卡西里沿海地区法院法官，审理婚姻和继承案件", en: "Judge of the Kasiri Coast District Court, hearing marriage and inheritance cases"}
+      - {when: "2004–2013", kind: post, step: up, line: bench, tier: local, zh: "由地区法院升任[[div_f9gjbe]]上诉法院法官", en: "Promoted from the district court to the [[div_f9gjbe]] Court of Appeal"}
+      - {when: "2013–2017.11", kind: post, step: up, line: bench, tier: centre, zh: "调到[[div_qnzksj]]，任联合共和国最高法院法官（刑事庭）", en: "Called to [[div_qnzksj]] as a judge of the Supreme Court of the United Republic (criminal chamber)"}
+      - {when: "2017", kind: event, zh: "[[cfl_j7k475]]后沿海的新政府请他出任伊斯兰法院法官，他说宪法规定法院世俗，没有去", en: "After the [[cfl_j7k475]] the coast's new government asked him to sit on its Islamic courts; he declined, since the constitution made the courts secular"}
+      - {when: "2018–今", kind: post, step: level, line: bench, tier: centre, body: div_p735rv, zh: "离开沿海到[[div_56wn6n]]，任宪法委员会法官（委员），是其中唯一的卡西里人", en: "Left the coast for [[div_56wn6n]] and became a judge (member) of the Constitutional Council, its only Kasiri"}
+      - {when: "2019–2035", kind: side, line: academia, abroad: div_gebca7, body: bld_r41g15, zh: "兼任萨马伊大学法学院比较法讲师", en: "Also lecturer in comparative law at the University of Samay's Faculty of Law"}
+      - {when: "2022.09", kind: event, zh: "委员会随政府迁到[[div_pr4aer]]，此后他按学期乘船往返[[div_56wn6n]]上课", en: "The Council moved to [[div_pr4aer]] with the government; he went back to [[div_56wn6n]] by boat in term time to teach"}
     party: {zh: "无党派（法官不参加政党）", en: "Non-partisan (judges belong to no party)"}
     notes:
       zh: "拉希迪·沙巴是拉诺瓦联合共和国流亡政府宪法委员会的法官，是委员会中唯一的卡西里人，也是联合共和国最高法院最后的法官之一。他是教长的儿子，在宗教学校学过伊斯兰法，又在国立大学学了民法，在沿海地区法院审了十四年婚姻和继承案件，2013 年进入最高法院刑事庭。大分裂后沿海的新政府请他出任伊斯兰法院的法官，他以联合共和国宪法规定法院世俗为由拒绝，去了萨马伊。他在萨马伊大学教了十六年比较法。他每天按时礼拜，在委员会的意见书里常引用卡西里谚语。"
@@ -394,12 +437,16 @@ cards:
       - {body: div_p735rv, zh: "宪法委员会法官", en: "Judge of the Constitutional Council", since: "2036.06"}
     career:
       - {when: "1982.10", kind: born, zh: "生于[[div_3j9c24]]，父母都是小学教师", en: "Born in [[div_3j9c24]]; both his parents were primary school teachers"}
+      - {when: "1988–1994", kind: study, zh: "在[[div_3j9c24]]父母任教的小学读书", en: "Primary school in [[div_3j9c24]], where his parents taught"}
+      - {when: "1994–2000", kind: study, zh: "在[[div_3j9c24]]读公立中学", en: "State secondary school in [[div_3j9c24]]"}
       - {when: "2000–2005", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Graduated in law from the National University of the United Republic (LLB)"}
-      - {when: "2005–2011", zh: "联合共和国国立大学宪法学研究生，获法学博士学位，论文研究联合共和国宪法中的地方自治条款", en: "Doctoral student in constitutional law at the National University of the United Republic (LLD), with a thesis on the local self-government clauses of the United Republic's constitution"}
-      - {when: "2011–2017", zh: "联合共和国国立大学法学院宪法学讲师", en: "Lecturer in constitutional law at the Faculty of Law of the National University of the United Republic"}
-      - {when: "2018–2047", zh: "萨马伊大学法学院宪法学讲师、教授", en: "Lecturer and then Professor of Constitutional Law at the University of Samay's Faculty of Law"}
-      - {when: "2027–2036", zh: "联合共和国宪政研究所研究员，起草流亡政府的第一份联邦方案", en: "Fellow of the Institute of the United Republic's Constitution; drafted the exile government's first federal plan"}
-      - {when: "2036.06–今", kind: post, body: div_p735rv, zh: "由宪法委员会推选为法官（委员），接替去世的法官", en: "Co-opted by the Constitutional Council as a judge (member), replacing a judge who had died"}
+      - {when: "2005–2011", kind: study, zh: "联合共和国国立大学宪法学研究生，获法学博士学位，论文研究宪法中从未实施的地方自治条款", en: "Doctorate in constitutional law at the National University of the United Republic (LLD), with a thesis on the constitution's local self-government clauses, which had never been put into effect"}
+      - {when: "2011–2017.11", kind: post, line: academia, zh: "联合共和国国立大学法学院宪法学讲师", en: "Lecturer in constitutional law at the Faculty of Law of the National University of the United Republic"}
+      - {when: "2018–2029", kind: post, step: level, line: academia, abroad: div_gebca7, body: bld_r41g15, zh: "[[cfl_ppt006]]那年离开首都，到萨马伊大学法学院任宪法学讲师", en: "Left the capital in the year the [[cfl_ppt006]] began and became a lecturer in constitutional law at the University of Samay's Faculty of Law"}
+      - {when: "2027–2036", kind: side, line: academia, zh: "兼任联合共和国宪政研究所研究员，起草流亡政府的第一份联邦方案", en: "Also fellow of the Institute of the United Republic's Constitution; drafted the exile government's first federal plan"}
+      - {when: "2029–2047", kind: post, step: up, line: academia, abroad: div_gebca7, body: bld_r41g15, zh: "萨马伊大学法学院宪法学教授", en: "Professor of Constitutional Law at the University of Samay's Faculty of Law"}
+      - {when: "2036.06–今", kind: post, step: up, line: bench, tier: centre, body: div_p735rv, zh: "由宪法委员会推选为法官（委员），接替去世的法官；意见书很少超过三页", en: "Co-opted by the Constitutional Council as a judge (member) in place of one who had died; his opinions rarely run over three pages"}
+      - {when: "2047", kind: event, zh: "从萨马伊大学退休，此后专任委员会法官", en: "Retired from the University of Samay, leaving him only the Council"}
     party: {zh: "无党派（法官不参加政党）", en: "Non-partisan (judges belong to no party)"}
     notes:
       zh: "桑博沃拉·拉瓦罗是拉诺瓦联合共和国流亡政府宪法委员会的法官，是委员会推选的两名法学家之一。他是宪法学者，博士论文研究联合共和国宪法里从未实施过的地方自治条款，大分裂前在国立大学任教。大分裂后他在萨马伊大学教了近三十年宪法，又在联合共和国宪政研究所起草了流亡政府的第一份联邦方案。2036 年一名老法官去世后，委员会推选他接任。他认为联合共和国的崩溃与中央拒绝下放权力有关，在委员会里常与年长的法官争论；他的意见书写得短，很少超过三页。"
@@ -418,14 +465,17 @@ cards:
       - {body: div_p735rv, zh: "宪法委员会法官", en: "Judge of the Constitutional Council", since: "2018"}
     career:
       - {when: "1968.02", kind: born, zh: "生于[[div_gjh4td]]，父亲是天主教医院的药剂师", en: "Born in [[div_gjh4td]]; her father was a pharmacist at a Catholic hospital"}
+      - {when: "1974–1986", kind: study, zh: "在[[div_gjh4td]]读教会小学和中学", en: "Catholic primary and secondary schools in [[div_gjh4td]]"}
       - {when: "1986–1991", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Graduated in law from the National University of the United Republic (LLB)"}
-      - {when: "1991–2000", zh: "内政部法律顾问司科员、副处长", en: "Desk officer and deputy head of division in the Legal Advisory Department of the Ministry of the Interior"}
-      - {when: "2000–2009", zh: "[[div_qnzksj]]行政法院法官", en: "Judge of the [[div_qnzksj]] Administrative Court"}
-      - {when: "2009–2015", zh: "最高行政上诉庭法官", en: "Judge of the High Administrative Appeals Bench"}
-      - {when: "2015–2017", zh: "联合共和国最高法院法官（行政庭），是最后一届最高法院中最年轻的法官", en: "Judge of the Supreme Court of the United Republic (administrative chamber), the youngest on the last Supreme Court"}
-      - {when: "2017.11", zh: "随政府撤到[[div_56wn6n]]", en: "Withdrew with the government to [[div_56wn6n]]"}
-      - {when: "2018–今", kind: post, body: div_p735rv, zh: "宪法委员会法官（委员）", en: "Judge (member) of the Constitutional Council"}
-      - {when: "2019–2036", zh: "兼任[[div_56wn6n]]难民法律援助中心的顾问律师", en: "Also counsel to the refugee legal aid centre in [[div_56wn6n]]"}
+      - {when: "1991–1996", kind: post, line: interior, tier: centre, zh: "内政部法律顾问司科员；1993 年牧场登记令的草稿经她的手，她在页边写「没有地契的人如何申辩」，定稿时删了，第二年打起了[[cfl_4ky64q]]", en: "Desk officer in the Legal Advisory Department of the Ministry of the Interior. The draft of the 1993 order registering the pastures passed through her hands, and she wrote in the margin, 'How is a man without a deed to plead?' It was cut from the final text, and the next year brought the [[cfl_4ky64q]]"}
+      - {when: "1996–2000", kind: post, step: up, line: interior, tier: centre, zh: "内政部法律顾问司副处长", en: "Deputy head of division in the same department"}
+      - {when: "2000–2009", kind: post, step: level, line: bench, tier: local, zh: "离开内政部，任[[div_qnzksj]]行政法院法官；问案总先问没有凭据的一方怎么说", en: "Left the ministry to be a judge of the [[div_qnzksj]] Administrative Court, where she would first ask what the side without papers had to say"}
+      - {when: "2009–2015", kind: post, step: up, line: bench, tier: local, zh: "最高行政上诉庭法官", en: "Judge of the High Administrative Appeals Bench"}
+      - {when: "2015–2017.11", kind: post, step: up, line: bench, tier: centre, zh: "联合共和国最高法院法官（行政庭），是最后一届最高法院中最年轻的法官", en: "Judge of the Supreme Court of the United Republic (administrative chamber), the youngest on the last Supreme Court"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中随政府撤到[[div_56wn6n]]", en: "Followed the government to [[div_56wn6n]] in the [[cfl_j7k475]]"}
+      - {when: "2018–今", kind: post, step: level, line: bench, tier: centre, body: div_p735rv, zh: "宪法委员会法官（委员），赞成承认现有各国的行政记录，好让难民返乡时办理产权", en: "Judge (member) of the Constitutional Council, in favour of accepting the existing states' records so that returning refugees can settle title"}
+      - {when: "2019–2036", kind: side, line: practice, abroad: div_gebca7, zh: "在[[div_56wn6n]]的难民法律援助中心义务任顾问律师，教难民怎样证明自己的身份和财产", en: "Unpaid counsel to the refugee legal aid centre in [[div_56wn6n]], teaching refugees how to prove who they were and what they had owned"}
+      - {when: "2022.09", kind: event, zh: "随委员会迁居[[div_pr4aer]]，[[div_56wn6n]]那边的顾问照旧兼着", en: "Settled in [[div_pr4aer]] when the Council moved there, and kept up her unpaid work in [[div_56wn6n]]"}
     party: {zh: "无党派（法官不参加政党）", en: "Non-partisan (judges belong to no party)"}
     notes:
       zh: "菲蒂亚·帕沃拉梅纳是拉诺瓦联合共和国流亡政府宪法委员会的法官，是联合共和国最高法院最后的法官之一，当时在最后一届最高法院里年纪最小。她在内政部做过九年法律顾问，审了十五年行政案件，2015 年进入最高法院行政庭，两年后大分裂。流亡以后她一面在宪法委员会任职，一面在萨马伊的难民法律援助中心义务做了十七年顾问律师，教难民如何证明自己的身份和财产。委员会里她常站在年轻的推选法官一边，赞成承认现有各国的行政记录，以便难民返乡时办理产权。她如今八十二岁，独居在安巴罗。"
@@ -444,16 +494,21 @@ cards:
       - {body: div_p735rv, zh: "宪法委员会法官", en: "Judge of the Constitutional Council", since: "2044.09"}
     career:
       - {when: "1990.03", kind: born, zh: "生于[[div_56918f]]，父亲是船运公司的报关员", en: "Born in [[div_56918f]]; his father was a shipping company's customs clerk"}
+      - {when: "1996–2008", kind: study, zh: "在[[div_56918f]]读小学和中学", en: "Primary and secondary school in [[div_56918f]]"}
       - {when: "2008–2013", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Graduated in law from the National University of the United Republic (LLB)"}
-      - {when: "2013–2017", zh: "联合共和国外交部条约司科员", en: "Desk officer in the Treaties Department of the United Republic's Foreign Ministry"}
-      - {when: "2018–2020", zh: "在美国读国际法研究生，获法学硕士学位", en: "Postgraduate in international law in the United States (LLM)"}
-      - {when: "2020–2043", zh: "联合国难民机构法律官员，先后派驻多个国家的难民行动，2035 年起任高级法律顾问", en: "Legal officer with the UN refugee agency, posted to refugee operations in several countries; senior legal adviser from 2035"}
-      - {when: "2043", zh: "退休后定居[[div_pr4aer]]", en: "Retired and settled in [[div_pr4aer]]"}
-      - {when: "2044.09–今", kind: post, body: div_p735rv, zh: "由宪法委员会推选为法官（委员）", en: "Co-opted by the Constitutional Council as a judge (member)"}
+      - {when: "2013–2017.11", kind: post, line: foreign, tier: centre, zh: "联合共和国外交部条约司科员", en: "Desk officer in the Treaties Department of the United Republic's Foreign Ministry"}
+      - {when: "2018–2020", kind: study, abroad: country:US, zh: "[[cfl_ppt006]]开始那年赴美，读国际法研究生，获法学硕士学位", en: "Went to the United States in the year the [[cfl_ppt006]] began; postgraduate study in international law (LLM)"}
+      - {when: "2020–2023", kind: post, step: level, line: organisation, zh: "考入联合国难民署任法律官员，在总部审核无国籍人的卷宗", en: "Joined the UN refugee agency as a legal officer, reviewing the files of stateless people at its headquarters"}
+      - {when: "2023–2029", kind: post, step: level, line: organisation, abroad: div_4f0pgt, zh: "派驻[[div_4f0pgt]]，在难民营里为[[cfl_tqpyhf]]逃来的人认定国籍", en: "Posted to the [[div_4f0pgt]], establishing the nationality of people who had reached its camps from the [[cfl_tqpyhf]]"}
+      - {when: "2029–2035", kind: post, step: level, line: organisation, abroad: div_a78y7e, zh: "调往[[div_a78y7e]]，[[cfl_qgvws6]]起后为越境的山民办庇护", en: "Moved to the [[div_a78y7e]] and, once the [[cfl_qgvws6]] had begun, handled asylum for hill people who crossed the border"}
+      - {when: "2035–2043", kind: post, step: up, line: organisation, zh: "联合国难民署高级法律顾问，巡回各国的难民行动", en: "Senior legal adviser to the UN refugee agency, travelling between its operations"}
+      - {when: "2043–2044.09", kind: retired, zh: "从难民署退休，定居[[div_pr4aer]]", en: "Retired from the agency and settled in [[div_pr4aer]]"}
+      - {when: "2044.09–今", kind: post, step: up, line: bench, tier: centre, body: div_p735rv, zh: "由宪法委员会推选为法官（委员），主要管流亡政府证件的法律效力", en: "Co-opted by the Constitutional Council as a judge (member), dealing mainly with the legal force of the exile government's papers"}
+      - {when: "2047", kind: event, zh: "起草意见书，认定补发给沿海居民的身份证明与原件同等有效", en: "Drafted the opinion that identity papers reissued to the coast's people have the same force as the originals"}
     party: {zh: "无党派（法官不参加政党）", en: "Non-partisan (judges belong to no party)"}
     notes:
-      zh: "米卡·安德里安托基是拉诺瓦联合共和国流亡政府宪法委员会中最年轻的法官，是委员会推选的两名法学家之一。他在联合共和国外交部条约司工作了四年，大分裂后去美国读国际法，此后在联合国难民机构做了二十三年法律工作，在多个国家的难民行动之间调动，熟悉国籍、无国籍和庇护方面的国际法。2043 年他退休后回到安巴罗，第二年被委员会推选为法官。他在委员会中主要负责流亡政府证件的法律效力问题，2047 年起草的意见书认定流亡政府补发给沿海居民的身份证明与原件同等有效。"
-      en: "Mika Andriantoky is the youngest judge of the Constitutional Council of the United Republic of Ranova's government in exile and one of the two jurists it co-opted. He spent four years in the Treaties Department of the United Republic's Foreign Ministry, went to the United States after the Sundering to study international law, and then worked for twenty-three years as a lawyer with the UN refugee agency, moving between refugee operations in several countries and becoming expert in the international law of nationality, statelessness and asylum. He retired to Ambaro in 2043 and was co-opted to the Council the following year. On the Council he deals mainly with the legal force of the exile government's papers; the opinion he drafted in 2047 holds that the identity papers reissued to the coast's people have the same force as the originals."
+      zh: "米卡·安德里安托基是拉诺瓦联合共和国流亡政府宪法委员会中最年轻的法官，是委员会推选的两名法学家之一。他在联合共和国外交部条约司工作了四年，大分裂后去美国读国际法，此后在联合国难民机构做了二十三年法律工作，在多个国家的难民行动之间调动（其中有贝洛瓦和塞韦尔纳），熟悉国籍、无国籍和庇护方面的国际法。2043 年他退休后回到安巴罗，第二年被委员会推选为法官。他在委员会中主要负责流亡政府证件的法律效力问题，2047 年起草的意见书认定流亡政府补发给沿海居民的身份证明与原件同等有效。"
+      en: "Mika Andriantoky is the youngest judge of the Constitutional Council of the United Republic of Ranova's government in exile and one of the two jurists it co-opted. He spent four years in the Treaties Department of the United Republic's Foreign Ministry, went to the United States after the Sundering to study international law, and then worked for twenty-three years as a lawyer with the UN refugee agency, moving between refugee operations in several countries (Belova and Severna among them) and becoming expert in the international law of nationality, statelessness and asylum. He retired to Ambaro in 2043 and was co-opted to the Council the following year. On the Council he deals mainly with the legal force of the exile government's papers; the opinion he drafted in 2047 holds that the identity papers reissued to the coast's people have the same force as the originals."
     look: "close-cropped grey hair, clean-shaven, wire glasses, trim and athletic"
 
   - id: per_r2ydmm  # 南措伊纳·拉科托马拉拉
@@ -469,12 +524,15 @@ cards:
       - {body: mil_nn8z24, zh: "礼宾卫队队长（志愿）", en: "Commander of the Honour Guard (volunteer)", since: "2034.07"}
     career:
       - {when: "1995.06", kind: born, zh: "生于[[div_jhtwr7]]，父亲是渔民", en: "Born in [[div_jhtwr7]], a fisherman's son"}
-      - {when: "2011–2013", zh: "在[[div_jhtwr7]]读完职业中学的轮机专业", en: "Finished a vocational secondary course in marine engineering in [[div_jhtwr7]]"}
-      - {when: "2013–2017", zh: "应征入联合共和国海军，在安巴罗要塞守备队轮机班服役，2016 年升中士", en: "Conscripted into the United Republic Navy, serving in the engine section of the Ambaro fortress garrison; sergeant from 2016"}
-      - {when: "2018–2021", zh: "[[cfl_saaqj7]]期间留在要塞，负责海水淡化机组", en: "Stayed in the fortress through the [[cfl_saaqj7]], running its desalination plant"}
-      - {when: "2021–今", zh: "守备队解散后留在[[div_pr4aer]]，在港口当吊车司机，后任港口维修班长", en: "After the garrison was disbanded, stayed in [[div_pr4aer]] as a harbour crane driver, later foreman of the port maintenance crew"}
-      - {when: "2022–2034", zh: "流亡政府礼宾卫队首批志愿队员", en: "One of the first volunteers of the government in exile's Honour Guard"}
-      - {when: "2034.07–今", kind: post, body: mil_nn8z24, zh: "礼宾卫队队长（志愿），不领薪水", en: "Commander of the Honour Guard (volunteer, unpaid)"}
+      - {when: "2001–2011", kind: study, zh: "在[[div_jhtwr7]]上学，不上课的日子跟父亲出海", en: "School in [[div_jhtwr7]], going out with his father on days without lessons"}
+      - {when: "2011–2013", kind: study, zh: "在[[div_jhtwr7]]读完职业中学的轮机专业", en: "Finished a vocational secondary course in marine engineering in [[div_jhtwr7]]"}
+      - {when: "2013–2017.11", kind: early, line: service, zh: "应征入联合共和国海军，在[[div_pr4aer]]要塞守备队轮机班服役，2016 年升中士", en: "Conscripted into the United Republic Navy, serving in the engine section of the [[div_pr4aer]] fortress garrison; sergeant from 2016"}
+      - {when: "2017.11", kind: event, zh: "[[cfl_j7k475]]时守备队不向任何一方投降，他没有回乡，留在要塞", en: "When the garrison refused in the [[cfl_j7k475]] to surrender to either side, did not go home but stayed in the fortress"}
+      - {when: "2018–2021", kind: post, line: support, tier: local, zh: "[[cfl_saaqj7]]期间负责要塞的海水淡化机组；抢修时炮弹落下，左手失去两根手指", en: "Ran the fortress's desalination plant through the [[cfl_saaqj7]]; lost two fingers of his left hand to a shell while repairing it"}
+      - {when: "2021–今", kind: post, step: level, line: manual, abroad: div_7t7xz6, zh: "守备队解散后在[[div_pr4aer]]港开吊车，后任维修班长；[[cfl_errmnk]]时被叫去认一具尸首，他和别人一样说不认识，回来对谁也没有改口", en: "Crane driver in the port of [[div_pr4aer]] after the garrison was disbanded, later foreman of the maintenance crew. During the [[cfl_errmnk]] he was called to identify a body, said like the others that he did not know the man, and never told anyone differently"}
+      - {when: "2022–2034.07", kind: side, line: command, body: mil_nn8z24, rank: 队员, zh: "流亡政府礼宾卫队首批志愿队员，下班后去操练", en: "One of the first volunteers of the government in exile's Honour Guard, drilling after his shifts"}
+      - {when: "2034.07–今", kind: post, step: leap, line: command, tier: centre, body: mil_nn8z24, rank: 队长, zh: "由普通队员直接接任礼宾卫队队长（志愿），没有当过班长；不领薪水，傍晚带队操练", en: "Commander of the Honour Guard (volunteer, unpaid), straight from the ranks without having led a section; drills the guard in the evenings"}
+      - {when: "2042", kind: event, body: mil_nn8z24, zh: "卫队成立二十周年，带队在行政楼前列队", en: "Paraded the guard in front of the government's building on its twentieth anniversary"}
     party: {zh: "无党派", en: "Non-partisan"}
     notes:
       zh: "南措伊纳·拉科托马拉拉是拉诺瓦联合共和国流亡政府礼宾卫队的队长。他是渔民的儿子，十八岁应征进入联合共和国海军，在安巴罗要塞守备队当轮机兵。大分裂后守备队拒绝向任何一方投降，围城期间他负责要塞的海水淡化机组，机组停转的那几个星期是围城中死人最多的时候。守备队解散后他留在安巴罗，在港口开吊车，2022 年流亡政府迁来时成了礼宾卫队的第一批志愿者，2034 年起任队长。卫队四十人，不带实弹，他白天在港口上班，傍晚带队操练。他的左手少了两根手指，是围城时修机组被炸伤的。"
@@ -492,12 +550,16 @@ cards:
       - {body: div_p735rv, zh: "国家储备托管委员会主席", en: "Chair of the Board of Trustees of the National Reserves", since: "2039.01"}
     career:
       - {when: "1976.01", kind: born, zh: "生于[[div_2btpwg]]，父亲是丁香出口商", en: "Born in [[div_2btpwg]]; her father was a clove exporter"}
+      - {when: "1982–1988", kind: study, zh: "在[[div_2btpwg]]的公立小学读书", en: "Primary school in [[div_2btpwg]]"}
+      - {when: "1988–1994", kind: study, zh: "在[[div_2btpwg]]读公立中学", en: "State secondary school in [[div_2btpwg]]"}
       - {when: "1994–1999", kind: study, zh: "联合共和国国立大学经济系毕业，获经济学学士学位", en: "Graduated in economics from the National University of the United Republic (BA)"}
-      - {when: "1999–2014", zh: "联合共和国中央银行外汇储备司科员、处长", en: "Desk officer and head of division in the Foreign Reserves Department of the Central Bank of the United Republic"}
-      - {when: "2014–2017", zh: "中央银行储备管理司司长", en: "Director of the Reserve Management Department, Central Bank"}
-      - {when: "2017.10", zh: "在首都失守前向海外托管银行发出指令，把存放在国外的黄金和外汇置于联合共和国政府的单独授权之下", en: "Before the capital fell, instructed the overseas custodian banks to place the gold and currency held abroad under the sole authority of the United Republic's government"}
-      - {when: "2018–2039", zh: "国家储备托管委员会秘书，常驻[[div_56wn6n]]", en: "Secretary of the Board of Trustees of the National Reserves, based in [[div_56wn6n]]"}
-      - {when: "2039.01–今", kind: post, body: div_p735rv, zh: "国家储备托管委员会主席", en: "Chair of the Board of Trustees of the National Reserves"}
+      - {when: "1999–2007", kind: post, line: finance, tier: centre, zh: "联合共和国中央银行外汇储备司科员", en: "Desk officer in the Foreign Reserves Department of the Central Bank of the United Republic"}
+      - {when: "2007–2014", kind: post, step: up, line: finance, tier: centre, zh: "中央银行外汇储备司处长", en: "Head of division in the Central Bank's Foreign Reserves Department"}
+      - {when: "2014–2017.11", kind: post, step: up, line: finance, tier: centre, zh: "联合共和国中央银行储备管理司司长，掌管黄金和外汇", en: "Director of the Central Bank's Reserve Management Department, in charge of the gold and foreign currency"}
+      - {when: "2017.10", kind: event, zh: "[[cfl_j7k475]]中赶在首都失守前指令海外托管银行，把存放在国外的黄金和外汇置于政府的单独授权之下", en: "In the [[cfl_j7k475]], before the capital fell, instructed the custodian banks to place the gold and currency held abroad under the sole authority of the government"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "首都失守，撤到[[div_56wn6n]]", en: "Withdrew to [[div_56wn6n]] when the capital fell"}
+      - {when: "2018–2039.01", kind: post, step: level, line: finance, tier: centre, zh: "国家储备托管委员会秘书，常驻[[div_56wn6n]]，应付岛上各国在外国法院的索款诉讼", en: "Secretary of the Board of Trustees of the National Reserves, based in [[div_56wn6n]], fending off the new states' claims in foreign courts"}
+      - {when: "2039.01–今", kind: post, step: up, line: finance, tier: centre, body: div_p735rv, zh: "国家储备托管委员会主席，只动用利息；储备有多少，她从不对外说", en: "Chair of the Board of Trustees of the National Reserves, which spends only the interest; she has never said how much there is"}
     party: {zh: "无党派（托管委员会成员不参加政党）", en: "Non-partisan (trustees belong to no party)"}
     notes:
       zh: "马彭齐·姆布瓦纳是拉诺瓦联合共和国流亡政府国家储备托管委员会的主席。她是丁香出口商的女儿，在联合共和国中央银行做了十八年外汇储备工作，大分裂时是储备管理司司长。2017 年首都失守前，她给海外的托管银行发出指令，把联合共和国存放在国外的黄金和外汇冻结在政府的单独授权之下，岛上没有一个新国家能动用这批储备。此后二十年她在萨马伊任委员会秘书，应付各国的索款诉讼，2039 年任主席。委员会只动用储备的利息支付流亡政府的部分开支，本金承诺统一后交给联邦。她戴头巾，说话不多，从不对外透露储备的数额。"
@@ -518,17 +580,20 @@ cards:
       - {body: div_p735rv, zh: "驻外代表处首席代表", en: "Chief Representative of the Missions Abroad", since: "2038.03"}
     career:
       - {when: "1988.08", kind: born, zh: "生于[[div_fczac1]]，父亲是可可收购站的站长", en: "Born in [[div_fczac1]]; her father ran a cocoa buying station"}
+      - {when: "1994–2006", kind: study, zh: "在[[div_fczac1]]读小学和中学", en: "Primary and secondary school in [[div_fczac1]]"}
       - {when: "2006–2011", kind: study, zh: "联合共和国国立大学国际关系专业毕业，获文学学士学位", en: "Graduated in international relations from the National University of the United Republic (BA)"}
-      - {when: "2012–2017", zh: "联合共和国外交部礼宾司随员、三等秘书", en: "Attaché and Third Secretary in the Protocol Department of the United Republic's Foreign Ministry"}
-      - {when: "2017.11", zh: "随外交部人员撤到[[div_56wn6n]]", en: "Withdrew to [[div_56wn6n]] with the Foreign Ministry's staff"}
-      - {when: "2018–2027", zh: "流亡政府驻[[div_56wn6n]]代表处二等秘书、参赞，[[per_2phs1k]]的副手", en: "Second Secretary and then Counsellor at the government in exile's mission in [[div_56wn6n]], deputy to [[per_2phs1k]]"}
-      - {when: "2027–2033", zh: "流亡政府驻[[div_56918f]]代表处副代表", en: "Deputy Head of the government in exile's mission in [[div_56918f]]"}
-      - {when: "2033–2038", zh: "流亡政府驻[[div_56918f]]代表处代表", en: "Head of the government in exile's mission in [[div_56918f]]"}
-      - {when: "2038.03–今", kind: post, body: div_p735rv, zh: "驻外代表处首席代表，接替[[per_2phs1k]]", en: "Chief Representative of the Missions Abroad, succeeding [[per_2phs1k]]"}
+      - {when: "2012–2015", kind: post, line: foreign, tier: centre, zh: "联合共和国外交部礼宾司随员", en: "Attaché in the Protocol Department of the United Republic's Foreign Ministry"}
+      - {when: "2015–2017.11", kind: post, step: up, line: foreign, tier: centre, zh: "外交部礼宾司三等秘书", en: "Third Secretary in the Protocol Department"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中随外交部人员撤到[[div_56wn6n]]", en: "Withdrew to [[div_56wn6n]] with the Foreign Ministry's staff in the [[cfl_j7k475]]"}
+      - {when: "2018–2023", kind: post, step: up, line: foreign, abroad: div_gebca7, zh: "流亡政府驻[[div_56wn6n]]代表处二等秘书，[[per_2phs1k]]的副手", en: "Second Secretary at the government in exile's mission in [[div_56wn6n]], deputy to [[per_2phs1k]]"}
+      - {when: "2023–2027", kind: post, step: up, line: foreign, abroad: div_gebca7, zh: "驻[[div_56wn6n]]代表处参赞", en: "Counsellor at the mission in [[div_56wn6n]]"}
+      - {when: "2027–2033", kind: post, step: level, line: foreign, abroad: div_3w5wwh, zh: "流亡政府驻[[div_56918f]]代表处副代表，代表是[[per_1zjqt4]]", en: "Deputy Head of the government in exile's mission in [[div_56918f]] under [[per_1zjqt4]]"}
+      - {when: "2033–2038.03", kind: post, step: up, line: foreign, abroad: div_3w5wwh, zh: "接任驻[[div_56918f]]代表处代表，那里的侨汇和证件往来最多", en: "Took over as head of the mission in [[div_56918f]], the busiest of them for remittances and papers"}
+      - {when: "2038.03–今", kind: post, step: up, line: foreign, tier: centre, body: div_p735rv, zh: "驻外代表处首席代表，接替[[per_2phs1k]]；每年飞遍十一个代表处查账、查证件", en: "Chief Representative of the Missions Abroad, succeeding [[per_2phs1k]]; flies round all eleven every year to check papers and accounts"}
     party: {zh: "无党派（职业外交官）", en: "Non-partisan (career diplomat)"}
     notes:
       zh: "汉塔蒂亚娜·法扎是拉诺瓦联合共和国流亡政府驻外代表处的首席代表，统管流亡政府在萨马伊、马哈维洛和海外的十一个代表处。她是萨马伊人，大学毕业后进入联合共和国外交部礼宾司，大分裂时才是三等秘书。流亡以后她在萨马伊代表处给程国良做了九年副手，又在马哈维洛代表处先后任副代表和代表共十一年，那里是侨民汇款和证件往来最多的地方。2038 年程国良入阁，她接任首席代表。代表处大多只有两三名职员，她每年要飞遍各处，查看证件和账目。她是礼宾出身，仍保留着为每位来访者手写名卡的习惯。"
-      en: "Hantatiana Faza is Chief Representative of the Missions Abroad of the United Republic of Ranova's government in exile, in charge of its eleven missions in Samay, Mahavelo and overseas. A native of Samay, she joined the Protocol Department of the United Republic's Foreign Ministry after university and was only a Third Secretary at the Sundering. In exile she spent nine years as Cheng Guoliang's deputy at the Samay mission and eleven at the Mahavelo mission, as deputy head and from 2033 as head, the busiest for remittances and papers. When Shao joined the cabinet in 2038 she succeeded him. Most missions have only two or three staff, and she flies round them every year to check papers and accounts. Trained in protocol, she still hand-writes a place card for every visitor."
+      en: "Hantatiana Faza is Chief Representative of the Missions Abroad of the United Republic of Ranova's government in exile, in charge of its eleven missions in Samay, Mahavelo and overseas. A native of Samay, she joined the Protocol Department of the United Republic's Foreign Ministry after university and was only a Third Secretary at the Sundering. In exile she spent nine years as Cheng Guoliang's deputy at the Samay mission and eleven at the Mahavelo mission, as deputy head and from 2033 as head, the busiest for remittances and papers. When Cheng joined the cabinet in 2038 she succeeded him. Most missions have only two or three staff, and she flies round them every year to check papers and accounts. Trained in protocol, she still hand-writes a place card for every visitor."
     honours:
       - {order: ord_44zchk, years: [2038]}
     look: "dark hair in a low chignon, small gold earrings, slender, poised"
@@ -536,24 +601,27 @@ cards:
   - id: per_70275m  # 尼亚姆贝尤·拉贾布
     state: div_p735rv
     sex: f
-    born: {date: "2000-05-05", place: div_6jwhzg}
+    born: {date: "2000-05-05", place: div_xa2n57}
     ethnicity: {zh: "卡西里人", en: "Kasiri"}
     language: {zh: "卡西里语", en: "Kasiri"}
     religion: {zh: "逊尼派伊斯兰教", en: "Sunni Islam"}
     posts:
       - {body: div_p735rv, zh: "侨民与证件署署长", en: "Director of the Office of Expatriates and Documents", since: "2042.03"}
     career:
-      - {when: "2000.05", kind: born, zh: "生于[[div_6jwhzg]]，父亲是渔船船长", en: "Born in [[div_6jwhzg]]; her father was a fishing boat skipper"}
-      - {when: "2023", zh: "[[cfl_tqpyhf]]中随家人逃到[[div_xfvevz]]，住进难民营", en: "Fled with her family to [[div_xfvevz]] in the [[cfl_tqpyhf]] and lived in a refugee camp"}
-      - {when: "2024–2028", zh: "贝洛瓦一所大学信息管理专业毕业，获学士学位", en: "Graduated in information management from a university in Belova (BSc)"}
-      - {when: "2028–2036", zh: "流亡政府[[div_xfvevz]]营地证件办事处办事员，负责难民登记和身份证明", en: "Clerk at the government in exile's documents office in the [[div_xfvevz]] camps, handling refugee registration and identity papers"}
-      - {when: "2036–2042", zh: "侨民与证件署副署长，主持身份证明的电子化", en: "Deputy Director of the Office of Expatriates and Documents; led the computerisation of identity papers"}
-      - {when: "2042.03–今", kind: post, body: div_p735rv, zh: "侨民与证件署署长", en: "Director of the Office of Expatriates and Documents"}
-      - {when: "2043–2044", zh: "[[cfl_5y3qn9]]后到[[div_fka4hr]]设立临时办事处，为逃来的法尼里沿海居民补发身份证件", en: "After the [[cfl_5y3qn9]], set up a temporary office in [[div_fka4hr]] to reissue identity papers to people who had fled the Faniry coast"}
+      - {when: "2000.05", kind: born, zh: "生于[[div_xa2n57]]，父亲是渔船船长", en: "Born in [[div_xa2n57]]; her father was a fishing boat skipper"}
+      - {when: "2006–2018", kind: study, zh: "在[[div_xa2n57]]读小学和中学", en: "Primary and secondary school in [[div_xa2n57]]"}
+      - {when: "2019–2022", kind: early, line: service, zh: "在[[div_xa2n57]]长途汽车站卖票，攒上大学的钱", en: "Sold tickets at the long-distance bus station in [[div_xa2n57]], saving for university"}
+      - {when: "2023–2024", kind: exile, abroad: div_4f0pgt, zh: "[[cfl_tqpyhf]]中随家人逃到[[div_xfvevz]]，住进难民营", en: "Fled with her family to [[div_xfvevz]] in the [[cfl_tqpyhf]] and lived in a refugee camp"}
+      - {when: "2024–2028", kind: study, abroad: div_4f0pgt, zh: "贝洛瓦一所大学信息管理专业毕业，获学士学位", en: "Graduated in information management from a university in Belova (BSc)"}
+      - {when: "2028–2036", kind: post, line: interior, abroad: div_4f0pgt, zh: "流亡政府[[div_xfvevz]]营地证件办事处办事员，把纸质的难民登记表录入电脑", en: "Clerk at the government in exile's documents office in the [[div_xfvevz]] camps, typing the paper registers of refugees into a computer"}
+      - {when: "2033", kind: event, abroad: div_4f0pgt, zh: "营地第一次投票，把登记册改编成选民册，交给[[per_wjqkc4]]的选举委员会", en: "For the camps' first vote, turned the refugee register into an electoral roll for [[per_wjqkc4]]'s commission"}
+      - {when: "2036–2042.03", kind: post, step: up, line: interior, tier: centre, zh: "调到[[div_pr4aer]]，任侨民与证件署副署长，主持身份证明的电子化", en: "Moved to [[div_pr4aer]] as Deputy Director of the Office of Expatriates and Documents; led the computerisation of identity papers"}
+      - {when: "2042.03–今", kind: post, step: up, line: interior, tier: centre, body: div_p735rv, zh: "侨民与证件署署长；署里的护照只有少数国家收，身份证明却常是难民仅有的文件", en: "Director of the Office of Expatriates and Documents, whose passports few states accept and whose identity papers are often all a refugee has"}
+      - {when: "2043", kind: event, abroad: div_0cazhp, zh: "[[cfl_5y3qn9]]后带几名职员到[[div_fka4hr]]设临时办事处，一年里为一万多名逃来的沿海居民补发证件", en: "After the [[cfl_5y3qn9]], took a few staff to [[div_fka4hr]] and set up a temporary office, which in a year reissued papers to more than ten thousand people who had fled the coast"}
     party: {zh: "无党派（公务员）", en: "Non-partisan (civil servant)"}
     notes:
-      zh: "尼亚姆贝尤·拉贾布是拉诺瓦联合共和国流亡政府侨民与证件署的署长。她是卡西里渔船船长的女儿，南方战争中随家人逃到贝洛瓦的难民营，在贝洛瓦读完大学后进入流亡政府的营地证件办事处，从一名登记员做起。她把纸质的难民登记表录入电脑，又主持了身份证明的电子化，2042 年任署长。2043 年沿海战争后，她带着几名职员到伊瓦洛设立临时办事处，一年里为一万多名丢失证件的沿海居民补发了身份证明。证件署签发的护照只有少数国家接受，但它的身份证明是许多难民申请庇护时唯一的文件。"
-      en: "Nyambeyu Rajabu is Director of the Office of Expatriates and Documents of the United Republic of Ranova's government in exile. The daughter of a Kasiri fishing skipper, she fled with her family to the refugee camps of Belova in the Southern War, finished university there and joined the exile government's camp documents office as a registration clerk. She typed the camps' paper registers into computers, then led the computerisation of identity papers, and became Director in 2042. After the Coastal War in 2043 she took a few staff to Ivalo and set up a temporary office that in a year reissued identity papers to more than ten thousand people from the coast who had lost theirs. The Office's passports are accepted by only a handful of states, but its identity papers are often the only document refugees have when they claim asylum."
+      zh: "尼亚姆贝尤·拉贾布是拉诺瓦联合共和国流亡政府侨民与证件署的署长。她是卡西里渔船船长的女儿，中学毕业后在长途汽车站卖过三年票，南方战争中随家人逃到贝洛瓦的难民营，在贝洛瓦读完大学后进入流亡政府的营地证件办事处，从一名登记员做起。她把纸质的难民登记表录入电脑，又主持了身份证明的电子化，2042 年任署长。2043 年沿海战争后，她带着几名职员到伊瓦洛设立临时办事处，一年里为一万多名丢失证件的沿海居民补发了身份证明。证件署签发的护照只有少数国家接受，但它的身份证明是许多难民申请庇护时唯一的文件。"
+      en: "Nyambeyu Rajabu is Director of the Office of Expatriates and Documents of the United Republic of Ranova's government in exile. The daughter of a Kasiri fishing skipper, she sold tickets at a long-distance bus station for three years after school and then fled with her family to the refugee camps of Belova in the Southern War. She finished university there and joined the exile government's camp documents office as a registration clerk. She typed the camps' paper registers into computers, then led the computerisation of identity papers, and became Director in 2042. After the Coastal War in 2043 she took a few staff to Ivalo and set up a temporary office that in a year reissued identity papers to more than ten thousand people from the coast who had lost theirs. The Office's passports are accepted by only a handful of states, but its identity papers are often the only document refugees have when they claim asylum."
     honours:
       - {order: ord_37zp0e, years: [2044]}
     look: "dark headscarf, round face, laugh lines, glasses pushed up on the forehead, medium build"
@@ -570,15 +638,23 @@ cards:
       - {body: div_p735rv, zh: "流亡选举委员会主席", en: "Chair of the Electoral Commission in Exile", since: "2033.02"}
     career:
       - {when: "1981.12", kind: born, zh: "生于[[div_zjhw8d]]，父亲是镇上的邮局局长", en: "Born in [[div_zjhw8d]]; his father was the town's postmaster"}
+      - {when: "1988–2000", kind: study, zh: "在[[div_zjhw8d]]读小学和中学", en: "Primary and secondary school in [[div_zjhw8d]]"}
       - {when: "2000–2004", kind: study, zh: "联合共和国国立大学统计系毕业，获理学学士学位", en: "Graduated in statistics from the National University of the United Republic (BSc)"}
-      - {when: "2005–2017", zh: "内政部选举司科员、处长，2014 年主持国民议会选举的计票", en: "Desk officer and head of division in the Elections Department of the Ministry of the Interior; ran the count of the 2014 National Assembly election"}
-      - {when: "2017.11", zh: "带着选民登记册的副本撤到[[div_56wn6n]]", en: "Withdrew to [[div_56wn6n]] with copies of the electoral register"}
-      - {when: "2018–2033", zh: "流亡内阁秘书处选举事务官，2028 年组织第一次侨民邮寄投票", en: "Electoral officer in the Cabinet Secretariat in exile; organised the first diaspora postal vote in 2028"}
-      - {when: "2033.02–今", kind: post, body: div_p735rv, zh: "流亡选举委员会主席，同年组织难民营的第一次选举", en: "Chair of the Electoral Commission in Exile; organised the first elections in the refugee camps that year"}
+      - {when: "2005–2012", kind: post, line: interior, tier: centre, zh: "内政部选举司科员，核对各县报来的选民登记册", en: "Desk officer in the Elections Department of the Ministry of the Interior, checking the electoral registers sent in by the districts"}
+      - {when: "2012–2017.11", kind: post, step: up, line: interior, tier: centre, zh: "内政部选举司处长，各地报来的票数由他这个处汇总", en: "Head of the division of the Elections Department that added up the returns from the districts"}
+      - {when: "2014.09", kind: event, zh: "主持国民议会选举的计票，那是联合共和国的最后一次", en: "Ran the count of the National Assembly election, the last the United Republic held"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中带着选民登记册的副本撤到[[div_56wn6n]]", en: "Withdrew to [[div_56wn6n]] in the [[cfl_j7k475]] with copies of the electoral register"}
+      - {when: "2018–2033.02", kind: post, step: level, line: executive, tier: centre, zh: "流亡内阁秘书处选举事务官", en: "Electoral officer in the Cabinet Secretariat of the government in exile"}
+      - {when: "2028", kind: event, zh: "组织第一次侨民邮寄投票，选票寄往海外各地", en: "Organised the first postal vote of the diaspora"}
+      - {when: "2033.02–今", kind: post, step: up, line: interior, tier: centre, body: div_p735rv, zh: "流亡选举委员会主席；[[pty_0zbc52]]要网络投票，[[pty_462jtr]]要加议席，两边都来找他争", en: "Chair of the Electoral Commission in Exile; the [[pty_0zbc52]] argues with him for online voting and the [[pty_462jtr]] for more seats"}
+      - {when: "2033", kind: event, zh: "在五个国家的难民营设投票站，组织营地的第一次选举", en: "Opened polling stations in refugee camps in five states for the camps' first election"}
+      - {when: "2038", kind: event, zh: "组织营地第二次选举，[[per_g2e086]]在这一次当选", en: "Organised the camps' second election, at which [[per_g2e086]] won his seat"}
+      - {when: "2043", kind: event, zh: "组织营地第三次选举，当选的人里有二十四岁的营地教师[[per_1a3t2x]]", en: "Organised the camps' third election, which returned among others a camp schoolteacher of twenty-four, [[per_1a3t2x]]"}
+      - {when: "2048", kind: event, zh: "主持营地第四次选举，照例亲自在[[div_pr4aer]]第三营地监票", en: "Ran the camps' fourth election, overseeing the count himself in Camp Three at [[div_pr4aer]] as he always does"}
     party: {zh: "无党派（选举委员会成员不参加政党）", en: "Non-partisan (electoral commissioners belong to no party)"}
     notes:
-      zh: "萨博齐尼艾纳·贝瓦拉是拉诺瓦联合共和国流亡选举委员会的主席。他学统计，在内政部选举司工作了十二年，主持了大分裂前最后一次国民议会选举的计票。2017 年他带着选民登记册的副本撤到萨马伊，此后在流亡内阁秘书处管选举事务，2028 年组织了第一次侨民邮寄投票。2033 年凯利拉希·拉贝总统设立难民营选区，委员会随之成立，他任主席，在五个国家的营地里设了投票站，此后主持了四次改选。侨联要求改为网络投票，归乡运动要求按营地人口增加议席，两边都找他争论。他每次选举都亲自在安巴罗第三营地监票。"
-      en: "Sabotsiniaina Bevala is Chair of the United Republic of Ranova's Electoral Commission in Exile. A statistician, he spent twelve years in the Elections Department of the Ministry of the Interior and ran the count of the last National Assembly election before the Sundering. In 2017 he withdrew to Samay with copies of the electoral register, then handled elections in the Cabinet Secretariat in exile and organised the first diaspora postal vote in 2028. When President Kelilahy Rabe gave the camps constituencies in 2033, the Commission was set up with him as Chair; he opened polling stations in camps in five states and has run four elections since. The Federation wants online voting and the Return Movement more seats by camp population, and both bring their arguments to him. At every election he oversees the count himself in Camp Three at Ambaro."
+      zh: "萨博齐尼艾纳·贝瓦拉是拉诺瓦联合共和国流亡选举委员会的主席。他学统计，在内政部选举司工作了十二年，主持了大分裂前最后一次国民议会选举的计票。2017 年他带着选民登记册的副本撤到萨马伊，此后在流亡内阁秘书处管选举事务，2028 年组织了第一次侨民邮寄投票。2033 年凯利拉希·拉贝总统设立难民营选区，委员会随之成立，他任主席，在五个国家的营地里设了投票站，此后又主持了三次改选。侨联要求改为网络投票，归乡运动要求按营地人口增加议席，两边都找他争论。他每次选举都亲自在安巴罗第三营地监票。"
+      en: "Sabotsiniaina Bevala is Chair of the United Republic of Ranova's Electoral Commission in Exile. A statistician, he spent twelve years in the Elections Department of the Ministry of the Interior and ran the count of the last National Assembly election before the Sundering. In 2017 he withdrew to Samay with copies of the electoral register, then handled elections in the Cabinet Secretariat in exile and organised the first diaspora postal vote in 2028. When President Kelilahy Rabe gave the camps constituencies in 2033, the Commission was set up with him as Chair; he opened polling stations in camps in five states and has run three elections since. The Federation wants online voting and the Return Movement more seats by camp population, and both bring their arguments to him. At every election he oversees the count himself in Camp Three at Ambaro."
     look: "thinning grey hair, bushy eyebrows, square glasses, clean-shaven, paunchy"
 
   - id: per_k3zgjr  # 埃里马米·拉扎芬帕纳希
@@ -593,17 +669,20 @@ cards:
       - {body: div_p735rv, zh: "安巴罗和谈代表团首席谈判代表", en: "Chief Negotiator of the Delegation to the Ambaro Peace Talks", since: "2039.06"}
     career:
       - {when: "1979.07", kind: born, zh: "生于[[div_nxg2c2]]，父亲是灯塔看守人", en: "Born in [[div_nxg2c2]]; his father was a lighthouse keeper"}
+      - {when: "1985–1997", kind: study, zh: "在[[div_nxg2c2]]读小学和中学", en: "School in [[div_nxg2c2]]"}
       - {when: "1997–2002", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Graduated in law from the National University of the United Republic (LLB)"}
-      - {when: "2003–2017", zh: "联合共和国外交部条约司科员、副处长，参与群岛渔业协定的谈判", en: "Desk officer and deputy head of division in the Treaties Department of the United Republic's Foreign Ministry; worked on the negotiation of the islands' fisheries agreements"}
-      - {when: "2017.11", zh: "随外交部人员撤到[[div_56wn6n]]", en: "Withdrew to [[div_56wn6n]] with the Foreign Ministry's staff"}
-      - {when: "2020–2021", zh: "流亡政府派往[[cfl_saaqj7]]调解小组的联络员", en: "The government in exile's liaison officer to the mediation team for the [[cfl_saaqj7]]"}
-      - {when: "2022–2034", zh: "萨马伊大学调解与和平研究中心研究员，参加停火线战俘交换的谈判", en: "Fellow of the Centre for Mediation and Peace Studies at the University of Samay; took part in negotiating prisoner exchanges across the ceasefire lines"}
-      - {when: "2034–2039", zh: "安巴罗和谈代表团副首席谈判代表", en: "Deputy Chief Negotiator of the Delegation to the Ambaro Peace Talks"}
-      - {when: "2039.06–今", kind: post, body: div_p735rv, zh: "安巴罗和谈代表团首席谈判代表", en: "Chief Negotiator of the Delegation to the Ambaro Peace Talks"}
+      - {when: "2003–2010", kind: post, line: foreign, tier: centre, zh: "联合共和国外交部条约司科员", en: "Desk officer in the Treaties Department of the United Republic's Foreign Ministry"}
+      - {when: "2010–2017.11", kind: post, step: up, line: foreign, tier: centre, zh: "外交部条约司副处长，参与群岛渔业协定的谈判", en: "Deputy head of division in the Treaties Department; worked on the negotiation of the islands' fisheries agreements"}
+      - {when: "2017.11", kind: event, abroad: div_gebca7, zh: "[[cfl_j7k475]]中随外交部人员撤到[[div_56wn6n]]", en: "In the [[cfl_j7k475]], left for [[div_56wn6n]] with the Foreign Ministry's staff"}
+      - {when: "2018–2020", kind: idle, zh: "流亡政府没有条约司，他在[[div_56wn6n]]闲居，靠替人翻译文书度日", en: "The government in exile had no treaties department; out of work in [[div_56wn6n]], he lived by translating documents"}
+      - {when: "2020–2021", kind: post, step: level, line: foreign, tier: centre, zh: "流亡政府派往[[cfl_saaqj7]]调解小组的联络员", en: "The government in exile's liaison officer to the mediation team for the [[cfl_saaqj7]]"}
+      - {when: "2022–2034", kind: post, step: level, line: academia, abroad: div_gebca7, body: bld_r41g15, zh: "萨马伊大学调解与和平研究中心研究员，多次到停火线上谈战俘交换，每次的人数都记在一张总表上", en: "Fellow of the Centre for Mediation and Peace Studies at the University of Samay; often on the ceasefire lines to negotiate prisoner exchanges, whose numbers he entered on one large sheet"}
+      - {when: "2034–2039.06", kind: post, step: up, line: foreign, tier: centre, zh: "安巴罗和谈代表团副首席谈判代表", en: "Deputy Chief Negotiator of the Delegation to the Ambaro Peace Talks"}
+      - {when: "2039.06–今", kind: post, step: up, line: foreign, tier: centre, body: div_p735rv, zh: "安巴罗和谈代表团首席谈判代表，多半时候是传递消息、交换名单", en: "Chief Negotiator of the Delegation to the Ambaro Peace Talks, for the most part passing messages and exchanging lists"}
     party: {zh: "无党派（谈判代表不参加政党）", en: "Non-partisan (the negotiators belong to no party)"}
     notes:
-      zh: "埃里马米·拉扎芬帕纳希是拉诺瓦联合共和国流亡政府安巴罗和谈代表团的首席谈判代表。他是萨拉卡灯塔看守人的儿子，在联合共和国外交部条约司工作了十四年。大分裂后他作为流亡政府的联络员参加了安巴罗之围的调解，此后在萨马伊大学的调解与和平研究中心做了十二年研究员，多次在停火线上参加战俘交换的谈判。2039 年起任首席谈判代表。流亡政府在和谈中是承认最少的一方，岛上不少国家只同它在联络处层面接触，他的工作多是传递消息、交换名单。他记得每一次战俘交换的人数，办公室墙上贴着一张手写的总表。"
-      en: "Herimamy Razafimpanahy is Chief Negotiator of the United Republic of Ranova's Delegation to the Ambaro Peace Talks. The son of a lighthouse keeper on Saraka, he spent fourteen years in the Treaties Department of the United Republic's Foreign Ministry. After the Sundering he served as the exile government's liaison to the mediation of the Siege of Ambaro, then spent twelve years as a fellow of the Centre for Mediation and Peace Studies at the University of Samay, negotiating prisoner exchanges across the ceasefire lines many times. He has been Chief Negotiator since 2039. At the talks the exile government is the least recognised party, and many of the island's states deal with it only through liaison offices, so his work is mostly passing messages and exchanging lists. He remembers the numbers of every prisoner exchange, and a hand-written tally of them hangs on his office wall."
+      zh: "埃里马米·拉扎芬帕纳希是拉诺瓦联合共和国流亡政府安巴罗和谈代表团的首席谈判代表。他是萨拉卡灯塔看守人的儿子，在联合共和国外交部条约司工作了十四年。大分裂后头两年他在萨马伊没有职务，靠翻译文书过活。后来他作为流亡政府的联络员参加了安巴罗之围的调解，此后在萨马伊大学的调解与和平研究中心做了十二年研究员，多次在停火线上参加战俘交换的谈判。2039 年起任首席谈判代表。流亡政府在和谈中是承认最少的一方，岛上不少国家只同它在联络处层面接触，他的工作多是传递消息、交换名单。他记得每一次战俘交换的人数，办公室墙上贴着一张手写的总表。"
+      en: "Herimamy Razafimpanahy is Chief Negotiator of the United Republic of Ranova's Delegation to the Ambaro Peace Talks. The son of a lighthouse keeper on Saraka, he spent fourteen years in the Treaties Department of the United Republic's Foreign Ministry. For the first two years after the Sundering he had no post in Samay and lived by translating documents. He then served as the exile government's liaison to the mediation of the Siege of Ambaro, then spent twelve years as a fellow of the Centre for Mediation and Peace Studies at the University of Samay, negotiating prisoner exchanges across the ceasefire lines many times. He has been Chief Negotiator since 2039. At the talks the exile government is the least recognised party, and many of the island's states deal with it only through liaison offices, so his work is mostly passing messages and exchanging lists. He remembers the numbers of every prisoner exchange, and a hand-written tally of them hangs on his office wall."
     honours:
       - {order: ord_g4d2q7, years: [2040]}
     look: "wavy grey hair, weathered tanned face, short grey beard, wiry build"
@@ -621,14 +700,15 @@ cards:
       - {body: div_p735rv, zh: "临时国民议会议员（侨民代表）", en: "Member of the Provisional National Assembly (diaspora representative)", since: "2043"}
     career:
       - {when: "2009.02", kind: born, zh: "生于[[div_qnzksj]]，父亲是中学化学教师，母亲是护士", en: "Born in [[div_qnzksj]]; her father taught chemistry at a secondary school, her mother was a nurse"}
-      - {when: "2018", zh: "[[cfl_ppt006]]中随家人逃离[[div_qnzksj]]，经[[div_56wn6n]]的难民营于 2020 年移居美国加利福尼亚圣迭戈", en: "Fled [[div_qnzksj]] with her family in the [[cfl_ppt006]]; by way of a camp in [[div_56wn6n]], resettled in San Diego, California, in 2020"}
-      - {when: "2027–2031", zh: "在加利福尼亚读完生物学本科", en: "Bachelor's degree in biology in California"}
-      - {when: "2031–2035", zh: "医学院毕业，获医学博士学位", en: "Graduated from medical school (MD)"}
-      - {when: "2035–2038", zh: "儿科住院医师", en: "Paediatric residency"}
-      - {when: "2036", zh: "加入[[pty_0zbc52]]", en: "Joined the [[pty_0zbc52]]"}
-      - {when: "2038–今", zh: "旧金山一家儿童医院的儿科医生，每年到[[div_pr4aer]]的营地诊所义诊一个月", en: "Paediatrician at a children's hospital in San Francisco; spends a month a year volunteering at the camp clinics of [[div_pr4aer]]"}
-      - {when: "2043–今", kind: post, body: div_p735rv, zh: "当选临时国民议会议员（侨民代表，北美选区）", en: "Elected to the Provisional National Assembly as a diaspora representative (North America constituency)"}
-      - {when: "2045.03–今", kind: post, body: pty_0zbc52, zh: "[[pty_0zbc52]]主席", en: "Chair of the [[pty_0zbc52]]"}
+      - {when: "2018–2020", kind: exile, abroad: div_gebca7, zh: "[[cfl_ppt006]]中随家人逃离[[div_qnzksj]]，在[[div_56wn6n]]的难民营住了两年", en: "Fled [[div_qnzksj]] with her family in the [[cfl_ppt006]] and spent two years in a refugee camp in [[div_56wn6n]]"}
+      - {when: "2020–2027", kind: study, abroad: div_x2z14w, zh: "全家移居圣迭戈，在当地读完中学", en: "The family was resettled in San Diego, where she went to school"}
+      - {when: "2027–2031", kind: study, abroad: div_x2z14w, zh: "在加利福尼亚读完生物学本科", en: "Bachelor's degree in biology in California"}
+      - {when: "2031–2035", kind: study, abroad: div_x2z14w, zh: "在加利福尼亚读医学院，获医学博士学位", en: "Medical school in California (MD)"}
+      - {when: "2035–2038", kind: post, line: social, abroad: div_x2z14w, zh: "在加利福尼亚一家教学医院任儿科住院医师", en: "Paediatric residency at a teaching hospital in California"}
+      - {when: "2036", kind: event, body: pty_0zbc52, zh: "加入[[pty_0zbc52]]", en: "Joined the [[pty_0zbc52]]"}
+      - {when: "2038–今", kind: post, step: up, line: social, abroad: div_x2z14w, zh: "旧金山一家儿童医院的儿科医生，每年请一个月假到[[div_pr4aer]]的营地诊所看诊", en: "Paediatrician at a children's hospital in San Francisco; takes a month's leave each year to see patients at the camp clinics of [[div_pr4aer]]"}
+      - {when: "2043–今", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "当选临时国民议会议员（侨民代表，北美选区），发言多讲营地孩子的营养和疫苗", en: "Elected to the Provisional National Assembly as a diaspora representative (North America constituency); speaks mostly on feeding and vaccinating the camps' children"}
+      - {when: "2045.03–今", kind: post, step: up, line: party, tier: centre, body: pty_0zbc52, zh: "[[pty_0zbc52]]主席，总部的日常会务归秘书长[[per_84d12y]]", en: "Chair of the [[pty_0zbc52]], leaving the running of its headquarters to the Secretary-General, [[per_84d12y]]"}
     party: {zh: "[[pty_0zbc52]]（2036 年加入）", en: "[[pty_0zbc52]] (joined 2036)"}
     member_of: [pty_0zbc52]
     notes:
@@ -649,13 +729,13 @@ cards:
       - {body: div_p735rv, zh: "临时国民议会议员（难民营代表）", en: "Member of the Provisional National Assembly (refugee camp representative)", since: "2043"}
     career:
       - {when: "2019.03", kind: born, zh: "生于[[div_56wn6n]]境内[[div_5sev3r]]附近的难民营，父母是从安德里纳高原逃来的农民", en: "Born in the refugee camp near [[div_5sev3r]] in [[div_56wn6n]]; his parents were farmers who had fled the Andrina Highlands"}
-      - {when: "2025–2037", zh: "在营地学校读完小学和中学", en: "Primary and secondary schooling at the camp school"}
-      - {when: "2036", zh: "加入[[pty_462jtr]]的青年组织营地青年", en: "Joined Camp Youth, the youth wing of the [[pty_462jtr]]"}
-      - {when: "2037–2041", kind: study, zh: "萨马伊大学教育学院毕业，获教育学学士学位和中学教师资格", en: "Graduated from the University of Samay's School of Education (BEd, secondary teaching certificate)"}
-      - {when: "2041–2047", zh: "[[div_5sev3r]]营地学校历史和地理教师", en: "History and geography teacher at the [[div_5sev3r]] camp school"}
-      - {when: "2041–2043", zh: "当选营地委员会委员", en: "Elected to the camp committee"}
-      - {when: "2043–今", kind: post, body: div_p735rv, zh: "当选临时国民议会议员（难民营代表），2048 年连任", en: "Elected to the Provisional National Assembly as a refugee camp representative; re-elected in 2048"}
-      - {when: "2047.04–今", kind: post, body: pty_462jtr, zh: "[[pty_462jtr]]总协调人", en: "General Coordinator of the [[pty_462jtr]]"}
+      - {when: "2025–2037", kind: study, abroad: div_gebca7, zh: "在[[div_5sev3r]]的营地学校读完小学和中学", en: "Primary and secondary schooling at the camp school in [[div_5sev3r]]"}
+      - {when: "2036", kind: event, body: pty_462jtr, zh: "加入[[pty_462jtr]]的青年组织营地青年", en: "Joined Camp Youth, the youth wing of the [[pty_462jtr]]"}
+      - {when: "2037–2041", kind: study, abroad: div_gebca7, body: bld_r41g15, zh: "靠奖学金读萨马伊大学教育学院，获教育学学士学位和中学教师资格", en: "University of Samay's School of Education on a scholarship (BEd, secondary teaching certificate)"}
+      - {when: "2041–2047.04", kind: post, line: school, abroad: div_gebca7, zh: "回[[div_5sev3r]]营地学校教历史和地理", en: "Went back to the camp school in [[div_5sev3r]] to teach history and geography"}
+      - {when: "2041–2043", kind: side, line: assembly, abroad: div_gebca7, zh: "当选[[div_5sev3r]]营地委员会委员，课余开会", en: "Elected to the camp committee in [[div_5sev3r]], which met after school"}
+      - {when: "2043–今", kind: post, step: level, line: assembly, tier: centre, body: div_p735rv, zh: "当选临时国民议会议员（难民营代表），2048 年连任", en: "Elected to the Provisional National Assembly as a refugee camp representative; re-elected in 2048"}
+      - {when: "2047.04–今", kind: post, step: up, line: party, tier: centre, body: pty_462jtr, zh: "离开讲台，任[[pty_462jtr]]总协调人；反对在协议里写大赦，也不赞成抵制和谈", en: "Gave up teaching to be General Coordinator of the [[pty_462jtr]]; against any amnesty in an agreement, and against boycotting the talks"}
     party: {zh: "[[pty_462jtr]]（2036 年加入）", en: "[[pty_462jtr]] (joined 2036)"}
     member_of: [pty_462jtr]
     notes:

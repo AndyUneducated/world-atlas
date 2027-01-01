@@ -1,6 +1,6 @@
 # Person cards: Katora Chartered Territory (div_3zzzry). Mode 9 (company state): everyone is an employee of the
 # Katora Security Group; ranks are company grades, former military ranks are written in the career.
-# Timeline used here: the group founded 2018.03 on the bought naval base; the charter (jurisdiction bought) 2022.
+# Timeline used here: the group founded 2018.03 on the bought naval base; the charter (jurisdiction bought) 2021.
 cards:
   - id: per_jdg12c  # 莱哈雷纳·泽利索阿
     state: div_3zzzry
@@ -18,16 +18,20 @@ cards:
     career:
       - {when: "1981.06", kind: born, zh: "生于[[div_ecyjmg]]的联合共和国海军基地，父亲是基地修船厂的海军上士", en: "Born at the United Republic naval base at [[div_ecyjmg]]; his father was a chief petty officer in the base's ship-repair yard"}
       - {when: "1999–2003", kind: study, zh: "联合共和国海军学院航海指挥系毕业，授海军少尉", en: "Graduated from the navigation and command course of the United Republic Naval Academy; commissioned ensign"}
-      - {when: "2003–2008", zh: "联合共和国海军西北舰队巡逻舰支队巡逻舰「信天翁」号枪炮官、副舰长", en: "Gunnery officer, then executive officer, of the patrol ship Albatross, Patrol Ship Squadron, North-West Fleet, United Republic Navy"}
-      - {when: "2008–2014", zh: "联合共和国海军陆战队第 2 突击营第 1 连连长、营副营长", en: "Company commander, 1st Company, then deputy commander, 2nd Commando Battalion, United Republic Marines"}
-      - {when: "2014–2017", zh: "卡托拉海军训练与补给基地训练处处长，晋升海军中校", en: "Head of the training department of the Katora Naval Training and Supply Base; promoted commander"}
-      - {when: "2017", zh: "[[cfl_j7k475]]后基地被撤空，以海军中校退役", en: "After the [[cfl_j7k475]] the base was abandoned; retired as a commander"}
-      - {when: "2018.03", zh: "与十一名退役军官合伙买下基地设施，创办卡托拉安全集团，任作战主管", en: "With eleven other retired officers bought the base's facilities and founded the Katora Security Group; head of operations"}
-      - {when: "2018–2022", zh: "主持集团的第一批训练合同，在[[cfl_ppt006]]期间为几方部队开设射击、舟艇和直升机机降课程", en: "Ran the group's first training contracts, teaching marksmanship, boat handling and heliborne assault to forces of several sides during the [[cfl_ppt006]]"}
-      - {when: "2022", zh: "参与向临近群岛政权购买全岛管辖权的谈判，特许状生效后任董事", en: "Took part in the negotiations to buy jurisdiction over the island from the neighbouring island authorities; a director once the charter took effect"}
-      - {when: "2022–2029", zh: "集团副总裁兼首席运营官，主管南方战争及其后的南线冲突中与多方签订的作战合同", en: "Vice-President and Chief Operating Officer of the group, in charge of the combat contracts held with several sides in the Southern War and the Southern Front conflict after it"}
-      - {when: "2029–2035", zh: "集团首席执行官，[[cfl_5mtv3j]]期间与萨希利亚签订油气设施保安合同", en: "Chief Executive Officer of the group; signed the oil and gas security contracts with Sahiliya during the [[cfl_5mtv3j]]"}
-      - {when: "2035.04–今", zh: "董事会推举为董事长兼总督，同时任[[pty_44gvkd]]首席合伙人", en: "Chosen by the board as Chairman and Governor, and at the same time Senior Partner of the [[pty_44gvkd]]"}
+      - {when: "2003–2006", kind: post, line: command, tier: local, zh: "联合共和国海军西北舰队巡逻舰支队巡逻舰「信天翁」号枪炮官", en: "Gunnery officer of the patrol ship Albatross, Patrol Ship Squadron, North-West Fleet, United Republic Navy"}
+      - {when: "2006–2008", kind: post, step: up, line: command, tier: local, zh: "留在「信天翁」号上，升任副舰长", en: "Stayed aboard the Albatross as her executive officer"}
+      - {when: "2008–2011", kind: post, step: level, line: command, tier: local, rank: 海军上尉, zh: "离舰改带陆战兵，任联合共和国海军陆战队第 2 突击营第 1 连连长", en: "Left the ship for the marines and took command of 1st Company, 2nd Commando Battalion, United Republic Marines"}
+      - {when: "2011–2014", kind: post, step: up, line: command, tier: local, rank: 海军少校, zh: "联合共和国海军陆战队第 2 突击营副营长", en: "Deputy commander of the 2nd Commando Battalion, United Republic Marines"}
+      - {when: "2014–2017", kind: post, step: up, line: training, tier: local, rank: 海军中校, zh: "回到出生的基地，任卡托拉海军训练与补给基地训练处处长", en: "Back at the base where he was born, as head of the training department of the Katora Naval Training and Supply Base"}
+      - {when: "2017–2018", kind: retired, zh: "[[cfl_j7k475]]后基地撤空，以海军中校退役，没有搬走", en: "Retired as a commander when the base was abandoned after the [[cfl_j7k475]], and did not move away"}
+      - {when: "2018.03", kind: event, body: pty_44gvkd, zh: "与十一名退役军官合伙买下基地设施，创办卡托拉安全集团，十二人的合伙协议就是[[pty_44gvkd]]的由来", en: "With eleven other retired officers bought the base's facilities and founded the Katora Security Group; the partnership agreement of the twelve was the beginning of the [[pty_44gvkd]]"}
+      - {when: "2018–2022", kind: post, step: level, line: command, tier: centre, body: mil_qjwyc0, zh: "卡托拉安全集团作战主管，经手第一批训练合同，[[cfl_ppt006]]期间给几方部队教射击、舟艇和直升机机降", en: "Head of operations of the Katora Security Group; its first training contracts taught marksmanship, boat handling and heliborne assault to forces of several sides in the [[cfl_ppt006]]"}
+      - {when: "2022–2035", kind: side, line: executive, body: div_3zzzry, zh: "参加过购买全岛管辖权的谈判，特许状生效后任集团董事", en: "A director of the group from the time the charter took effect, having helped to negotiate the purchase of jurisdiction over the island"}
+      - {when: "2022–2029", kind: post, step: up, line: executive, tier: centre, body: div_3zzzry, zh: "集团副总裁兼首席运营官，[[cfl_tqpyhf]]中同多方签订的作战合同都归他管", en: "Vice-President and Chief Operating Officer of the group, answerable for the combat contracts held with several sides in the [[cfl_tqpyhf]]"}
+      - {when: "2026.01", kind: event, body: mil_qjwyc0, zh: "代表集团签下结束[[cfl_3r11t5]]的协议，签的是全名，没有写职务，法务后来为这一点头疼", en: "Signed for the group the agreement that ended the [[cfl_3r11t5]], with his full name and no office, which gave the lawyers trouble afterwards"}
+      - {when: "2029–2035", kind: post, step: up, line: executive, tier: centre, body: div_3zzzry, zh: "集团首席执行官，[[cfl_5mtv3j]]期间与萨希利亚签订油气设施保安合同；离任时没有举荐继承人派看好的[[per_cspbna]]", en: "Chief Executive Officer of the group; signed the oil and gas security contracts with Sahiliya during the [[cfl_5mtv3j]], and on leaving did not recommend [[per_cspbna]], whom the heirs wanted"}
+      - {when: "2035.04–今", kind: post, step: up, line: executive, tier: centre, body: mil_qjwyc0, zh: "董事会推举为董事长兼总督，按特许状也是最高统帅；每年亲自到承包商营区的操场讲一次话", en: "Chosen by the board as Chairman and Governor, and under the charter supreme commander; once a year he speaks in person on the parade ground of the contractors' barracks"}
+      - {when: "2035.04–今", kind: side, line: party, body: pty_44gvkd, zh: "[[pty_44gvkd]]首席合伙人，老兵合伙人一派以他为首", en: "Senior Partner of the [[pty_44gvkd]], where the veteran partners look to him"}
     party: {zh: "[[pty_44gvkd]]（创始合伙人，2018 年）", en: "[[pty_44gvkd]] (founding partner, 2018)"}
     member_of: [pty_44gvkd]
     faction: {zh: "老兵合伙人派", en: "Veteran Partners"}
@@ -38,7 +42,7 @@ cards:
       - {order: ord_m6de43, years: [2027]}
       - {order: ord_g60dy4, years: [2023]}
       - {order: ord_qv583r, years: [2020]}
-      - {order: ord_db161c, years: [2027, 2029, 2033, 2035, 2040, 2044]}
+      - {order: ord_db161c, years: [2023, 2028, 2033, 2038, 2043, 2048]}
       - {order: ord_9wx384, years: [2032]}
     look: "close-cropped white hair, grey moustache, deeply tanned lean face, wiry build, open-collared dark suit"
 
@@ -54,22 +58,24 @@ cards:
       - {body: div_3zzzry, zh: "卡托拉特许领首席执行官", en: "Chief Executive Officer of the Katora Chartered Territory", since: "2040.07"}
     career:
       - {when: "1996.09", kind: born, zh: "生于[[div_ecyjmg]]的海军基地，父亲是基地的海军上校、后来的十二名创始合伙人之一", en: "Born on the naval base at [[div_ecyjmg]]; her father was a navy captain at the base and later one of the twelve founding partners"}
-      - {when: "2014–2018", kind: study, zh: "安博哈拉大学经济系毕业，获经济学学士学位", en: "Studied economics at the University of Ambohara; Bachelor of Economics"}
-      - {when: "2019–2021", kind: study, zh: "在美国一所商学院读工商管理，获工商管理硕士学位", en: "Studied business administration at a business school in the United States; MBA"}
-      - {when: "2021–2027", zh: "卡托拉安全集团财务部预算分析师、合同核算经理", en: "Budget analyst, then contract accounting manager, in the Finance Division of the Katora Security Group"}
-      - {when: "2023", zh: "继承父亲的部分股份，经全体合伙人同意加入[[pty_44gvkd]]", en: "Inherited part of her father's shares and joined the [[pty_44gvkd]] with every partner's consent"}
-      - {when: "2027–2033", zh: "合同与客户关系部主管，2030 年谈成萨希利亚油气设施保安合同", en: "Head of the Contracts and Client Relations Division; negotiated the Sahiliya oil and gas security contract in 2030"}
-      - {when: "2033–2040", zh: "集团首席运营官，把业务向海上护航和油气安保扩展", en: "Chief Operating Officer of the group; extended the business into maritime escort and oil and gas security"}
-      - {when: "2036", zh: "当选董事会股东代表", en: "Became a shareholder director on the board"}
-      - {when: "2040.07–今", kind: post, body: div_3zzzry, zh: "董事会任命为首席执行官，领导六个部门的日常管理", en: "Appointed Chief Executive Officer by the board, leading the day-to-day management of the six divisions"}
+      - {when: "2014–2018", kind: study, body: bld_xvcvyy, zh: "安博哈拉大学经济系毕业，获经济学学士学位", en: "Studied economics at the University of Ambohara; Bachelor of Economics"}
+      - {when: "2019–2021", kind: study, abroad: "country:US", zh: "在美国一所商学院读工商管理，获工商管理硕士学位", en: "Took an MBA at a business school in the United States"}
+      - {when: "2021–2024", kind: post, line: finance, tier: centre, body: div_3zzzry, zh: "回岛进入卡托拉安全集团财务部，任预算分析师", en: "Came back to the island as a budget analyst in the Finance Division of the Katora Security Group"}
+      - {when: "2023", kind: event, body: pty_44gvkd, zh: "继承父亲的部分股份，经全体合伙人同意加入[[pty_44gvkd]]", en: "Inherited part of her father's shares and joined the [[pty_44gvkd]] with every partner's consent"}
+      - {when: "2024–2027", kind: post, step: up, line: finance, tier: centre, body: div_3zzzry, zh: "财务部合同核算经理；[[cfl_3r11t5]]里欠下的酬金就记在她科里的账上，她从此认定作战合同靠不住", en: "Contract accounting manager in the Finance Division; the wages owed in the [[cfl_3r11t5]] stood in her section's books, and she has thought combat contracts unsafe ever since"}
+      - {when: "2027–2033", kind: post, step: up, line: foreign, tier: centre, body: div_3zzzry, zh: "合同与客户关系部主管，2030 年谈成萨希利亚油气设施保安合同的续签", en: "Head of the Contracts and Client Relations Division; in 2030 negotiated the renewal of the contract to guard Sahiliya's oil and gas installations"}
+      - {when: "2033–2040", kind: post, step: up, line: executive, tier: centre, body: div_3zzzry, zh: "集团首席运营官，业务向海上护航和油气安保扩展", en: "Chief Operating Officer of the group while it moved into maritime escort and oil and gas security"}
+      - {when: "2035.04", kind: defeated, zh: "继承人派提名她接任首席执行官，董事会表决时输给老兵合伙人的人选", en: "Put forward by the heirs for chief executive and outvoted on the board by the veteran partners, who had a man of their own"}
+      - {when: "2036", kind: event, body: div_3zzzry, zh: "当选董事会股东代表", en: "Elected to the board as a shareholder director"}
+      - {when: "2040.07–今", kind: post, step: up, line: executive, tier: centre, body: div_3zzzry, zh: "董事会第二次表决首席执行官人选时获任命，领导六个部门的日常管理，同董事长常为作战合同的比重争论", en: "Appointed Chief Executive Officer when the board next voted on the post; runs the six divisions from day to day and argues often with the Chairman over the share of combat work"}
     party: {zh: "[[pty_44gvkd]]（2023 年入会）", en: "[[pty_44gvkd]] (joined 2023)"}
     member_of: [pty_44gvkd]
     faction: {zh: "继承人派", en: "Heirs"}
     notes:
-      zh: "马米南泰奈纳·贝福扎是创始合伙人之一的女儿，在基地的军官宿舍长大，先后在安博哈拉和美国读经济和工商管理，是第一批回岛工作的合伙人子女。她从财务部的预算分析师做起，2027 年起主管合同与客户关系，谈成了萨希利亚油气设施的长期保安合同，此后七年任首席运营官，把集团的业务扩展到海上护航。2040 年起任首席执行官，是继承人一派的代表，主张把收入从战场合同转向油气安保、护航和数据服务，与董事长[[per_jdg12c]]在作战合同的比重上常有分歧。她说话简短，开会只看报表，每季度亲自审阅一遍各任务组的利润表；周末在海边的球场打高尔夫。"
-      en: "Maminantenaina Befoza is the daughter of one of the founding partners. She grew up in the base's officers' quarters, studied economics and business in Ambohara and the United States, and was among the first partners' children to come back to work on the island. She started as a budget analyst in the Finance Division, from 2027 ran contracts and client relations and won the long-term security contract for Sahiliya's oil and gas installations, then spent seven years as chief operating officer extending the business into maritime escort. Chief Executive since 2040, she speaks for the heirs, who want earnings moved from battlefield contracts to oil and gas security, escort and data services, and she often differs with the Chairman, [[per_jdg12c]], over the share of combat work. She speaks briefly, reads only the figures in meetings, and reviews every task group's profit statement herself each quarter; at weekends she plays golf on the seaside course."
+      zh: "马米南泰奈纳·贝福扎是创始合伙人之一的女儿，在基地的军官宿舍长大，先后在安博哈拉和美国读经济和工商管理，是第一批回岛工作的合伙人子女。她从财务部的预算分析师做起，2027 年起主管合同与客户关系，谈成了萨希利亚油气设施保安合同的续签，此后七年任首席运营官，把集团的业务扩展到海上护航；2035 年董事会没有选她接任首席执行官。2040 年起任首席执行官，是继承人一派的代表，主张把收入从战场合同转向油气安保、护航和数据服务，与董事长[[per_jdg12c]]在作战合同的比重上常有分歧。她说话简短，开会只看报表，每季度亲自审阅一遍各任务组的利润表；周末在海边的球场打高尔夫。"
+      en: "Maminantenaina Befoza is the daughter of one of the founding partners. She grew up in the base's officers' quarters, studied economics and business in Ambohara and the United States, and was among the first partners' children to come back to work on the island. She started as a budget analyst in the Finance Division, from 2027 ran contracts and client relations and negotiated the renewal of the security contract for Sahiliya's oil and gas installations, then spent seven years as chief operating officer extending the business into maritime escort; in 2035 the board passed her over for chief executive. Chief Executive since 2040, she speaks for the heirs, who want earnings moved from battlefield contracts to oil and gas security, escort and data services, and she often differs with the Chairman, [[per_jdg12c]], over the share of combat work. She speaks briefly, reads only the figures in meetings, and reviews every task group's profit statement herself each quarter; at weekends she plays golf on the seaside course."
     honours:
-      - {order: ord_db161c, years: [2023, 2031, 2033, 2038, 2043]}
+      - {order: ord_db161c, years: [2026, 2031, 2036, 2041, 2046]}
       - {order: ord_9wx384, years: [2037]}
       - {order: ord_pghnnk, years: [2030]}
     look: "shoulder-length straightened black hair, narrow rimless glasses, slim, tailored grey suit without tie"
@@ -86,15 +92,18 @@ cards:
       - {body: div_3zzzry, zh: "卡托拉特许领首席运营官", en: "Chief Operating Officer of the Katora Chartered Territory", since: "2042.03"}
     career:
       - {when: "1990.02", kind: born, zh: "生于马哈维洛，父亲在港口经营一家船用五金店", en: "Born in Mahavelo; his father kept a ship's chandlery in the port"}
+      - {when: "2002–2008", kind: study, zh: "在马哈维洛读中学，放学后替父亲给靠港的船送缆绳和油漆", en: "Secondary school in Mahavelo; after lessons he carried rope and paint out to the ships for his father"}
       - {when: "2008–2012", kind: study, zh: "联合共和国海军学院舰艇指挥系毕业，授海军少尉", en: "Graduated from the ship command course of the United Republic Naval Academy; commissioned ensign"}
-      - {when: "2012–2017", zh: "联合共和国海军特种舟艇大队第 3 中队艇长、中队副队长，晋升海军少校", en: "Boat captain, then deputy commander, 3rd Squadron, Special Boat Group, United Republic Navy; promoted lieutenant commander"}
-      - {when: "2017–2019", zh: "[[cfl_j7k475]]后退役，在马哈维洛的一家船公司做船长", en: "Left the navy after the [[cfl_j7k475]] and worked as a master for a shipping company in Mahavelo"}
-      - {when: "2019–2023", zh: "以三级承包商身份签约卡托拉安全集团，任海上作战部快艇小队小队长", en: "Signed with the Katora Security Group as a grade-three contractor; squad leader of a fast-boat squad in the Maritime Operations Department"}
-      - {when: "2023–2027", zh: "海上作战部任务组 TF-17（南部海岸护航合同）作战经理，[[cfl_tqpyhf]]期间护送多方的补给船", en: "Operations manager of Task Group TF-17 (southern coast escort contract), Maritime Operations Department, escorting supply ships for several sides in the [[cfl_tqpyhf]]"}
-      - {when: "2027–2034", zh: "海上作战部高级作战经理，主管萨希利亚和努西拉近海油气平台的海上保安合同", en: "Senior operations manager, Maritime Operations Department, in charge of the offshore security contracts for the oil and gas platforms of Sahiliya and Nusira"}
-      - {when: "2034–2042", zh: "安全运营部主管", en: "Head of the Security Operations Division"}
-      - {when: "2036", zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
-      - {when: "2042.03–今", kind: post, body: div_3zzzry, zh: "集团首席运营官，统管安全运营、设施与后勤和合同执行", en: "Chief Operating Officer of the group, over security operations, facilities and logistics, and contract delivery"}
+      - {when: "2012–2015", kind: post, line: command, tier: local, zh: "联合共和国海军特种舟艇大队第 3 中队艇长", en: "Boat captain in 3rd Squadron, Special Boat Group, United Republic Navy"}
+      - {when: "2015–2017", kind: post, step: up, line: command, tier: local, rank: 海军少校, zh: "联合共和国海军特种舟艇大队第 3 中队副队长", en: "Deputy commander of 3rd Squadron, Special Boat Group, United Republic Navy"}
+      - {when: "2017", kind: resigned, zh: "[[cfl_j7k475]]中舟艇大队散了，以海军少校退役", en: "Left the navy as a lieutenant commander when the boat group broke up in the [[cfl_j7k475]]"}
+      - {when: "2017–2019", kind: post, step: level, line: business, abroad: div_3w5wwh, zh: "在[[div_56918f]]的一家船公司做船长，跑近海货运", en: "Master with a shipping company in [[div_56918f]], in the coastal trade"}
+      - {when: "2019–2023", kind: post, step: level, line: command, tier: local, body: mil_g4n5ba, rank: 小队长, zh: "以三级承包商身份签约卡托拉安全集团，带海上作战部的一个快艇小队", en: "Signed with the Katora Security Group as a grade-three contractor and led a fast-boat squad of the Maritime Operations Department"}
+      - {when: "2023–2027", kind: post, step: up, line: command, tier: local, body: mil_g4n5ba, rank: 作战经理, zh: "海上作战部任务组 TF-17（南部海岸护航合同）作战经理，[[cfl_tqpyhf]]中给几方的补给船护航，一条也没有丢", en: "Operations manager of Task Group TF-17 (southern coast escort contract), Maritime Operations Department; escorted supply ships for several sides in the [[cfl_tqpyhf]] and lost none"}
+      - {when: "2027–2034", kind: post, step: up, line: command, tier: centre, body: mil_g4n5ba, rank: 高级作战经理, zh: "海上作战部高级作战经理，主管萨希利亚和努西拉近海油气平台的海上保安合同", en: "Senior operations manager, Maritime Operations Department, in charge of the offshore security contracts for the oil and gas platforms of Sahiliya and Nusira"}
+      - {when: "2034–2042", kind: post, step: up, line: command, tier: centre, body: mil_qjwyc0, zh: "安全运营部主管；2041 年海上作战部改组为海上安保部，兼管领海巡逻，是他任内的事", en: "Head of the Security Operations Division; it was in his time, in 2041, that Maritime Operations became the Maritime Security Department and took on the patrol of territorial waters"}
+      - {when: "2036", kind: event, body: pty_44gvkd, zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
+      - {when: "2042.03–今", kind: post, step: up, line: executive, tier: centre, body: div_3zzzry, zh: "集团首席运营官，统管安全运营、设施与后勤和合同执行，常替[[per_cspbna]]去说服老兵合伙人", en: "Chief Operating Officer of the group, over security operations, facilities and logistics, and contract delivery; often sent by [[per_cspbna]] to win round the veteran partners"}
     party: {zh: "[[pty_44gvkd]]（2036 年入股）", en: "[[pty_44gvkd]] (bought in 2036)"}
     member_of: [pty_44gvkd]
     notes:
@@ -104,7 +113,7 @@ cards:
       - {order: ord_m38340, years: [2025]}
       - {order: ord_g60dy4, years: [2026]}
       - {order: ord_qv583r, years: [2024]}
-      - {order: ord_db161c, years: [2023, 2029, 2034, 2037, 2042, 2044]}
+      - {order: ord_db161c, years: [2024, 2029, 2034, 2039, 2044, 2049]}
     look: "short greying black hair, square jaw, stocky build, missing tip of left little finger, navy polo shirt"
 
   - id: per_2kgj12  # 法诺佐·雷尼拉霍纳
@@ -120,23 +129,25 @@ cards:
     career:
       - {when: "1995.05", kind: born, zh: "生于安博哈拉高原的一个山村，父亲是小学教师", en: "Born in a highland village in Ambohara; his father was a primary-school teacher"}
       - {when: "2013–2017", kind: study, zh: "联合共和国陆军中部军官学校步兵指挥系毕业，授陆军少尉", en: "Graduated from the infantry command course of the United Republic Army Central Officer School; commissioned second lieutenant"}
-      - {when: "2017–2024", zh: "安博哈拉联邦特种作战司令部排长、连长，参加[[cfl_ppt006]]，晋升陆军上尉", en: "Platoon leader, then company commander, in the Ambohara Federal Special Operations Command; fought in the [[cfl_ppt006]]; promoted captain"}
-      - {when: "2025–2028", zh: "签约卡托拉安全集团，任陆上作战部四级承包商、小队长", en: "Signed with the Katora Security Group; grade-four contractor, then squad leader, in the Land Operations Department"}
-      - {when: "2028–2032", zh: "陆上作战部任务组 TF-31（萨希利亚油气保安合同）作战经理，[[cfl_5mtv3j]]期间驻萨希利亚的油气设施", en: "Operations manager of Task Group TF-31 (Sahiliya oil and gas security contract), Land Operations Department, posted at Sahiliya's oil and gas installations during the [[cfl_5mtv3j]]"}
-      - {when: "2032–2039", zh: "陆上作战部高级作战经理，主管萨希利亚和安博维的保安与训练合同", en: "Senior operations manager, Land Operations Department, in charge of the security and training contracts in Sahiliya and Ambovy"}
-      - {when: "2039–2042", zh: "卡托拉安全集团副作战总监", en: "Deputy Director of Operations of the Katora Security Group"}
-      - {when: "2042.03–今", kind: post, body: mil_qjwyc0, zh: "安全运营部高级副总裁，主管作战集团、航空部和海上安保部的合同部署", en: "Senior Vice-President, Security Operations Division, over the contract deployments of the Operations Group, the Aviation Department and Maritime Security"}
-      - {when: "2043", zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
+      - {when: "2017–2021", kind: post, line: command, abroad: div_mj41d0, body: mil_d37ky3, zh: "安博哈拉联邦陆军特种作战营排长，在[[cfl_ppt006]]中打到停火", en: "Platoon leader in the Special Operations Battalion of the Ambohara Federal Army, fighting in the [[cfl_ppt006]] until the ceasefire"}
+      - {when: "2021–2024", kind: post, step: up, line: command, abroad: div_mj41d0, body: mil_d37ky3, rank: 上尉, zh: "安博哈拉联邦陆军特种作战营连长，以上尉退伍", en: "Company commander in the Special Operations Battalion of the Ambohara Federal Army; left the service as a captain"}
+      - {when: "2025–2026", kind: post, step: level, line: command, tier: local, body: mil_cpt7yz, rank: 四级承包商, zh: "三十岁签约卡托拉安全集团，任陆上作战部四级承包商", en: "Signed with the Katora Security Group at thirty as a grade-four contractor in the Land Operations Department"}
+      - {when: "2026.05–2028", kind: post, step: up, line: command, abroad: div_t5zph6, body: mil_9my8w1, rank: 小队长, zh: "[[mil_9my8w1]]成立，任小队长，驻萨希利亚的油气设施", en: "Squad leader in [[mil_9my8w1]] from its formation, posted at the oil and gas installations in Sahiliya"}
+      - {when: "2028–2032", kind: post, step: up, line: command, abroad: div_t5zph6, body: mil_9my8w1, rank: 作战经理, zh: "[[mil_9my8w1]]作战经理，[[cfl_5mtv3j]]期间守输油管线，油没有断过", en: "Operations manager of [[mil_9my8w1]]; the oil never stopped while his people held the pipeline in the [[cfl_5mtv3j]]"}
+      - {when: "2032–2039", kind: post, step: up, line: command, tier: centre, body: mil_cpt7yz, rank: 高级作战经理, zh: "陆上作战部高级作战经理，主管萨希利亚和安博维的保安与训练合同", en: "Senior operations manager, Land Operations Department, in charge of the security and training contracts in Sahiliya and Ambovy"}
+      - {when: "2039–2042", kind: post, step: up, line: command, tier: centre, body: mil_qjwyc0, rank: 副作战总监, zh: "卡托拉安全集团副作战总监", en: "Deputy Director of Operations of the Katora Security Group"}
+      - {when: "2042.03–今", kind: post, step: up, line: command, tier: centre, body: mil_qjwyc0, zh: "安全运营部高级副总裁，给作战、航空和海上的每一份合同调配人员和装备，部署令上的弹药和撤离路线亲自核对", en: "Senior Vice-President, Security Operations Division, allotting people and equipment to every combat, aviation and maritime contract; checks the ammunition and the way out on each order himself"}
+      - {when: "2043", kind: event, body: pty_44gvkd, zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
     party: {zh: "[[pty_44gvkd]]（2043 年入股）", en: "[[pty_44gvkd]] (bought in 2043)"}
     member_of: [pty_44gvkd]
     notes:
-      zh: "法诺佐·雷尼拉霍纳是安博哈拉高原一名小学教师的儿子，在安博哈拉联邦特种作战司令部打过高原战争，以上尉退伍后三十岁签约卡托拉。他在萨希利亚的油气设施驻了十年，从小队长做到高级作战经理，西岸战争期间他的任务组负责输油管线的护卫，也为安博维的客户训练护卫队。2042 年起任安全运营部高级副总裁，安排全部作战、航空和海上合同的人员和装备调度，次年获准入股。部下说他做事按清单来，每份部署令都要亲自核对一遍弹药和撤离路线。他不喝酒，每周日去岛上的新教礼拜堂，在唱诗班唱男低音。"
-      en: "Fanozo Renirahona, son of a primary-school teacher in the Ambohara highlands, fought the Highland War in the Ambohara Federal Army's Special Operations Battalion and signed with Katora at thirty after leaving as a captain. He spent ten years at Sahiliya's oil and gas installations, rising from squad leader to senior operations manager; during the West Coast War his task group guarded the pipelines, and it also trained bodyguards for clients in Ambovy. Since 2042 he has been Senior Vice-President for Security Operations, allocating people and equipment to every combat, aviation and maritime contract, and was allowed to buy in the following year. His staff say he works by checklist and personally checks the ammunition and withdrawal routes on every deployment order. He does not drink, and on Sundays sings bass in the choir of the island's Protestant chapel."
+      zh: "法诺佐·雷尼拉霍纳是安博哈拉高原一名小学教师的儿子，在安博哈拉联邦陆军特种作战营打过高原战争，以上尉退伍后三十岁签约卡托拉。他在萨希利亚的油气设施驻了六年，从小队长做到作战经理，西岸战争期间他的任务组负责输油管线的护卫，也为安博维的客户训练护卫队。2042 年起任安全运营部高级副总裁，安排全部作战、航空和海上合同的人员和装备调度，次年获准入股。部下说他做事按清单来，每份部署令都要亲自核对一遍弹药和撤离路线。他不喝酒，每周日去岛上的新教礼拜堂，在唱诗班唱男低音。"
+      en: "Fanozo Renirahona, son of a primary-school teacher in the Ambohara highlands, fought the Highland War in the Ambohara Federal Army's Special Operations Battalion and signed with Katora at thirty after leaving as a captain. He spent six years at Sahiliya's oil and gas installations, rising from squad leader to operations manager; during the West Coast War his task group guarded the pipelines, and it also trained bodyguards for clients in Ambovy. Since 2042 he has been Senior Vice-President for Security Operations, allocating people and equipment to every combat, aviation and maritime contract, and was allowed to buy in the following year. His staff say he works by checklist and personally checks the ammunition and withdrawal routes on every deployment order. He does not drink, and on Sundays sings bass in the choir of the island's Protestant chapel."
     honours:
       - {order: ord_m38340, years: [2030]}
       - {order: ord_m6de43, years: [2031]}
       - {order: ord_qv583r, years: [2029]}
-      - {order: ord_db161c, years: [2024, 2025, 2032, 2038, 2044]}
+      - {order: ord_db161c, years: [2030, 2035, 2040, 2045]}
     look: "shaved head, broad flat nose, clean-shaven, thick neck and shoulders, khaki company shirt"
 
   - id: per_dntxph  # 哈拉拉希·扎菲卡内利
@@ -152,18 +163,19 @@ cards:
     career:
       - {when: "1993.11", kind: born, zh: "生于[[div_ecyjmg]]的海军基地，父亲是基地食堂的炊事长", en: "Born on the naval base at [[div_ecyjmg]]; his father was chief cook of the base mess"}
       - {when: "2012–2016", kind: study, zh: "联合共和国国立大学管理学院人事管理专业毕业，获管理学学士学位", en: "Studied personnel management at the School of Management of the United Republic National University; Bachelor of Management"}
-      - {when: "2016–2024", zh: "马哈维洛一家酒店集团人事部专员、人事经理", en: "Personnel officer, then personnel manager, at a hotel group in Mahavelo"}
-      - {when: "2024–2033", zh: "卡托拉安全集团人力资源部招聘经理，负责在全岛和海外招募承包商", en: "Recruitment manager in the Human Resources Division of the Katora Security Group, hiring contractors across the island and abroad"}
-      - {when: "2033–2041", zh: "人力资源与居留部居留处处长，主管宿舍、学位和代币配额的分配以及合同终止人员的离岛手续", en: "Head of the Residence Office, Human Resources and Residence Division, in charge of allocating quarters, school places and scrip allowances and of the departure of those whose contracts have ended"}
-      - {when: "2041.01–今", kind: post, body: div_3zzzry, zh: "人力资源与居留部高级副总裁", en: "Senior Vice-President, Human Resources and Residence Division"}
-      - {when: "2042", zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
+      - {when: "2016–2020", kind: post, line: business, zh: "[[div_56918f]]一家酒店集团人事部专员", en: "Personnel officer with a hotel group in [[div_56918f]]"}
+      - {when: "2020–2024", kind: post, step: up, line: business, abroad: div_3w5wwh, zh: "同一家酒店集团的人事经理，排全店的班，也办外籍员工的居留证件", en: "Personnel manager of the same hotels, drawing up the shifts and seeing to the foreign staff's residence papers"}
+      - {when: "2024–2033", kind: post, step: level, line: interior, tier: centre, body: div_3zzzry, zh: "回岛任卡托拉安全集团人力资源部招聘经理；[[cfl_3r11t5]]以后岛上的老兵招不到，启事一直贴到华沙和苏瓦，有个退伍的连长把启事退回来，背面写着「先把上一批的钱付清」", en: "Came home as recruitment manager in the Human Resources Division of the Katora Security Group. After the [[cfl_3r11t5]] the island's old soldiers would not sign, and his notices went up as far off as Warsaw and Suva; one retired company commander sent his back with 'pay the last lot first' written on it"}
+      - {when: "2033–2041", kind: post, step: up, line: interior, tier: centre, body: div_3zzzry, zh: "人力资源与居留部居留处处长，定下按合同等级分配宿舍、学位和代币配额的细则和三十天离岛的程序；头一年破例准了一封联名信，让几户的孩子考完期末再走", en: "Head of the Residence Office, Human Resources and Residence Division; wrote the rules that allot quarters, school places and scrip by contract grade, and the thirty-day procedure for leaving. In his first year he made an exception for a joint letter and let some families' children sit their exams"}
+      - {when: "2041.01–今", kind: post, step: up, line: interior, tier: centre, body: div_3zzzry, zh: "人力资源与居留部高级副总裁，员工申诉委员会收到的投诉多半落在他的部里", en: "Senior Vice-President, Human Resources and Residence Division, the subject of most complaints to the Employee Grievance Committee"}
+      - {when: "2042", kind: event, body: pty_44gvkd, zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
     party: {zh: "[[pty_44gvkd]]（2042 年入股）", en: "[[pty_44gvkd]] (bought in 2042)"}
     member_of: [pty_44gvkd]
     notes:
       zh: "哈拉拉希·扎菲卡内利是基地炊事长的儿子，是高层里少数在[[div_ecyjmg]]出生、又一直在岛上长大的人。他学人事管理，在马哈维洛的酒店集团做了八年人事，2024 年回岛进入集团，先管招聘，后来当了八年居留处处长，制定了按合同等级分配宿舍、学位和代币配额的细则，以及合同终止后三十天内离岛的程序。2041 年起任人力资源与居留部高级副总裁，次年获准入股。员工申诉委员会收到的投诉多半落在他的部里；他的办公室墙上挂着全岛宿舍的分配图，按合同等级涂成不同颜色。他每天在员工食堂和承包商一起吃午饭。"
       en: "Haralahy Zafikanely, son of the base's chief cook, is one of the few senior managers born in [[div_ecyjmg]] and raised on the island. He studied personnel management and spent eight years in personnel at a hotel group in Mahavelo, joining the group in 2024. He first ran recruitment and then for eight years headed the Residence Office, writing the rules that allot quarters, school places and scrip by contract grade and the procedure for leaving the island within thirty days of a contract ending. Senior Vice-President for Human Resources and Residence since 2041, he was allowed to buy in the following year. Most complaints to the Employee Grievance Committee concern his division; on his office wall hangs a map of every quarter on the island, coloured by contract grade. He eats lunch in the staff canteen with the contractors every day."
     honours:
-      - {order: ord_db161c, years: [2024, 2030, 2033, 2037, 2045]}
+      - {order: ord_db161c, years: [2029, 2034, 2039, 2044, 2049]}
       - {order: ord_pghnnk, years: [2036]}
     look: "round face, neatly parted short black hair, small moustache, plump, white short-sleeved shirt"
 
@@ -179,19 +191,21 @@ cards:
       - {body: div_3zzzry, zh: "财务部高级副总裁", en: "Senior Vice-President, Finance Division", since: "2043.06"}
     career:
       - {when: "1999.01", kind: born, zh: "生于萨拉卡，父亲是银行职员", en: "Born in Saraka; his father was a bank clerk"}
-      - {when: "2017–2021", kind: study, zh: "萨拉卡商学院会计系毕业，获会计学学士学位，后取得注册会计师资格", en: "Studied accountancy at the Saraka Business School; Bachelor of Accountancy, later a chartered accountant"}
-      - {when: "2021–2030", zh: "马哈维洛一家会计师事务所审计员、审计经理", en: "Auditor, then audit manager, at an accounting firm in Mahavelo"}
-      - {when: "2030–2037", zh: "萨拉卡一家私人银行客户经理，负责卡托拉安全集团的账户和代币结算", en: "Relationship manager at a private bank in Saraka, handling the Katora Security Group's accounts and scrip settlement"}
-      - {when: "2037–2043", zh: "卡托拉安全集团财务部代币结算中心主任，主管代币汇率和离岛兑换", en: "Director of the Scrip Settlement Centre, Finance Division, Katora Security Group, in charge of the scrip exchange rate and conversion on departure"}
-      - {when: "2043.06–今", kind: post, body: div_3zzzry, zh: "财务部高级副总裁，主管员工薪酬、代币发行和特许领的预算", en: "Senior Vice-President, Finance Division, over payroll, the issue of scrip and the territory's budget"}
-      - {when: "2044", zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
+      - {when: "2017–2021", kind: study, abroad: div_gempde, zh: "萨拉卡商学院会计系毕业，获会计学学士学位", en: "Studied accountancy at the Saraka Business School; Bachelor of Accountancy"}
+      - {when: "2021–2025", kind: post, line: practice, abroad: div_3w5wwh, zh: "[[div_56918f]]一家会计师事务所审计员，其间取得注册会计师资格", en: "Auditor at an accounting firm in [[div_56918f]], where he qualified as a chartered accountant"}
+      - {when: "2025–2030", kind: post, step: up, line: practice, abroad: div_3w5wwh, zh: "升任审计经理，客户多是船东和仓储公司", en: "Audit manager at the firm, mostly for shipowners and warehouse companies"}
+      - {when: "2030–2037", kind: post, step: level, line: banking, abroad: div_gempde, zh: "回[[div_gempde]]任一家私人银行的客户经理，替卡托拉安全集团管账户和代币结算", en: "Back in the [[div_gempde]] as a relationship manager at a private bank, where the Katora Security Group's accounts and scrip settlement were his"}
+      - {when: "2037", kind: idle, zh: "辞职要去客户那里上班，银行照合同叫他在家坐满六个月，工资照发，不许见客户", en: "Gave notice to go and work for a client, and the bank held him to his contract: six months at home on full pay, seeing nobody"}
+      - {when: "2037–2043", kind: post, step: up, line: finance, tier: centre, body: div_3zzzry, zh: "卡托拉安全集团财务部代币结算中心主任，主管代币汇率和离岛兑换", en: "Director of the Scrip Settlement Centre, Finance Division, Katora Security Group, in charge of the scrip exchange rate and conversion on departure"}
+      - {when: "2043.06–今", kind: post, step: up, line: finance, tier: centre, body: div_3zzzry, zh: "财务部高级副总裁，主管员工薪酬、代币发行和特许领的预算", en: "Senior Vice-President, Finance Division, over payroll, the issue of scrip and the territory's budget"}
+      - {when: "2044", kind: event, body: pty_44gvkd, zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
     party: {zh: "[[pty_44gvkd]]（2044 年入股）", en: "[[pty_44gvkd]] (bought in 2044)"}
     member_of: [pty_44gvkd]
     notes:
-      zh: "瓦拉特里马米·雷尼拉卡纳是萨拉卡银行职员的儿子，注册会计师出身，在马哈维洛的会计师事务所做了九年审计。2030 年起他在萨拉卡一家私人银行替卡托拉安全集团管账户，熟悉集团资金经萨拉卡进出的全部路径，2037 年被集团挖来主持代币结算中心。董事会每季度公布的代币汇率由他的部门测算，批评者说汇率让员工离岛时损失很大，他则称汇率「反映岛上的真实成本」。2043 年起任财务部高级副总裁，次年获准入股。他戴一副厚框眼镜，随身带一台旧式计算器，开会时边听边按。"
-      en: "Varatrimamy Renilakana, son of a bank clerk in Saraka, is a chartered accountant who spent nine years auditing at a firm in Mahavelo. From 2030 he managed the Katora Security Group's accounts at a private bank in Saraka and came to know every route by which the group's money moved through Saraka; in 2037 the group hired him to run the Scrip Settlement Centre. His division calculates the scrip rate the board publishes each quarter; critics say the rate costs employees dearly when they leave the island, while he says it 'reflects the real cost of living here'. Senior Vice-President for Finance since 2043, he was allowed to buy in the following year. He wears heavy-framed glasses and carries an old desk calculator, tapping at it as he listens in meetings."
+      zh: "瓦拉特里马米·雷尼拉卡纳是萨拉卡银行职员的儿子，注册会计师出身，在马哈维洛的会计师事务所做了九年审计。2030 年起他在萨拉卡一家私人银行替卡托拉安全集团管账户，熟悉集团资金经萨拉卡进出的全部路径，2037 年被集团挖走，在家坐满银行规定的六个月，才来主持代币结算中心。董事会每季度公布的代币汇率由他的部门测算，批评者说汇率让员工离岛时损失很大，他则称汇率「反映岛上的真实成本」。2043 年起任财务部高级副总裁，次年获准入股。他戴一副厚框眼镜，随身带一台旧式计算器，开会时边听边按。"
+      en: "Varatrimamy Renilakana, son of a bank clerk in Saraka, is a chartered accountant who spent nine years auditing at a firm in Mahavelo. From 2030 he managed the Katora Security Group's accounts at a private bank in Saraka and came to know every route by which the group's money moved through Saraka; in 2037 the group hired him away, and after the six months at home his bank insisted on he took over the Scrip Settlement Centre. His division calculates the scrip rate the board publishes each quarter; critics say the rate costs employees dearly when they leave the island, while he says it 'reflects the real cost of living here'. Senior Vice-President for Finance since 2043, he was allowed to buy in the following year. He wears heavy-framed glasses and carries an old desk calculator, tapping at it as he listens in meetings."
     honours:
-      - {order: ord_db161c, years: [2035, 2037]}
+      - {order: ord_db161c, years: [2042, 2047]}
       - {order: ord_pghnnk, years: [2041]}
     look: "heavy black-framed glasses, receding hairline, clean-shaven, thin, pale blue shirt"
 
@@ -208,20 +222,22 @@ cards:
     career:
       - {when: "1994.08", kind: born, zh: "生于萨希利亚沿海的一个港口小镇，父亲是码头装卸工头", en: "Born in a small port town on the coast of Sahiliya; her father was a dock foreman"}
       - {when: "2012–2016", kind: study, zh: "联合共和国海军后勤学校补给管理系毕业，授海军少尉", en: "Graduated from the supply management course of the United Republic Navy Logistics School; commissioned ensign"}
-      - {when: "2016–2017", zh: "卡托拉海军训练与补给基地补给处军需官", en: "Supply officer in the supply department of the Katora Naval Training and Supply Base"}
-      - {when: "2018–2022", zh: "基地撤空后留岛，受聘为卡托拉安全集团仓库主管，清点和接管基地的库存", en: "Stayed on the island after the base was abandoned and was hired as warehouse manager of the Katora Security Group, inventorying and taking over the base's stores"}
-      - {when: "2022–2032", zh: "后勤部空运调度经理，南方战争及其后的南线冲突期间安排向多方客户的空运补给", en: "Airlift scheduling manager in the Logistics Department, arranging supply flights to clients on several sides in the Southern War and the Southern Front conflict after it"}
-      - {when: "2032–2040", zh: "[[poi_41dxw1]]站长", en: "Manager of the [[poi_41dxw1]]"}
-      - {when: "2040.04–今", kind: post, body: div_3zzzry, zh: "设施与后勤部高级副总裁，主管航空站、港口、仓库、宿舍工程和公司商店的供货", en: "Senior Vice-President, Facilities and Logistics Division, over the air station, the harbour, the warehouses, works on staff quarters and the supply of the company store"}
-      - {when: "2041", zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
+      - {when: "2016–2017", kind: post, line: support, tier: local, zh: "卡托拉海军训练与补给基地补给处军需官", en: "Supply officer in the supply department of the Katora Naval Training and Supply Base"}
+      - {when: "2018–2022", kind: post, step: level, line: support, tier: local, body: mil_qjwyc0, zh: "基地撤空后她没有离岛，受聘为卡托拉安全集团仓库主管，清点和接管留下的燃料、弹药和备件", en: "Did not leave when the base was abandoned; hired as warehouse manager of the Katora Security Group, counting and taking over the fuel, ammunition and spares left behind"}
+      - {when: "2022–2032", kind: post, step: up, line: support, tier: centre, body: mil_qjwyc0, zh: "后勤部空运调度经理，[[cfl_tqpyhf]]中给几方客户的补给航班都由她排", en: "Airlift scheduling manager in the Logistics Department; the supply flights to clients on several sides in the [[cfl_tqpyhf]] were hers to schedule"}
+      - {when: "2032–2038", kind: post, step: up, line: works, tier: local, body: poi_41dxw1, zh: "[[poi_41dxw1]]站长，机库、跑道和油库都归她", en: "Manager of the [[poi_41dxw1]], with its hangars, its runway and its fuel store"}
+      - {when: "2038", kind: detained, zh: "航空站账上短了燃油，停职十一个星期，交出油库钥匙，在宿舍里等审计", en: "Suspended for eleven weeks when the air station's account came up short of fuel; gave up the keys of the store and waited in her quarters for the auditors"}
+      - {when: "2038–2040", kind: post, step: level, line: works, tier: local, body: poi_41dxw1, zh: "审计查明短的油不在站里，复任[[poi_41dxw1]]站长；此后各任务组加油，都要当着她的人签字", en: "Reinstated as manager of the [[poi_41dxw1]] when the audit found that the loss was not the station's; after that no task group drew fuel without signing for it in front of her people"}
+      - {when: "2040.04–今", kind: post, step: up, line: works, tier: centre, body: div_3zzzry, zh: "设施与后勤部高级副总裁，主管航空站、港口、仓库、宿舍工程和公司商店的供货", en: "Senior Vice-President, Facilities and Logistics Division, over the air station, the harbour, the warehouses, works on staff quarters and the supply of the company store"}
+      - {when: "2041", kind: event, body: pty_44gvkd, zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
     party: {zh: "[[pty_44gvkd]]（2041 年入股）", en: "[[pty_44gvkd]] (bought in 2041)"}
     member_of: [pty_44gvkd]
     notes:
-      zh: "阿姆内·巴阿布德是萨希利亚码头工头的女儿，联合共和国海军后勤学校出身，大分裂时正在卡托拉基地当军需官。基地撤空后她没有离岛，替刚成立的集团清点基地留下的燃料、弹药和备件，成了集团最早的雇员之一。南方战争及其后的南线冲突期间她排定了向多方客户的空运补给，2032 年起任航空站站长八年，2040 年起任设施与后勤部高级副总裁，次年获准入股。公司商店的货品、宿舍的修缮和风暴前的物资储备都归她的部门管。她是高层中少有的穆斯林，斋月里仍按时到机库巡查，口袋里总装着一本写满库存编号的小本子。"
-      en: "Amne Baabud, daughter of a dock foreman in Sahiliya, came out of the United Republic Navy Logistics School and was a supply officer on the Katora base at the Sundering. She did not leave when the base was abandoned, but inventoried the fuel, ammunition and spares left behind for the newly founded group, becoming one of its first employees. In the Southern War and the Southern Front conflict after it she scheduled supply flights to clients on several sides; she ran the air station for eight years from 2032 and has been Senior Vice-President for Facilities and Logistics since 2040, buying in the following year. The goods in the company store, repairs to staff quarters and the stockpiles laid in before storms are all her division's business. One of the few Muslims in senior management, she still walks the hangars on schedule during Ramadan, a notebook of stock numbers always in her pocket."
+      zh: "阿姆内·巴阿布德是萨希利亚码头工头的女儿，联合共和国海军后勤学校出身，大分裂时正在卡托拉基地当军需官。基地撤空后她没有离岛，替刚成立的集团清点基地留下的燃料、弹药和备件，成了集团最早的雇员之一。南方战争及其后的南线冲突期间她排定了向多方客户的空运补给，2032 年起任航空站站长八年（其间因油账停职十一个星期，查明短的油不在站里），2040 年起任设施与后勤部高级副总裁，次年获准入股。公司商店的货品、宿舍的修缮和风暴前的物资储备都归她的部门管。她是高层中少有的穆斯林，斋月里仍按时到机库巡查，口袋里总装着一本写满库存编号的小本子。"
+      en: "Amne Baabud, daughter of a dock foreman in Sahiliya, came out of the United Republic Navy Logistics School and was a supply officer on the Katora base at the Sundering. She did not leave when the base was abandoned, but inventoried the fuel, ammunition and spares left behind for the newly founded group, becoming one of its first employees. In the Southern War and the Southern Front conflict after it she scheduled supply flights to clients on several sides; she ran the air station for eight years from 2032, with eleven weeks' suspension over a fuel account until the loss proved not to be the station's, and has been Senior Vice-President for Facilities and Logistics since 2040, buying in the following year. The goods in the company store, repairs to staff quarters and the stockpiles laid in before storms are all her division's business. One of the few Muslims in senior management, she still walks the hangars on schedule during Ramadan, a notebook of stock numbers always in her pocket."
     honours:
       - {order: ord_m6de43, years: [2025]}
-      - {order: ord_db161c, years: [2029, 2032, 2035, 2040, 2041, 2045]}
+      - {order: ord_db161c, years: [2023, 2028, 2033, 2038, 2043, 2048]}
       - {order: ord_9wx384, years: [2034]}
     look: "dark headscarf, strong cheekbones, reading glasses on a cord, sturdy build, khaki company jacket"
 
@@ -237,19 +253,21 @@ cards:
       - {body: div_3zzzry, zh: "合同与客户关系部高级副总裁", en: "Senior Vice-President, Contracts and Client Relations Division", since: "2040.07"}
     career:
       - {when: "1998.04", kind: born, zh: "生于马哈维洛，父母经营一家报关行", en: "Born in Mahavelo; her parents ran a customs brokerage"}
-      - {when: "2016–2020", kind: study, zh: "在中国一所大学读国际贸易，获经济学学士学位", en: "Studied international trade at a university in China; Bachelor of Economics"}
-      - {when: "2020–2029", zh: "马哈维洛一家海事保险经纪公司经纪人、船舶战争险部经理", en: "Broker, then manager of the war-risk department, at a marine insurance brokerage in Mahavelo"}
-      - {when: "2029–2033", zh: "卡托拉安全集团合同与客户关系部合同经理，[[cfl_5mtv3j]]期间起草萨希利亚的护卫合同", en: "Contract manager in the Contracts and Client Relations Division of the Katora Security Group; drafted the Sahiliya escort contracts during the [[cfl_5mtv3j]]"}
-      - {when: "2033–2040", zh: "合同与客户关系部客户总监，负责安博维和萨拉卡的客户", en: "Client director in the Contracts and Client Relations Division, responsible for clients in Ambovy and Saraka"}
-      - {when: "2040.07–今", kind: post, body: div_3zzzry, zh: "合同与客户关系部高级副总裁", en: "Senior Vice-President, Contracts and Client Relations Division"}
-      - {when: "2041", zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
+      - {when: "2010–2016", kind: study, zh: "在马哈维洛读中学，假期在自家报关行抄舱单", en: "Secondary school in Mahavelo; in the holidays she copied manifests in her parents' office"}
+      - {when: "2016–2020", kind: study, abroad: "country:CN", zh: "在中国一所大学读国际贸易，获经济学学士学位", en: "Studied international trade at a university in China; Bachelor of Economics"}
+      - {when: "2020–2025", kind: post, line: business, abroad: div_3w5wwh, zh: "[[div_56918f]]一家海事保险经纪公司经纪人", en: "Broker at a marine insurance brokerage in [[div_56918f]]"}
+      - {when: "2025–2029", kind: post, step: up, line: business, abroad: div_3w5wwh, zh: "同一家公司的船舶战争险部经理", en: "Manager of the brokerage's war-risk department"}
+      - {when: "2029–2033", kind: post, step: level, line: foreign, tier: centre, body: div_3zzzry, zh: "卡托拉安全集团合同与客户关系部合同经理，[[cfl_5mtv3j]]期间起草萨希利亚的护卫合同", en: "Contract manager in the Contracts and Client Relations Division of the Katora Security Group; drafted the Sahiliya escort contracts during the [[cfl_5mtv3j]]"}
+      - {when: "2033–2040", kind: post, step: up, line: foreign, tier: centre, body: div_3zzzry, zh: "合同与客户关系部客户总监，负责安博维和萨拉卡的客户，续签了同两国的安保和金融合作协议；替财务部从萨拉卡的银行请来[[per_dd361v]]，等了他半年", en: "Client director in the Contracts and Client Relations Division, responsible for Ambovy and Saraka, whose security and finance agreements she renewed; found [[per_dd361v]] for the Finance Division at a Saraka bank, and had to wait half a year for him"}
+      - {when: "2040.07–今", kind: post, step: up, line: foreign, tier: centre, body: div_3zzzry, zh: "合同与客户关系部高级副总裁，合同里必写免责和仲裁条款，外国法院管辖的条款一概不收", en: "Senior Vice-President, Contracts and Client Relations Division; no contract leaves without its indemnity and arbitration clauses, and none comes in with a foreign court in it"}
+      - {when: "2041", kind: event, body: pty_44gvkd, zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
     party: {zh: "[[pty_44gvkd]]（2041 年入股）", en: "[[pty_44gvkd]] (bought in 2041)"}
     member_of: [pty_44gvkd]
     notes:
-      zh: "袁静雅是马哈维洛报关行老板的女儿，在中国读国际贸易，回岛后在海事保险经纪公司做了九年，熟悉船舶战争险的定价。2029 年她进入卡托拉安全集团，西岸战争期间起草了萨希利亚的护卫合同，此后七年负责安博维和萨拉卡的客户，续签了与两国的安保和金融合作协议。2040 年[[per_cspbna]]升任首席执行官后，她接任合同与客户关系部高级副总裁，次年获准入股。集团在总部大厦签订的每一份合同都要经过她的部门；她坚持在合同中写入免责和仲裁条款，拒绝任何外国法院管辖的条款。她说汉语、拉诺瓦语、英语和卡西里语，办公桌上放着一盆文竹。"
-      en: "Yuen Jingya, daughter of a customs broker in Mahavelo, studied international trade in China and spent nine years at a marine insurance brokerage, learning how war-risk cover is priced. She joined the Katora Security Group in 2029, drafted the Sahiliya escort contracts during the West Coast War, and for the next seven years handled clients in Ambovy and Saraka, renewing the security and finance agreements with both. When [[per_cspbna]] became Chief Executive in 2040 she succeeded her as Senior Vice-President for Contracts and Client Relations, buying in the following year. Every contract signed in the headquarters tower passes through her division; she insists on indemnity and arbitration clauses and refuses any clause giving a foreign court jurisdiction. She speaks Chinese, Ranovan, English and Kasiri, and keeps a pot of asparagus fern on her desk."
+      zh: "袁静雅是马哈维洛报关行老板的女儿，在中国读国际贸易，回岛后在海事保险经纪公司做了九年，熟悉船舶战争险的定价。2029 年她进入卡托拉安全集团，西岸战争期间起草了萨希利亚的护卫合同，此后七年负责安博维和萨拉卡的客户，续签了与两国的安保和金融合作协议。2040 年[[per_cspbna]]升任首席执行官，同月她出任合同与客户关系部高级副总裁，次年获准入股。集团在总部大厦签订的每一份合同都要经过她的部门；她坚持在合同中写入免责和仲裁条款，拒绝任何外国法院管辖的条款。她说汉语、拉诺瓦语、英语和卡西里语，办公桌上放着一盆文竹。"
+      en: "Yuen Jingya, daughter of a customs broker in Mahavelo, studied international trade in China and spent nine years at a marine insurance brokerage, learning how war-risk cover is priced. She joined the Katora Security Group in 2029, drafted the Sahiliya escort contracts during the West Coast War, and for the next seven years handled clients in Ambovy and Saraka, renewing the security and finance agreements with both. When [[per_cspbna]] became Chief Executive in 2040 she was made Senior Vice-President for Contracts and Client Relations, buying in the following year. Every contract signed in the headquarters tower passes through her division; she insists on indemnity and arbitration clauses and refuses any clause giving a foreign court jurisdiction. She speaks Chinese, Ranovan, English and Kasiri, and keeps a pot of asparagus fern on her desk."
     honours:
-      - {order: ord_db161c, years: [2031, 2040, 2041, 2042]}
+      - {order: ord_db161c, years: [2034, 2039, 2044, 2049]}
       - {order: ord_pghnnk, years: [2032]}
     look: "sleek black bob, thin gold-rimmed glasses, petite, pearl earrings, dark trouser suit"
 
@@ -265,20 +283,24 @@ cards:
       - {body: div_3zzzry, zh: "法务合规部高级副总裁", en: "Senior Vice-President, Legal and Compliance Division", since: "2038.01"}
     career:
       - {when: "1987.12", kind: born, zh: "生于安博哈拉，父亲是法院书记员", en: "Born in Ambohara; his father was a court clerk"}
+      - {when: "2000–2006", kind: study, zh: "在安博哈拉读中学，等父亲下班时坐在旁听席上做功课", en: "Secondary school in Ambohara; he did his homework in the public gallery while he waited for his father"}
       - {when: "2006–2011", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位，取得律师资格", en: "Studied at the Law School of the United Republic National University; Bachelor of Laws, then admitted to the bar"}
-      - {when: "2011–2026", zh: "安博哈拉一家律师事务所律师、合伙人，专做公司法和航运合同", en: "Lawyer, then partner, at a law firm in Ambohara, working on company law and shipping contracts"}
-      - {when: "2021–2022", zh: "作为外聘律师为卡托拉安全集团起草购买全岛管辖权的协议和特许状文本", en: "As outside counsel drafted for the Katora Security Group the agreement to buy jurisdiction over the island and the text of the charter"}
-      - {when: "2026–2038", zh: "卡托拉安全集团副总法律顾问，起草《员工守则》和雇佣合同范本", en: "Deputy General Counsel of the Katora Security Group; drafted the Employee Code and the model employment contract"}
-      - {when: "2035", zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
-      - {when: "2038.01–今", kind: post, body: div_3zzzry, zh: "法务合规部高级副总裁，主管与客户国家的刑事移交协议和对外法律事务", en: "Senior Vice-President, Legal and Compliance Division, in charge of the criminal handover agreements with client states and external legal affairs"}
+      - {when: "2011–2018", kind: post, line: practice, zh: "安博哈拉一家律师事务所律师，专做公司法和航运合同", en: "Lawyer at a law firm in Ambohara, working on company law and shipping contracts"}
+      - {when: "2018–2026", kind: post, step: up, line: practice, abroad: div_mj41d0, zh: "升为这家事务所的合伙人", en: "Partner in the same firm"}
+      - {when: "2021–2022", kind: side, line: practice, zh: "作为外聘律师，为卡托拉安全集团起草购买全岛管辖权的协议和特许状文本", en: "As outside counsel drafted for the Katora Security Group the agreement to buy jurisdiction over the island and the text of the charter"}
+      - {when: "2026–2038", kind: post, step: level, line: interior, tier: centre, body: div_3zzzry, zh: "[[cfl_3r11t5]]之后受聘为卡托拉安全集团副总法律顾问，重拟《员工守则》和雇佣合同范本，说那份一页半的协议写得比公司原来的合同清楚", en: "Hired after the [[cfl_3r11t5]] as Deputy General Counsel of the Katora Security Group to rewrite the Employee Code and the model employment contract; he said the page-and-a-half agreement was clearer than the company's old one"}
+      - {when: "2034", kind: event, body: div_3zzzry, zh: "《向前周报》英文版译错一个词，他写了四页法律意见，主张印好的全部收回", en: "Wrote a four-page opinion on one mistranslated word in the English edition of Forward Weekly, advising that every printed copy be called in"}
+      - {when: "2035", kind: event, body: pty_44gvkd, zh: "经全体合伙人同意入股，加入[[pty_44gvkd]]", en: "Bought in with every partner's consent and joined the [[pty_44gvkd]]"}
+      - {when: "2038.01–今", kind: post, step: up, line: interior, tier: centre, body: div_3zzzry, zh: "法务合规部高级副总裁，主管与客户国家的刑事移交协议，也答复国际组织的指控", en: "Senior Vice-President, Legal and Compliance Division, in charge of the criminal handover agreements with client states and of the answers to international bodies' accusations"}
+      - {when: "2050", kind: event, body: div_3zzzry, zh: "部里提出把营区礼堂的隔音板拆下检修，同[[org_ddzjw3]]往来发函，还没有结果", en: "His division proposed taking down the soundproof panels of the barracks hall for maintenance; letters are still passing between it and the [[org_ddzjw3]]"}
     party: {zh: "[[pty_44gvkd]]（2035 年入股）", en: "[[pty_44gvkd]] (bought in 2035)"}
     member_of: [pty_44gvkd]
     notes:
       zh: "菲沃伊哈雷纳·帕卡内利是安博哈拉法院书记员的儿子，做了十五年公司法和航运律师。2021 年他作为外聘律师替卡托拉安全集团起草了购买全岛管辖权的协议和特许状，特许领的法律框架大体出自他手。2026 年他进入集团任副总法律顾问，起草了《员工守则》和雇佣合同范本，2035 年获准入股，2038 年起任法务合规部高级副总裁。他主持与客户国家签订的刑事案件移交协议，也负责回应国际组织对集团雇员侵犯人权的指控，坚持特许领「不受任何外国法院管辖」的立场。他说话慢条斯理，引条文时会说出确切的条款号，周末在海边钓鱼。"
       en: "Fivoiharena Pakanely, son of a court clerk in Ambohara, practised company and shipping law for fifteen years. In 2021, as outside counsel, he drafted the Katora Security Group's agreement to buy jurisdiction over the island and the charter itself, and the territory's legal framework is largely his. Joining the group in 2026 as Deputy General Counsel, he wrote the Employee Code and the model employment contract; he was allowed to buy in in 2035 and has been Senior Vice-President for Legal and Compliance since 2038. He handles the agreements for handing criminal cases to client states and the group's answers to international bodies' accusations of human rights abuses by its staff, holding to the position that the territory 'is subject to no foreign court'. He speaks slowly, cites rules by their exact clause numbers, and fishes off the shore at weekends."
     honours:
-      - {order: ord_db161c, years: [2026, 2033, 2038, 2041]}
-      - {order: ord_9wx384, years: [2042]}
+      - {order: ord_db161c, years: [2031, 2036, 2041, 2046]}
+      - {order: ord_9wx384, years: [2026]}
       - {order: ord_pghnnk, years: [2022]}
     look: "grey curly hair cut short, half-moon reading glasses, neat grey beard, slight stoop, navy blazer"
 
@@ -294,17 +316,22 @@ cards:
       - {body: div_3zzzry, zh: "仲裁庭首席仲裁员", en: "Chief Arbitrator of the Arbitration Tribunal", since: "2039.09"}
     career:
       - {when: "1982.03", kind: born, zh: "生于萨希利亚的一个商人家庭，父亲经营丁香出口", en: "Born into a merchant family in Sahiliya; her father exported cloves"}
+      - {when: "1994–2000", kind: study, zh: "在萨希利亚读中学，父亲同船东打官司，往来的信由她念给他听", en: "Secondary school in Sahiliya; when her father was in dispute with a shipowner it was she who read him the letters"}
       - {when: "2000–2005", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位，取得律师资格", en: "Studied at the Law School of the United Republic National University; Bachelor of Laws, then admitted to the bar"}
-      - {when: "2005–2019", zh: "萨希利亚一家律师事务所海商法律师、合伙人", en: "Maritime lawyer, then partner, at a law firm in Sahiliya"}
-      - {when: "2019–2032", zh: "马哈维洛海事与商事仲裁中心仲裁员，审理船舶碰撞和租船合同纠纷", en: "Arbitrator at the Mahavelo Maritime and Commercial Arbitration Centre, hearing collision and charter-party disputes"}
-      - {when: "2032–2039", zh: "受卡托拉安全集团董事会聘任为仲裁庭仲裁员", en: "Engaged by the board of the Katora Security Group as an arbitrator of the Arbitration Tribunal"}
-      - {when: "2039.09–今", kind: post, body: div_3zzzry, zh: "仲裁庭首席仲裁员，主持三人仲裁庭审理雇佣合同和居留纠纷", en: "Chief Arbitrator, presiding over the three-member tribunal that hears employment contract and residence disputes"}
+      - {when: "2005–2013", kind: post, line: practice, zh: "萨希利亚一家律师事务所海商法律师", en: "Maritime lawyer at a law firm in Sahiliya"}
+      - {when: "2013–2019", kind: post, step: up, line: practice, zh: "该事务所合伙人，代理丁香和椰干的货主", en: "Partner in the firm, acting for shippers of cloves and copra"}
+      - {when: "2017", kind: event, zh: "[[cfl_j7k475]]后旧法院撤了，手上四件没有判的海事案子，都到新法院重新递状", en: "The old courts went in the [[cfl_j7k475]], and she filed all over again in the new ones for four shipping cases that had not been decided"}
+      - {when: "2019–2032", kind: post, step: level, line: bench, abroad: div_3w5wwh, zh: "马哈维洛海事与商事仲裁中心仲裁员，审理船舶碰撞和租船合同纠纷", en: "Arbitrator at the Mahavelo Maritime and Commercial Arbitration Centre, hearing collision and charter-party disputes"}
+      - {when: "2023", kind: event, abroad: div_3w5wwh, zh: "[[cfl_errmnk]]中沉没的粮船「萨洛希号」，租约纠纷由她一人裁决，裁决书不到一页，案卷里附着[[per_dtbzy1]]问船东的笔录", en: "Sole arbitrator in the charter dispute over the Salohy, the grain ship sunk in the [[cfl_errmnk]]; her award did not fill a page, and among the papers were [[per_dtbzy1]]'s interviews with the shipowners"}
+      - {when: "2032–2039", kind: post, step: level, line: bench, tier: centre, body: div_3zzzry, zh: "受卡托拉安全集团董事会聘任为仲裁庭仲裁员", en: "Engaged by the board of the Katora Security Group as an arbitrator of the Arbitration Tribunal"}
+      - {when: "2039.09–今", kind: post, step: up, line: bench, tier: centre, body: div_3zzzry, zh: "仲裁庭首席仲裁员，主持三人仲裁庭审理雇佣合同和居留纠纷", en: "Chief Arbitrator, presiding over the three-member tribunal that hears employment contract and residence disputes"}
+      - {when: "2044", kind: event, body: div_3zzzry, zh: "裁定法务合规部可以知道随营牧师的谈话有多长，不能知道谈了什么", en: "Ruled that the Legal and Compliance Division might know how long a talk with a chaplain had lasted, but not what was said"}
     party: {zh: "无党派（受董事会聘任，不持集团股份）", en: "Non-partisan (engaged by the board; holds no shares in the group)"}
     notes:
-      zh: "巴哈里·姆扎莱是萨希利亚丁香出口商的女儿，做了十四年海商法律师，又在马哈维洛的海事与商事仲裁中心当了十三年仲裁员，审理过数百宗船舶碰撞和租船纠纷。2032 年董事会聘她为仲裁员，2039 年起任首席仲裁员。特许领不设公共法院，雇员与公司之间的工资、解约和居留纠纷都由她主持的三人仲裁庭裁决，刑事案件则按协议移交客户国家。人权组织批评仲裁庭由董事会聘任、裁决不公开，她回应说仲裁庭「只适用当事人签过字的合同」。她每天早上第一个到庭，裁决书写得极短，很少超过两页。"
-      en: "Bahari Mzale, daughter of a clove exporter in Sahiliya, was a maritime lawyer for fourteen years and then for thirteen years an arbitrator at the Mahavelo Maritime and Commercial Arbitration Centre, hearing hundreds of collision and charter-party disputes. The board engaged her as an arbitrator in 2032, and she has been Chief Arbitrator since 2039. The territory has no public courts: disputes between employees and the company over pay, dismissal and residence go to the three-member tribunal she presides over, while criminal cases are handed to client states under agreement. Human rights groups criticise the tribunal as appointed by the board and its awards as unpublished; she replies that it 'applies only contracts the parties have signed'. She is the first into the tribunal each morning, and her awards are very short, seldom over two pages."
+      zh: "巴哈里·姆扎莱是萨希利亚丁香出口商的女儿，做了十四年海商法律师，又在马哈维洛的海事与商事仲裁中心当了十三年仲裁员，审理过数百宗船舶碰撞和租船纠纷，沉船「萨洛希号」的租约也在其中。2032 年董事会聘她为仲裁员，2039 年起任首席仲裁员。特许领不设公共法院，雇员与公司之间的工资、解约和居留纠纷都由她主持的三人仲裁庭裁决，刑事案件则按协议移交客户国家。人权组织批评仲裁庭由董事会聘任、裁决不公开，她回应说仲裁庭「只适用当事人签过字的合同」。她每天早上第一个到庭，裁决书写得极短，很少超过两页。"
+      en: "Bahari Mzale, daughter of a clove exporter in Sahiliya, was a maritime lawyer for fourteen years and then for thirteen years an arbitrator at the Mahavelo Maritime and Commercial Arbitration Centre, hearing hundreds of collision and charter-party disputes, the charter of the lost Salohy among them. The board engaged her as an arbitrator in 2032, and she has been Chief Arbitrator since 2039. The territory has no public courts: disputes between employees and the company over pay, dismissal and residence go to the three-member tribunal she presides over, while criminal cases are handed to client states under agreement. Human rights groups criticise the tribunal as appointed by the board and its awards as unpublished; she replies that it 'applies only contracts the parties have signed'. She is the first into the tribunal each morning, and her awards are very short, seldom over two pages."
     honours:
-      - {order: ord_db161c, years: [2032, 2033, 2042]}
+      - {order: ord_db161c, years: [2037, 2042, 2047]}
       - {order: ord_9wx384, years: [2042]}
     look: "white headscarf, lined dark face, wire-rimmed glasses, slight build, black gown over plain dress"
 
@@ -320,17 +347,22 @@ cards:
       - {body: div_3zzzry, zh: "仲裁庭仲裁员（法官）", en: "Arbitrator (judge) of the Arbitration Tribunal", since: "2036.02"}
     career:
       - {when: "1987.07", kind: born, zh: "生于米拉卡的一个渔村，父亲是渔民", en: "Born in a fishing village in Miraka; his father was a fisherman"}
+      - {when: "1999–2005", kind: study, zh: "在米拉卡读中学，休渔的月份替父亲补网", en: "Secondary school in Miraka; in the closed season he mended nets for his father"}
       - {when: "2005–2010", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied at the Law School of the United Republic National University; Bachelor of Laws"}
-      - {when: "2010–2017", zh: "联合共和国海军军法处军法官，晋升海军上尉", en: "Judge advocate in the Judge Advocate's Department of the United Republic Navy; promoted lieutenant"}
-      - {when: "2017–2026", zh: "[[cfl_j7k475]]后退役，在米拉卡做刑事辩护律师", en: "Left the navy after the [[cfl_j7k475]] and practised as a criminal defence lawyer in Miraka"}
-      - {when: "2026–2036", zh: "卡托拉安全集团法务合规部纪律调查处处长，主持承包商违纪案件的调查和解约听证", en: "Head of the Disciplinary Investigations Office, Legal and Compliance Division, Katora Security Group, running investigations and dismissal hearings for contractors"}
-      - {when: "2036.02–今", kind: post, body: div_3zzzry, zh: "受董事会聘任为仲裁庭仲裁员", en: "Engaged by the board as an arbitrator of the Arbitration Tribunal"}
+      - {when: "2010–2013", kind: post, line: support, tier: local, zh: "考进联合共和国海军，在西北舰队当军法官，办逃兵和酒后斗殴的案子", en: "Entered the United Republic Navy as a judge advocate with the North-West Fleet, on cases of desertion and drunken fighting"}
+      - {when: "2013–2017", kind: post, step: up, line: support, tier: centre, rank: 海军上尉, zh: "联合共和国海军军法处军法官，晋升海军上尉", en: "Judge advocate in the Judge Advocate's Department of the United Republic Navy; promoted lieutenant"}
+      - {when: "2017", kind: resigned, zh: "[[cfl_j7k475]]后退役回乡", en: "Left the navy after the [[cfl_j7k475]] and went home"}
+      - {when: "2017–2026", kind: post, step: level, line: practice, abroad: div_78xf6t, zh: "在[[div_78xf6t]]做刑事辩护律师", en: "Criminal defence lawyer in the [[div_78xf6t]]"}
+      - {when: "2025", kind: event, abroad: div_78xf6t, zh: "替两名越界训练时被扣的卡托拉承包商辩护，两人只判了驱逐；此后渔村里有人不同他打招呼", en: "Defended two Katora contractors held for training across the boundary and got them off with expulsion; after that there were people in his village who did not greet him"}
+      - {when: "2026–2036", kind: post, step: up, line: interior, tier: centre, body: div_3zzzry, zh: "[[cfl_3r11t5]]之后受聘为法务合规部纪律调查处处长，头一件事是给三十几名留下来的人开听证，多半给了警告，没有解约", en: "Hired after the [[cfl_3r11t5]] to head the Disciplinary Investigations Office, Legal and Compliance Division; he began with hearings for some thirty men who had stayed, and gave most of them a warning instead of dismissal"}
+      - {when: "2036.02–今", kind: post, step: level, line: bench, tier: centre, body: div_3zzzry, zh: "受董事会聘任为仲裁庭仲裁员，主要审理解约和违纪引起的纠纷", en: "Engaged by the board as an arbitrator of the Arbitration Tribunal, hearing mainly disputes over dismissal and discipline"}
+      - {when: "2044", kind: event, body: div_3zzzry, zh: "与[[per_ghgn4d]]同庭审理谈话保密一案；铅笔写的「除外」算不算数，他说可惜公司当年盖了章", en: "Sat with [[per_ghgn4d]] in the case on confidential talks; asked whether an 'except' in pencil counted, he said it was a pity the company had stamped it"}
     party: {zh: "无党派（受董事会聘任，不持集团股份）", en: "Non-partisan (engaged by the board; holds no shares in the group)"}
     notes:
-      zh: "拉尼特里沃拉·措蒂是米拉卡渔民的儿子，读法律后进入联合共和国海军当军法官，大分裂后在米拉卡做了九年刑事辩护律师。2026 年他到卡托拉主持纪律调查处，十年间处理了数百宗承包商违纪和解约案件，熟悉作战人员在任务组里的规矩。2036 年起任仲裁庭仲裁员，主要审理解约和违纪引起的纠纷。米拉卡与卡托拉关系紧张，他多年没有回过家乡的渔村。他喜欢下象棋，在员工俱乐部里常和退役的承包商对弈到深夜。"
-      en: "Lanitrivola Tsoty, son of a fisherman in Miraka, studied law and served as a judge advocate in the United Republic Navy, then spent nine years as a criminal defence lawyer in Miraka after the Sundering. In 2026 he came to Katora to head the Disciplinary Investigations Office, handling hundreds of contractor discipline and dismissal cases over ten years and learning the unwritten rules of the task groups. An arbitrator since 2036, he hears mainly disputes arising from dismissals and discipline. With relations between Miraka and Katora tense, he has not been back to his home village for years. He plays chess, often until late at night with retired contractors in the staff club."
+      zh: "拉尼特里沃拉·措蒂是米拉卡渔民的儿子，读法律后进入联合共和国海军当军法官，大分裂后在米拉卡做了九年刑事辩护律师。2026 年他到卡托拉主持纪律调查处，十年间处理了数百宗承包商违纪和解约案件，熟悉作战人员在任务组里的规矩。2036 年起任仲裁庭仲裁员，主要审理解约和违纪引起的纠纷。米拉卡与卡托拉关系紧张，他又替越界训练被扣的两名卡托拉承包商辩护过，多年没有回过家乡的渔村。他喜欢下象棋，在员工俱乐部里常和退役的承包商对弈到深夜。"
+      en: "Lanitrivola Tsoty, son of a fisherman in Miraka, studied law and served as a judge advocate in the United Republic Navy, then spent nine years as a criminal defence lawyer in Miraka after the Sundering. In 2026 he came to Katora to head the Disciplinary Investigations Office, handling hundreds of contractor discipline and dismissal cases over ten years and learning the unwritten rules of the task groups. An arbitrator since 2036, he hears mainly disputes arising from dismissals and discipline. With relations between Miraka and Katora tense, and with two Katora contractors once defended by him there, he has not been back to his home village for years. He plays chess, often until late at night with retired contractors in the staff club."
     honours:
-      - {order: ord_db161c, years: [2026, 2032, 2036, 2042]}
+      - {order: ord_db161c, years: [2031, 2036, 2041, 2046]}
     look: "salt-and-pepper crew cut, heavy eyebrows, clean-shaven, broad weathered face, dark suit"
 
   - id: per_zw7w97  # 阿马尼·沙姆苏丁
@@ -345,17 +377,19 @@ cards:
       - {body: div_3zzzry, zh: "仲裁庭仲裁员（法官）", en: "Arbitrator (judge) of the Arbitration Tribunal", since: "2043.05"}
     career:
       - {when: "1992.10", kind: born, zh: "生于努西拉，父亲是清真寺的教师", en: "Born in Nusira; his father taught at a mosque"}
+      - {when: "2004–2010", kind: study, zh: "在努西拉读中学，傍晚在父亲的古兰经班上带小孩子念书", en: "Secondary school in Nusira; in the evenings he heard the small children read in his father's Qur'an class"}
       - {when: "2010–2015", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied at the Law School of the United Republic National University; Bachelor of Laws"}
-      - {when: "2015–2020", zh: "努西拉商事法庭书记官", en: "Registrar at the Commercial Court of Nusira"}
-      - {when: "2020–2034", zh: "马哈维洛一家律师事务所劳动法律师，代理船员和码头工人的工资纠纷", en: "Labour lawyer at a law firm in Mahavelo, acting for seamen and dockers in wage disputes"}
-      - {when: "2034–2043", zh: "卡托拉安全集团人力资源与居留部劳动关系处法律顾问", en: "Legal adviser in the Labour Relations Office, Human Resources and Residence Division, Katora Security Group"}
-      - {when: "2043.05–今", kind: post, body: div_3zzzry, zh: "受董事会聘任为仲裁庭仲裁员", en: "Engaged by the board as an arbitrator of the Arbitration Tribunal"}
+      - {when: "2015–2020", kind: post, line: bench, tier: local, zh: "努西拉商事法庭书记官", en: "Registrar at the Commercial Court of Nusira"}
+      - {when: "2020–2034", kind: post, step: level, line: practice, abroad: div_3w5wwh, zh: "[[div_56918f]]一家律师事务所劳动法律师，代理船员和码头工人的工资纠纷", en: "Labour lawyer at a law firm in [[div_56918f]], acting for seamen and dockers in wage disputes"}
+      - {when: "2023", kind: event, abroad: div_3w5wwh, zh: "替[[cfl_errmnk]]中「萨洛希号」死难船员的家属追讨工资，追到船沉那一天为止", en: "Recovered wages for the families of the Salohy's crew, lost in the [[cfl_errmnk]], up to the day she sank and no further"}
+      - {when: "2034–2043", kind: post, step: level, line: interior, tier: centre, body: div_3zzzry, zh: "卡托拉安全集团人力资源与居留部劳动关系处法律顾问，起草续签和解约的标准条款，凭马哈维洛的居留证件来往", en: "Legal adviser in the Labour Relations Office, Human Resources and Residence Division, Katora Security Group; drafted the standard renewal and dismissal clauses, and came and went on Mahavelo residence papers"}
+      - {when: "2043.05–今", kind: post, step: up, line: bench, tier: centre, body: div_3zzzry, zh: "受董事会聘任为仲裁庭仲裁员，经手的雇佣合同里常有他自己写的条款", en: "Engaged by the board as an arbitrator of the Arbitration Tribunal, where the contracts before him often contain clauses he wrote"}
     party: {zh: "无党派（受董事会聘任，不持集团股份）", en: "Non-partisan (engaged by the board; holds no shares in the group)"}
     notes:
-      zh: "阿马尼·沙姆苏丁是努西拉清真寺教师的儿子，在努西拉商事法庭当过五年书记官，此后在马哈维洛做了十四年劳动法律师，替船员和码头工人打工资官司。2034 年他到卡托拉，在劳动关系处起草续签和解约的标准条款，2043 年起任仲裁员，是仲裁庭里最熟悉雇佣合同条款的人。努西拉与卡托拉有海域争端，他持马哈维洛的居留证件来往。他身材高大，留着修剪整齐的短须，每周五到岛上唯一的清真寺礼拜。"
-      en: "Amani Shamsudin, son of a mosque teacher in Nusira, was a registrar at the Commercial Court of Nusira for five years and then a labour lawyer in Mahavelo for fourteen, taking seamen's and dockers' wage claims. He came to Katora in 2034 to draft the standard renewal and dismissal clauses in the Labour Relations Office, and has been an arbitrator since 2043, the member of the tribunal who knows the employment contract best. With Nusira and Katora in dispute over their waters, he travels on Mahavelo residence papers. A tall man with a neatly trimmed short beard, he prays every Friday at the island's only mosque."
+      zh: "阿马尼·沙姆苏丁是努西拉清真寺教师的儿子，在努西拉商事法庭当过五年书记官，此后在马哈维洛做了十四年劳动法律师，替船员和码头工人打工资官司，也替「萨洛希号」死难船员的家属讨过工资。2034 年他到卡托拉，在劳动关系处起草续签和解约的标准条款，2043 年起任仲裁员，是仲裁庭里最熟悉雇佣合同条款的人。努西拉与卡托拉有海域争端，他持马哈维洛的居留证件来往。他身材高大，留着修剪整齐的短须，每周五到岛上唯一的清真寺礼拜。"
+      en: "Amani Shamsudin, son of a mosque teacher in Nusira, was a registrar at the Commercial Court of Nusira for five years and then a labour lawyer in Mahavelo for fourteen, taking seamen's and dockers' wage claims, those of the Salohy's dead among them. He came to Katora in 2034 to draft the standard renewal and dismissal clauses in the Labour Relations Office, and has been an arbitrator since 2043, the member of the tribunal who knows the employment contract best. With Nusira and Katora in dispute over their waters, he travels on Mahavelo residence papers. A tall man with a neatly trimmed short beard, he prays every Friday at the island's only mosque."
     honours:
-      - {order: ord_db161c, years: [2032, 2034, 2042]}
+      - {order: ord_db161c, years: [2039, 2044, 2049]}
     look: "tall and broad, neatly trimmed short black beard, embroidered cap, calm eyes, dark suit"
 
   - id: per_31gdgk  # 哈尔法·赫梅迪
@@ -372,21 +406,24 @@ cards:
       - {body: mil_qjwyc0, zh: "卡托拉安全集团作战总监", en: "Director of Operations, Katora Security Group", since: "2045.08"}
     career:
       - {when: "2000.01", kind: born, zh: "生于萨希利亚沿海，父亲是渔船船主", en: "Born on the coast of Sahiliya; her father owned a fishing boat"}
-      - {when: "2018–2021", kind: study, zh: "萨希勒军事学院毕业，授陆军少尉", en: "Graduated from the Sahil Military Academy; commissioned second lieutenant"}
-      - {when: "2021–2030", zh: "萨希利亚伊斯兰共和国陆军特种作战营排长、连长，晋升陆军上尉", en: "Platoon leader, then company commander, in the Special Operations Battalion of the Army of the Islamic Republic of Sahiliya; promoted captain"}
-      - {when: "2030–2035", zh: "签约卡托拉安全集团，任陆上作战部任务组 TF-31（萨希利亚油气保安合同）三级承包商、小队长", en: "Signed with the Katora Security Group; grade-three contractor, then squad leader, in Task Group TF-31 (Sahiliya oil and gas security contract), Land Operations Department, Operations Group"}
-      - {when: "2035–2040", zh: "海上作战部任务组 TF-44（近海护航合同）作战经理", en: "Operations manager of Task Group TF-44 (offshore escort contract), Maritime Operations Department"}
-      - {when: "2040–2045", zh: "陆上作战部高级作战经理，主管南方的保安和训练合同", en: "Senior operations manager, Land Operations Department, in charge of the security and training contracts in the south"}
-      - {when: "2045.08–今", kind: post, body: mil_qjwyc0, zh: "卡托拉安全集团作战总监，指挥全部在役作战承包商", en: "Director of Operations of the Katora Security Group, commanding all active combat contractors"}
+      - {when: "2018–2021", kind: study, abroad: div_t5zph6, zh: "萨希勒军事学院毕业，授陆军少尉", en: "Graduated from the Sahil Military Academy; commissioned second lieutenant"}
+      - {when: "2021–2025", kind: post, line: command, abroad: div_t5zph6, body: mil_8jys3z, zh: "萨希利亚伊斯兰共和国陆军特种作战营排长", en: "Platoon leader in the Special Operations Battalion of the Army of the Islamic Republic of Sahiliya"}
+      - {when: "2025–2030", kind: post, step: up, line: command, abroad: div_t5zph6, body: mil_8jys3z, rank: 上尉, zh: "萨希利亚伊斯兰共和国陆军特种作战营连长，以上尉退伍", en: "Company commander in the Special Operations Battalion of the Army of the Islamic Republic of Sahiliya; left the service as a captain"}
+      - {when: "2030–2032", kind: post, step: level, line: command, abroad: div_t5zph6, body: mil_9my8w1, rank: 三级承包商, zh: "签约卡托拉安全集团，任[[mil_9my8w1]]三级承包商，[[cfl_5mtv3j]]中守的是家乡的油气设施", en: "Signed with the Katora Security Group as a grade-three contractor in [[mil_9my8w1]], and in the [[cfl_5mtv3j]] guarded the oil and gas installations of her own country"}
+      - {when: "2032–2035", kind: post, step: up, line: command, abroad: div_t5zph6, body: mil_9my8w1, rank: 小队长, zh: "[[mil_9my8w1]]小队长", en: "Squad leader in [[mil_9my8w1]]"}
+      - {when: "2035–2040", kind: post, step: up, line: command, tier: local, body: mil_g4n5ba, rank: 作战经理, zh: "改到海上，任海上作战部任务组 TF-44（近海护航合同）作战经理", en: "Went to sea as operations manager of Task Group TF-44 (offshore escort contract), Maritime Operations Department"}
+      - {when: "2038", kind: event, body: mil_g4n5ba, zh: "护航途中遭岸上迫击炮射击，弹片划开右前臂，她扎住伤口，把艇开到射程以外才换人掌舵", en: "Mortared from the shore on an escort run, she tied up a shrapnel wound in her right forearm and gave up the helm only when the boat was out of range"}
+      - {when: "2040–2045", kind: post, step: up, line: command, tier: centre, body: mil_cpt7yz, rank: 高级作战经理, zh: "回陆上作战部任高级作战经理，主管南方的保安和训练合同", en: "Back in the Land Operations Department as senior operations manager, in charge of the security and training contracts in the south"}
+      - {when: "2045.08–今", kind: post, step: leap, line: command, tier: centre, body: mil_qjwyc0, rank: 作战总监, zh: "由高级作战经理直接升任卡托拉安全集团作战总监；每年仍随任务组出一次外勤", en: "Went straight from senior operations manager to Director of Operations of the Katora Security Group; still goes out with a task group once a year"}
     party: {zh: "无党派（雇员，不持集团股份）", en: "Non-partisan (an employee holding no shares in the group)"}
     notes:
       zh: "哈尔法·赫梅迪是萨希利亚渔船主的女儿，萨希利亚陆军特种作战营出身，以上尉退伍后三十岁签约卡托拉，最初就在家乡的油气设施做保安小队长。她后来调到海上作战部带领护航任务组，2040 年起任高级作战经理，2045 年起任作战总监，指挥约 {{mil_qjwyc0.force.strength}} 名在役作战承包商，是第一位担任这一职务的女性。她是雇员而不是合伙人，向安全运营部高级副总裁[[per_2kgj12]]负责。她仍然每年随任务组出一次外勤，留着很短的寸头，右前臂上有一道弹片留下的疤痕。"
-      en: "Halfa Hemedi, daughter of a fishing-boat owner in Sahiliya, came from the Sahiliya Army's Special Operations Battalion and signed with Katora at thirty after leaving as a captain, starting as a squad leader guarding the oil and gas installations of her own country. She later moved to the Maritime Operations Department to lead an escort task group, became a senior operations manager in 2040 and Director of Operations in 2045, commanding some 4,500 active combat contractors; she is the first woman in the post. An employee rather than a partner, she reports to the Senior Vice-President for Security Operations, [[per_2kgj12]]. She still goes out with a task group once a year, wears her hair cropped very short, and has a shrapnel scar on her right forearm."
+      en: "Halfa Hemedi, daughter of a fishing-boat owner in Sahiliya, came from the Sahiliya Army's Special Operations Battalion and signed with Katora at thirty after leaving as a captain, starting as a squad leader guarding the oil and gas installations of her own country. She later moved to the Maritime Operations Department to lead an escort task group, became a senior operations manager in 2040 and Director of Operations in 2045, commanding some {{mil_qjwyc0.force.strength}} active combat contractors; she is the first woman in the post. An employee rather than a partner, she reports to the Senior Vice-President for Security Operations, [[per_2kgj12]]. She still goes out with a task group once a year, wears her hair cropped very short, and has a shrapnel scar on her right forearm."
     honours:
       - {order: ord_m38340, years: [2037]}
       - {order: ord_g60dy4, years: [2038]}
       - {order: ord_qv583r, years: [2031]}
-      - {order: ord_db161c, years: [2030, 2033, 2040, 2042]}
+      - {order: ord_db161c, years: [2035, 2040, 2045]}
     look: "very short cropped hair, lean muscular build, scar on right forearm, black tactical shirt"
 
   - id: per_9979dn  # 甄瑞峰
@@ -401,17 +438,19 @@ cards:
       - {body: div_3zzzry, zh: "财务部首席财务官", en: "Chief Financial Officer, Finance Division", since: "2042.10"}
     career:
       - {when: "1995.09", kind: born, zh: "生于中国，父亲是工厂会计", en: "Born in China; his father was a factory accountant"}
-      - {when: "2013–2017", kind: study, zh: "在中国一所财经大学读会计，获管理学学士学位，后取得注册会计师资格", en: "Studied accounting at a university of finance and economics in China; Bachelor of Management, later a certified public accountant"}
-      - {when: "2017–2028", zh: "中国一家会计师事务所审计员、高级经理", en: "Auditor, then senior manager, at an accounting firm in China"}
-      - {when: "2028–2036", zh: "受聘到马哈维洛一家银行任企业融资部总监", en: "Hired as director of corporate finance at a bank in Mahavelo"}
-      - {when: "2036–2042", zh: "卡托拉安全集团财务部资金管理总监，主管集团的银行授信和外汇头寸", en: "Director of treasury management, Finance Division, Katora Security Group, in charge of the group's credit lines and currency positions"}
-      - {when: "2042.10–今", kind: post, body: div_3zzzry, zh: "财务部首席财务官", en: "Chief Financial Officer, Finance Division"}
+      - {when: "2013–2017", kind: study, abroad: "country:CN", zh: "在中国一所财经大学读会计，获管理学学士学位", en: "Studied accounting at a university of finance and economics in China; Bachelor of Management"}
+      - {when: "2017–2022", kind: post, line: practice, abroad: "country:CN", zh: "中国一家会计师事务所审计员，考取注册会计师资格", en: "Auditor at an accounting firm in China, where he qualified as a certified public accountant"}
+      - {when: "2022–2028", kind: post, step: up, line: practice, abroad: "country:CN", zh: "该事务所高级经理，带队审制造业的上市公司", en: "Senior manager at the firm, leading the audits of listed manufacturers"}
+      - {when: "2028–2036", kind: post, step: level, line: banking, abroad: div_3w5wwh, zh: "受聘到[[div_56918f]]一家银行任企业融资部总监，由此认识卡托拉安全集团的财务人员", en: "Hired as director of corporate finance at a bank in [[div_56918f]], where he came to know the Katora Security Group's finance staff"}
+      - {when: "2036–2042", kind: post, step: level, line: finance, tier: centre, body: div_3zzzry, zh: "卡托拉安全集团财务部资金管理总监，主管集团的银行授信和外汇头寸", en: "Director of treasury management, Finance Division, Katora Security Group, in charge of the group's credit lines and currency positions"}
+      - {when: "2042.10–今", kind: post, step: up, line: finance, tier: centre, body: div_3zzzry, zh: "财务部首席财务官，同海外投资基金打交道；薪酬和代币不归他管", en: "Chief Financial Officer, Finance Division, dealing with the overseas investment funds; payroll and scrip are not his"}
+      - {when: "2045", kind: event, body: pty_44gvkd, zh: "有合伙人愿意提名他入股[[pty_44gvkd]]，他没有递申请", en: "A partner offered to put his name forward for the [[pty_44gvkd]]; he sent in no application"}
     party: {zh: "无党派（雇员，不持集团股份）", en: "Non-partisan (an employee holding no shares in the group)"}
     notes:
       zh: "甄瑞峰生在中国，是工厂会计的儿子，在国内的会计师事务所做了十一年审计，2028 年受聘到马哈维洛的一家银行管企业融资，由此结识了卡托拉安全集团的财务人员。2036 年他进入集团主管资金，2042 年起任首席财务官，负责集团的银行授信、外汇和海外投资基金的往来；特许领内部的薪酬和代币则归财务部管。他至今没有申请入股，同事说他「只管账，不管岛」。他每年春节回中国探望母亲，办公室里摆着一套紫砂茶具。"
       en: "Zhen Ruifeng was born in China, the son of a factory accountant, and audited for eleven years at an accounting firm there before being hired in 2028 to run corporate finance at a bank in Mahavelo, where he came to know the Katora Security Group's finance staff. He joined the group's treasury in 2036 and has been Chief Financial Officer since 2042, handling its credit lines, currency and dealings with overseas investment funds, while payroll and scrip inside the territory belong to the Finance Division. He has never applied to buy in; colleagues say he 'keeps the books, not the island'. Every Spring Festival he goes back to China to see his mother, and keeps a clay tea set in his office."
     honours:
-      - {order: ord_db161c, years: [2036, 2037]}
+      - {order: ord_db161c, years: [2041, 2046]}
     look: "neat side-parted black hair, frameless glasses, clean-shaven, slim, white shirt and dark tie"
 
   - id: per_dq1qjn  # 翁贾沃拉·贝扎沃拉
@@ -426,17 +465,20 @@ cards:
       - {body: div_3zzzry, zh: "法务合规部总法律顾问", en: "General Counsel, Legal and Compliance Division", since: "2044.02"}
     career:
       - {when: "2003.06", kind: born, zh: "生于安博哈拉，母亲是中学教师", en: "Born in Ambohara; her mother was a secondary-school teacher"}
-      - {when: "2021–2026", kind: study, zh: "安博哈拉大学法学院毕业，获法学学士学位，取得律师资格", en: "Studied at the Law School of the University of Ambohara; Bachelor of Laws, then admitted to the bar"}
-      - {when: "2027–2028", kind: study, zh: "在美国一所大学法学院读国际法，获法学硕士学位", en: "Studied international law at a law school in the United States; Master of Laws"}
-      - {when: "2028–2035", zh: "萨拉卡一家律师事务所律师，代理离岸公司和私人银行的合同纠纷", en: "Lawyer at a law firm in Saraka, acting for offshore companies and private banks in contract disputes"}
-      - {when: "2035–2044", zh: "卡托拉安全集团法务合规部高级法律顾问、副总法律顾问", en: "Senior counsel, then Deputy General Counsel, in the Legal and Compliance Division of the Katora Security Group"}
-      - {when: "2044.02–今", kind: post, body: div_3zzzry, zh: "法务合规部总法律顾问，代表集团应对外国法院和国际组织的诉讼与调查", en: "General Counsel of the Legal and Compliance Division, representing the group against suits and inquiries by foreign courts and international bodies"}
+      - {when: "2021–2026", kind: study, abroad: div_mj41d0, body: bld_xvcvyy, zh: "安博哈拉大学法学院毕业，获法学学士学位，取得律师资格", en: "Studied at the Law School of the University of Ambohara; Bachelor of Laws, then admitted to the bar"}
+      - {when: "2026–2027", kind: early, line: service, abroad: div_mj41d0, zh: "在安博哈拉一家体育用品店卖跑鞋，攒去美国的机票钱", en: "Sold running shoes in a sports shop in Ambohara to pay for her ticket to the United States"}
+      - {when: "2027–2028", kind: study, abroad: "country:US", zh: "在美国一所大学法学院读国际法，获法学硕士学位", en: "Studied international law at a law school in the United States; Master of Laws"}
+      - {when: "2028–2035", kind: post, line: practice, abroad: div_gempde, zh: "[[div_gempde]]一家律师事务所律师，代理离岸公司和私人银行的合同纠纷", en: "Lawyer at a law firm in the [[div_gempde]], acting for offshore companies and private banks in contract disputes"}
+      - {when: "2035–2040", kind: post, step: level, line: interior, tier: centre, body: div_3zzzry, zh: "卡托拉安全集团法务合规部高级法律顾问，在[[per_0pz0q4]]手下处理与客户的合同纠纷", en: "Senior counsel in the Legal and Compliance Division of the Katora Security Group, on contract disputes with clients under [[per_0pz0q4]]"}
+      - {when: "2040–2044", kind: post, step: up, line: interior, tier: centre, body: div_3zzzry, zh: "法务合规部副总法律顾问", en: "Deputy General Counsel in the Legal and Compliance Division"}
+      - {when: "2044.02–今", kind: post, step: up, line: interior, tier: centre, body: div_3zzzry, zh: "法务合规部总法律顾问，外国法院的传票和国际组织的调查都由她署名答复", en: "General Counsel of the Legal and Compliance Division; the summonses of foreign courts and the inquiries of international bodies are answered over her name"}
+      - {when: "2044", kind: event, body: div_3zzzry, zh: "上任第一年代表公司要求调阅随营牧师的谈话记录，主张铅笔字不算合同，仲裁庭没有采纳", en: "In her first year argued for the company's right to see the chaplains' records, and that pencil was no part of a contract; the tribunal did not accept it"}
     party: {zh: "无党派（雇员，不持集团股份）", en: "Non-partisan (an employee holding no shares in the group)"}
     notes:
-      zh: "翁贾沃拉·贝扎沃拉是安博哈拉中学教师的女儿，在安博哈拉和美国读法律，在萨拉卡的律师事务所做了七年离岸公司和私人银行的案子。2035 年她进入卡托拉安全集团，在[[per_0pz0q4]]手下处理与客户的合同纠纷，2044 年起任总法律顾问。集团雇员在冲突中被指控侵犯人权的案件，以及外国法院对集团的传票，都由她出面答复，答复的内容几乎总是特许领不接受外国法院管辖。她是高层中最年轻的人之一，常在去萨拉卡的航班上写意见书，喜欢长跑。"
-      en: "Onjavola Bezavola, daughter of a secondary-school teacher in Ambohara, studied law in Ambohara and the United States and spent seven years at a law firm in Saraka on cases for offshore companies and private banks. She joined the Katora Security Group in 2035, handling contract disputes with clients under [[per_0pz0q4]], and has been General Counsel since 2044. The accusations of human rights abuses against the group's staff in conflicts, and the summonses of foreign courts, are answered over her name, and the answer is almost always that the territory does not accept the jurisdiction of foreign courts. One of the youngest in senior management, she often writes her opinions on the flight to Saraka, and is a distance runner."
+      zh: "翁贾沃拉·贝扎沃拉是安博哈拉中学教师的女儿，在安博哈拉读完法律，卖过一年跑鞋，又去美国读国际法，在萨拉卡的律师事务所做了七年离岸公司和私人银行的案子。2035 年她进入卡托拉安全集团，在[[per_0pz0q4]]手下处理与客户的合同纠纷，2044 年起任总法律顾问。集团雇员在冲突中被指控侵犯人权的案件，以及外国法院对集团的传票，都由她出面答复，答复的内容几乎总是特许领不接受外国法院管辖。她是高层中最年轻的人之一，常在去萨拉卡的航班上写意见书，喜欢长跑。"
+      en: "Onjavola Bezavola, daughter of a secondary-school teacher in Ambohara, studied law in Ambohara, sold running shoes for a year, went on to international law in the United States and spent seven years at a law firm in Saraka on cases for offshore companies and private banks. She joined the Katora Security Group in 2035, handling contract disputes with clients under [[per_0pz0q4]], and has been General Counsel since 2044. The accusations of human rights abuses against the group's staff in conflicts, and the summonses of foreign courts, are answered over her name, and the answer is almost always that the territory does not accept the jurisdiction of foreign courts. One of the youngest in senior management, she often writes her opinions on the flight to Saraka, and is a distance runner."
     honours:
-      - {order: ord_db161c, years: [2033, 2035, 2041]}
+      - {order: ord_db161c, years: [2040, 2045]}
       - {order: ord_pghnnk, years: [2043]}
     look: "long wavy dark hair tied back, oval face, no glasses, slim runner's build, charcoal blazer"
 
@@ -452,18 +494,22 @@ cards:
       - {body: div_3zzzry, zh: "园区保安部首席安全官", en: "Chief Security Officer, Campus Security", since: "2041.05"}
     career:
       - {when: "1997.03", kind: born, zh: "生于马哈维洛，父亲是渡轮上的轮机员", en: "Born in Mahavelo; her father was an engineer on a ferry"}
+      - {when: "2009–2015", kind: study, zh: "在马哈维洛读教会中学，跟堂区的琴师学会弹风琴", en: "Went to a church secondary school in Mahavelo and learned the organ from the parish organist"}
       - {when: "2015–2017", kind: study, zh: "联合共和国港口特区警察学院毕业", en: "Graduated from the Police College of the United Republic's Port Special Zone"}
-      - {when: "2017–2032", zh: "马哈维洛警务处巡警、刑事侦缉处督察、高级督察", en: "Constable in the Mahavelo Police Force, then inspector and senior inspector in its Criminal Investigation Department"}
-      - {when: "2032–2037", zh: "签约卡托拉安全集团，任园区保安部巡查组组长", en: "Signed with the Katora Security Group; leader of a patrol team in Campus Security"}
-      - {when: "2037–2041", zh: "园区保安部副主管，主管身份卡核查和入境担保审查", en: "Deputy head of Campus Security, in charge of identity card checks and the vetting of entry sponsorships"}
-      - {when: "2041.05–今", kind: post, body: div_3zzzry, zh: "园区保安部首席安全官，主管岛上治安、宵禁、入境审查和离岛遣送", en: "Chief Security Officer of Campus Security, in charge of order on the island, the curfew, entry vetting and removals from the island"}
+      - {when: "2017–2021", kind: post, line: police, abroad: div_3w5wwh, zh: "马哈维洛警务处巡警，走码头一带的夜班", en: "Constable in the Mahavelo Police Force, on night beats along the docks"}
+      - {when: "2021–2026", kind: post, step: up, line: police, abroad: div_3w5wwh, zh: "马哈维洛警务处刑事侦缉处督察", en: "Inspector in the Criminal Investigation Department of the Mahavelo Police Force"}
+      - {when: "2022", kind: event, abroad: div_3w5wwh, zh: "[[cfl_errmnk]]那年挨家去问船东付没付过「领航费」，问了三十来家，家家说没有；她把三十份「没有」订成一册归档", en: "In the year of the [[cfl_errmnk]] went round some thirty shipowners asking whether they had paid for 'pilotage'; every one said no, and she bound the thirty denials in one file"}
+      - {when: "2026–2032", kind: post, step: up, line: police, abroad: div_3w5wwh, zh: "升任刑事侦缉处高级督察", en: "Senior inspector in the Criminal Investigation Department"}
+      - {when: "2032–2037", kind: post, step: level, line: police, tier: local, body: div_3zzzry, zh: "签约卡托拉安全集团，任园区保安部巡查组组长，把警务处的巡查记录和交接制度带了过来", en: "Signed with the Katora Security Group as leader of a patrol team in Campus Security, and brought the police force's patrol records and handovers with her"}
+      - {when: "2037–2041", kind: post, step: up, line: police, tier: centre, body: div_3zzzry, zh: "园区保安部副主管，主管身份卡核查和入境担保审查", en: "Deputy head of Campus Security, in charge of identity card checks and the vetting of entry sponsorships"}
+      - {when: "2041.05–今", kind: post, step: up, line: police, tier: centre, body: div_3zzzry, zh: "园区保安部首席安全官，主管岛上治安、宵禁、入境审查和离岛遣送", en: "Chief Security Officer of Campus Security, in charge of order on the island, the curfew, entry vetting and removals from the island"}
     party: {zh: "无党派（雇员，不持集团股份）", en: "Non-partisan (an employee holding no shares in the group)"}
     notes:
       zh: "郑敏仪是马哈维洛渡轮轮机员的女儿，在马哈维洛警务处干了十五年，从巡警做到刑事侦缉处高级督察。2032 年她签约卡托拉，进入园区保安部，2041 年起任首席安全官，统领维持岛上治安的武装承包商，执行宵禁、身份卡核查和入境担保审查，并负责把合同终止或被解约的人员送离本岛。记者入境常被拒绝，入境审查也归她的部门。她沿用港式的巡查记录和交接制度，要求每一班保安都写值勤日志。她每周日去新教礼拜堂，是唱诗班的司琴。"
       en: "Cheng Man Yee, daughter of a ferry engineer in Mahavelo, served fifteen years in the Mahavelo Police Force, rising from constable to senior inspector in the Criminal Investigation Department. She signed with Katora in 2032 and joined Campus Security, and since 2041 has been Chief Security Officer, commanding the armed contractors who keep order on the island, enforcing the curfew, identity checks and the vetting of entry sponsorships, and removing from the island those whose contracts have ended or been terminated. The refusal of entry to journalists also falls to her department. She kept the patrol records and handover routines of the port police, and requires every security shift to keep a duty log. On Sundays she plays the organ for the choir at the Protestant chapel."
     honours:
       - {order: ord_m6de43, years: [2040]}
-      - {order: ord_db161c, years: [2031, 2032, 2042]}
+      - {order: ord_db161c, years: [2037, 2042, 2047]}
     look: "short layered black hair, narrow face, steady eyes, compact build, black company uniform"
 
   - id: per_9pzavk  # 萨哈·费拉
@@ -478,18 +524,20 @@ cards:
       - {body: mil_qjwyc0, zh: "风险情报部情报总监", en: "Director of Intelligence, Risk Intelligence Unit", since: "2044.11"}
     career:
       - {when: "1998.12", kind: born, zh: "生于安博哈拉，父亲是邮电局的话务员", en: "Born in Ambohara; his father was a telephone operator at the post office"}
-      - {when: "2017–2021", kind: study, zh: "安博哈拉联邦陆军军官学校通信指挥系毕业，授陆军少尉", en: "Graduated from the signals command course of the Ambohara Federal Army Officer School; commissioned second lieutenant"}
-      - {when: "2021–2033", zh: "安博哈拉联邦陆军情报局分析员、无线电侦察队队长，晋升陆军少校", en: "Analyst, then head of a radio reconnaissance team, in the Ambohara Federal Army Intelligence Directorate; promoted major"}
-      - {when: "2033–2039", zh: "签约卡托拉安全集团，任风险情报部分析主管，为各任务组编写合同地区的威胁评估", en: "Signed with the Katora Security Group; head of analysis in the Risk Intelligence Unit, writing threat assessments of contract areas for the task groups"}
-      - {when: "2039–2044", zh: "风险情报部副总监，主管无人机侦察和信号情报", en: "Deputy Director of the Risk Intelligence Unit, in charge of drone reconnaissance and signals intelligence"}
-      - {when: "2044.11–今", kind: post, body: mil_qjwyc0, zh: "风险情报部情报总监，向客户出售风险评估和数据服务", en: "Director of Intelligence of the Risk Intelligence Unit, selling risk assessments and data services to clients"}
+      - {when: "2017–2021", kind: study, abroad: div_mj41d0, zh: "安博哈拉联邦陆军军官学校通信指挥系毕业，授陆军少尉", en: "Graduated from the signals command course of the Ambohara Federal Army Officer School; commissioned second lieutenant"}
+      - {when: "2021–2027", kind: post, line: intelligence, abroad: div_mj41d0, body: mil_d37ky3, zh: "安博哈拉联邦陆军情报局分析员，戴着耳机上夜班", en: "Analyst in the Ambohara Federal Army Intelligence Directorate, on nights, with headphones"}
+      - {when: "2027–2033", kind: post, step: up, line: intelligence, abroad: div_mj41d0, body: mil_d37ky3, rank: 少校, zh: "安博哈拉联邦陆军情报局无线电侦察队队长，以少校退役", en: "Head of a radio reconnaissance team in the Ambohara Federal Army Intelligence Directorate; retired as a major"}
+      - {when: "2033–2039", kind: post, step: level, line: intelligence, tier: centre, body: mil_qjwyc0, zh: "签约卡托拉安全集团，任风险情报部分析主管，为各任务组编写合同地区的威胁评估", en: "Signed with the Katora Security Group as head of analysis in the Risk Intelligence Unit, writing threat assessments of contract areas for the task groups"}
+      - {when: "2039–2044", kind: post, step: up, line: intelligence, tier: centre, body: mil_qjwyc0, zh: "风险情报部副总监，主管无人机侦察和信号情报", en: "Deputy Director of the Risk Intelligence Unit, in charge of drone reconnaissance and signals intelligence"}
+      - {when: "2043", kind: event, body: mil_qjwyc0, zh: "到[[cfl_tqpyhf]]的旧战线上架截收天线，哨位挨了炮，他背着受伤的报务员走了四公里；回来以后再没有出过外勤", en: "Went to the old front of the [[cfl_tqpyhf]] to put up an intercept aerial; the post was shelled, and he carried the wounded operator four kilometres. He has not been in the field since"}
+      - {when: "2044.11–今", kind: post, step: up, line: intelligence, tier: centre, body: mil_qjwyc0, zh: "风险情报部情报总监，评估报告和沿岸巡逻无人机的数据开始单独卖给客户", en: "Director of Intelligence of the Risk Intelligence Unit, which now sells its assessments and the data of its coastal patrol drones to clients in their own right"}
     party: {zh: "无党派（雇员，不持集团股份）", en: "Non-partisan (an employee holding no shares in the group)"}
     notes:
-      zh: "萨哈·费拉是安博哈拉一名话务员的儿子，在安博哈拉联邦陆军情报局干了十二年无线电侦察和分析，以少校退役后签约卡托拉。他在风险情报部为各任务组写合同地区的威胁评估，后来主管无人机侦察和信号情报，2044 年起任情报总监。在他任内，风险情报部开始把评估报告和沿岸巡逻无人机的数据作为单独的产品卖给客户，被继承人一派视为转向数据服务的样板。他很少在公开场合露面，不接受拍照，办公室没有窗户。"
-      en: "Saha Fela, son of a telephone operator in Ambohara, spent twelve years in radio reconnaissance and analysis in the Ambohara Federal Army Intelligence Directorate and signed with Katora after retiring as a major. In the Risk Intelligence Unit he wrote threat assessments of contract areas for the task groups, later ran drone reconnaissance and signals intelligence, and has been Director of Intelligence since 2044. Under him the unit began selling its assessments and the data of its coastal patrol drones to clients as products in their own right, which the heirs hold up as a model of the move into data services. He seldom appears in public, refuses to be photographed, and works in an office without windows."
+      zh: "萨哈·费拉是安博哈拉一名话务员的儿子，在安博哈拉联邦陆军情报局干了十二年无线电侦察和分析，以少校退役后签约卡托拉。他在风险情报部为各任务组写合同地区的威胁评估，后来主管无人机侦察和信号情报，2044 年起任情报总监。在他任内，风险情报部开始把评估报告和沿岸巡逻无人机的数据作为单独的产品卖给客户，被继承人一派视为转向数据服务的样板。2043 年他在南方战争的旧战线背着受伤的报务员走了四公里，此后不再出外勤。他很少在公开场合露面，不接受拍照，办公室没有窗户。"
+      en: "Saha Fela, son of a telephone operator in Ambohara, spent twelve years in radio reconnaissance and analysis in the Ambohara Federal Army Intelligence Directorate and signed with Katora after retiring as a major. In the Risk Intelligence Unit he wrote threat assessments of contract areas for the task groups, later ran drone reconnaissance and signals intelligence, and has been Director of Intelligence since 2044. Under him the unit began selling its assessments and the data of its coastal patrol drones to clients as products in their own right, which the heirs hold up as a model of the move into data services. In 2043 he carried a wounded operator four kilometres on the old front of the Southern War, and has not been in the field since. He seldom appears in public, refuses to be photographed, and works in an office without windows."
     honours:
       - {order: ord_g60dy4, years: [2043]}
-      - {order: ord_db161c, years: [2032, 2040, 2044]}
+      - {order: ord_db161c, years: [2038, 2043, 2048]}
     look: "thinning dark hair combed back, thick-rimmed glasses, pale complexion, slight build, grey polo shirt"
 
   - id: per_btgqaw  # 菲蒂安贾卡·扎菲托尼
@@ -504,17 +552,20 @@ cards:
       - {body: div_3zzzry, zh: "内部审计部首席审计官", en: "Chief Audit Executive, Internal Audit", since: "2046.01"}
     career:
       - {when: "2004.02", kind: born, zh: "生于[[div_ecyjmg]]的海军基地，父亲是基地的雷达技师", en: "Born on the naval base at [[div_ecyjmg]]; his father was a radar technician at the base"}
-      - {when: "2022–2026", kind: study, zh: "马哈维洛大学会计系毕业，获商学学士学位，后取得注册内部审计师资格", en: "Studied accountancy at the University of Mahavelo; Bachelor of Commerce, later a certified internal auditor"}
-      - {when: "2026–2036", zh: "马哈维洛一家会计师事务所审计员、审计经理", en: "Auditor, then audit manager, at an accounting firm in Mahavelo"}
-      - {when: "2036–2041", zh: "卡托拉安全集团内部审计部审计经理，负责任务组的合同成本审计", en: "Audit manager in the Internal Audit department of the Katora Security Group, auditing the contract costs of the task groups"}
-      - {when: "2041–2046", zh: "内部审计部副主管", en: "Deputy head of Internal Audit"}
-      - {when: "2046.01–今", kind: post, body: div_3zzzry, zh: "内部审计部首席审计官，直接向董事会审计委员会报告", en: "Chief Audit Executive of Internal Audit, reporting directly to the board's audit committee"}
+      - {when: "2018–2022", kind: study, body: bld_4kyqf4, zh: "父亲留在集团的航空站工作，他在[[bld_4kyqf4]]读完中学", en: "His father stayed on at the group's air station, and he finished his schooling at the [[bld_4kyqf4]]"}
+      - {when: "2022–2026", kind: study, abroad: div_3w5wwh, zh: "马哈维洛大学会计系毕业，获商学学士学位", en: "Studied accountancy at the University of Mahavelo; Bachelor of Commerce"}
+      - {when: "2026–2031", kind: post, line: practice, abroad: div_3w5wwh, zh: "[[div_56918f]]一家会计师事务所审计员，取得注册内部审计师资格", en: "Auditor at an accounting firm in [[div_56918f]]; qualified as a certified internal auditor"}
+      - {when: "2031–2036", kind: post, step: up, line: practice, abroad: div_3w5wwh, zh: "该事务所审计经理，专查船舶燃料和港口费用", en: "Audit manager at the firm, specialising in ships' fuel and port charges"}
+      - {when: "2036–2041", kind: post, step: level, line: finance, tier: centre, body: div_3zzzry, zh: "回岛任卡托拉安全集团内部审计部审计经理，审任务组的弹药、燃料和人工成本", en: "Came home as audit manager in Internal Audit at the Katora Security Group, auditing the task groups' ammunition, fuel and labour"}
+      - {when: "2038", kind: event, body: poi_41dxw1, zh: "航空站站长[[per_xdxdnx]]因油账停职，他把十一个星期的加油单重算一遍，查出是一个任务组虚报燃料，涉事经理被解约离岛", en: "With [[per_xdxdnx]], manager of the air station, suspended over the fuel account, he worked through the dockets again and found a task group inflating its claims; the manager responsible was dismissed and left the island"}
+      - {when: "2041–2046", kind: post, step: up, line: finance, tier: centre, body: div_3zzzry, zh: "内部审计部副主管", en: "Deputy head of Internal Audit"}
+      - {when: "2046.01–今", kind: post, step: up, line: finance, tier: centre, body: div_3zzzry, zh: "内部审计部首席审计官，直接向董事会审计委员会报告", en: "Chief Audit Executive of Internal Audit, reporting directly to the board's audit committee"}
     party: {zh: "无党派（雇员，不持集团股份）", en: "Non-partisan (an employee holding no shares in the group)"}
     notes:
-      zh: "菲蒂安贾卡·扎菲托尼是基地雷达技师的儿子，在[[div_ecyjmg]]出生，大分裂时父亲留在了集团的航空站工作。他在马哈维洛读会计，在会计师事务所做了十年审计，2036 年回岛进入内部审计部，审计各任务组的弹药、燃料和人工成本。2046 年起任首席审计官，直接向董事会审计委员会报告，是现任管理层中最年轻的人。他查出过一个任务组虚报燃料消耗的案子，涉事经理被解约离岛。他喜欢潜水，周末带着孩子在北面的小岛附近浮潜。"
-      en: "Fitianjaka Zafitony, son of a radar technician on the base, was born in [[div_ecyjmg]]; at the Sundering his father stayed on to work at the group's air station. He studied accountancy in Mahavelo and audited for ten years at an accounting firm, coming home in 2036 to join Internal Audit, where he audited the ammunition, fuel and labour costs of the task groups. Chief Audit Executive since 2046, reporting directly to the board's audit committee, he is the youngest of the present senior managers. He uncovered a task group's inflated fuel claims, and the manager responsible was dismissed and removed from the island. He dives, and at weekends snorkels with his children off the small island to the north."
+      zh: "菲蒂安贾卡·扎菲托尼是基地雷达技师的儿子，在[[div_ecyjmg]]出生，大分裂时父亲留在了集团的航空站工作。他在马哈维洛读会计，在会计师事务所做了十年审计，2036 年回岛进入内部审计部，审计各任务组的弹药、燃料和人工成本。2046 年起任首席审计官，直接向董事会审计委员会报告，是现任管理层中最年轻的人。他查出过一个任务组虚报燃料消耗的案子，航空站站长曾为此停职，涉事经理被解约离岛。他喜欢潜水，周末带着孩子在北面的小岛附近浮潜。"
+      en: "Fitianjaka Zafitony, son of a radar technician on the base, was born in [[div_ecyjmg]]; at the Sundering his father stayed on to work at the group's air station. He studied accountancy in Mahavelo and audited for ten years at an accounting firm, coming home in 2036 to join Internal Audit, where he audited the ammunition, fuel and labour costs of the task groups. Chief Audit Executive since 2046, reporting directly to the board's audit committee, he is the youngest of the present senior managers. He uncovered a task group's inflated fuel claims, over which the head of the air station had been suspended, and the manager responsible was dismissed and removed from the island. He dives, and at weekends snorkels with his children off the small island to the north."
     honours:
-      - {order: ord_db161c, years: [2026, 2037]}
+      - {order: ord_db161c, years: [2041, 2046]}
     look: "short twisted curls, boyish round face, light stubble, medium build, open-collared white shirt"
 
   - id: per_z87t8k  # 法诺·拉贝西特拉卡
@@ -531,13 +582,17 @@ cards:
       - {body: div_3zzzry, zh: "航空部直升机机械长", en: "Helicopter crew chief, Aviation Department", since: "2039.03"}
     career:
       - {when: "1999.07", kind: born, zh: "生于[[div_ecyjmg]]的海军基地，父亲是基地的航空机械士", en: "Born on the naval base at [[div_ecyjmg]]; his father was an aircraft mechanic at the base"}
-      - {when: "2017–2020", zh: "在卡托拉安全集团的维修车间当学徒，取得直升机机械师执照", en: "Apprentice in the Katora Security Group's maintenance workshop; qualified as a helicopter mechanic"}
-      - {when: "2020–2027", zh: "航空部直升机中队机械师、随机机械员，[[cfl_tqpyhf]]期间随机组执行三十多次合同任务", en: "Mechanic, then flight engineer, in the helicopter squadron of the Aviation Department; flew more than thirty contract missions with aircrews in the [[cfl_tqpyhf]]"}
-      - {when: "2027–2039", zh: "[[poi_ss6h3m]]旋翼机车间组长", en: "Team leader in the rotary-wing shop of the [[poi_ss6h3m]]"}
-      - {when: "2039.03–今", kind: post, body: div_3zzzry, zh: "航空部直升机机械长", en: "Helicopter crew chief in the Aviation Department"}
-      - {when: "2042–2046", zh: "[[pty_tgax2p]]副会长", en: "Vice-President of the [[pty_tgax2p]]"}
-      - {when: "2046.06–今", zh: "由会员大会推选、董事会确认为[[pty_tgax2p]]会长和董事会员工代表，2048 年连任", en: "Put forward by the members' assembly and confirmed by the board as President of the [[pty_tgax2p]] and staff director, again in 2048"}
-    party: {zh: "[[pty_tgax2p]]（2021 年入会）", en: "[[pty_tgax2p]] (joined 2021)"}
+      - {when: "2018–2020", kind: early, line: manual, body: mil_qjwyc0, zh: "基地撤空后留在岛上，到新成立的集团维修车间当学徒，取得直升机机械师执照", en: "Stayed on when the base was abandoned and was apprenticed in the new group's maintenance workshop; qualified as a helicopter mechanic"}
+      - {when: "2020–2023", kind: post, line: support, tier: local, body: mil_q75n6p, zh: "航空部直升机中队机械师", en: "Mechanic in the helicopter squadron of the Aviation Department"}
+      - {when: "2022", kind: event, body: pty_tgax2p, zh: "加入当年成立的[[pty_tgax2p]]", en: "Joined the [[pty_tgax2p]] in the year it was formed"}
+      - {when: "2023–2027", kind: post, step: up, line: support, tier: local, body: mil_q75n6p, zh: "直升机中队随机机械员，[[cfl_tqpyhf]]中随机组执行了三十多次合同任务，[[per_g1nyhg]]那架飞机上的十一个弹孔是他补的；[[cfl_3r11t5]]那几天，「备件没有到」的报告里有一张是他签的", en: "Flight engineer in the helicopter squadron; flew more than thirty contract missions in the [[cfl_tqpyhf]], and patched the eleven holes in [[per_g1nyhg]]'s aircraft. In the days of the [[cfl_3r11t5]] one of the reports that spare parts had not arrived bore his signature"}
+      - {when: "2027–2039", kind: post, step: up, line: support, tier: local, body: poi_ss6h3m, zh: "[[poi_ss6h3m]]旋翼机车间组长", en: "Team leader in the rotary-wing shop of the [[poi_ss6h3m]]"}
+      - {when: "2039.03–今", kind: post, step: level, line: support, tier: local, body: div_3zzzry, zh: "航空部直升机机械长，当了会长以后仍每天穿工装去机库", en: "Helicopter crew chief in the Aviation Department; as president he still goes to the hangar every day in overalls"}
+      - {when: "2042–2046", kind: side, line: union, body: pty_tgax2p, zh: "[[pty_tgax2p]]副会长，2045 年代表协会在加班费协议上签字", en: "Vice-President of the [[pty_tgax2p]]; signed the overtime agreement of 2045 for the association"}
+      - {when: "2042.07", kind: defeated, zh: "机组派推他竞选[[pty_tgax2p]]秘书长，会员大会上输给前线派的[[per_asesjq]]；当年改任副会长", en: "Put up by the Aircrew for Secretary-General of the [[pty_tgax2p]] and beaten at the members' assembly by the Frontline's man, [[per_asesjq]]; made vice-president the same year"}
+      - {when: "2046.06–今", kind: post, step: up, line: union, body: pty_tgax2p, zh: "由会员大会推选、董事会确认为[[pty_tgax2p]]会长，2048 年连任", en: "Put forward by the members' assembly and confirmed by the board as President of the [[pty_tgax2p]], and again in 2048"}
+      - {when: "2046.06–今", kind: side, line: union, body: mil_qjwyc0, zh: "董事会唯一的员工代表，争的是加班费、宿舍维修和离岛宽限期", en: "The only staff director on the board, where he argues for overtime, repairs to quarters and a longer time in which to leave the island"}
+    party: {zh: "[[pty_tgax2p]]（2022 年入会）", en: "[[pty_tgax2p]] (joined 2022)"}
     member_of: [pty_tgax2p]
     notes:
       zh: "法诺·拉贝西特拉卡是基地航空机械士的儿子，在[[div_ecyjmg]]出生，十八岁那年基地撤空，他留下来在新成立的集团维修车间当学徒。他是航空部的一名直升机机械长，南方战争期间随机组执行过三十多次合同任务，此后十二年在航空维修中心修旋翼机。2046 年他由[[pty_tgax2p]]会员大会推选、董事会确认，出任协会会长和董事会唯一的员工代表，2048 年连任。他在董事会里争取的是加班费、宿舍维修和合同终止后的离岛宽限期，在股份和合同方面没有表决分量。他仍然每天穿着工装去机库，手指上总带着机油的痕迹。"
@@ -545,5 +600,5 @@ cards:
     honours:
       - {order: ord_m38340, years: [2026]}
       - {order: ord_qv583r, years: [2023]}
-      - {order: ord_db161c, years: [2027, 2031, 2036, 2039, 2042, 2046]}
+      - {order: ord_db161c, years: [2023, 2028, 2033, 2038, 2043, 2048]}
     look: "sandy-brown curly hair going grey, freckled light-brown skin, trimmed beard, burly, grey work overalls"
