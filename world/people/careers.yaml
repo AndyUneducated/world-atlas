@@ -48,6 +48,17 @@
 #   island territories 3 each), setback 3 (Everlong Summer 2 of 62), defeat 12 (North Viking Island 6 of 50, after the
 #   reviewer took out two invented lost elections; seats by party list make a personal defeat rare), early 5 (Everlong
 #   Summer 3 of 63).
+#   Wave 9 (the United States, 493 people, and China, 708 people, every one read by an independent reviewer) closed
+#   the rewrite with the two largest rosters, nine in ten of them serving officers whose old careers are a ladder
+#   of dated posts. Electoral, at the honest counts of the United States: leap 1 (8 of 493: a star is a rung,
+#   not a jump), setback 2 (12 of 493), gap 1 (8 of 493: only two leaves of care are stated in the whole country,
+#   and none was added), early 1 (5 of 493: an academy cadet has no job before the service). Cadre, at the honest
+#   counts of China: two lines of the forces 6 (39 of 656: an officer stays in his arm), abroad 0.5 (4 of 708: an
+#   attache and three courses), gap 0.3 and detained 0.3 (2 of 708 each: the coordinator allowed no further
+#   "investigated, then cleared" plot after two lanes had written one), early 1 (8 of 708: cadets and students go
+#   straight in), side 3 (21 of 708), and a median of 13 entries from sixty on (the six reviewers found no
+#   career to rewrite and no true station left out). A band may be a fraction of a per cent where a roster of
+#   seven hundred stands below one in a hundred.
 #   The measures a writer adds (leap, setback, defeat, gap, detained, exile) keep both bounds.
 # A band is held at a state where it stands for three people or more there, and in every case over all the states of
 # the family that bear it, together: no band here goes unheld. One person's grace either way. Every band can be met
@@ -75,13 +86,13 @@ families:
       sector: {forces: [8, 100], civil: [40, 100]}
       abroad: [1, 100]
       plateau: [15, 100]
-      leap: [3, 7]
-      setback: [3, 9]
+      leap: [1, 7]
+      setback: [2, 9]
       defeat: {elected: [12, 30]}
-      gap: [5, 11]
+      gap: [1, 11]
       detained: [1, 3]
       exile: [0, 3]
-      early: [5, 100]
+      early: [1, 100]
       side: [12, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [12, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a ruling party's cadres: rotation between centre and province, enterprise and government; the investigation that ends in a lower post (investigated and returned: 2–4%)
@@ -89,18 +100,18 @@ families:
     shares:
       dept: {forces: [20, 100], civil: [50, 100]}
       tier: [25, 100]
-      sector: {forces: [8, 100], civil: [20, 100]}
-      abroad: [8, 100]
+      sector: {forces: [6, 100], civil: [20, 100]}
+      abroad: [0.5, 100]
       plateau: [15, 100]
       leap: [3, 7]
       setback: [4, 10]
       defeat: {elected: [0, 3]}
-      gap: [6, 10]
-      detained: [2, 4]
+      gap: [0.3, 10]
+      detained: [0.3, 4]
       exile: [0, 3]
-      early: [25, 100]
-      side: [8, 100]
-    length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
+      early: [1, 100]
+      side: [3, 100]
+    length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [13, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a leader and a movement over everything: the farm or the provincial archive and the return; almost nobody abroad
   totalitarian:
     shares:
