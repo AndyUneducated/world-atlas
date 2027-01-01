@@ -11,14 +11,20 @@ cards:
       - {body: div_zs28fe, zh: "[[div_zs28fe]]市长", en: "Mayor of [[div_zs28fe]]", since: "2046.05"}
     career:
       - {when: "1985.02", kind: born, zh: "生于[[div_cz8w1e]]，父亲在中央车站修道岔，母亲开一间裁缝铺", en: "Born in [[div_cz8w1e]]; his father repaired points at the Central Station and his mother kept a tailor's shop"}
-      - {when: "2003–2008", kind: study, zh: "[[poi_a1v7we]]经济系毕业，晚上替出租车公司记账", en: "Studied economics at the [[poi_a1v7we]] and kept a taxi firm's books at night"}
-      - {when: "2008–2013", zh: "在首都一家银行做付款系统的测试员", en: "Tester of payment systems at a bank in the capital"}
-      - {when: "2013–2019", zh: "与两个同事合办支付软件公司，最多时有六十名员工，2019 年破产", en: "Ran a payment software company with two colleagues; it grew to sixty staff and went bankrupt in 2019"}
-      - {when: "2019–2026", zh: "在[[org_65js7a]]做小企业债务顾问，同时按月偿还自己公司欠下的工资", en: "Debt adviser to small firms at the [[org_65js7a]], paying off his own company's unpaid wages month by month"}
-      - {when: "2026–2034", zh: "[[div_zs28fe]]市议会议员，主管审计小组", en: "Member of the [[div_zs28fe]] city council, in charge of its audit group"}
-      - {when: "2034–2042", zh: "[[div_zs28fe]]副市长，主管财政", en: "Deputy Mayor of [[div_zs28fe]] for finance"}
-      - {when: "2042–2046", zh: "市长换成河口劳动党人，任市议会进步自由党党团主席", en: "Leader of the Progressive Liberals on the city council while Estuary Labour held the mayoralty"}
-      - {when: "2046.05–今", kind: post, body: div_zs28fe, zh: "[[div_zs28fe]]市长，2050 年连任，市政府由进步自由党、河口劳动党和绿色左翼组成", en: "Mayor of [[div_zs28fe]]; re-elected in 2050 at the head of Progressive Liberals, Estuary Labour and the Green Left"}
+      - {when: "2003–2008", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]经济系毕业", en: "Took a degree in economics at the [[poi_a1v7we]]"}
+      - {when: "2003–2008", kind: early, line: service, zh: "晚上替一家出租车公司记账，挣学费", en: "Kept a taxi firm's books in the evenings to pay his way"}
+      - {when: "2008–2013", kind: post, line: banking, zh: "在首都一家银行测试付款系统", en: "Tested payment systems at a bank in the capital"}
+      - {when: "2013–2019", kind: post, step: level, line: business, zh: "与两个同事合办支付软件公司，最多时有六十名员工", en: "Ran a payment software company with two colleagues; at its largest it had a staff of sixty"}
+      - {when: "2019", kind: event, zh: "公司破产，欠下员工的工资", en: "The company went bankrupt, owing its staff their wages"}
+      - {when: "2019–2026", kind: post, step: down, line: association, body: org_65js7a, zh: "[[org_65js7a]]的小企业债务顾问，领薪水，按月从里头扣出一份还旧账", en: "Debt adviser to small firms at the [[org_65js7a]], on a salary from which he paid off his own debts month by month"}
+      - {when: "2020", kind: event, body: pty_ckkze7, zh: "加入[[pty_ckkze7]]", en: "Joined the [[pty_ckkze7]]"}
+      - {when: "2026", kind: event, zh: "付清最后一笔欠薪，四百一十马克", en: "Paid the last of the wages owed, 410 marks"}
+      - {when: "2026–2034", kind: post, step: level, line: assembly, tier: local, body: div_zs28fe, zh: "[[div_zs28fe]]市议会议员，主管审计小组", en: "Member of the [[div_zs28fe]] city council, in charge of its audit group"}
+      - {when: "2034–2042", kind: post, step: up, line: executive, tier: local, body: div_zs28fe, zh: "[[div_zs28fe]]副市长，主管财政", en: "Deputy Mayor of [[div_zs28fe]] for finance"}
+      - {when: "2042.05", kind: defeated, zh: "新一届市议会选市长，输给[[pty_dr7ssv]]的人选", en: "Lost the new council's vote for mayor to the candidate of the [[pty_dr7ssv]]"}
+      - {when: "2042–2046", kind: post, step: level, line: assembly, tier: local, body: div_zs28fe, zh: "在反对席上坐了四年，任市议会进步自由党党团主席", en: "Spent four years in opposition as leader of the Progressive Liberal group on the city council"}
+      - {when: "2046.05–今", kind: post, step: up, line: executive, tier: local, body: div_zs28fe, zh: "[[div_zs28fe]]市长，2050 年连任，市政府由进步自由党、河口劳动党和绿色左翼组成", en: "Mayor of [[div_zs28fe]]; re-elected in 2050 at the head of Progressive Liberals, Estuary Labour and the Green Left"}
+      - {when: "2047", kind: event, zh: "市政府的合同全部上网，字号不小于十二磅", en: "Had every city contract put online, in type no smaller than twelve points"}
     party: {zh: "[[pty_ckkze7]]（2020 年入党）", en: "[[pty_ckkze7]] (joined 2020)"}
     member_of: [pty_ckkze7]
     notes:
@@ -38,12 +44,17 @@ cards:
     career:
       - {when: "1979.06", kind: born, zh: "生于[[div_c14dda]]一个编柳条筐的人家", en: "Born in [[div_c14dda]] to a family of willow basket makers"}
       - {when: "1997–2001", kind: study, zh: "利赫特费尔德护士学校毕业", en: "Trained at the nursing school in Lichtveld"}
-      - {when: "2001–2013", zh: "[[bld_dn2vsc]]急诊科护士，十二年里有九年上夜班", en: "Casualty nurse at [[bld_dn2vsc]], nine of the twelve years on nights"}
-      - {when: "2013–2022", zh: "[[bld_dn2vsc]]夜班护士长", en: "Head night nurse at [[bld_dn2vsc]]"}
-      - {when: "2022–2030", zh: "[[bld_dn2vsc]]护理部主任，为护士宿舍与院方争了三年，争来一层停车楼", en: "Director of nursing at [[bld_dn2vsc]]; fought the management for three years over staff housing and won one floor of the car park"}
-      - {when: "2030–2038", zh: "[[div_rdd87j]]市议会议员", en: "Member of the [[div_rdd87j]] city council"}
-      - {when: "2038–2042", zh: "[[div_rdd87j]]副市长，主管卫生与住房", en: "Deputy Mayor of [[div_rdd87j]] for health and housing"}
-      - {when: "2042.05–今", kind: post, body: div_rdd87j, zh: "[[div_rdd87j]]市长，2046 年、2050 年连任", en: "Mayor of [[div_rdd87j]]; re-elected in 2046 and 2050"}
+      - {when: "2001–2013", kind: post, line: social, tier: local, body: bld_dn2vsc, zh: "在[[bld_dn2vsc]]急诊科当了十二年护士，有九年上夜班", en: "Nursed in casualty at [[bld_dn2vsc]] for twelve years, nine of them on nights"}
+      - {when: "2013–2022", kind: post, step: up, line: social, tier: local, body: bld_dn2vsc, zh: "发药前要人先报姓名和日期，任[[bld_dn2vsc]]夜班护士长", en: "Gave out no medicine until name and date had been stated, as head night nurse at [[bld_dn2vsc]]"}
+      - {when: "2022–2030", kind: post, step: up, line: social, tier: local, body: bld_dn2vsc, zh: "[[bld_dn2vsc]]护理部主任，手下的护士六成从[[div_c14dda]]坐火车上班", en: "Director of nursing at [[bld_dn2vsc]], where six nurses in ten came to work by train from [[div_c14dda]]"}
+      - {when: "2025", kind: event, zh: "同院方争了三年护士宿舍，争来一层停车楼", en: "Won one floor of the car park as staff housing after three years of argument with the management"}
+      - {when: "2029", kind: event, body: pty_ckkze7, zh: "加入[[pty_ckkze7]]，准备参选市议会", en: "Joined the [[pty_ckkze7]] with the council election in view"}
+      - {when: "2030–2038", kind: post, step: level, line: assembly, tier: local, body: div_rdd87j, zh: "离开医院，任[[div_rdd87j]]市议会议员，先提的是护士住房", en: "Left the hospital for a seat on the [[div_rdd87j]] city council, where her first motion was on housing for nurses"}
+      - {when: "2038–2042", kind: post, step: up, line: executive, tier: local, body: div_rdd87j, zh: "[[div_rdd87j]]副市长，主管卫生与住房", en: "Deputy Mayor of [[div_rdd87j]] for health and housing"}
+      - {when: "2041", kind: event, zh: "漏氨气那夜回[[bld_dn2vsc]]帮了十一个小时的忙", en: "Went back to [[bld_dn2vsc]] to help for eleven hours on the night of the ammonia leak"}
+      - {when: "2042.05–今", kind: post, step: up, line: executive, tier: local, body: div_rdd87j, zh: "[[div_rdd87j]]市长，2046 年、2050 年连任", en: "Mayor of [[div_rdd87j]]; re-elected in 2046 and 2050"}
+      - {when: "2042", kind: event, zh: "定下每月一个星期夜里办公，十点以后见客", en: "Began keeping office hours after ten at night for one week of every month"}
+      - {when: "2046", kind: event, zh: "第三座晶圆厂送来申请，她没有批，理由是护士还住在停车楼里", en: "Declined to sign the application for a third chip plant while nurses were still living in a car park"}
     party: {zh: "[[pty_ckkze7]]（2029 年入党）", en: "[[pty_ckkze7]] (joined 2029)"}
     member_of: [pty_ckkze7]
     notes:
@@ -64,13 +75,17 @@ cards:
       - {body: div_e3wj8a, zh: "[[div_e3wj8a]]市长", en: "Mayor of [[div_e3wj8a]]", since: "2050.05"}
     career:
       - {when: "1992.10", kind: born, zh: "生于[[div_78xq0p]]，父亲替船东保险，母亲在归正教堂弹管风琴", en: "Born in [[div_78xq0p]]; his father insured shipowners and his mother played the organ in the Reformed church"}
-      - {when: "2010–2016", kind: study, zh: "[[poi_cbs4x8]]数学系毕业，获精算硕士学位", en: "Studied mathematics at the [[poi_cbs4x8]]; master's degree in actuarial science"}
-      - {when: "2016–2027", zh: "[[bld_6dvsrf]]一家公司的精算师，计算围垦地的洪水保费", en: "Actuary with a company in [[bld_6dvsrf]], working out flood premiums for the polders"}
-      - {when: "2027–2034", zh: "同一公司首席精算师；2033 年公司把注册地迁往大公国，次年辞职", en: "Chief actuary of the same company; resigned a year after it moved its registered office to the Grand Duchy in 2033"}
-      - {when: "2034–2038", zh: "[[bld_xjhd57]]账房科教师，兼市议会议员", en: "Taught bookkeeping at the [[bld_xjhd57]] while sitting on the city council"}
-      - {when: "2038–2046", zh: "[[div_e3wj8a]]副市长，主管财政，结账日的账目由其起草", en: "Deputy Mayor of [[div_e3wj8a]] for finance; drew up the figures read out on Settling Day"}
-      - {when: "2046–2050", zh: "市议会进步自由党党团主席", en: "Leader of the Progressive Liberal group on the city council"}
-      - {when: "2050.05–今", kind: post, body: div_e3wj8a, zh: "进步自由党与基督教人民联盟组成多数，当选[[div_e3wj8a]]市长", en: "Elected Mayor of [[div_e3wj8a]] by a majority of Progressive Liberals and the Christian People's Union"}
+      - {when: "2010–2016", kind: study, body: poi_cbs4x8, zh: "[[poi_cbs4x8]]数学系毕业，获精算硕士学位", en: "Studied mathematics at the [[poi_cbs4x8]]; master's degree in actuarial science"}
+      - {when: "2016–2027", kind: post, line: business, body: bld_6dvsrf, zh: "在[[bld_6dvsrf]]一家公司当精算师，计算围垦地的洪水保费", en: "Worked out flood premiums for the polders as an actuary with a company in [[bld_6dvsrf]]"}
+      - {when: "2027–2034", kind: post, step: up, line: business, body: bld_6dvsrf, zh: "同一公司首席精算师；2033 年公司把注册地迁往大公国", en: "Chief actuary of the same company, which moved its registered office to the Grand Duchy in 2033"}
+      - {when: "2033", kind: event, body: pty_ckkze7, zh: "加入[[pty_ckkze7]]，主张联盟定一个最低公司税率", en: "Joined the [[pty_ckkze7]], arguing for a Union minimum for company tax"}
+      - {when: "2034", kind: resigned, zh: "不肯随公司去大公国，放弃两成加薪，辞职留下", en: "Resigned rather than follow the company to the Grand Duchy for a fifth more pay"}
+      - {when: "2034–2038", kind: post, step: level, line: school, body: bld_xjhd57, zh: "[[bld_xjhd57]]账房科教师，用真的旧账给学生练手", en: "Taught bookkeeping at the [[bld_xjhd57]], setting his pupils to work on real old ledgers"}
+      - {when: "2034–2038", kind: side, line: assembly, body: div_e3wj8a, zh: "[[div_e3wj8a]]市议会议员", en: "Member of the [[div_e3wj8a]] city council"}
+      - {when: "2038–2046", kind: post, step: up, line: executive, tier: local, body: div_e3wj8a, zh: "[[div_e3wj8a]]副市长，主管财政，结账日的账目由其起草", en: "Deputy Mayor of [[div_e3wj8a]] for finance; drew up the figures read out on Settling Day"}
+      - {when: "2045", kind: defeated, zh: "参选国民议会议员没有选上，副市长任期还剩一年", en: "Failed to win a seat in the People's Council, with a year of his term as deputy mayor still to run"}
+      - {when: "2046–2050", kind: post, step: level, line: assembly, tier: local, body: div_e3wj8a, zh: "市议会进步自由党党团主席", en: "Leader of the Progressive Liberal group on the city council"}
+      - {when: "2050.05–今", kind: post, step: up, line: executive, tier: local, body: div_e3wj8a, zh: "进步自由党与基督教人民联盟组成多数，当选[[div_e3wj8a]]市长", en: "Elected Mayor of [[div_e3wj8a]] by a majority of Progressive Liberals and the Christian People's Union"}
     party: {zh: "[[pty_ckkze7]]（2033 年入党）", en: "[[pty_ckkze7]] (joined 2033)"}
     member_of: [pty_ckkze7]
     notes:
@@ -89,12 +104,17 @@ cards:
       - {body: div_bcyqa2, zh: "[[div_bcyqa2]]市长", en: "Mayor of [[div_bcyqa2]]", since: "2042.05"}
     career:
       - {when: "1989.12", kind: born, zh: "生于[[div_sw8402]]，父亲是引航艇的轮机手", en: "Born in [[div_sw8402]]; his father was engineer on a pilot boat"}
-      - {when: "2006–2008", zh: "港口技工学校学徒，考得跨运车和桥吊执照", en: "Apprentice at the port's trade school; qualified on straddle carriers and quay cranes"}
-      - {when: "2008–2017", zh: "[[poi_ga37qk]]跨运车司机", en: "Straddle carrier driver at the [[poi_ga37qk]]"}
-      - {when: "2017–2031", zh: "码头与运输工会的安全检查员；2024 年一次缆绳崩断，左耳失去听力", en: "Safety inspector for the dockers' and transport union; lost the hearing in his left ear when a mooring line parted in 2024"}
-      - {when: "2031–2036", zh: "工会派驻自动化工程的代表，参与议定「不裁人」的条款", en: "The union's representative on the automation works; helped settle the clause that nobody would be dismissed"}
-      - {when: "2036–2042", zh: "码头社区基金主任，建起图书馆和游泳馆", en: "Director of the dock community fund, which built the library and the swimming hall"}
-      - {when: "2042.05–今", kind: post, body: div_bcyqa2, zh: "[[div_bcyqa2]]市长，2046 年、2050 年连任", en: "Mayor of [[div_bcyqa2]]; re-elected in 2046 and 2050"}
+      - {when: "2006–2008", kind: study, zh: "港口技工学校学徒，考得跨运车和桥吊执照", en: "Apprentice at the port's trade school; qualified on straddle carriers and quay cranes"}
+      - {when: "2008–2017", kind: post, line: manual, body: poi_ga37qk, zh: "[[poi_ga37qk]]跨运车司机", en: "Straddle carrier driver at the [[poi_ga37qk]]"}
+      - {when: "2010", kind: event, body: pty_dr7ssv, zh: "二十岁加入[[pty_dr7ssv]]", en: "Joined the [[pty_dr7ssv]] at twenty"}
+      - {when: "2017–2031", kind: post, step: level, line: union, zh: "查缆绳、吊具和夜班照明，是码头与运输工会的安全检查员", en: "Checked lines, lifting gear and the lights on the night shift as safety inspector for the dockers' and transport union"}
+      - {when: "2024", kind: event, zh: "一根缆绳崩断，左耳失去听力", en: "Lost the hearing in his left ear when a mooring line parted"}
+      - {when: "2031–2036", kind: post, step: up, line: union, body: poi_zyzwnd, zh: "工会派驻自动化工程的代表，参与议定「不裁人」的条款", en: "The union's representative on the automation works; helped settle the clause that nobody would be dismissed"}
+      - {when: "2036–2042", kind: post, step: level, line: association, zh: "码头社区基金主任，钱来自自动化省下的百分之四", en: "Director of the dock community fund, which lives on four per cent of what automation saves"}
+      - {when: "2036", kind: event, body: bld_9t2j02, zh: "[[bld_9t2j02]]落成，随后又盖社区游泳馆", en: "Opened the [[bld_9t2j02]]; the community swimming pool came next"}
+      - {when: "2042.05–今", kind: post, step: up, line: executive, tier: local, body: div_bcyqa2, zh: "由社区基金主任直接当选[[div_bcyqa2]]市长，2046 年、2050 年连任", en: "Went straight from the community fund to be Mayor of [[div_bcyqa2]]; re-elected in 2046 and 2050"}
+      - {when: "2046", kind: event, zh: "码头停工十九天，每天早上先去工会棚子，再回办公室", en: "Began each of the nineteen days of the dock strike in the union's shed and went on from there to his office"}
+      - {when: "2050", kind: event, zh: "连任时票数少了，用十一天走遍输掉的投票站", en: "Re-elected with fewer votes, took eleven days to walk to every polling station he had lost"}
     party: {zh: "[[pty_dr7ssv]]（2010 年入党）", en: "[[pty_dr7ssv]] (joined 2010)"}
     member_of: [pty_dr7ssv]
     notes:
@@ -113,13 +133,20 @@ cards:
       - {body: div_5rx1zd, zh: "[[div_5rx1zd]]市长", en: "Mayor of [[div_5rx1zd]]", since: "2046.05"}
     career:
       - {when: "1977.04", kind: born, zh: "生于[[div_j34pgt]]，家里在冲浪海滩边开面包房", en: "Born in [[div_j34pgt]], where her family had a bakery by the surfing beach"}
-      - {when: "1995–2000", kind: study, zh: "[[poi_cbs4x8]]拉丁语系毕业，靠清早在校外面包店揉面交房租", en: "Studied Latin at the [[poi_cbs4x8]], paying her rent by kneading dough in a town bakery before lectures"}
-      - {when: "2000–2009", zh: "在椴运河边开面包店，后来有了三家分店", en: "Ran a bakery on the Linden Canal, later with three branches"}
-      - {when: "2009–2012", zh: "扩张太快，欠债关掉两家店；归化为共和国公民", en: "Expanded too fast and closed two shops in debt; naturalised as a citizen of the republic"}
-      - {when: "2012–2026", zh: "[[poi_cbs4x8]]学生宿舍管理处职员、处长", en: "Clerk and then head of the student housing office of the [[poi_cbs4x8]]"}
-      - {when: "2026–2038", zh: "[[div_5rx1zd]]市议会议员，牵头写出房东与学生的租约样本", en: "Member of the [[div_5rx1zd]] city council; led the drafting of a model lease for landlords and students"}
-      - {when: "2038–2046", zh: "[[div_5rx1zd]]副市长，主管住房与文化", en: "Deputy Mayor of [[div_5rx1zd]] for housing and culture"}
-      - {when: "2046.05–今", kind: post, body: div_5rx1zd, zh: "[[div_5rx1zd]]市长，2050 年连任，与绿色左翼、开放网络党共同执政", en: "Mayor of [[div_5rx1zd]]; re-elected in 2050 with the Green Left and the Open Net Party"}
+      - {when: "1983–1995", kind: study, abroad: div_cdmbhq, zh: "在家乡上完中小学，课前帮家里送面包", en: "Went to school in her home town, delivering the family's bread before lessons"}
+      - {when: "1995–2000", kind: study, body: poi_cbs4x8, zh: "[[poi_cbs4x8]]拉丁语系毕业", en: "Took a degree in Latin at the [[poi_cbs4x8]]"}
+      - {when: "1995–2000", kind: early, line: service, zh: "清早在校外面包店揉面，挣房租", en: "Kneaded dough in a town bakery before lectures to pay her rent"}
+      - {when: "2000–2012", kind: post, line: business, zh: "在椴运河边开面包店，后来有了三家分店", en: "Ran a bakery on the Linden Canal, later with three branches"}
+      - {when: "2009", kind: event, zh: "扩张太快，欠债关掉两家店", en: "Having expanded too fast, closed two of the shops in debt"}
+      - {when: "2012", kind: event, zh: "归化为共和国公民", en: "Naturalised as a citizen of the republic"}
+      - {when: "2012–2018", kind: post, step: down, line: academia, body: poi_cbs4x8, zh: "到[[poi_cbs4x8]]学生宿舍管理处当职员，管钥匙和漏水", en: "Took a clerk's job in the student housing office of the [[poi_cbs4x8]], dealing with keys and leaks"}
+      - {when: "2018–2026", kind: post, step: up, line: academia, body: poi_cbs4x8, zh: "升任学生宿舍管理处处长", en: "Promoted to head of the student housing office"}
+      - {when: "2024", kind: event, body: pty_ckkze7, zh: "加入[[pty_ckkze7]]", en: "Became a member of the [[pty_ckkze7]]"}
+      - {when: "2026–2038", kind: post, step: level, line: assembly, tier: local, body: div_5rx1zd, zh: "[[div_5rx1zd]]市议会议员，牵头写出房东与学生的租约样本", en: "Member of the [[div_5rx1zd]] city council; led the drafting of a model lease for landlords and students"}
+      - {when: "2038–2046", kind: post, step: up, line: executive, tier: local, body: div_5rx1zd, zh: "[[div_5rx1zd]]副市长，主管住房与文化", en: "Deputy Mayor of [[div_5rx1zd]] for housing and culture"}
+      - {when: "2046.05–今", kind: post, step: up, line: executive, tier: local, body: div_5rx1zd, zh: "[[div_5rx1zd]]市长，2050 年连任，与绿色左翼、开放网络党共同执政", en: "Mayor of [[div_5rx1zd]]; re-elected in 2050 with the Green Left and the Open Net Party"}
+      - {when: "2047", kind: event, zh: "裁定夜里十一点以后桥上可以弹吉他，不许唱", en: "Ruled that after eleven at night guitars may be played on the bridge but nobody may sing"}
+      - {when: "2049", kind: event, zh: "在桥头系上欢迎人工智能署的横幅，选址至今未定", en: "Tied up the banner at the bridge welcoming the artificial intelligence office, whose site is still undecided"}
     party: {zh: "[[pty_ckkze7]]（2024 年入党）", en: "[[pty_ckkze7]] (joined 2024)"}
     member_of: [pty_ckkze7]
     notes:
@@ -140,12 +167,14 @@ cards:
       - {body: div_n4ys1g, zh: "[[div_n4ys1g]]市长", en: "Mayor of [[div_n4ys1g]]", since: "2050.05"}
     career:
       - {when: "2011.03", kind: born, zh: "生于[[div_g17dex]]的合作社小区，父母都在汽车零件厂上班", en: "Born on the co-operative estate in [[div_g17dex]]; both parents worked in car parts factories"}
-      - {when: "2027–2030", kind: study, zh: "[[bld_rfskq8]]机器人维修专业毕业", en: "Trained in robot maintenance at the [[bld_rfskq8]]"}
-      - {when: "2030–2036", zh: "[[poi_s51xk8]]装配线调试工", en: "Commissioning fitter on the assembly line of the [[poi_s51xk8]]"}
-      - {when: "2036–2039", zh: "晚间在两城合办的职业学院读完机电工程课程，白天照常上班", en: "Took an evening course in electrical engineering at the joint college with Markstede while working days"}
-      - {when: "2039–2047", zh: "[[poi_s51xk8]]车间代表，2042 年起兼[[div_n4ys1g]]市议会议员", en: "Shop steward at the [[poi_s51xk8]]; also on the [[div_n4ys1g]] city council from 2042"}
-      - {when: "2047–2050", zh: "金属与机器人工会伊森坎普分会书记，2049 年谈成「一台机器一个名额」的协议", en: "Branch secretary of the metal and robot workers' union in Iesenkamp; settled the agreement of 2049 that ties each new machine to a training place"}
-      - {when: "2050.05–今", kind: post, body: div_n4ys1g, zh: "[[div_n4ys1g]]市长", en: "Mayor of [[div_n4ys1g]]"}
+      - {when: "2027–2030", kind: study, body: bld_rfskq8, zh: "[[bld_rfskq8]]机器人维修专业毕业", en: "Trained in robot maintenance at the [[bld_rfskq8]]"}
+      - {when: "2029", kind: event, body: pty_dr7ssv, zh: "十八岁加入[[pty_dr7ssv]]", en: "Joined the [[pty_dr7ssv]] at eighteen"}
+      - {when: "2030–2039", kind: post, line: manual, body: poi_s51xk8, zh: "[[poi_s51xk8]]装配线调试工，老师傅夸他对机器有耐心", en: "Commissioning fitter on the assembly line of the [[poi_s51xk8]]; the older fitters praised his patience with machines"}
+      - {when: "2036–2039", kind: study, zh: "晚间在两城合办的职业学院读完机电工程课程，白天照常上班", en: "Took an evening course in electrical engineering at the joint college with Markstede while working days"}
+      - {when: "2039–2047", kind: post, step: level, line: union, body: poi_s51xk8, zh: "[[poi_s51xk8]]车间代表", en: "Shop steward at the [[poi_s51xk8]]"}
+      - {when: "2042–2050", kind: side, line: assembly, body: div_n4ys1g, zh: "[[div_n4ys1g]]市议会议员", en: "Member of the [[div_n4ys1g]] city council"}
+      - {when: "2047–2050", kind: post, step: up, line: union, zh: "金属与机器人工会伊森坎普分会书记，2049 年谈成「一台机器一个名额」的协议", en: "Branch secretary of the metal and robot workers' union in Iesenkamp; settled the agreement of 2049 that ties each new machine to a training place"}
+      - {when: "2050.05–今", kind: post, step: leap, line: executive, tier: local, body: div_n4ys1g, zh: "[[div_n4ys1g]]市长，三十九岁，共和国最年轻的市长", en: "Mayor of [[div_n4ys1g]] at thirty-nine, the youngest in the republic"}
     party: {zh: "[[pty_dr7ssv]]（2029 年入党）", en: "[[pty_dr7ssv]] (joined 2029)"}
     member_of: [pty_dr7ssv]
     notes:
@@ -164,13 +193,16 @@ cards:
       - {body: div_befvz6, zh: "[[div_befvz6]]市长", en: "Mayor of [[div_befvz6]]", since: "2050.05"}
     career:
       - {when: "2003.08", kind: born, zh: "生于河西[[div_caq906]]的双城产院，家在[[div_3n6h26]]；母亲是王国人，父亲在陆港开龙门吊", en: "Born in the twin cities' maternity hospital in [[div_caq906]], west of the river, to a family living in [[div_3n6h26]]; his mother is from the kingdom and his father drove a gantry crane at the dry port"}
-      - {when: "2021–2025", kind: study, zh: "[[poi_a1v7we]]税法专业毕业", en: "Studied tax law at the [[poi_a1v7we]]"}
-      - {when: "2025–2030", zh: "在边境一家会计师事务所替两国通勤工人报税", en: "Filed the tax returns of cross-border commuters for an accountant's office on the frontier"}
-      - {when: "2030–2038", zh: "马尔克斯特德市政厅「双城办公室」职员、主任", en: "Clerk and then head of the Twin Cities Office at Markstede city hall"}
-      - {when: "2038–2044", zh: "联盟劳动与社会事务部驻[[div_gddf5j]]社保衔接处专员", en: "Officer for linking social insurance systems, Union Department of Labour and Social Affairs, in [[div_gddf5j]]"}
-      - {when: "2044–2046", zh: "辞职照顾患病的母亲，在家翻译双语药品说明书", en: "Resigned to look after his sick mother; translated medicine leaflets between the two languages at home"}
-      - {when: "2046–2050", zh: "[[div_befvz6]]副市长，主管双城事务与住房", en: "Deputy Mayor of [[div_befvz6]] for cross-border affairs and housing"}
-      - {when: "2050.05–今", kind: post, body: div_befvz6, zh: "[[div_befvz6]]市长", en: "Mayor of [[div_befvz6]]"}
+      - {when: "2021–2025", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]税法专业毕业", en: "Studied tax law at the [[poi_a1v7we]]"}
+      - {when: "2025–2030", kind: post, line: practice, zh: "在边境一家会计师事务所替两国通勤工人报税", en: "Filed the tax returns of cross-border commuters for an accountant's office on the frontier"}
+      - {when: "2030–2034", kind: post, step: level, line: interior, tier: local, body: div_befvz6, zh: "进[[div_befvz6]]市政厅「双城办公室」当职员，同对岸核对消防队的排班", en: "Joined the Twin Cities Office at [[div_befvz6]] city hall as a clerk, agreeing the fire brigade's rota with the far bank"}
+      - {when: "2034–2038", kind: post, step: up, line: interior, tier: local, body: div_befvz6, zh: "「双城办公室」主任", en: "Head of the Twin Cities Office"}
+      - {when: "2036", kind: event, body: pty_dr7ssv, zh: "加入[[pty_dr7ssv]]", en: "Joined the [[pty_dr7ssv]] while at city hall"}
+      - {when: "2038–2044", kind: post, step: level, line: organisation, abroad: div_jxthx2, body: "bloc:ilmara", zh: "联盟劳动与社会事务部驻[[div_gddf5j]]社保衔接处专员，处理两头交费的工龄", en: "Officer for linking social insurance systems, Union Department of Labour and Social Affairs, in [[div_gddf5j]], working on pensions paid into on two sides of a border"}
+      - {when: "2044", kind: resigned, zh: "母亲患病，辞去联盟的职务回家", en: "Gave up his Union post and went home when his mother fell ill"}
+      - {when: "2044–2046", kind: care, zh: "照顾患病的母亲，在家翻译双语药品说明书", en: "Looked after his sick mother and translated medicine leaflets between the two languages at home"}
+      - {when: "2046–2050", kind: post, step: up, line: executive, tier: local, body: div_befvz6, zh: "[[div_befvz6]]副市长，主管双城事务与住房", en: "Deputy Mayor of [[div_befvz6]] for cross-border affairs and housing"}
+      - {when: "2050.05–今", kind: post, step: up, line: executive, tier: local, body: div_befvz6, zh: "[[div_befvz6]]市长，每月同对岸的市长见一次面", en: "Mayor of [[div_befvz6]]; meets the mayor across the river once a month"}
     party: {zh: "[[pty_dr7ssv]]（2036 年入党）", en: "[[pty_dr7ssv]] (joined 2036)"}
     member_of: [pty_dr7ssv]
     notes:
@@ -189,12 +221,18 @@ cards:
       - {body: div_n7wdt8, zh: "[[div_n7wdt8]]市长", en: "Mayor of [[div_n7wdt8]]", since: "2038.05"}
     career:
       - {when: "1974.07", kind: born, zh: "生于[[div_82xdqq]]，母亲剖鱼，父亲在近海油气勘探船上当厨师", en: "Born in [[div_82xdqq]]; her mother gutted herring and her father cooked on a ship prospecting for offshore oil"}
-      - {when: "1991–1998", zh: "[[poi_xnpej8]]女工，1996 年成为食品工人工会代表", en: "Worked at the [[poi_xnpej8]]; food workers' union representative from 1996"}
-      - {when: "1998–2012", zh: "[[poi_d1cygq]]喊价员，是第一个拿到执照的女人", en: "Auctioneer at the [[poi_d1cygq]], the first woman licensed there"}
-      - {when: "2012–2022", zh: "[[poi_d1cygq]]经理", en: "Manager of the [[poi_d1cygq]]"}
-      - {when: "2022–2030", zh: "[[div_n7wdt8]]市议会议员，主持旧油料栈桥改建氢能码头的听证", en: "Member of the [[div_n7wdt8]] city council; chaired the hearings on turning the old oil jetty into a hydrogen quay"}
-      - {when: "2030–2038", zh: "[[div_n7wdt8]]副市长，主管港口与安全", en: "Deputy Mayor of [[div_n7wdt8]] for the port and public safety"}
-      - {when: "2038.05–今", kind: post, body: div_n7wdt8, zh: "[[div_n7wdt8]]市长，三次连任，2050 年起与进步自由党、农民公民运动共同执政", en: "Mayor of [[div_n7wdt8]], three times re-elected; since 2050 with the Progressive Liberals and the Farmers' and Citizens' Movement"}
+      - {when: "1991–1998", kind: early, line: manual, body: poi_xnpej8, zh: "[[poi_xnpej8]]女工", en: "Worked at the [[poi_xnpej8]]"}
+      - {when: "1996–1998", kind: side, line: union, body: poi_xnpej8, zh: "食品工人工会在罐头厂的代表", en: "Food workers' union representative at the cannery"}
+      - {when: "1998–2012", kind: post, line: business, body: poi_d1cygq, zh: "第一个拿到喊价员执照的女人，在[[poi_d1cygq]]喊了十四年", en: "The first woman licensed as an auctioneer at the [[poi_d1cygq]], where she called prices for fourteen years"}
+      - {when: "1999", kind: event, body: pty_dr7ssv, zh: "加入[[pty_dr7ssv]]", en: "Joined the [[pty_dr7ssv]] in her second year on the rostrum"}
+      - {when: "2012–2022", kind: post, step: up, line: business, body: poi_d1cygq, zh: "不再喊价，升任[[poi_d1cygq]]经理，改管账目、冰库和买主", en: "Gave up the rostrum to manage the [[poi_d1cygq]], with its accounts, its ice store and its buyers"}
+      - {when: "2018", kind: defeated, zh: "第一次参选市议会落选，船东嫌她替剖鱼工说话", en: "Failed at her first attempt to enter the city council; the boat owners thought her too much on the side of the gutters"}
+      - {when: "2022–2030", kind: post, step: level, line: assembly, tier: local, body: div_n7wdt8, zh: "[[div_n7wdt8]]市议会议员，主持旧油料栈桥改建氢能码头的听证", en: "Member of the [[div_n7wdt8]] city council; chaired the hearings on turning the old oil jetty into a hydrogen quay"}
+      - {when: "2030–2038", kind: post, step: up, line: executive, tier: local, body: div_n7wdt8, zh: "[[div_n7wdt8]]副市长，主管港口与安全", en: "Deputy Mayor of [[div_n7wdt8]] for the port and public safety"}
+      - {when: "2038.05–今", kind: post, step: up, line: executive, tier: local, body: div_n7wdt8, zh: "[[div_n7wdt8]]市长，三次连任，2050 年起与进步自由党、农民公民运动共同执政", en: "Mayor of [[div_n7wdt8]], three times re-elected; since 2050 with the Progressive Liberals and the Farmers' and Citizens' Movement"}
+      - {when: "2041", kind: event, zh: "氢能港球罐漏气，全城连夜疏散，她在消防车顶上报街名", en: "Read out street names from the top of a fire engine as the city was cleared after the hydrogen leak"}
+      - {when: "2046", kind: event, zh: "船东想悄悄多塞竞选捐款，被她当众喊成三倍", en: "Called a shipowner's quiet extra donation at three times the sum, and had him pay it"}
+      - {when: "2049", kind: event, zh: "催修东岸线铁路的信，用鲱鱼桶寄往首都", en: "Sent her yearly letter about the slow East Coast railway to the capital in a herring barrel"}
     party: {zh: "[[pty_dr7ssv]]（1999 年入党）", en: "[[pty_dr7ssv]] (joined 1999)"}
     member_of: [pty_dr7ssv]
     notes:
@@ -216,12 +254,19 @@ cards:
       - {body: div_2hh9en, zh: "[[div_2hh9en]]市长", en: "Mayor of [[div_2hh9en]]", since: "2046.05"}
     career:
       - {when: "1989.01", kind: born, zh: "生于[[div_zezsbx]]的一条驳船上，父母在船闸和首都之间运沙石", en: "Born aboard a barge in [[div_zezsbx]]; her parents carried sand and gravel between the locks and the capital"}
-      - {when: "1995–2007", zh: "[[bld_j29h6k]]寄宿生", en: "Boarder at the [[bld_j29h6k]]"}
-      - {when: "2007–2012", kind: study, zh: "[[poi_y00mv9]]电力工程专业毕业", en: "Studied power engineering at the [[poi_y00mv9]]"}
-      - {when: "2012–2026", zh: "[[poi_71df2v]]水轮机检修工程师", en: "Turbine maintenance engineer at the [[poi_71df2v]]"}
-      - {when: "2026–2043", zh: "[[poi_71df2v]]调度室调度员、主任，2042 年大旱期间值班", en: "Dispatcher and then head of the control room at the [[poi_71df2v]], on duty through the drought of 2042"}
-      - {when: "2043–2046", zh: "因公开了旱季的放水记录与公司闹翻，离职后递补为[[div_2hh9en]]市议会议员", en: "Fell out with the company for publishing the drought's release records; left and took a vacant seat on the [[div_2hh9en]] city council"}
-      - {when: "2046.05–今", kind: post, body: div_2hh9en, zh: "[[div_2hh9en]]市长，2050 年连任，每季度赴博芬瓦特尔谈水位", en: "Mayor of [[div_2hh9en]]; re-elected in 2050; goes to Bovenwater every quarter to talk about the level of the lake"}
+      - {when: "1995–2005", kind: study, body: bld_j29h6k, zh: "[[bld_j29h6k]]寄宿生，周五傍晚等父母的船", en: "Boarder at the [[bld_j29h6k]], fetched by her parents' barge on Friday evenings"}
+      - {when: "2005–2007", kind: study, zh: "寄宿学校只收到十六岁，在城里读完中学", en: "Finished her schooling in the town, the boarding school keeping pupils only to sixteen"}
+      - {when: "2007–2012", kind: study, body: poi_y00mv9, zh: "[[poi_y00mv9]]电力工程专业毕业", en: "Studied power engineering at the [[poi_y00mv9]]"}
+      - {when: "2012–2026", kind: post, line: state_enterprise, body: poi_71df2v, zh: "在[[poi_71df2v]]当检修工程师，八台水轮机组逐年轮修", en: "Overhauled the eight turbine sets of the [[poi_71df2v]] in turn as a maintenance engineer"}
+      - {when: "2026–2034", kind: post, step: level, line: state_enterprise, body: poi_71df2v, zh: "调到大坝调度室当调度员，一天接四十个要水的电话", en: "Moved to the dam's control room as a dispatcher, taking forty calls a day from people who wanted water"}
+      - {when: "2034–2043", kind: post, step: up, line: state_enterprise, body: poi_71df2v, zh: "升任调度室主任，晶圆厂、围垦地和上游电站都来同她讲价", en: "Promoted to head of the control room, with whom the chip plants, the polders and the power stations upstream all bargained"}
+      - {when: "2042", kind: event, zh: "大旱期间，把每小时放给谁多少水的记录贴了出去", en: "During the drought, posted the record of who was given how much water, hour by hour"}
+      - {when: "2043", kind: removed, zh: "因公开放水记录，被公司解职", en: "Dismissed by the company for publishing the release records"}
+      - {when: "2043", kind: event, body: pty_dr7ssv, zh: "加入[[pty_dr7ssv]]", en: "Joined the [[pty_dr7ssv]] within months of losing her job"}
+      - {when: "2043–2046", kind: post, step: level, line: assembly, tier: local, body: div_2hh9en, zh: "有人中途离任，由她递补为[[div_2hh9en]]市议会议员", en: "Took a seat on the [[div_2hh9en]] city council that had fallen vacant in mid-term"}
+      - {when: "2046.05–今", kind: post, step: up, line: executive, tier: local, body: div_2hh9en, zh: "[[div_2hh9en]]市长，2050 年连任，每季度赴博芬瓦特尔谈水位", en: "Mayor of [[div_2hh9en]]; re-elected in 2050; goes to Bovenwater every quarter to talk about the level of the lake"}
+      - {when: "2049", kind: event, zh: "请来两名懂哈尔维语的律师，预备雷冯退盟后重谈分水", en: "Engaged two lawyers who read Halvic, in case Revon leaves the Union and the water has to be shared out afresh"}
+      - {when: "2050", kind: event, zh: "第十五栋算力中心的申请送到，压在桌上没有批", en: "Received the application for a fifteenth data building and left it on her desk unsigned"}
     party: {zh: "[[pty_dr7ssv]]（2043 年入党）", en: "[[pty_dr7ssv]] (joined 2043)"}
     member_of: [pty_dr7ssv]
     notes:
@@ -240,13 +285,16 @@ cards:
       - {body: div_mjrv3v, zh: "[[div_mjrv3v]]市长", en: "Mayor of [[div_mjrv3v]]", since: "2050.05"}
     career:
       - {when: "1996.11", kind: born, zh: "生于[[div_edsgez]]，祖父和父亲都是国有林的护林员", en: "Born in [[div_edsgez]]; her grandfather and father were keepers in the state forest"}
-      - {when: "2015–2019", kind: study, zh: "[[bld_cj0mna]]毕业", en: "Graduated from the [[bld_cj0mna]]"}
-      - {when: "2019–2024", zh: "国有林管理处巡林员，负责给新生儿的橡树登记编号", en: "Ranger in the state forest; kept the register of the oaks planted for newborn children"}
-      - {when: "2024–2027", zh: "赴[[div_1q9x3d]]参加沙丘固沙工程，任植被组组长", en: "Led the planting team on the dune protection works at [[div_1q9x3d]]"}
-      - {when: "2027–2038", zh: "国有林管理处林班主任，2034 年起任格鲁讷沃尔德林区主任", en: "Section head and, from 2034, district head of the state forest at Groenewold"}
-      - {when: "2038–2046", zh: "[[div_mjrv3v]]市议会议员，兼任林区主任", en: "Member of the [[div_mjrv3v]] city council while remaining district head"}
-      - {when: "2046–2050", zh: "[[div_mjrv3v]]副市长，主管绿地与集市", en: "Deputy Mayor of [[div_mjrv3v]] for green space and markets"}
-      - {when: "2050.05–今", kind: post, body: div_mjrv3v, zh: "基督教人民联盟与农民公民运动组成多数，当选[[div_mjrv3v]]市长", en: "Elected Mayor of [[div_mjrv3v]] by a majority of the Christian People's Union and the Farmers' and Citizens' Movement"}
+      - {when: "2015–2019", kind: study, body: bld_cj0mna, zh: "[[bld_cj0mna]]毕业，头一年按校规不碰锯子", en: "Graduated from the [[bld_cj0mna]], where first-years may not touch a saw"}
+      - {when: "2019–2024", kind: post, line: works, tier: local, zh: "给新生儿的橡树登记编号，是国有林管理处的巡林员", en: "Kept the register of the oaks planted for newborn children as a ranger in the state forest"}
+      - {when: "2024–2027", kind: post, step: up, line: works, tier: local, zh: "赴[[div_1q9x3d]]参加沙丘固沙工程，任植被组组长", en: "Led the planting team on the dune protection works at [[div_1q9x3d]]"}
+      - {when: "2027–2034", kind: post, step: level, line: works, tier: local, zh: "回国有林管理处任林班主任", en: "Returned to the state forest as a section head"}
+      - {when: "2033", kind: event, body: pty_mn3q5c, zh: "加入[[pty_mn3q5c]]", en: "Joined the [[pty_mn3q5c]]"}
+      - {when: "2034–2046", kind: post, step: up, line: works, tier: local, zh: "国有林格鲁讷沃尔德林区主任", en: "District head of the state forest at Groenewold"}
+      - {when: "2038–2046", kind: side, line: assembly, body: div_mjrv3v, zh: "[[div_mjrv3v]]市议会议员", en: "Member of the [[div_mjrv3v]] city council"}
+      - {when: "2044", kind: event, zh: "林中自行车道谈了六年获市议会通过，绕开一百一十棵有名字的树", en: "After six years of talks the council passed her cycle track, which goes round a hundred and ten trees that bear names"}
+      - {when: "2046–2050", kind: post, step: up, line: executive, tier: local, body: div_mjrv3v, zh: "[[div_mjrv3v]]副市长，主管绿地与集市；摊贩不肯搬进大厅，迁市的事就搁下了", en: "Deputy Mayor of [[div_mjrv3v]] for green space and markets; dropped the plan for a covered market when the stallholders said no"}
+      - {when: "2050.05–今", kind: post, step: up, line: executive, tier: local, body: div_mjrv3v, zh: "基督教人民联盟与农民公民运动组成多数，当选[[div_mjrv3v]]市长", en: "Elected Mayor of [[div_mjrv3v]] by a majority of the Christian People's Union and the Farmers' and Citizens' Movement"}
     party: {zh: "[[pty_mn3q5c]]（2033 年入党）", en: "[[pty_mn3q5c]] (joined 2033)"}
     member_of: [pty_mn3q5c]
     notes:
@@ -265,12 +313,15 @@ cards:
       - {body: div_r4chm0, zh: "[[div_r4chm0]]市长", en: "Mayor of [[div_r4chm0]]", since: "2046.05"}
     career:
       - {when: "2004.05", kind: born, zh: "生于[[div_36v7tf]]，父母在温室里种番茄", en: "Born in [[div_36v7tf]]; his parents grew tomatoes under glass"}
-      - {when: "2022–2026", kind: study, zh: "[[poi_a1v7we]]教育系毕业，获小学教师资格", en: "Qualified as a primary school teacher at the [[poi_a1v7we]]"}
-      - {when: "2026–2031", zh: "[[div_8cck83]]一所乡村小学的四年级教师", en: "Taught the fourth year at a village school in [[div_8cck83]]"}
-      - {when: "2031–2036", zh: "同校教导主任，仍教四年级算术", en: "Deputy head of the same school, still teaching arithmetic to the fourth year"}
-      - {when: "2036–2042", zh: "同一小学校长，学校只剩三十一名学生，三次被列入关闭名单", en: "Head of the same school, which was down to thirty-one pupils and was three times listed for closure"}
-      - {when: "2042–2046", zh: "参与创办[[pty_9wj207]]，同时当选[[div_r4chm0]]市议会议员，主管学校", en: "Helped found the [[pty_9wj207]]; elected the same year to the [[div_r4chm0]] city council, with charge of schools"}
-      - {when: "2046.05–今", kind: post, body: div_r4chm0, zh: "[[div_r4chm0]]市长，2050 年连任，与基督教人民联盟共同执政", en: "Mayor of [[div_r4chm0]]; re-elected in 2050 in coalition with the Christian People's Union"}
+      - {when: "2022–2026", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]教育系毕业，获小学教师资格", en: "Qualified as a primary school teacher at the [[poi_a1v7we]]"}
+      - {when: "2026–2031", kind: post, line: school, zh: "在[[div_8cck83]]一所乡村小学教四年级", en: "Taught the fourth year at a village school in [[div_8cck83]]"}
+      - {when: "2031–2036", kind: post, step: up, line: school, zh: "升任同校教导主任，仍教四年级算术，水泵那道题年年都讲", en: "Promoted to deputy head of the same school, still teaching arithmetic to the fourth year, the sum about the pumps included"}
+      - {when: "2036–2042", kind: post, step: up, line: school, zh: "同一小学校长，从教导主任接任时，学校只剩三十一名学生", en: "Head of the same school, which was down to thirty-one pupils when he took over"}
+      - {when: "2041", kind: event, zh: "学校第三次列入关闭名单，家长们开始在教室里开会", en: "The school was listed for closure a third time, and the parents began meeting in its classrooms"}
+      - {when: "2042", kind: event, body: pty_9wj207, zh: "同家长们一起办起[[pty_9wj207]]在当地的组织", en: "With the parents, set up the [[pty_9wj207]] in the district"}
+      - {when: "2042–2046", kind: post, step: level, line: assembly, tier: local, body: div_r4chm0, zh: "[[div_r4chm0]]市议会议员，主管学校", en: "Member of the [[div_r4chm0]] city council, with charge of schools"}
+      - {when: "2046.05–今", kind: post, step: up, line: executive, tier: local, body: div_r4chm0, zh: "[[div_r4chm0]]市长，2050 年连任，与基督教人民联盟共同执政", en: "Mayor of [[div_r4chm0]]; re-elected in 2050 in coalition with the Christian People's Union"}
+      - {when: "2047.01", kind: event, zh: "为「冰假」去量渠水冻了多厚，掉进水里，深只到膝盖", en: "Went through the ice while measuring it for the schools' half-day holiday; the water came up to his knees"}
     party: {zh: "[[pty_9wj207]]（2042 年入党）", en: "[[pty_9wj207]] (joined 2042)"}
     member_of: [pty_9wj207]
     notes:
@@ -289,12 +340,16 @@ cards:
       - {body: div_8vcx74, zh: "[[div_8vcx74]]市长", en: "Mayor of [[div_8vcx74]]", since: "2042.05"}
     career:
       - {when: "1984.09", kind: born, zh: "生于[[div_k7cw0v]]的一条船屋，父亲熏鳗鱼", en: "Born on a houseboat in [[div_k7cw0v]]; her father smoked eels"}
-      - {when: "2001–2004", zh: "[[poi_n0rhdd]]磨镜学徒", en: "Apprentice polisher at the [[poi_n0rhdd]]"}
-      - {when: "2004–2013", zh: "[[poi_n0rhdd]]反射镜磨工，经手的镜子有十九面装进了光刻机", en: "Mirror polisher at the [[poi_n0rhdd]]; nineteen of the mirrors she worked on went into lithography machines"}
-      - {when: "2013–2020", zh: "磨镜车间检验组长，因退回一批赶工的镜子与厂长争执，被扣过一个月奖金", en: "Head of inspection in the polishing shop; lost a month's bonus in a dispute with the manager over a rushed batch she had sent back"}
-      - {when: "2020–2030", zh: "厂职工代表进入[[poi_n0rhdd]]董事会", en: "Staff representative on the board of the [[poi_n0rhdd]]"}
-      - {when: "2030–2042", zh: "[[div_8vcx74]]市议会议员，2034 年起任副市长，主管经济", en: "Member of the [[div_8vcx74]] city council; Deputy Mayor for the economy from 2034"}
-      - {when: "2042.05–今", kind: post, body: div_8vcx74, zh: "[[div_8vcx74]]市长，2046 年、2050 年连任；2046 年促成市政府、职工和芯片公司合伙买下光学厂的股份", en: "Mayor of [[div_8vcx74]]; re-elected in 2046 and 2050; in 2046 brought the city, the staff and several chip companies together to buy the optical works"}
+      - {when: "2001–2004", kind: study, body: poi_n0rhdd, zh: "[[poi_n0rhdd]]磨镜学徒", en: "Apprentice polisher at the [[poi_n0rhdd]]"}
+      - {when: "2004–2013", kind: post, line: manual, body: poi_n0rhdd, zh: "经手的镜子有十九面装进了光刻机，是[[poi_n0rhdd]]的反射镜磨工", en: "Polished mirrors at the [[poi_n0rhdd]]; nineteen of those she worked on went into lithography machines"}
+      - {when: "2013–2020", kind: post, step: up, line: manual, body: poi_n0rhdd, zh: "镜子出厂前最后由她看一遍，任磨镜车间检验组长", en: "The last to look at a mirror before it left, as head of inspection in the polishing shop"}
+      - {when: "2017", kind: event, zh: "退回一批赶工的镜子，与厂长争执，被扣一个月奖金", en: "Sent back a rushed batch of mirrors, quarrelled with the manager over it and lost a month's bonus"}
+      - {when: "2020–2030", kind: post, step: up, line: union, body: poi_n0rhdd, zh: "由职工选进[[poi_n0rhdd]]董事会，任职工代表", en: "Elected by the staff to represent them on the board of the [[poi_n0rhdd]]"}
+      - {when: "2028", kind: event, body: pty_ckkze7, zh: "加入[[pty_ckkze7]]", en: "Joined the [[pty_ckkze7]] while on the board"}
+      - {when: "2030–2034", kind: post, step: level, line: assembly, tier: local, body: div_8vcx74, zh: "离开工厂董事会，任[[div_8vcx74]]市议会议员", en: "Left the board of the works for a seat on the [[div_8vcx74]] city council"}
+      - {when: "2034–2042", kind: post, step: up, line: executive, tier: local, body: div_8vcx74, zh: "[[div_8vcx74]]副市长，主管经济，同芯片公司打交道多", en: "Deputy Mayor of [[div_8vcx74]] for the economy, dealing mostly with the chip firms"}
+      - {when: "2042.05–今", kind: post, step: up, line: executive, tier: local, body: div_8vcx74, zh: "[[div_8vcx74]]市长，2046 年、2050 年连任；船屋要交的两种税，一种也没有取消", en: "Mayor of [[div_8vcx74]]; re-elected in 2046 and 2050; has abolished neither of the two taxes that houseboats pay"}
+      - {when: "2046", kind: event, zh: "基金要把光学厂迁去大公国，她促成市政府、职工和芯片公司合伙买下股份", en: "When a fund meant to move the optical works to the Grand Duchy, brought the city, the staff and several chip companies together to buy it"}
     party: {zh: "[[pty_ckkze7]]（2028 年入党）", en: "[[pty_ckkze7]] (joined 2028)"}
     member_of: [pty_ckkze7]
     notes:
@@ -315,12 +370,19 @@ cards:
       - {body: div_6v7n7q, zh: "[[div_6v7n7q]]市长", en: "Mayor of [[div_6v7n7q]]", since: "2038.05"}
     career:
       - {when: "1976.10", kind: born, zh: "生于[[div_qt5vs3]]一间藤编作坊的楼上", en: "Born above a cane-weaving workshop in [[div_qt5vs3]]"}
-      - {when: "1993–1998", zh: "细木匠学徒，出师时交出一把不用钉子的椅子", en: "Joiner's apprentice; passed her trade test with a chair made without nails"}
-      - {when: "1998–2010", zh: "自营椅子修理铺", en: "Ran her own chair repair shop"}
-      - {when: "2010–2024", zh: "[[bld_q68ry5]]估价人，兼归正教会堂会长老", en: "Valuer at the [[bld_q68ry5]] and an elder of her Reformed congregation"}
-      - {when: "2024–2030", zh: "木匠行会会长", en: "Master of the Joiners' Guild"}
-      - {when: "2030–2038", zh: "[[div_6v7n7q]]市议会议员，主持教育与学徒小组", en: "Member of the [[div_6v7n7q]] city council, chairing its group on schools and apprenticeships"}
-      - {when: "2038.05–今", kind: post, body: div_6v7n7q, zh: "[[div_6v7n7q]]市长，三次连任；2043 年以决定性一票通过公布国防电子厂客户名单的动议", en: "Mayor of [[div_6v7n7q]], three times re-elected; in 2043 cast the deciding vote for publishing the client list of the defence electronics works"}
+      - {when: "1993–1998", kind: study, zh: "细木匠学徒，出师时交出一把不用钉子的椅子", en: "Joiner's apprentice; passed her trade test with a chair made without nails"}
+      - {when: "1998–2010", kind: post, line: business, zh: "自营椅子修理铺，十二年里看人先看怎么坐", en: "Kept her own chair repair shop for twelve years and learned to judge people by how they sit"}
+      - {when: "2010–2024", kind: post, step: level, line: association, body: bld_q68ry5, zh: "客人和师傅谈不拢时由她写价，是[[bld_q68ry5]]的估价人", en: "Set the price when customer and craftsman could not agree, as valuer at the [[bld_q68ry5]]"}
+      - {when: "2010–2024", kind: side, line: clergy, zh: "归正教会堂会长老", en: "Elder of her Reformed congregation"}
+      - {when: "2024–2030", kind: post, step: up, line: association, body: bld_q68ry5, zh: "由估价人升任木匠行会会长，主持出师考试", en: "Went from valuer to Master of the Joiners' Guild, presiding over the trade tests"}
+      - {when: "2026", kind: event, body: pty_mn3q5c, zh: "加入[[pty_mn3q5c]]", en: "Joined the [[pty_mn3q5c]] while Master of the Guild"}
+      - {when: "2030", kind: defeated, zh: "行会换届，会长一职输给一位更年轻的师傅", en: "Lost the mastership of the guild to a younger craftsman"}
+      - {when: "2030–2038", kind: post, step: level, line: assembly, tier: local, body: div_6v7n7q, zh: "[[div_6v7n7q]]市议会议员，主持教育与学徒小组", en: "Member of the [[div_6v7n7q]] city council, chairing its group on schools and apprenticeships"}
+      - {when: "2038.05–今", kind: post, step: up, line: executive, tier: local, body: div_6v7n7q, zh: "[[div_6v7n7q]]市长，没有先做副市长；三次连任", en: "Mayor of [[div_6v7n7q]] without having been a deputy; three times re-elected"}
+      - {when: "2039", kind: event, zh: "修好议事厅的椅子，只留自己那把吱呀响", en: "Mended the chairs of the council chamber, all but her own, which creaks"}
+      - {when: "2042", kind: event, zh: "讲话超过五分钟，被抽走梯子，在[[bld_4jajt3]]上坐了四十分钟", en: "Spoke for more than five minutes from [[bld_4jajt3]] and was left up there for forty"}
+      - {when: "2043", kind: event, zh: "市议会表决打平，她投票赞成公布国防电子厂的客户名单", en: "With the council tied, cast her vote for publishing the client list of the defence electronics works"}
+      - {when: "2044", kind: event, zh: "把涂黑了三分之二的名单挂进市政厅走廊", en: "Hung the list, two thirds of it blacked out, in the corridor of the city hall"}
     party: {zh: "[[pty_mn3q5c]]（2026 年入党）", en: "[[pty_mn3q5c]] (joined 2026)"}
     member_of: [pty_mn3q5c]
     notes:
@@ -341,12 +403,19 @@ cards:
       - {body: div_1q9x3d, zh: "[[div_1q9x3d]]市长", en: "Mayor of [[div_1q9x3d]]", since: "2042.05"}
     career:
       - {when: "1988.07", kind: born, zh: "生于[[div_3bzy9d]]，父亲出租海滩藤椅，母亲在饭店洗衣房做工", en: "Born in [[div_3bzy9d]]; his father hired out beach chairs and his mother worked in the hotel laundry"}
-      - {when: "2006–2008", zh: "海滩救生员；2008 年八月跳水伤及脊柱，此后使用轮椅", en: "Beach lifeguard; injured his spine diving in August 2008 and has used a wheelchair since"}
-      - {when: "2008–2010", zh: "在[[bld_f2zs7w]]康复", en: "In rehabilitation at the [[bld_f2zs7w]]"}
-      - {when: "2010–2022", zh: "[[bld_t02n8c]]夜班前台、前台经理", en: "Night receptionist and then front office manager at the [[bld_t02n8c]]"}
-      - {when: "2022–2034", zh: "[[bld_t02n8c]]总经理", en: "General manager of the [[bld_t02n8c]]"}
-      - {when: "2034–2042", zh: "[[div_1q9x3d]]市议会议员，主管旅游与市容，把木板路全线改成无台阶", en: "Member of the [[div_1q9x3d]] city council for tourism and public space; had every step taken out of the boardwalk"}
-      - {when: "2042.05–今", kind: post, body: div_1q9x3d, zh: "[[div_1q9x3d]]市长，2046 年、2050 年连任，与河口劳动党共同执政", en: "Mayor of [[div_1q9x3d]]; re-elected in 2046 and 2050 in coalition with Estuary Labour"}
+      - {when: "2006–2008", kind: early, line: service, zh: "维特丁海滩的救生员", en: "Lifeguard on the beach at Witteduun"}
+      - {when: "2008.08", kind: event, zh: "跳水伤及脊柱，此后使用轮椅", en: "Injured his spine diving; has used a wheelchair since"}
+      - {when: "2008–2010", kind: sick, zh: "在[[bld_f2zs7w]]康复", en: "In rehabilitation at the [[bld_f2zs7w]]"}
+      - {when: "2010–2016", kind: post, line: service, body: bld_t02n8c, zh: "康复以后的第一份工作是[[bld_t02n8c]]的夜班前台", en: "His first job after the sanatorium was on the night desk of the [[bld_t02n8c]]"}
+      - {when: "2016–2022", kind: post, step: up, line: business, body: bld_t02n8c, zh: "升任饭店的前台经理", en: "Promoted to front office manager of the hotel"}
+      - {when: "2022–2034", kind: post, step: up, line: business, body: bld_t02n8c, zh: "[[bld_t02n8c]]总经理，管二百一十间房和台阶上每天的沙子", en: "General manager of the [[bld_t02n8c]], with two hundred and ten rooms and the daily sand on the steps"}
+      - {when: "2031", kind: event, body: pty_mn3q5c, zh: "加入[[pty_mn3q5c]]", en: "Joined the [[pty_mn3q5c]] while running the hotel"}
+      - {when: "2034–2042", kind: post, step: level, line: assembly, tier: local, body: div_1q9x3d, zh: "[[div_1q9x3d]]市议会议员，主管旅游与市容，从木板路的台阶管起", en: "Member of the [[div_1q9x3d]] city council for tourism and public space, who began with the steps on the boardwalk"}
+      - {when: "2039", kind: event, zh: "[[poi_pbygqb]]拆掉最后一级台阶，四公里全线可以推轮椅", en: "The last step was taken out of the [[poi_pbygqb]], leaving four kilometres open to wheelchairs"}
+      - {when: "2042.05–今", kind: post, step: up, line: executive, tier: local, body: div_1q9x3d, zh: "[[div_1q9x3d]]市长，2046 年、2050 年连任，与河口劳动党共同执政", en: "Mayor of [[div_1q9x3d]]; re-elected in 2046 and 2050 in coalition with Estuary Labour"}
+      - {when: "2046", kind: event, zh: "推动立规：海花园区的新房必须有人常年住", en: "Carried the rule that new houses in the Sea Garden district must be lived in all year"}
+      - {when: "2047", kind: event, zh: "别墅主人告状败诉，雇学生来开灯，他叫人去称垃圾桶", en: "The villa owners lost in court and hired students to switch on the lights, so he had their dustbins weighed"}
+      - {when: "2048", kind: event, zh: "护士罢工，他去疗养院铺了七天床，护士长要他重来", en: "Made beds at the sanatorium for a week during the nurses' strike; the matron had him do them again"}
     party: {zh: "[[pty_mn3q5c]]（2031 年入党）", en: "[[pty_mn3q5c]] (joined 2031)"}
     member_of: [pty_mn3q5c]
     notes:
@@ -367,13 +436,15 @@ cards:
       - {body: div_pv63ev, zh: "[[div_pv63ev]]市长", en: "Mayor of [[div_pv63ev]]", since: "2050.05"}
     career:
       - {when: "2006.02", kind: born, zh: "生于[[div_5jqgb3]]，父母在奶酪厂做工，屋后种韭葱", en: "Born in [[div_5jqgb3]]; her parents worked in a cheese factory and grew leeks behind the house"}
-      - {when: "2021–2024", zh: "假期跟着邻村的兽医出诊，负责打手电", en: "Went on calls with the vet from the next village in the holidays, holding the torch"}
-      - {when: "2024–2030", kind: study, zh: "[[poi_a1v7we]]兽医专业毕业", en: "Qualified as a veterinary surgeon at the [[poi_a1v7we]]"}
-      - {when: "2030–2036", zh: "在[[div_mnng9z]]一家诊所做大牲畜兽医", en: "Large-animal vet with a practice in [[div_mnng9z]]"}
-      - {when: "2036–2041", zh: "诊所合伙人，承包七十户农家的出诊", en: "Partner in the same practice, on call for seventy farms"}
-      - {when: "2041–2046", zh: "[[poi_t1dwvr]]兽医主管，试用海草饲料", en: "Chief vet of the [[poi_t1dwvr]]; ran the trials of seaweed feed"}
-      - {when: "2046–2050", zh: "[[div_pv63ev]]市议会议员，主持氨气与牛群数量的谈判小组", en: "Member of the [[div_pv63ev]] city council; chaired its working group on ammonia and herd numbers"}
-      - {when: "2050.05–今", kind: post, body: div_pv63ev, zh: "基督教人民联盟与农民公民运动组成多数，当选[[div_pv63ev]]市长", en: "Elected Mayor of [[div_pv63ev]] by a majority of the Christian People's Union and the Farmers' and Citizens' Movement"}
+      - {when: "2021–2024", kind: early, line: service, zh: "假期跟着邻村的兽医出诊，负责打手电", en: "Went on calls with the vet from the next village in the holidays, holding the torch"}
+      - {when: "2024–2030", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]兽医专业毕业", en: "Qualified as a veterinary surgeon at the [[poi_a1v7we]]"}
+      - {when: "2030–2036", kind: post, line: practice, zh: "在[[div_mnng9z]]一家诊所做大牲畜兽医", en: "Large-animal vet with a practice in [[div_mnng9z]]"}
+      - {when: "2036–2041", kind: post, step: up, line: practice, zh: "成为诊所合伙人，承包七十户农家的出诊", en: "Became a partner in the same practice, on call for seventy farms"}
+      - {when: "2041–2046", kind: post, step: level, line: cooperative, body: poi_t1dwvr, zh: "[[poi_t1dwvr]]兽医主管，试用海草饲料，奶酪因此发绿", en: "Chief vet of the [[poi_t1dwvr]]; ran the trials of seaweed feed, which turned the cheese green"}
+      - {when: "2044", kind: event, body: pty_mn3q5c, zh: "加入[[pty_mn3q5c]]", en: "Joined the [[pty_mn3q5c]]"}
+      - {when: "2046–2050", kind: post, step: level, line: assembly, tier: local, body: div_pv63ev, zh: "[[div_pv63ev]]市议会议员，主持氨气与牛群数量的谈判小组", en: "Member of the [[div_pv63ev]] city council; chaired its working group on ammonia and herd numbers"}
+      - {when: "2050.05–今", kind: post, step: up, line: executive, tier: local, body: div_pv63ev, zh: "基督教人民联盟与农民公民运动组成多数，当选[[div_pv63ev]]市长", en: "Elected Mayor of [[div_pv63ev]] by a majority of the Christian People's Union and the Farmers' and Citizens' Movement"}
+      - {when: "2050.10", kind: event, zh: "牛群回家，头一次以市长身份走在最后", en: "Walked behind the herds for the first time as mayor when they came home for the winter"}
     party: {zh: "[[pty_mn3q5c]]（2044 年入党）", en: "[[pty_mn3q5c]] (joined 2044)"}
     member_of: [pty_mn3q5c]
     notes:
@@ -392,13 +463,19 @@ cards:
       - {body: div_qm7byj, zh: "[[div_qm7byj]]市长", en: "Mayor of [[div_qm7byj]]", since: "2042.05"}
     career:
       - {when: "1982.12", kind: born, zh: "生于[[div_969cgz]]，母亲是画蓝花的女工", en: "Born in [[div_969cgz]]; her mother painted blue flowers on plates"}
-      - {when: "1998–2001", zh: "假期在母亲的画坊里洗笔、磨蓝料", en: "Washed brushes and ground blue pigment in her mother's painting shop in the holidays"}
-      - {when: "2001–2007", kind: study, zh: "[[poi_y00mv9]]材料工程专业毕业，获硕士学位", en: "Studied materials engineering at the [[poi_y00mv9]]; master's degree"}
-      - {when: "2007–2014", zh: "[[poi_w7baw9]]工程师，研制托硅片的陶瓷盘", en: "Engineer at the [[poi_w7baw9]], developing ceramic plates for holding silicon wafers"}
-      - {when: "2014–2019", zh: "[[poi_w7baw9]]试验室主任", en: "Head of the laboratory at the [[poi_w7baw9]]"}
-      - {when: "2019–2030", zh: "[[poi_w7baw9]]窑炉车间主任，窑火改烧氢气的头三年废品率翻倍，一度被停职", en: "Head of the kiln shop at the [[poi_w7baw9]]; suspended for a time when waste doubled in the first three years of firing with hydrogen"}
-      - {when: "2030–2042", zh: "[[div_qm7byj]]市议会议员，2036 年起任副市长，主管地下巷道与市政工程", en: "Member of the [[div_qm7byj]] city council; from 2036 Deputy Mayor for the underground passages and public works"}
-      - {when: "2042.05–今", kind: post, body: div_qm7byj, zh: "[[div_qm7byj]]市长，2046 年、2050 年连任，与河口劳动党共同执政", en: "Mayor of [[div_qm7byj]]; re-elected in 2046 and 2050 in coalition with Estuary Labour"}
+      - {when: "1998–2001", kind: study, zh: "中学最后三年，假期在母亲的画坊里洗笔、磨蓝料", en: "Last three years of secondary school; washed brushes and ground blue pigment in her mother's painting shop in the holidays"}
+      - {when: "2001–2007", kind: study, body: poi_y00mv9, zh: "[[poi_y00mv9]]材料工程专业毕业，获硕士学位", en: "Studied materials engineering at the [[poi_y00mv9]]; master's degree"}
+      - {when: "2007–2014", kind: post, line: business, body: poi_w7baw9, zh: "研制晶圆厂用来托硅片的陶瓷盘，是[[poi_w7baw9]]的工程师", en: "Developed the ceramic plates on which chip plants hold their wafers, as an engineer at the [[poi_w7baw9]]"}
+      - {when: "2014–2019", kind: post, step: up, line: business, body: poi_w7baw9, zh: "升任[[poi_w7baw9]]试验室主任，管试窑和釉料配方", en: "Promoted to head of the laboratory at the [[poi_w7baw9]], in charge of test firings and glazes"}
+      - {when: "2019–2022.02", kind: post, step: up, line: business, body: poi_w7baw9, zh: "窑炉车间主任，主持窑火改烧氢气，头三年废品率翻倍", en: "Head of the kiln shop during the change to hydrogen, when waste doubled in the first three years"}
+      - {when: "2022.02–2022.06", kind: detained, zh: "因废品率过高，被厂方停职四个月", en: "Suspended by the works for four months over the waste"}
+      - {when: "2022.06–2030", kind: post, step: level, line: business, body: poi_w7baw9, zh: "复职，仍管窑炉车间，把氢气窑的火候重新摸清", en: "Reinstated in the kiln shop, where she worked out afresh how to fire with hydrogen"}
+      - {when: "2027", kind: event, body: pty_mn3q5c, zh: "加入[[pty_mn3q5c]]", en: "Joined the [[pty_mn3q5c]]"}
+      - {when: "2030–2036", kind: post, step: level, line: assembly, tier: local, body: div_qm7byj, zh: "离开工厂，任[[div_qm7byj]]市议会议员，专管工程上的事", en: "Left the works to sit on the [[div_qm7byj]] city council, where she dealt with engineering questions"}
+      - {when: "2036–2042", kind: post, step: up, line: executive, tier: local, body: div_qm7byj, zh: "[[div_qm7byj]]副市长，主管地下巷道与市政工程", en: "Deputy Mayor of [[div_qm7byj]] for the underground passages and public works"}
+      - {when: "2042.05–今", kind: post, step: up, line: executive, tier: local, body: div_qm7byj, zh: "[[div_qm7byj]]市长，2046 年、2050 年连任，与河口劳动党共同执政", en: "Mayor of [[div_qm7byj]]; re-elected in 2046 and 2050 in coalition with Estuary Labour"}
+      - {when: "2042.12", kind: event, zh: "除夕打开无主酒窖的第一瓶酒，由她先尝", en: "Opened the first bottle from the unclaimed cellar on New Year's Eve and was the first to taste it"}
+      - {when: "2049", kind: event, zh: "狂欢节把奖发给一首骂首都房价的押韵诗", en: "Gave the carnival prize to a rhyme abusing her for house prices in the capital"}
     party: {zh: "[[pty_mn3q5c]]（2027 年入党）", en: "[[pty_mn3q5c]] (joined 2027)"}
     member_of: [pty_mn3q5c]
     notes:
@@ -419,12 +496,17 @@ cards:
       - {body: div_b20ab6, zh: "[[div_b20ab6]]市长", en: "Mayor of [[div_b20ab6]]", since: "2046.05"}
     career:
       - {when: "1981.08", kind: born, zh: "生于[[div_5gcfjv]]，父亲给罐头封口，母亲挑拣豆子", en: "Born in [[div_5gcfjv]]; his father sealed tins and his mother sorted beans"}
-      - {when: "1999–2003", kind: study, zh: "[[poi_a1v7we]]食品卫生专业毕业", en: "Studied food hygiene at the [[poi_a1v7we]]"}
-      - {when: "2003–2016", zh: "农业与食品部驻[[div_b20ab6]]食品检查员", en: "Food inspector in [[div_b20ab6]] for the Ministry of Agriculture and Food"}
-      - {when: "2016–2034", zh: "劳动监察局检查员，2028 年起任中部平原主任监察员", en: "Inspector of the labour inspectorate; chief inspector for the central plain from 2028"}
-      - {when: "2034–2045", zh: "[[div_b20ab6]]市议会议员，兼任主任监察员", en: "Member of the [[div_b20ab6]] city council while still chief inspector"}
-      - {when: "2045–2046", zh: "因辖区肉厂工人睡在冷库旁边而辞去监察职务，参与起草劳动者住宿法", en: "Resigned as inspector over the meat workers found sleeping beside a cold store in his district; helped draft the law on workers' housing"}
-      - {when: "2046.05–今", kind: post, body: div_b20ab6, zh: "[[div_b20ab6]]市长，2050 年连任，与基督教人民联盟共同执政", en: "Mayor of [[div_b20ab6]]; re-elected in 2050 in coalition with the Christian People's Union"}
+      - {when: "1999–2003", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]食品卫生专业毕业", en: "Studied food hygiene at the [[poi_a1v7we]]"}
+      - {when: "2003–2016", kind: post, line: works, tier: local, zh: "农业与食品部驻[[div_b20ab6]]食品检查员，查罐头、冷库和出厂日期", en: "Food inspector in [[div_b20ab6]] for the Ministry of Agriculture and Food, checking tins, cold stores and date stamps"}
+      - {when: "2008", kind: event, body: pty_dr7ssv, zh: "加入[[pty_dr7ssv]]", en: "Joined the [[pty_dr7ssv]]"}
+      - {when: "2016–2028", kind: post, step: level, line: social, tier: local, zh: "转到劳动监察局当检查员，不再看罐头，改看车间和工时", en: "Moved to the labour inspectorate as an inspector, looking at workshops and working hours now and no longer at tins"}
+      - {when: "2028–2045", kind: post, step: up, line: social, tier: local, zh: "劳动监察局中部平原主任监察员，食品园的几十家厂都在辖区里", en: "Chief inspector of the labour inspectorate for the central plain, a district that takes in the dozens of firms at the food park"}
+      - {when: "2034–2045", kind: side, line: assembly, body: div_b20ab6, zh: "[[div_b20ab6]]市议会议员", en: "Member of the [[div_b20ab6]] city council"}
+      - {when: "2045", kind: event, zh: "检查一家肉厂，报告只写「冷库温度合格」", en: "Inspected a meat factory and reported only that the cold store was at the right temperature"}
+      - {when: "2045", kind: resigned, zh: "四个月后查出工人睡在那座冷库旁边，当天辞去监察职务", en: "Resigned as inspector on the day it came out, four months later, that workers were sleeping beside that cold store"}
+      - {when: "2045–2046", kind: post, step: level, line: assembly, tier: local, body: div_b20ab6, zh: "不再做监察，只留市议会的工作，参与起草劳动者住宿法", en: "No longer an inspector, kept to his work on the city council and helped draft the law on workers' housing"}
+      - {when: "2046.05–今", kind: post, step: up, line: executive, tier: local, body: div_b20ab6, zh: "[[div_b20ab6]]市长，2050 年连任，与基督教人民联盟共同执政", en: "Mayor of [[div_b20ab6]]; re-elected in 2050 in coalition with the Christian People's Union"}
+      - {when: "2046", kind: event, zh: "开始每月任选一间工人宿舍抽查，先摸床板", en: "Began inspecting one workers' lodging a month, chosen at random, feeling the bed boards first"}
     party: {zh: "[[pty_dr7ssv]]（2008 年入党）", en: "[[pty_dr7ssv]] (joined 2008)"}
     member_of: [pty_dr7ssv]
     notes:
@@ -445,12 +527,18 @@ cards:
       - {body: div_p16rp9, zh: "[[div_p16rp9]]市长", en: "Mayor of [[div_p16rp9]]", since: "2046.05"}
     career:
       - {when: "1987.05", kind: born, zh: "生于[[div_sf2cde]]，父亲和两个叔叔都在拖网船上", en: "Born in [[div_sf2cde]]; his father and two uncles worked on trawlers"}
-      - {when: "2004–2006", kind: study, zh: "[[bld_zgyfc2]]毕业，取得工程潜水员执照", en: "Trained at the [[bld_zgyfc2]]; licensed as a commercial diver"}
-      - {when: "2006–2019", zh: "修船厂潜水员，在布滕港防波堤和水库闸门下作业；2019 年患减压病，不再下水", en: "Shipyard diver on the breakwater at Butenhaven and the reservoir gates; decompression sickness ended his diving in 2019"}
-      - {when: "2019–2030", zh: "修船厂工会代表，兼海上救助志愿队队长", en: "Union representative at the repair yard and leader of the volunteer sea rescue team"}
-      - {when: "2030–2038", zh: "[[div_p16rp9]]市议会议员，仍带领救助队", en: "Member of the [[div_p16rp9]] city council, still leading the rescue team"}
-      - {when: "2038–2046", zh: "市议会河口劳动党党团主席", en: "Leader of the Estuary Labour group on the city council"}
-      - {when: "2046.05–今", kind: post, body: div_p16rp9, zh: "三党联合推举为[[div_p16rp9]]市长，2050 年连任，得票最多的共和主权党仍在反对席上", en: "Chosen Mayor of [[div_p16rp9]] by three parties together; re-elected in 2050, with the Sovereignty Party, the largest, still in opposition"}
+      - {when: "2004–2006", kind: study, body: bld_zgyfc2, zh: "[[bld_zgyfc2]]毕业，取得工程潜水员执照", en: "Trained at the [[bld_zgyfc2]]; licensed as a commercial diver"}
+      - {when: "2006–2019", kind: post, line: manual, zh: "在布滕港防波堤和水库闸门下作业，是修船厂的潜水员", en: "Worked on the breakwater at Butenhaven and under the reservoir gates as a shipyard diver"}
+      - {when: "2012", kind: event, body: pty_dr7ssv, zh: "加入[[pty_dr7ssv]]", en: "Joined the [[pty_dr7ssv]]"}
+      - {when: "2019", kind: event, zh: "患减压病，不再下水", en: "Decompression sickness ended his diving"}
+      - {when: "2019–2030", kind: post, step: level, line: union, zh: "上岸以后，在同一家修船厂当工会代表", en: "Stayed at the same yard, ashore, as its union representative"}
+      - {when: "2019–2038", kind: side, line: association, zh: "海上救助志愿队队长，自己在岸上管绳子", en: "Leader of the volunteer sea rescue team, minding the ropes on shore"}
+      - {when: "2030–2038", kind: post, step: level, line: assembly, tier: local, body: div_p16rp9, zh: "[[div_p16rp9]]市议会议员，逢渔业配额的议案必发言", en: "Member of the [[div_p16rp9]] city council, who spoke in every debate on fish quotas"}
+      - {when: "2038–2046", kind: post, step: up, line: assembly, tier: local, body: div_p16rp9, zh: "市议会河口劳动党党团主席，同另外两党商量联合推举市长", en: "Leader of the Estuary Labour group on the city council, which came to terms with two other parties on a joint candidate for mayor"}
+      - {when: "2046.05–今", kind: post, step: up, line: executive, tier: local, body: div_p16rp9, zh: "三党联合推举为[[div_p16rp9]]市长，2050 年连任，得票最多的共和主权党仍在反对席上", en: "Chosen Mayor of [[div_p16rp9]] by three parties together; re-elected in 2050, with the Sovereignty Party, the largest, still in opposition"}
+      - {when: "2047", kind: event, zh: "[[cfl_szfpnt]]里「盖斯耶号」沉没，他先去两户遇难者家，再去市政厅", en: "When the Geesje went down in the [[cfl_szfpnt]], called on the two bereaved families before going to the city hall"}
+      - {when: "2048", kind: event, zh: "删去[[poi_cez4mz]]上写明是谁的错的那句话", en: "Struck out the sentence that would have said on [[poi_cez4mz]] whose fault it was"}
+      - {when: "2050", kind: event, zh: "寄给联盟的配额决议里附一张空白纸，请对方换一种写法", en: "Enclosed a blank sheet with the yearly resolution on fish quotas, asking the Union to find new words"}
     party: {zh: "[[pty_dr7ssv]]（2012 年入党）", en: "[[pty_dr7ssv]] (joined 2012)"}
     member_of: [pty_dr7ssv]
     notes:
@@ -471,12 +559,19 @@ cards:
       - {body: div_0dcy4f, zh: "[[div_0dcy4f]]市长", en: "Mayor of [[div_0dcy4f]]", since: "2046.05"}
     career:
       - {when: "1978.01", kind: born, zh: "生于[[div_kb6bm2]]，家里是 1849 年以后来垦荒的第五代，养羊", en: "Born in [[div_kb6bm2]], fifth generation of settlers who came to farm the heath after 1849; the family kept sheep"}
-      - {when: "1995–1998", zh: "铁路公司司机学校学员", en: "Trainee at the railway company's drivers' school"}
-      - {when: "1998–2024", zh: "南线火车司机", en: "Train driver on the southern line"}
-      - {when: "2024–2036", zh: "铁路公司海德坎普机务段教练司机、段长", en: "Driving instructor and then depot head of the railway company at Heidekamp"}
-      - {when: "2036–2044", zh: "退休后养蜂，任归正教会堂会执事", en: "Kept bees in retirement and served as deacon of his Reformed congregation"}
-      - {when: "2044–2046", zh: "带头反对南线减班，被推为乘客协会会长", en: "Led the campaign against cutting the southern line's trains and was made chairman of the passengers' association"}
-      - {when: "2046.05–今", kind: post, body: div_0dcy4f, zh: "[[div_0dcy4f]]市长，2050 年连任，与农民公民运动、共和主权党共同执政", en: "Mayor of [[div_0dcy4f]]; re-elected in 2050 with the Farmers' and Citizens' Movement and the Sovereignty Party"}
+      - {when: "1995–1998", kind: study, body: org_tn2akt, zh: "[[org_tn2akt]]司机学校学员", en: "Trainee at the drivers' school of [[org_tn2akt]]"}
+      - {when: "1998–2024", kind: post, line: service, body: org_tn2akt, zh: "开了二十六年南线火车，没有晚点超过三分钟", en: "Drove trains on the southern line for twenty-six years, never more than three minutes late"}
+      - {when: "2024", kind: event, zh: "开完末班车，留下那张行车卡", en: "Drove his last train and kept the card for the run"}
+      - {when: "2024–2030", kind: post, step: up, line: state_enterprise, body: org_tn2akt, zh: "改带新司机认坡道和信号，任海德坎普机务段教练司机", en: "Turned to teaching new drivers the gradients and the signals, as driving instructor at the Heidekamp depot"}
+      - {when: "2030–2036", kind: post, step: up, line: state_enterprise, body: org_tn2akt, zh: "海德坎普机务段段长，管南线的司机、机车和排班", en: "Head of the Heidekamp depot, with the drivers, engines and rosters of the southern line"}
+      - {when: "2036–2044", kind: retired, zh: "退休，在荒原上养蜂", en: "Retired and kept bees on the heath"}
+      - {when: "2036–2044", kind: side, line: clergy, zh: "归正教会堂会执事", en: "Deacon of his Reformed congregation"}
+      - {when: "2038", kind: event, zh: "农药毒死全区一半的蜂，同别的养蜂人一起把死蜂寄给国民议会", en: "Half the bees of the district died of a pesticide; with the other beekeepers he posted the dead ones to the People's Council"}
+      - {when: "2044", kind: event, zh: "带头反对南线班次减半，三天后公司改了主意", en: "Led the campaign against halving the trains on the southern line; the company gave way after three days"}
+      - {when: "2044–2046", kind: post, step: level, line: association, zh: "被一起抗议的人推为南线乘客协会会长", en: "Made chairman of the southern line's passengers' association by the people who had joined the protest"}
+      - {when: "2045", kind: event, body: pty_mn3q5c, zh: "加入[[pty_mn3q5c]]", en: "Joined the [[pty_mn3q5c]] at sixty-seven"}
+      - {when: "2046.05–今", kind: post, step: up, line: executive, tier: local, body: div_0dcy4f, zh: "[[div_0dcy4f]]市长，2050 年连任，与农民公民运动、共和主权党共同执政", en: "Mayor of [[div_0dcy4f]]; re-elected in 2050 with the Farmers' and Citizens' Movement and the Sovereignty Party"}
+      - {when: "2047", kind: event, zh: "同靶场谈妥，开炮前一周通知养蜂人", en: "Got the firing range to give beekeepers a week's notice before the guns are fired"}
     party: {zh: "[[pty_mn3q5c]]（2045 年入党）", en: "[[pty_mn3q5c]] (joined 2045)"}
     member_of: [pty_mn3q5c]
     notes:
@@ -494,12 +589,16 @@ cards:
       - {body: div_63w08w, zh: "[[div_63w08w]]市长", en: "Mayor of [[div_63w08w]]", since: "2046.05"}
     career:
       - {when: "1986.04", kind: born, zh: "生于加利福尼亚的[[div_35n7cb]]，父母是交响乐团的提琴手", en: "Born in [[div_35n7cb]], California; his parents played the violin in a symphony orchestra"}
-      - {when: "1992–2004", zh: "随父母迁居[[div_63w08w]]，在两种语言的学校里从头学说话", en: "Moved with his parents to [[div_63w08w]] and had to learn to talk all over again at a school that used two languages"}
-      - {when: "2004–2009", kind: study, zh: "[[poi_cbs4x8]]翻译专业毕业", en: "Studied interpreting at the [[poi_cbs4x8]]"}
-      - {when: "2009–2020", zh: "自由职业同声传译，在[[bld_snx61s]]为联盟理事会和渔业谈判做口译", en: "Freelance simultaneous interpreter for the Council of the Union and fisheries talks at the [[bld_snx61s]]"}
-      - {when: "2020–2034", zh: "与六位同行合办口译公司，雷冯入盟谈判最后一轮由其担任首席口译", en: "Ran an interpreting firm with six colleagues; chief interpreter in the last round of Revon's accession talks"}
-      - {when: "2034–2046", zh: "以「湖畔名单」当选[[div_63w08w]]市议会议员", en: "Elected to the [[div_63w08w]] city council for the Lakeside List"}
-      - {when: "2046.05–今", kind: post, body: div_63w08w, zh: "[[div_63w08w]]市长，2050 年连任，与进步自由党共同执政", en: "Mayor of [[div_63w08w]]; re-elected in 2050 in coalition with the Progressive Liberals"}
+      - {when: "1992–2004", kind: study, zh: "随父母迁居[[div_63w08w]]，在两种语言的学校里从头学说话", en: "Moved with his parents to [[div_63w08w]] and had to learn to talk all over again at a school that used two languages"}
+      - {when: "2004–2009", kind: study, body: poi_cbs4x8, zh: "[[poi_cbs4x8]]翻译专业毕业", en: "Studied interpreting at the [[poi_cbs4x8]]"}
+      - {when: "2009–2020", kind: post, line: practice, zh: "自由职业同声传译，在[[bld_snx61s]]为联盟理事会和渔业谈判做口译", en: "Freelance simultaneous interpreter for the Council of the Union and fisheries talks at the [[bld_snx61s]]"}
+      - {when: "2020–2034", kind: post, step: level, line: business, zh: "与六位同行合办口译公司，仍替部长们做会议口译", en: "Ran an interpreting firm with six colleagues and went on interpreting at ministers' meetings"}
+      - {when: "2027", kind: event, zh: "雷冯加入联盟，谈判最后一轮的首席口译是他", en: "Revon joined the Union; he had been chief interpreter in the last round of its talks"}
+      - {when: "2034–2046", kind: post, step: level, line: assembly, tier: local, body: div_63w08w, zh: "以「湖畔名单」当选[[div_63w08w]]市议会议员", en: "Elected to the [[div_63w08w]] city council for the Lakeside List"}
+      - {when: "2034", kind: event, zh: "做完给部长们的最后一场口译，前后二十五年", en: "Interpreted for ministers for the last time, after twenty-five years of it"}
+      - {when: "2046.05–今", kind: post, step: up, line: executive, tier: local, body: div_63w08w, zh: "[[div_63w08w]]市长，2050 年连任，与进步自由党共同执政", en: "Mayor of [[div_63w08w]]; re-elected in 2050 in coalition with the Progressive Liberals"}
+      - {when: "2046", kind: event, zh: "规定游艇码头夜里十点熄灯，头一批来抗议的是邻居", en: "Ordered the marina's lights out by ten at night; the first to protest were his neighbours"}
+      - {when: "2050", kind: event, zh: "秋天雷冯税收保留的谈判在会议中心三次中断，他三次到走廊里听动静", en: "Stood in the corridor of the conference centre three times in the autumn, when the talks on Revon's tax reservations broke off"}
     party: {zh: "无党派；属本地「湖畔名单」，依选举法挂靠[[pty_mn3q5c]]", en: "Independent, of the local Lakeside List, which the election law requires to be entered under the [[pty_mn3q5c]]"}
     member_of: []
     independent: true
@@ -521,13 +620,18 @@ cards:
       - {body: pty_ckkze7, zh: "[[pty_ckkze7]]秘书长", en: "Secretary-General of the [[pty_ckkze7]]", since: "2048.03"}
     career:
       - {when: "1997.03", kind: born, zh: "生于[[div_caq906]]，父亲是火车站的电工", en: "Born in [[div_caq906]]; her father was an electrician at the railway station"}
-      - {when: "2015–2020", kind: study, zh: "[[poi_a1v7we]]软件工程专业毕业，在旧温室里上了四年课", en: "Studied software engineering at the [[poi_a1v7we]], with four years of lectures in the old greenhouses"}
-      - {when: "2020–2026", zh: "[[poi_6w9jyp]]一家物流软件公司的程序员、产品经理", en: "Programmer and then product manager at a logistics software firm in the [[poi_6w9jyp]]"}
-      - {when: "2026–2031", zh: "青年进步者全国协调人；2028 年归化为共和国公民", en: "National coordinator of the Young Progressives; naturalised as a citizen of the republic in 2028"}
-      - {when: "2031–2037", zh: "党总部选民数据组组长，2037 年因一份泄露的邮寄名单引咎辞职", en: "Head of voter data at party headquarters; resigned in 2037 over a leaked mailing list"}
-      - {when: "2037–2043", zh: "回到软件园，任一家医院排班软件公司的运营主管", en: "Back at the software park as operations head of a firm making hospital rota software"}
-      - {when: "2043–2048", zh: "党竞选部主任，主持 2045 年大选", en: "The party's campaign director; ran the election of 2045"}
-      - {when: "2048.03–今", kind: post, body: pty_ckkze7, zh: "进步自由党秘书长", en: "Secretary-General of the Progressive Liberal Party"}
+      - {when: "2003–2015", kind: study, abroad: div_jxthx2, zh: "在河西[[div_caq906]]上中小学", en: "Went to school in [[div_caq906]], on the west bank"}
+      - {when: "2015–2020", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]软件工程专业毕业，在旧温室里上了四年课", en: "Studied software engineering at the [[poi_a1v7we]], with four years of lectures in the old greenhouses"}
+      - {when: "2020–2026", kind: post, line: business, body: poi_6w9jyp, zh: "[[poi_6w9jyp]]一家物流软件公司的程序员，后来任产品经理", en: "Programmer and then product manager at a logistics software firm in the [[poi_6w9jyp]]"}
+      - {when: "2022", kind: event, body: pty_ckkze7, zh: "加入[[pty_ckkze7]]", en: "Joined the [[pty_ckkze7]]"}
+      - {when: "2026–2031", kind: post, step: level, line: party, tier: centre, body: pty_ckkze7, zh: "青年进步者全国协调人", en: "National coordinator of the Young Progressives"}
+      - {when: "2028", kind: event, zh: "归化为共和国公民", en: "Naturalised as a citizen of the republic"}
+      - {when: "2031–2037", kind: post, step: up, line: party, tier: centre, body: pty_ckkze7, zh: "邮寄名单的服务器归她管，任党总部选民数据组组长", en: "In charge of the mailing-list server as head of voter data at party headquarters"}
+      - {when: "2037", kind: resigned, zh: "一份邮寄名单泄露，第二天引咎辞职", en: "Resigned the day after a mailing list leaked"}
+      - {when: "2037–2043", kind: post, step: level, line: business, body: poi_6w9jyp, zh: "回到[[poi_6w9jyp]]，任一家医院排班软件公司的运营主管", en: "Back at the [[poi_6w9jyp]] as operations head of a firm making hospital rota software"}
+      - {when: "2043–2048", kind: post, step: up, line: party, tier: centre, body: pty_ckkze7, zh: "党竞选部主任，主持 2045 年大选", en: "The party's campaign director; ran the election of 2045"}
+      - {when: "2048.03–今", kind: post, step: up, line: party, tier: centre, body: pty_ckkze7, zh: "[[pty_ckkze7]]秘书长", en: "Secretary-General of the [[pty_ckkze7]]"}
+      - {when: "2049", kind: event, zh: "让每位落选的议员写一页原因，不许写「选民误解」", en: "Had each defeated member write a page on why, the phrase 'the voters misunderstood' being forbidden"}
     party: {zh: "[[pty_ckkze7]]（2022 年入党）", en: "[[pty_ckkze7]] (joined 2022)"}
     member_of: [pty_ckkze7]
     notes:
@@ -546,17 +650,24 @@ cards:
       - {body: pty_dr7ssv, zh: "[[pty_dr7ssv]]党主席", en: "Party Chair of the [[pty_dr7ssv]]", since: "2043.10"}
     career:
       - {when: "1985.11", kind: born, zh: "生于[[div_sw8402]]，父亲是码头装卸工", en: "Born in [[div_sw8402]]; her father was a docker"}
-      - {when: "2002–2010", zh: "港口餐厅服务员，后考得桥吊执照", en: "Waitress in the port canteen, then qualified as a crane driver"}
-      - {when: "2010–2022", zh: "[[poi_ga37qk]]桥吊司机", en: "Quay crane driver at the [[poi_ga37qk]]"}
-      - {when: "2022–2033", zh: "吊车司机工会谈判代表，2031 年起代表工会谈自动化协议", en: "Negotiator for the crane drivers' union; from 2031 bargained for it over the automation agreement"}
-      - {when: "2033–2041", zh: "国民议会议员，社会事务与就业委员会委员", en: "Member of the People's Council, on its social affairs and employment committee"}
-      - {when: "2041–2043", zh: "河口劳动党国民议会党团副主席", en: "Deputy leader of the Estuary Labour group in the People's Council"}
-      - {when: "2043.10–今", kind: post, body: pty_dr7ssv, zh: "河口劳动党党主席，兼任国民议会党团主席，2045 年起与进步自由党共同执政", en: "Chair of the Estuary Labour Party and leader of its group in the People's Council; in coalition with the Progressive Liberals since 2045"}
+      - {when: "1997–2002", kind: study, zh: "外码头区的中学，放学后在码头工人食堂写作业，等父亲下班", en: "Secondary school in the Outer Quay District; did her homework in the dockers' canteen until her father came off shift"}
+      - {when: "2002–2010", kind: early, line: service, zh: "港口餐厅服务员，后考得桥吊执照", en: "Waitress in the port canteen, where she studied for her crane driver's licence"}
+      - {when: "2009", kind: event, body: pty_dr7ssv, zh: "加入[[pty_dr7ssv]]", en: "Joined the [[pty_dr7ssv]]"}
+      - {when: "2010–2022", kind: post, line: manual, body: poi_ga37qk, zh: "[[poi_ga37qk]]桥吊司机，驾驶室离地四十米", en: "Quay crane driver at the [[poi_ga37qk]], in a cab forty metres up"}
+      - {when: "2022–2033", kind: post, step: level, line: union, zh: "从驾驶室下来，任吊车司机工会谈判代表", en: "Came down from the cab to be negotiator for the crane drivers' union"}
+      - {when: "2031", kind: event, zh: "自动化工程动工，开始代表吊车司机工会谈协议", en: "Began bargaining for the crane drivers over the automation agreement as the works started"}
+      - {when: "2033–2041", kind: post, step: level, line: assembly, tier: centre, zh: "当选国民议会议员，任社会事务与就业委员会委员", en: "Elected to the People's Council, where she sat on the social affairs and employment committee"}
+      - {when: "2034", kind: event, zh: "定下每月敲一百扇门的规矩，此后没有断过", en: "Set herself a hundred doors a month and has kept to it since"}
+      - {when: "2041–2043", kind: post, step: up, line: assembly, tier: centre, zh: "河口劳动党国民议会党团副主席，仍管就业和社会保险", en: "Deputy leader of the Estuary Labour group in the People's Council, still dealing with jobs and social insurance"}
+      - {when: "2043.10–今", kind: post, step: up, line: party, tier: centre, body: pty_dr7ssv, zh: "河口劳动党党主席；2045 年 11 月起兼任国民议会党团主席，与进步自由党共同执政", en: "Chair of the Estuary Labour Party; since November 2045 also leader of its group in the People's Council, in coalition with the Progressive Liberals"}
+      - {when: "2045.11", kind: event, zh: "两党组阁，她自己不入阁，留在党里", en: "Took her party into the coalition but chose to stay out of the cabinet herself"}
+      - {when: "2048", kind: event, zh: "同进步自由党磨了两年，转岗税只争到码头和仓库", en: "After two years of argument with the Progressive Liberals, got a retraining levy for docks and warehouses only"}
+      - {when: "2049", kind: event, zh: "在[[org_6dbwey]]大会上被嘘四分钟，随后逐个念出已开课的培训班", en: "Booed for four minutes at the congress of the [[org_6dbwey]], then read out the retraining courses that had begun"}
     party: {zh: "[[pty_dr7ssv]]（2009 年入党）", en: "[[pty_dr7ssv]] (joined 2009)"}
     member_of: [pty_dr7ssv]
     notes:
       zh: "在四十米高的驾驶室里坐了十二年，维布克·韦尔弗斯特拉习惯从上往下看事情，也习惯等。去年她在工会大会上被嘘了四分钟，嘘声一停，就把已经开课的转岗培训班名单逐个念出来。「转岗税」只管码头和仓库，是她同进步自由党磨了两年的结果，她自己打六分。没有入阁也是她定的：部长要替内阁说话，党主席得替门口的人说话。她怕坐飞机，说四十米高她不怕，因为旁边有梯子，去别国开会，她宁可在夜班火车上坐到天亮。她每月照样敲满一百扇门，自己的敲门簿上抄着一句「你父亲比你会骂人」。"
-      en: "Twelve years in a cab forty metres up taught Wiebke Werfstra to look at things from above, and to wait. Last year she was booed for four minutes at the trade union congress. When it stopped, she read out one by one the names of the retraining courses that had already begun. The transition tax covers only docks and warehouses, all she could get from the Progressive Liberals in two years, and she gives it six out of ten. She chose to stay out of the cabinet: a minister speaks for the government, and a party chair has to speak for the people on the doorstep. She is afraid of flying. Forty metres never frightened her, she says, because there was a ladder, and to meetings in other countries she would rather sit up all night on a train. She still knocks on her hundred doors a month. One entry in her book reads \"your father swore better than you\"."
+      en: "Twelve years in a cab forty metres up taught Wiebke Werfstra to look at things from above, and to wait. Last year she was booed for four minutes at the trade union congress. When it stopped, she read out one by one the names of the retraining courses that had already begun. The retraining levy covers only docks and warehouses, all she could get from the Progressive Liberals in two years, and she gives it six out of ten. She chose to stay out of the cabinet: a minister speaks for the government, and a party chair has to speak for the people on the doorstep. She is afraid of flying. Forty metres never frightened her, she says, because there was a ladder, and to meetings in other countries she would rather sit up all night on a train. She still knocks on her hundred doors a month. One entry in her book reads \"your father swore better than you\"."
     look: "strong wide face with prominent cheekbones, copper-red hair fading to grey in a loose ponytail, pale freckled skin, green-grey eyes, tall, broad-shouldered"
   - id: per_2wbd4e  # 迪尔克·迪斯特尔斯特罗姆
     state: div_xrstms
@@ -570,12 +681,18 @@ cards:
       - {body: pty_dr7ssv, zh: "[[pty_dr7ssv]]总书记", en: "General Secretary of the [[pty_dr7ssv]]", since: "2045.11"}
     career:
       - {when: "1993.06", kind: born, zh: "生于[[div_ef4sd2]]的船屋，父亲是驳船水手", en: "Born on a houseboat in [[div_ef4sd2]]; his father was a bargeman"}
-      - {when: "2009–2013", kind: study, zh: "[[bld_avpmsm]]砌砖专业毕业", en: "Trained as a bricklayer at the [[bld_avpmsm]]"}
-      - {when: "2013–2021", zh: "建筑工人，2021 年从脚手架上摔下，伤愈后改做文职", en: "Building worker until a fall from scaffolding in 2021; moved to office work after he recovered"}
-      - {when: "2021–2032", zh: "首都一家社会住房协会的房屋维修主管、副经理", en: "Repairs supervisor and then deputy manager of a social housing association in the capital"}
-      - {when: "2032–2041", zh: "河口劳动党住房部主任，登记各市的开工和排队人数", en: "Head of Estuary Labour's housing department, keeping count of building starts and waiting lists in every city"}
-      - {when: "2041–2045", zh: "党务部主任", en: "The party's head of organisation"}
-      - {when: "2045.11–今", kind: post, body: pty_dr7ssv, zh: "河口劳动党总书记，2049 年大选后推行敲门簿", en: "General Secretary of the Estuary Labour Party; introduced the doorstep books after the election of 2049"}
+      - {when: "2009–2013", kind: study, body: bld_avpmsm, zh: "[[bld_avpmsm]]砌砖专业毕业", en: "Trained as a bricklayer at the [[bld_avpmsm]]"}
+      - {when: "2013–2021.03", kind: post, line: manual, zh: "首都各处工地的砌砖工，随包工队从一处搬到另一处", en: "Bricklayer with a gang that moved from site to site in the capital"}
+      - {when: "2014", kind: event, body: pty_dr7ssv, zh: "在工地上加入[[pty_dr7ssv]]", en: "Joined the [[pty_dr7ssv]] while working on the sites"}
+      - {when: "2021.03–2021.11", kind: sick, zh: "从脚手架上摔下，养伤八个月，不能再上工地", en: "Laid up for eight months after a fall from scaffolding that ended his work on the sites"}
+      - {when: "2021.11–2027", kind: post, step: level, line: association, zh: "不能再爬脚手架，改任首都一家社会住房协会的房屋维修主管", en: "No longer fit for scaffolding, became repairs supervisor with a social housing association in the capital"}
+      - {when: "2027–2032", kind: post, step: up, line: association, zh: "同一协会副经理，除了修房，也管一份排到九年以后的候租名单", en: "Deputy manager of the same association, in charge of a nine-year waiting list as well as repairs"}
+      - {when: "2032–2041", kind: post, step: up, line: party, tier: centre, body: pty_dr7ssv, zh: "登记各市的开工和排队人数，任河口劳动党住房部主任", en: "Kept count of building starts and waiting lists in every city as director of Estuary Labour's Housing Department"}
+      - {when: "2041–2045", kind: post, step: level, line: party, tier: centre, body: pty_dr7ssv, zh: "从房子改管支部，任河口劳动党党务部主任", en: "Turned from houses to branches as director of Estuary Labour's Party Organisation Department"}
+      - {when: "2045", kind: event, zh: "为竞选纲领算出十年四十万套住房的目标", en: "Did the arithmetic for the election pledge of 400,000 homes in ten years"}
+      - {when: "2045.11–今", kind: post, step: up, line: party, tier: centre, body: pty_dr7ssv, zh: "河口劳动党总书记，2049 年大选后推行敲门簿", en: "General Secretary of the Estuary Labour Party; introduced the doorstep books after the election of 2049"}
+      - {when: "2049", kind: event, zh: "按一位议员的敲门簿重走一遍，三户早已搬走，改派他去给簿子编号", en: "Walked the round in one member's suspiciously neat book, found three households long gone, and set him to numbering the books"}
+      - {when: "2050", kind: event, zh: "在党代会上自己先报：建房进度落后一成", en: "Told the party conference, before anyone else could, that the building programme was a tenth behind"}
     party: {zh: "[[pty_dr7ssv]]（2014 年入党）", en: "[[pty_dr7ssv]] (joined 2014)"}
     member_of: [pty_dr7ssv]
     notes:
@@ -594,12 +711,18 @@ cards:
       - {body: pty_mn3q5c, zh: "[[pty_mn3q5c]]党主席", en: "Party Chair of the [[pty_mn3q5c]]", since: "2045.12"}
     career:
       - {when: "1980.03", kind: born, zh: "生于[[div_nsky9f]]，父亲是归正宗的面包师，母亲是天主教徒，在药厂包药片", en: "Born in [[div_nsky9f]]; his father was a Reformed baker and his Catholic mother packed tablets at the pharmaceutical works"}
-      - {when: "1998–2005", kind: study, zh: "[[poi_a1v7we]]医学系毕业", en: "Studied medicine at the [[poi_a1v7we]]"}
-      - {when: "2005–2008", zh: "[[bld_j8xf97]]住院医师，全科", en: "Trainee in general practice at the [[bld_j8xf97]]"}
-      - {when: "2008–2034", zh: "[[div_b20ab6]]家庭医生，看诊二十六年", en: "Family doctor in [[div_b20ab6]] for twenty-six years"}
-      - {when: "2034–2037", zh: "[[div_b20ab6]]市议会议员，主管照护", en: "Member of the [[div_b20ab6]] city council, responsible for care"}
-      - {when: "2037–2045", zh: "国民议会议员，卫生与福利委员会委员", en: "Member of the People's Council, on its health and welfare committee"}
-      - {when: "2045.12–今", kind: post, body: pty_mn3q5c, zh: "败选后接任基督教人民联盟党主席，仍任国民议会议员，2049 年再任", en: "Took over as Chair of the Christian People's Union after its election defeat, still sitting in the People's Council; confirmed again in 2049"}
+      - {when: "1992–1998", kind: study, zh: "林德布鲁克的中学；星期日上午随父亲去归正教堂，傍晚随母亲望弥撒", en: "Secondary school in Lindebroek; on Sundays the Reformed church with his father in the morning and Mass with his mother in the evening"}
+      - {when: "1998–2005", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]医学系毕业", en: "Studied medicine at the [[poi_a1v7we]]"}
+      - {when: "2005–2008", kind: post, line: social, tier: local, body: bld_j8xf97, zh: "在[[bld_j8xf97]]轮转各科三年，任全科住院医师", en: "Three years round the wards of the [[bld_j8xf97]] as a trainee in general practice"}
+      - {when: "2008–2034", kind: post, step: up, line: practice, zh: "回[[div_b20ab6]]当家庭医生，在同一间诊所看诊二十六年", en: "Went home to [[div_b20ab6]] as a family doctor and stayed twenty-six years at the same surgery"}
+      - {when: "2011", kind: event, body: pty_mn3q5c, zh: "加入[[pty_mn3q5c]]", en: "Joined the [[pty_mn3q5c]]"}
+      - {when: "2034–2037", kind: post, step: level, line: assembly, tier: local, body: div_b20ab6, zh: "[[div_b20ab6]]市议会议员，主管老人照护和上门护理", en: "Member of the [[div_b20ab6]] city council, responsible for the care of the old and home nursing"}
+      - {when: "2034", kind: event, zh: "诊所交给别人，只留星期六上午两个小时看老病人", en: "Handed over the surgery, keeping two hours on Saturday mornings for his old patients"}
+      - {when: "2037–2045", kind: post, step: up, line: assembly, tier: centre, zh: "国民议会议员，卫生与福利委员会委员", en: "Member of the People's Council, on its health and welfare committee"}
+      - {when: "2045.12–今", kind: post, step: up, line: party, tier: centre, body: pty_mn3q5c, zh: "败选后接任基督教人民联盟党主席，仍任国民议会议员，2049 年再任", en: "Took over as Chair of the Christian People's Union after its election defeat, still sitting in the People's Council; confirmed again in 2049"}
+      - {when: "2046", kind: event, zh: "党部请来一位退休药剂师，专门誊他的讲稿", en: "The party engaged a retired pharmacist, who could read his handwriting, to copy out his speeches"}
+      - {when: "2048", kind: event, zh: "提出让教会和家庭直接认领难民，头两年由认领人负责", en: "Proposed that churches and households sponsor refugees themselves and answer for the first two years"}
+      - {when: "2049", kind: event, zh: "联盟预算谈不拢，请四个人民党的主席到[[div_63w08w]]湖边吃饭，谈成农业一章", en: "With the Union budget stuck, had the leaders of the four people's parties to lunch by the lake at [[div_63w08w]] and settled the farm chapter"}
     party: {zh: "[[pty_mn3q5c]]（2011 年入党）", en: "[[pty_mn3q5c]] (joined 2011)"}
     member_of: [pty_mn3q5c]
     notes:
@@ -621,12 +744,17 @@ cards:
     career:
       - {when: "1991.09", kind: born, zh: "生于[[div_01ehw0]]一个养蜂人家", en: "Born to a beekeeping family in [[div_01ehw0]]"}
       - {when: "2009–2013", kind: study, zh: "[[div_0dcy4f]]护士学校毕业", en: "Trained as a nurse in [[div_0dcy4f]]"}
-      - {when: "2013–2022", zh: "上门护理员，骑车跑荒原上的十一个村", en: "District nurse, cycling between eleven villages on the heath"}
-      - {when: "2022–2023", zh: "随联盟首批人道医疗队在安巴罗工作十四个月", en: "Fourteen months in Ambaro with the Union's first humanitarian medical team"}
-      - {when: "2023–2035", zh: "[[div_0dcy4f]]一家养老院副院长、院长", en: "Deputy director and then director of an old people's home in [[div_0dcy4f]]"}
-      - {when: "2035–2041", zh: "基督教人民联盟家庭与照护部主任，设立各支部的探访册", en: "Head of the Christian People's Union's department for families and care; set up the branches' books of home visits"}
-      - {when: "2041–2046", zh: "竞选部主任，2045 年大选失利后留任，写出一份九十页的检讨", en: "Campaign director; kept on after the defeat of 2045 to write a ninety-page account of it"}
-      - {when: "2046.02–今", kind: post, body: pty_mn3q5c, zh: "基督教人民联盟秘书长", en: "Secretary-General of the Christian People's Union"}
+      - {when: "2013–2022", kind: post, line: social, tier: local, zh: "骑车跑荒原上的十一个村，是上门护理员", en: "Cycled between eleven villages on the heath as a district nurse"}
+      - {when: "2022–2023", kind: post, step: level, line: mission, abroad: div_7t7xz6, zh: "随联盟首批人道医疗队在安巴罗工作十四个月", en: "Fourteen months in Ambaro with the Union's first humanitarian medical team"}
+      - {when: "2023–2028", kind: post, step: up, line: social, tier: local, zh: "回国任[[div_0dcy4f]]一家养老院副院长，管护理和排班", en: "Came home as deputy director of an old people's home in [[div_0dcy4f]], in charge of nursing and rosters"}
+      - {when: "2024", kind: event, body: pty_mn3q5c, zh: "加入[[pty_mn3q5c]]", en: "Joined the [[pty_mn3q5c]]"}
+      - {when: "2028–2035", kind: post, step: up, line: social, tier: local, zh: "同一家养老院院长，护理之外也管账目和收人", en: "Director of the same home, with its accounts and admissions as well as its nursing"}
+      - {when: "2035–2041", kind: post, step: level, line: party, tier: centre, body: pty_mn3q5c, zh: "设立各支部的探访册，任基督教人民联盟家庭与照护部主任", en: "Set up the branches' books of home visits as director of the Christian People's Union's Family and Care Department"}
+      - {when: "2041–2046.02", kind: post, step: level, line: party, tier: centre, body: pty_mn3q5c, zh: "基督教人民联盟竞选部主任，2045 年大选失利后留任", en: "Campaign Director of the Christian People's Union, kept on after the defeat of 2045"}
+      - {when: "2045", kind: event, zh: "写出九十页的败选检讨，第一章讲自己", en: "Wrote a ninety-page account of the defeat, with herself as the first chapter"}
+      - {when: "2046.02–今", kind: post, step: up, line: party, tier: centre, body: pty_mn3q5c, zh: "基督教人民联盟秘书长，到支部去包里带着指甲剪", en: "Secretary-General of the Christian People's Union, who takes nail scissors with her to the branches"}
+      - {when: "2047", kind: event, zh: "支部会从晚上改到星期六早饭时间，头一年多了两千名新党员", en: "Moved branch meetings from the evening to Saturday breakfast and gained two thousand members in the first year"}
+      - {when: "2049", kind: event, zh: "核对认领名册，查出一个村的五户都由同一位寡妇认领，请她当了支部书记", en: "Found in the sponsorship register that one widow had taken in all five of a village's families, and made her branch secretary"}
     party: {zh: "[[pty_mn3q5c]]（2024 年入党）", en: "[[pty_mn3q5c]] (joined 2024)"}
     member_of: [pty_mn3q5c]
     notes:
@@ -647,12 +775,20 @@ cards:
       - {body: pty_0x3j5t, zh: "[[pty_0x3j5t]]党主席", en: "Party Leader of the [[pty_0x3j5t]]", since: "2040.11"}
     career:
       - {when: "1984.08", kind: born, zh: "生于[[div_sf2cde]]，父亲是拖船船长", en: "Born in [[div_sf2cde]]; his father was a tug master"}
-      - {when: "2000–2007", zh: "拖船水手、大副，二十三岁取得船长证书", en: "Deckhand and mate on tugs; earned his master's ticket at twenty-three"}
-      - {when: "2007–2012", zh: "受雇在[[div_bcyqa2]]当拖船船长", en: "Hired tug master at [[div_bcyqa2]]"}
-      - {when: "2012–2021", zh: "在[[div_p16rp9]]买下两条旧拖船开办公司", en: "Bought two old tugs and started a towing company in [[div_p16rp9]]"}
-      - {when: "2021–2030", zh: "公司拿到联盟海关的拖带合同，船队增至十一条", en: "The company won towing contracts from the Union customs and grew to eleven vessels"}
-      - {when: "2030–2040", zh: "[[div_p16rp9]]市议会议员，兼营公司；2032 年加入共和主权党", en: "Member of the [[div_p16rp9]] city council while running the company; joined the Sovereignty Party in 2032"}
-      - {when: "2040.11–今", kind: post, body: pty_0x3j5t, zh: "共和主权党党主席，2041 年起兼任国民议会议员", en: "Leader of the Republican Sovereignty Party; also in the People's Council since 2041"}
+      - {when: "2000–2007", kind: early, line: manual, zh: "拖船水手，后任大副", en: "Deckhand and then mate on tugs"}
+      - {when: "2007", kind: event, zh: "二十三岁取得船长证书", en: "Earned his master's ticket at twenty-three"}
+      - {when: "2007–2012", kind: post, line: manual, zh: "受雇在[[div_bcyqa2]]当拖船船长，多半在夜里出活", en: "Hired tug master at [[div_bcyqa2]], mostly on night work"}
+      - {when: "2012–2030", kind: post, step: level, line: business, zh: "在[[div_p16rp9]]买下两条旧拖船开办公司，十八年里船队增至十一条", en: "Bought two old tugs and started a towing company in [[div_p16rp9]], which grew to eleven vessels in eighteen years"}
+      - {when: "2019", kind: event, zh: "海上救人，得海上救生奖章", en: "Given the Union Sea Rescue Medal for saving life at sea"}
+      - {when: "2021", kind: event, zh: "公司拿到[[bld_p96387]]的拖带合同，此后年年续签", en: "Won the towing contract of the [[bld_p96387]], renewed every year since"}
+      - {when: "2030–2040", kind: post, step: level, line: assembly, tier: local, body: div_p16rp9, zh: "[[div_p16rp9]]市议会议员，做了十年", en: "Sat on the [[div_p16rp9]] city council for ten years"}
+      - {when: "2030–今", kind: side, line: business, zh: "照旧经营自己的拖船公司，收入一半来自联盟", en: "Still runs his own towing company, which has half its income from the Union"}
+      - {when: "2032", kind: event, body: pty_0x3j5t, zh: "加入[[pty_0x3j5t]]", en: "Joined the [[pty_0x3j5t]]"}
+      - {when: "2036", kind: defeated, zh: "第一次竞选党主席，输给首都老党员推的人", en: "Lost his first bid for the party leadership to the candidate of the old members in the capital"}
+      - {when: "2040.11–今", kind: post, step: up, line: party, tier: centre, body: pty_0x3j5t, zh: "共和主权党党主席，2041 年起兼任国民议会议员", en: "Leader of the Republican Sovereignty Party; also in the People's Council since 2041"}
+      - {when: "2047", kind: event, zh: "[[cfl_szfpnt]]里「盖斯耶号」沉没，答应家属不在集会上用遇难者照片", en: "After the Geesje was lost in the [[cfl_szfpnt]], promised the families not to use the dead men's photographs at rallies"}
+      - {when: "2049", kind: event, zh: "去[[div_nyb354]]看露天公决，回来把「五万人签名」写进党纲", en: "Went to watch an open-air vote in [[div_nyb354]] and put fifty thousand signatures into the party programme on his return"}
+      - {when: "2049.11", kind: event, zh: "大选从 29 席增到 46 席，没有一个大党肯同他组阁", en: "Raised the party from 29 seats to 46 at the election, and no large party would govern with him"}
     party: {zh: "[[pty_0x3j5t]]（2032 年入党）", en: "[[pty_0x3j5t]] (joined 2032)"}
     member_of: [pty_0x3j5t]
     notes:
@@ -673,17 +809,24 @@ cards:
       - {body: pty_0x3j5t, zh: "[[pty_0x3j5t]]秘书长", en: "Secretary-General of the [[pty_0x3j5t]]", since: "2030.04"}
     career:
       - {when: "1971.02", kind: born, zh: "生于[[div_e846zh]]，父亲在证券交易所抄行情", en: "Born in [[div_e846zh]]; his father chalked up prices at the stock exchange"}
-      - {when: "1989–1994", kind: study, zh: "[[poi_a1v7we]]法律系毕业", en: "Studied law at the [[poi_a1v7we]]"}
-      - {when: "1994–2001", zh: "[[bld_x3wh1z]]纸币处职员", en: "Clerk in the banknote section of the [[bld_x3wh1z]]"}
-      - {when: "2001–2006", zh: "纸币处副处长，2006 年负责销毁本国最后一批旧钞", en: "Deputy head of the section; in 2006 had charge of destroying the last of the national notes"}
-      - {when: "2006–2028", zh: "[[bld_x3wh1z]]金库管理处处长，2028 年提前退休", en: "Head of vault administration at the [[bld_x3wh1z]]; took early retirement in 2028"}
-      - {when: "2028–2030", zh: "与几位退休同事写小册子反对共同货币", en: "Wrote pamphlets against the common currency with several retired colleagues"}
-      - {when: "2030.04–今", kind: post, body: pty_0x3j5t, zh: "参与创办共和主权党并任秘书长，在三任主席手下留任", en: "Helped found the Republican Sovereignty Party and has been its Secretary-General under three leaders"}
+      - {when: "1983–1989", kind: study, zh: "奥斯特蒙德的中学，成绩最好的是拉丁文和算术", en: "Secondary school in Oostermond, best at Latin and arithmetic"}
+      - {when: "1989–1994", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]法律系毕业", en: "Studied law at the [[poi_a1v7we]]"}
+      - {when: "1994–2001", kind: post, line: finance, tier: centre, body: bld_x3wh1z, zh: "进[[bld_x3wh1z]]纸币处当职员，登记收回的破损纸币", en: "Joined the banknote section of the [[bld_x3wh1z]] as a clerk, recording worn notes as they came in"}
+      - {when: "2001–2006", kind: post, step: up, line: finance, tier: centre, body: bld_x3wh1z, zh: "[[bld_x3wh1z]]纸币处副处长，管旧钞的清点和封存", en: "Deputy head of the banknote section of the [[bld_x3wh1z]], over the counting and sealing of old notes"}
+      - {when: "2006", kind: event, zh: "负责销毁本国最后一批旧钞，留下一张编号不全的废票", en: "Had charge of destroying the last of the national notes and kept one spoiled one"}
+      - {when: "2006–2028", kind: post, step: up, line: finance, tier: centre, body: bld_x3wh1z, zh: "金库的钥匙管了二十二年，任[[bld_x3wh1z]]金库管理处处长", en: "Kept the keys of the vault for twenty-two years as head of vault administration at the [[bld_x3wh1z]]"}
+      - {when: "2028–2030", kind: retired, zh: "提前退休，与几位退休同事写小册子反对共同货币", en: "Took early retirement and wrote pamphlets against the common currency with several retired colleagues"}
+      - {when: "2030", kind: event, body: pty_0x3j5t, zh: "加入[[pty_0x3j5t]]", en: "Joined the [[pty_0x3j5t]]"}
+      - {when: "2030.04–今", kind: post, step: level, line: party, tier: centre, body: pty_0x3j5t, zh: "共和主权党秘书长，在三任主席手下留任", en: "Secretary-General of the Republican Sovereignty Party under three leaders"}
+      - {when: "2033", kind: event, zh: "党费账目改用银行总账的格式，分毛都要对上", en: "Put the members' subscriptions into the form of a bank ledger, correct to the penning"}
+      - {when: "2040.11", kind: event, zh: "[[per_23mjhw]]接任主席，党转向港区，他留任秘书长", en: "Kept his office when [[per_23mjhw]] took over as leader and turned the party towards the docks"}
+      - {when: "2046", kind: event, zh: "支部有人在难民中心外堵门，他签字开除，也签字付律师费", en: "When members blocked the door of a refugee centre, signed both their expulsion and the cheque for their lawyers"}
+      - {when: "2048", kind: event, zh: "右手发抖，签名改用印章，印章夜里锁进保险柜", en: "His right hand began to shake; changed to a stamp, which spends the night in the safe"}
     party: {zh: "[[pty_0x3j5t]]（2030 年入党）", en: "[[pty_0x3j5t]] (joined 2030)"}
     member_of: [pty_0x3j5t]
     notes:
-      zh: "共和国最后一批旧纸币是约哈内斯·布克曼送进炉子的，他留了一张废票夹在《圣经》里，编号少两位，花不出去。午饭他总在同一家馆子喝豌豆汤，把找回的零钱排成一行，碰到别国铸的，就翻过来让国徽朝下。党是他和几个退休银行同事在咖啡馆里办起来的，如今港口工人占了多数，他仍穿着三件套上班，把党费账目写成银行的样子，一分不差。支部有人在难民中心外堵门，他主张开除，也主张付律师费，两件事都是他签的字。近年他右手发抖，签名改用印章，印章每晚锁进保险柜。"
-      en: "Johannes Boekman fed the republic's last banknotes into the furnace. He kept one spoiled note, two digits short in its number and worth nothing, in his Bible. He has pea soup at the same restaurant every day and lays out his change in a row. Any coin struck in another country is turned over, so that its arms face the table. He and a few retired colleagues from the bank founded the party in a café. Dockers now outnumber the rest, but he still comes to work in a three-piece suit and keeps the subscriptions like a bank ledger, correct to the penning. When members blocked the door of a refugee centre he was for expelling them and also for paying their lawyers, and signed for both. His right hand has begun to shake in recent years. He uses a stamp in place of a signature and locks it in the safe every night."
+      zh: "共和国最后一批旧纸币是约哈内斯·布克曼送进炉子的，他留了一张废票夹在《圣经》里，编号少两位，花不出去。午饭他总在同一家馆子喝豌豆汤，把找回的零钱排成一行，碰到别国铸的，就翻过来让国徽朝下。当初在咖啡馆里办起这个党的，有几个是他在银行的退休同事，他退休以后才加入，如今港口工人占了多数，他仍穿着三件套上班，把党费账目写成银行的样子，一分不差。支部有人在难民中心外堵门，他主张开除，也主张付律师费，两件事都是他签的字。近年他右手发抖，签名改用印章，印章每晚锁进保险柜。"
+      en: "Johannes Boekman fed the republic's last banknotes into the furnace. He kept one spoiled note, two digits short in its number and worth nothing, in his Bible. He has pea soup at the same restaurant every day and lays out his change in a row. Any coin struck in another country is turned over, so that its arms face the table. A few retired colleagues from the bank had helped found the party in a café, and he joined them after he retired. Dockers now outnumber the rest, but he still comes to work in a three-piece suit and keeps the subscriptions like a bank ledger, correct to the penning. When members blocked the door of a refugee centre he was for expelling them and also for paying their lawyers, and signed for both. His right hand has begun to shake in recent years. He uses a stamp in place of a signature and locks it in the safe every night."
     look: "long narrow parchment-pale face, white side-parted hair slicked down, pencil moustache, watery grey eyes, gold-rimmed spectacles, frail and very thin"
   - id: per_832eba  # 埃尔斯克·维尔盖马
     state: div_xrstms
@@ -697,12 +840,19 @@ cards:
       - {body: pty_5ty8wm, zh: "[[pty_5ty8wm]]联合主席", en: "Co-Chair of the [[pty_5ty8wm]]", since: "2042.09"}
     career:
       - {when: "1983.04", kind: born, zh: "生于[[div_hk4wjs]]，父亲是水闸看守", en: "Born in [[div_hk4wjs]]; her father kept a sluice"}
-      - {when: "2001–2006", kind: study, zh: "[[poi_a1v7we]]水利工程专业毕业", en: "Studied hydraulic engineering at the [[poi_a1v7we]]"}
-      - {when: "2006–2012", zh: "[[poi_cbs4x8]]博士研究生，沿弗卢特河设了四十个测流点", en: "Doctoral student at the [[poi_cbs4x8]]; set up forty gauging points along the Vloet"}
-      - {when: "2012–2018", zh: "在[[div_38xhb1]]的湖泊观测站做研究员", en: "Researcher at the lake observatory in [[div_38xhb1]]"}
-      - {when: "2018–2041", zh: "[[poi_cbs4x8]]水文学讲师，2036 年把河水与晶圆厂用水画在同一张图上", en: "Lecturer in hydrology at the [[poi_cbs4x8]]; in 2036 plotted the river's flow and the fabs' water use on one chart"}
-      - {when: "2041–2042", zh: "当选国民议会议员", en: "Elected to the People's Council"}
-      - {when: "2042.09–今", kind: post, body: pty_5ty8wm, zh: "绿色左翼联合主席，国民议会议员，2045 年、2049 年连任议席", en: "Co-Chair of the Green Left; kept her seat in the People's Council in 2045 and 2049"}
+      - {when: "1995–2001", kind: study, zh: "在弗卢特丹念完中学", en: "Secondary school in Vloetdam"}
+      - {when: "2001–2006", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]水利工程专业毕业", en: "Studied hydraulic engineering at the [[poi_a1v7we]]"}
+      - {when: "2006–2012", kind: study, body: poi_cbs4x8, zh: "[[poi_cbs4x8]]博士研究生，沿弗卢特河设了四十个测流点", en: "Doctorate at the [[poi_cbs4x8]]; set up forty gauging points along the Vloet"}
+      - {when: "2012–2018", kind: post, line: academia, abroad: div_nyb354, zh: "到雷冯的[[div_38xhb1]]，在湖泊观测站做研究员", en: "Went to [[div_38xhb1]] in Revon as a researcher at the lake observatory"}
+      - {when: "2015", kind: event, body: pty_5ty8wm, zh: "在国外工作期间加入[[pty_5ty8wm]]", en: "Joined the [[pty_5ty8wm]] while working abroad"}
+      - {when: "2018–2041", kind: post, step: level, line: academia, body: poi_cbs4x8, zh: "回国任[[poi_cbs4x8]]水文学讲师，带学生沿河边走边讲", en: "Came home to lecture in hydrology at the [[poi_cbs4x8]], teaching on walks along the river"}
+      - {when: "2036", kind: event, zh: "把四十年的河水流量与晶圆厂用水画在同一张图上", en: "Plotted forty years of the river's flow and the chip plants' water use on one chart"}
+      - {when: "2038", kind: event, zh: "图表印上擦碗布出售，后来卖到十一万条", en: "Had the chart printed on tea towels, which went on to sell 110,000"}
+      - {when: "2041–2042", kind: post, step: level, line: assembly, tier: centre, zh: "当选国民议会议员，离开教了二十三年的讲台", en: "Elected to the People's Council, giving up the lectureship she had held for twenty-three years"}
+      - {when: "2042.09–今", kind: post, step: up, line: party, tier: centre, body: pty_5ty8wm, zh: "绿色左翼联合主席，国民议会议员，2045 年、2049 年连任议席", en: "Co-Chair of the Green Left; kept her seat in the People's Council in 2045 and 2049"}
+      - {when: "2043", kind: event, zh: "在奥斯特蒙德推动新规：难民与本地人排同一条住房队，按年数算", en: "Pressed Oostermond into one housing queue for refugees and residents alike, by years waited"}
+      - {when: "2048", kind: event, zh: "夏天枯水，在讲台上喝完河水进了医院，随后公布化验单", en: "Went to hospital after drinking her glass of river water at the rostrum in a dry summer, then published the laboratory report"}
+      - {when: "2049.11", kind: event, zh: "主张入阁，在党员大会上以四十九比五十一落败", en: "Argued for joining the government and was outvoted at the members' assembly, 49 to 51"}
     party: {zh: "[[pty_5ty8wm]]（2015 年入党）", en: "[[pty_5ty8wm]] (joined 2015)"}
     member_of: [pty_5ty8wm]
     notes:
@@ -721,12 +871,19 @@ cards:
       - {body: pty_5ty8wm, zh: "[[pty_5ty8wm]]总协调人", en: "National Coordinator of the [[pty_5ty8wm]]", since: "2047.06"}
     career:
       - {when: "1995.12", kind: born, zh: "生于[[div_azpk83]]，父母都是大学医院的化验员", en: "Born in [[div_azpk83]]; both parents were laboratory assistants at the university hospital"}
-      - {when: "2014–2019", kind: study, zh: "[[poi_a1v7we]]城市规划专业毕业", en: "Studied town planning at the [[poi_a1v7we]]"}
-      - {when: "2019–2026", zh: "首都公交公司线路规划员", en: "Route planner at the capital's bus and tram company"}
-      - {when: "2026–2034", zh: "绿色左翼奥斯特蒙德支部召集人，靠修自行车维持生活", en: "Convenor of the Green Left's Oostermond branch; lived by repairing bicycles"}
-      - {when: "2034–2046", zh: "[[div_zs28fe]]市议会议员，2042 年起任副市长，主管交通与绿地，把市中心停车位改成树坑", en: "Member of the [[div_zs28fe]] city council; from 2042 Deputy Mayor for transport and green space, turning parking spaces in the centre into tree pits"}
-      - {when: "2046–2047", zh: "连任议员落选，回公交公司做夜班调度", en: "Lost her council seat and went back to the bus company as a night controller"}
-      - {when: "2047.06–今", kind: post, body: pty_5ty8wm, zh: "绿色左翼总协调人，主持协调委员会", en: "National Coordinator of the Green Left, chairing its Coordinating Council"}
+      - {when: "2014–2019", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]城市规划专业毕业", en: "Studied town planning at the [[poi_a1v7we]]"}
+      - {when: "2016", kind: event, body: pty_5ty8wm, zh: "念书时加入[[pty_5ty8wm]]", en: "Joined the [[pty_5ty8wm]] as a student"}
+      - {when: "2019–2026", kind: post, line: state_enterprise, zh: "进首都公交公司当线路规划员，画了七年线路图", en: "Joined the capital's bus and tram company as a route planner and drew its maps for seven years"}
+      - {when: "2026–2034", kind: post, step: level, line: party, tier: local, body: pty_5ty8wm, zh: "绿色左翼奥斯特蒙德支部召集人，没有薪水", en: "Convenor of the Green Left's Oostermond branch, without pay"}
+      - {when: "2026–2034", kind: side, line: service, zh: "靠修自行车维持生活", en: "Lived by repairing bicycles"}
+      - {when: "2034–2042", kind: post, step: level, line: assembly, tier: local, body: div_zs28fe, zh: "[[div_zs28fe]]市议会议员", en: "Member of the [[div_zs28fe]] city council"}
+      - {when: "2042–2046", kind: post, step: up, line: executive, tier: local, body: div_zs28fe, zh: "[[div_zs28fe]]副市长，主管交通与绿地，把市中心停车位改成树坑", en: "Deputy Mayor of [[div_zs28fe]] for transport and green space; turned parking spaces in the centre into tree pits"}
+      - {when: "2044", kind: event, zh: "为一个树坑挨了一只鸡蛋，随后认领了那棵树", en: "Hit by an egg over one of the tree pits, and adopted the tree"}
+      - {when: "2046.05", kind: defeated, zh: "竞选连任市议员落选，副市长一职也随之结束", en: "Lost her council seat, and the deputy mayor's office with it"}
+      - {when: "2046–2047", kind: post, step: down, line: state_enterprise, zh: "回公交公司做夜班调度，天天听司机抱怨", en: "Back at the bus company as a night controller, listening to the drivers' complaints"}
+      - {when: "2047.06–今", kind: post, step: leap, line: party, tier: centre, body: pty_5ty8wm, zh: "绿色左翼总协调人，主持协调委员会；从未在党中央任过职，由夜班调度直接选上", en: "National Coordinator of the Green Left, chairing its Coordinating Council; chosen straight from the night shift, never having held a national post"}
+      - {when: "2049", kind: event, zh: "党员大会议程加到四十一项，她带去一只煮蛋计时器", en: "Brought an egg timer to a members' assembly with forty-one added items on its agenda"}
+      - {when: "2049.11", kind: event, zh: "入阁表决时投反对票，与联合主席相反", en: "Voted against joining the government, the opposite way from the Co-Chair"}
     party: {zh: "[[pty_5ty8wm]]（2016 年入党）", en: "[[pty_5ty8wm]] (joined 2016)"}
     member_of: [pty_5ty8wm]
     notes:
@@ -745,12 +902,18 @@ cards:
       - {body: pty_cx51wx, zh: "[[pty_cx51wx]]发言人", en: "Spokesperson of the [[pty_cx51wx]]", since: "2047.10"}
     career:
       - {when: "2001.05", kind: born, zh: "生于[[div_qt5vs3]]，父亲做抽屉，母亲在邮局分信", en: "Born in [[div_qt5vs3]]; his father made drawers and his mother sorted letters at the post office"}
-      - {when: "2019–2023", kind: study, zh: "[[poi_y00mv9]]信息系统专业毕业", en: "Studied information systems at the [[poi_y00mv9]]"}
-      - {when: "2023–2039", zh: "国家警察系统管理员，2034 年起在首都总局管人像比对系统", en: "System administrator with the National Police; from 2034 ran the face-matching system at headquarters in the capital"}
-      - {when: "2039–2041", zh: "因内部报告里的一句话被调去管打印机，共四百一十台", en: "Transferred to look after the printers, 410 of them, because of one sentence in an internal report"}
-      - {when: "2041–2045", zh: "辞职参选落败，在首都开修理铺修旧电脑，业余为党写代码", en: "Resigned to stand for election and lost; repaired old computers in a shop in the capital and wrote code for the party in his spare time"}
-      - {when: "2045–2047", zh: "国民议会议员，司法与安全委员会委员", en: "Member of the People's Council, on its justice and security committee"}
-      - {when: "2047.10–今", kind: post, body: pty_cx51wx, zh: "开放网络党发言人，仍任国民议会议员，2049 年率党从六席增至十四席", en: "Spokesperson of the Open Net Party, still in the People's Council; led it from six seats to fourteen in 2049"}
+      - {when: "2019–2023", kind: study, body: poi_y00mv9, zh: "[[poi_y00mv9]]信息系统专业毕业", en: "Studied information systems at the [[poi_y00mv9]]"}
+      - {when: "2023–2034", kind: post, line: police, tier: local, zh: "在地方警局维护报案和档案系统，是国家警察的系统管理员", en: "Looked after the reporting and records systems of local stations as a system administrator with the National Police"}
+      - {when: "2034–2039", kind: post, step: up, line: police, tier: centre, body: bld_y0ja1j, zh: "调入首都的[[bld_y0ja1j]]，管人像比对系统", en: "Moved to [[bld_y0ja1j]] in the capital to run the face-matching system"}
+      - {when: "2039–2041", kind: post, step: aside, line: police, tier: centre, body: bld_y0ja1j, zh: "内部报告写了一句系统「认错人的次数比认对的多」，被调去管四百一十台打印机", en: "Put in charge of 410 printers after writing in an internal report that the system was wrong about people more often than right"}
+      - {when: "2041", kind: event, body: pty_cx51wx, zh: "加入刚成立的[[pty_cx51wx]]", en: "Joined the newly founded [[pty_cx51wx]]"}
+      - {when: "2041", kind: resigned, zh: "辞去警察局的工作参选", en: "Left the police to stand for election"}
+      - {when: "2041", kind: defeated, zh: "参选国民议会，全党差一千多票，没有拿到一席", en: "Stood for the People's Council; the party fell a thousand-odd votes short of its first seat"}
+      - {when: "2041–2045", kind: post, step: level, line: business, zh: "在首都开修理铺，修旧电脑", en: "Kept a repair shop for old computers in the capital"}
+      - {when: "2041–2045", kind: side, line: party, body: pty_cx51wx, zh: "业余为开放网络党写代码", en: "Wrote code for the Open Net Party in his spare time"}
+      - {when: "2045–2047", kind: post, step: level, line: assembly, tier: centre, zh: "国民议会议员，司法与安全委员会委员，全党头六席之一", en: "Member of the People's Council, one of the party's first six, on its justice and security committee"}
+      - {when: "2047.10–今", kind: post, step: up, line: party, tier: centre, body: pty_cx51wx, zh: "开放网络党发言人，仍任国民议会议员，2049 年率党从六席增至十四席", en: "Spokesperson of the Open Net Party, still in the People's Council; led it from six seats to fourteen in 2049"}
+      - {when: "2049", kind: event, zh: "执委会暗示手机兼容层可能违规，他回信只写了下载地址", en: "Answered a hint from the Commission that the party's compatibility layer for telephones might break the rules with the address for downloading it"}
     party: {zh: "[[pty_cx51wx]]（2041 年入党）", en: "[[pty_cx51wx]] (joined 2041)"}
     member_of: [pty_cx51wx]
     notes:
@@ -769,12 +932,19 @@ cards:
       - {body: pty_cx51wx, zh: "[[pty_cx51wx]]总协调人", en: "National Coordinator of the [[pty_cx51wx]]", since: "2046.09"}
     career:
       - {when: "1990.02", kind: born, zh: "生于[[div_mm8vn6]]，早产，出生不久双目失明", en: "Born prematurely in [[div_mm8vn6]] and lost her sight soon afterwards"}
-      - {when: "1996–2008", zh: "在首都的盲校寄宿读书，十三岁开始用读屏软件写程序", en: "Boarded at the school for the blind in the capital; wrote programs with a screen reader from the age of thirteen"}
-      - {when: "2008–2013", kind: study, zh: "[[poi_cbs4x8]]逻辑与计算专业毕业", en: "Studied logic and computing at the [[poi_cbs4x8]]"}
-      - {when: "2013–2030", zh: "[[bld_89a6gx]]软件工程师，负责无障碍收听", en: "Software engineer at the [[bld_89a6gx]], in charge of making broadcasts accessible"}
-      - {when: "2030–2041", zh: "自由职业代码审计员，查过铁路售票和医院挂号系统", en: "Freelance code auditor; examined the railway ticketing and hospital booking systems"}
-      - {when: "2041–2046", zh: "开放网络党代码审查组协调人", en: "Coordinator of the Open Net Party's code review group"}
-      - {when: "2046.09–今", kind: post, body: pty_cx51wx, zh: "开放网络党总协调人，主持协调委员会", en: "National Coordinator of the Open Net Party, chairing its Coordinating Council"}
+      - {when: "1996–2008", kind: study, zh: "在首都的盲校寄宿读书，十三岁开始用读屏软件写程序", en: "Boarded at the school for the blind in the capital; wrote programs with a screen reader from the age of thirteen"}
+      - {when: "2008–2013", kind: study, body: poi_cbs4x8, zh: "[[poi_cbs4x8]]逻辑与计算专业毕业", en: "Studied logic and computing at the [[poi_cbs4x8]]"}
+      - {when: "2013–2030", kind: post, line: media, body: org_6enc3q, zh: "进[[org_6enc3q]]当软件工程师，负责无障碍收听", en: "Joined [[org_6enc3q]] as a software engineer, in charge of making broadcasts accessible"}
+      - {when: "2024", kind: event, zh: "每晚的水位播报有了供读屏软件念的文字版", en: "Brought out the nightly water levels in a text that screen readers could speak"}
+      - {when: "2030–2041", kind: post, step: level, line: practice, zh: "离开广播，做自由职业代码审计员，靠听代码找错", en: "Left broadcasting to work as a freelance code auditor, finding mistakes by ear"}
+      - {when: "2033", kind: event, zh: "审查[[org_tn2akt]]的售票系统", en: "Examined the ticketing system of [[org_tn2akt]]"}
+      - {when: "2037", kind: event, zh: "审查医院挂号系统，出的报告有盲文版", en: "Examined the hospital booking system and issued her report in Braille as well"}
+      - {when: "2041", kind: event, body: pty_cx51wx, zh: "加入[[pty_cx51wx]]", en: "Joined the [[pty_cx51wx]]"}
+      - {when: "2041–2046.09", kind: post, step: level, line: party, tier: centre, body: pty_cx51wx, zh: "带志愿者审查政府采购的算法，任开放网络党代码审查组协调人", en: "Led volunteers in examining the algorithms the government buys, as coordinator of the Open Net Party's Code Review Team"}
+      - {when: "2046.09–今", kind: post, step: up, line: party, tier: centre, body: pty_cx51wx, zh: "开放网络党总协调人，主持每月一次的协调委员会", en: "National Coordinator of the Open Net Party, chairing the monthly meetings of its Coordinating Council"}
+      - {when: "2047", kind: event, zh: "在党员大会上敲一口旧船钟催人收尾", en: "Began ringing an old ship's bell at the members' assembly to make speakers stop"}
+      - {when: "2048", kind: event, zh: "首都改铺电车道，给市政厅寄去十四处地砖声音不同的清单", en: "As the capital relaid its tramlines, sent the city hall a list of fourteen places where the new stones sounded different"}
+      - {when: "2049", kind: event, zh: "代码审查组退回七套政府要买的算法", en: "The review team sent back seven algorithms the government meant to buy"}
     party: {zh: "[[pty_cx51wx]]（2041 年入党）", en: "[[pty_cx51wx]] (joined 2041)"}
     member_of: [pty_cx51wx]
     notes:
@@ -793,12 +963,19 @@ cards:
       - {body: pty_9wj207, zh: "[[pty_9wj207]]主席", en: "Chair of the [[pty_9wj207]]", since: "2042.11"}
     career:
       - {when: "1986.10", kind: born, zh: "生于[[div_8cck83]]一户奶农家", en: "Born on a dairy farm in [[div_8cck83]]"}
-      - {when: "2002–2005", kind: study, zh: "农业学校毕业", en: "Trained at an agricultural school"}
-      - {when: "2005–2011", zh: "在一家水闸厂当焊工", en: "Welder at a sluice-gate factory"}
-      - {when: "2011–2017", zh: "父亲中风后回家中农场挤奶，欠银行的债还了六年", en: "Went home to milk on the family farm after her father's stroke and took six years to pay off its debts"}
-      - {when: "2017–2030", zh: "接手农场，养奶牛三十六头", en: "Took over the farm, with thirty-six cows"}
-      - {when: "2030–2042", zh: "[[bld_bxn9nc]]理事兼圩区泵站值班人；2039 年二月风暴中连续开泵五十一小时", en: "Board member of the [[bld_bxn9nc]] and duty pumpman for her polder; in the storm of February 2039 kept the pumps going for fifty-one hours"}
-      - {when: "2042.11–今", kind: post, body: pty_9wj207, zh: "拖拉机围城之后参与创办农民公民运动并任主席，2045 年起兼任国民议会议员", en: "Helped found the Farmers' and Citizens' Movement after the tractor blockade and became its Chair; in the People's Council since 2045"}
+      - {when: "2002–2005", kind: study, zh: "农业学校毕业，学奶牛饲养", en: "Trained in dairy farming at an agricultural school"}
+      - {when: "2005–2011", kind: early, line: manual, zh: "在一家水闸厂当焊工", en: "Welder at a sluice-gate factory"}
+      - {when: "2011–2017", kind: post, line: manual, zh: "父亲中风后回家中农场挤奶，同时还银行的债", en: "Went home to milk on the family farm after her father's stroke, paying off the bank as she went"}
+      - {when: "2017", kind: event, zh: "还清农场欠了六年的银行债", en: "Cleared the farm's debt to the bank after six years"}
+      - {when: "2017–2030", kind: post, step: level, line: manual, zh: "接手农场，养奶牛三十六头，铁门坏了自己焊", en: "Took over the farm, with thirty-six cows, and welded its broken gates herself"}
+      - {when: "2030–2042", kind: post, step: level, line: works, tier: local, body: bld_bxn9nc, zh: "[[bld_bxn9nc]]理事兼圩区泵站值班人，床头装一部老式电话", en: "Board member of the [[bld_bxn9nc]] and duty pumpman for her polder, with an old telephone by the bed"}
+      - {when: "2030–今", kind: side, line: manual, zh: "农场照旧，开会以外的日子自己挤奶", en: "Still has the farm and does the milking on days without meetings"}
+      - {when: "2039.02", kind: event, zh: "二月风暴中连续开泵五十一小时，同年得堤坝十字", en: "Kept the pumps going for fifty-one hours in the February storm; received the Dike Cross that year"}
+      - {when: "2042", kind: event, zh: "开拖拉机进首都抗议削减牛群，原打算待一天", en: "Drove her tractor to the capital against the order to cut the herds, meaning to stay one day"}
+      - {when: "2042", kind: event, body: pty_9wj207, zh: "加入[[pty_9wj207]]", en: "Joined the [[pty_9wj207]]"}
+      - {when: "2042.11–今", kind: post, step: up, line: party, tier: centre, body: pty_9wj207, zh: "拖拉机围城之后参与创办农民公民运动并任主席，2045 年起兼任国民议会议员", en: "Helped found the Farmers' and Citizens' Movement after the tractor blockade and became its Chair; in the People's Council since 2045"}
+      - {when: "2044", kind: event, zh: "同[[org_5pf7pc]]合办「牛棚学徒」，教新来的难民看牛、说梅斯克语", en: "Set up the cowshed apprenticeships with the [[org_5pf7pc]], teaching newly arrived refugees cattle and Meersk"}
+      - {when: "2048", kind: event, zh: "联盟又寄来一本环境新规，拿去垫第三道漏水的闸门", en: "Wedged a third leaking gate with the Union's latest book of environmental rules"}
     party: {zh: "[[pty_9wj207]]（2042 年入党）", en: "[[pty_9wj207]] (joined 2042)"}
     member_of: [pty_9wj207]
     notes:
@@ -819,12 +996,17 @@ cards:
       - {body: pty_9wj207, zh: "[[pty_9wj207]]秘书长", en: "Secretary-General of the [[pty_9wj207]]", since: "2044.03"}
     career:
       - {when: "1999.07", kind: born, zh: "生于[[div_mnng9z]]，家里的农场编号二百零四", en: "Born in [[div_mnng9z]] on farm number 204"}
-      - {when: "2017–2021", kind: study, zh: "[[poi_a1v7we]]会计专业毕业", en: "Studied accountancy at the [[poi_a1v7we]]"}
-      - {when: "2021–2025", zh: "科普曼斯堡一家粮商的审计员", en: "Auditor with a grain dealer in Koopmansborg"}
-      - {when: "2025–2034", zh: "[[poi_t1dwvr]]会计，业余替农户核对补贴申请", en: "Accountant at the [[poi_t1dwvr]]; checked farmers' subsidy claims in his spare time"}
-      - {when: "2034–2042", zh: "[[poi_t1dwvr]]财务主管", en: "Head of finance at the [[poi_t1dwvr]]"}
-      - {when: "2042–2044", zh: "农民公民运动司库，算出奶酪皮与豆子的称重比例，刻在桶底", en: "Treasurer of the Farmers' and Citizens' Movement; worked out how cheese rind and beans are weighed against each other and had the ratio cut in the bottom of the pail"}
-      - {when: "2044.03–今", kind: post, body: pty_9wj207, zh: "农民公民运动秘书长", en: "Secretary-General of the Farmers' and Citizens' Movement"}
+      - {when: "2017–2021", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]会计专业毕业", en: "Studied accountancy at the [[poi_a1v7we]]"}
+      - {when: "2021–2025", kind: post, line: business, zh: "到科普曼斯堡一家粮商当审计员，核对仓单和磅单", en: "Went to a grain dealer in Koopmansborg as an auditor, checking warehouse receipts against weighbridge tickets"}
+      - {when: "2025–2034", kind: post, step: level, line: cooperative, body: poi_t1dwvr, zh: "九百多户社员的奶款由他算，是[[poi_t1dwvr]]的会计", en: "Worked out what each of nine hundred-odd farms was paid for milk, as accountant at the [[poi_t1dwvr]]"}
+      - {when: "2025–2034", kind: side, line: practice, zh: "业余替农户核对补贴申请", en: "Checked farmers' subsidy claims in his spare time"}
+      - {when: "2031", kind: event, zh: "替四十户农家要回补贴里算错的三十一万马克", en: "Recovered 310,000 marks lost by forty farms through mistakes in their subsidy claims"}
+      - {when: "2034–2042", kind: post, step: up, line: cooperative, body: poi_t1dwvr, zh: "[[poi_t1dwvr]]财务主管，年底分红的数目由他报给社员大会", en: "Head of finance at the [[poi_t1dwvr]], who reported the yearly dividend to the members' meeting"}
+      - {when: "2042", kind: event, body: pty_9wj207, zh: "加入[[pty_9wj207]]", en: "Joined the [[pty_9wj207]]"}
+      - {when: "2042–2044", kind: post, step: level, line: party, tier: centre, body: pty_9wj207, zh: "农民公民运动司库，算出奶酪皮与豆子的称重比例，刻在桶底", en: "Treasurer of the Farmers' and Citizens' Movement; worked out how cheese rind and beans are weighed against each other and had the ratio cut in the bottom of the pail"}
+      - {when: "2044.03–今", kind: post, step: up, line: party, tier: centre, body: pty_9wj207, zh: "农民公民运动秘书长；主席说话得罪了人，由他第二天打电话赔礼", en: "Secretary-General of the Farmers' and Citizens' Movement, who telephones the next day to make up with those the Chair has offended"}
+      - {when: "2045", kind: event, zh: "竞选经费不够，用奶酪付印刷费", en: "Short of campaign money, paid the printer in cheese"}
+      - {when: "2050", kind: event, zh: "秋天开始教本党十位议员看预算表", en: "Began in the autumn to teach the movement's ten members to read a budget"}
     party: {zh: "[[pty_9wj207]]（2042 年入党）", en: "[[pty_9wj207]] (joined 2042)"}
     member_of: [pty_9wj207]
     notes:
@@ -843,12 +1025,21 @@ cards:
       - {body: org_6dbwey, zh: "[[org_6dbwey]]主席", en: "President of the [[org_6dbwey]]", since: "2041.10"}
     career:
       - {when: "1989.04", kind: born, zh: "生于[[div_zv7w6z]]，父母在养猪场做工", en: "Born in [[div_zv7w6z]]; his parents worked on a pig farm"}
-      - {when: "2005–2016", zh: "[[poi_amhj2g]]屠宰线工人，2011 年当选车间代表", en: "Worked on a slaughter line in the [[poi_amhj2g]]; elected shop steward in 2011"}
-      - {when: "2016–2024", zh: "食品工人工会林德布鲁克分会书记", en: "Branch secretary of the food workers' union in Lindebroek"}
-      - {when: "2024–2033", zh: "食品工人工会主席；2029 年一次罢工失败，会员走了三成", en: "President of the food workers' union; lost a strike in 2029 and with it three members in ten"}
-      - {when: "2033–2037", zh: "[[org_6dbwey]]平台劳动者事务主任，组织骑手和清洁工", en: "Head of platform workers' affairs at the [[org_6dbwey]], organising couriers and cleaners"}
-      - {when: "2037–2041", zh: "[[org_6dbwey]]副主席", en: "Vice-President of the [[org_6dbwey]]"}
-      - {when: "2041.10–今", kind: post, body: org_6dbwey, zh: "[[org_6dbwey]]主席，2045 年、2049 年代表大会连任；2045 年领导肉厂二十六天罢工", en: "President of the [[org_6dbwey]], re-elected by the congresses of 2045 and 2049; led the twenty-six-day strike at the meat plant in 2045"}
+      - {when: "1995–2005", kind: study, zh: "在[[div_zv7w6z]]念完小学和中学，十六岁离校", en: "Went to school in [[div_zv7w6z]] and left at sixteen"}
+      - {when: "2005–2007", kind: early, line: manual, body: poi_amhj2g, zh: "十六岁进[[poi_amhj2g]]做工，上屠宰线", en: "Went to work on a slaughter line in the [[poi_amhj2g]] at sixteen"}
+      - {when: "2007–2016", kind: post, line: manual, body: poi_amhj2g, zh: "留在[[poi_amhj2g]]的屠宰线上，前后十一年", en: "Stayed on the slaughter line of the [[poi_amhj2g]], eleven years in all"}
+      - {when: "2011–2016", kind: side, line: union, body: poi_amhj2g, zh: "由屠宰线的工友选为车间代表", en: "Shop steward, elected by the others on the line"}
+      - {when: "2012", kind: event, body: pty_dr7ssv, zh: "加入[[pty_dr7ssv]]", en: "Joined the [[pty_dr7ssv]]"}
+      - {when: "2016–2024", kind: post, step: up, line: union, zh: "离开车间，任食品工人工会林德布鲁克分会书记", en: "Left the shop floor to be branch secretary of the food workers' union in Lindebroek"}
+      - {when: "2024–2033", kind: post, step: up, line: union, zh: "食品工人工会主席，罢工失败以后又做了四年", en: "President of the food workers' union, staying on for four years after a lost strike"}
+      - {when: "2029", kind: event, zh: "领导食品工人罢工，失败收场，会员走了三成", en: "Led the food workers into a strike and lost it, and with it three members in ten"}
+      - {when: "2033–2037", kind: post, step: level, line: union, body: org_6dbwey, zh: "组织骑手和清洁工，任[[org_6dbwey]]平台劳动者事务主任", en: "Organised couriers and cleaners as head of platform workers' affairs at the [[org_6dbwey]]"}
+      - {when: "2037–2041", kind: post, step: up, line: union, body: org_6dbwey, zh: "[[org_6dbwey]]副主席，仍管没有工厂的那些行业", en: "Vice-President of the [[org_6dbwey]], still responsible for the trades that have no factory"}
+      - {when: "2041.10–今", kind: post, step: up, line: union, body: org_6dbwey, zh: "[[org_6dbwey]]主席，2045 年、2049 年代表大会连任", en: "President of the [[org_6dbwey]], re-elected by the congresses of 2045 and 2049"}
+      - {when: "2044", kind: event, zh: "接纳新成立的数据标注员工会，这个工会开会从不见面", en: "Admitted the new union of data annotators, whose members never meet in person"}
+      - {when: "2045", kind: event, zh: "领导肉厂二十六天罢工，夜里睡在厂门口的货车上", en: "Led the twenty-six-day strike at the meat plant, sleeping in a van at its gate"}
+      - {when: "2047", kind: event, zh: "开始每月参加一次「加班后」座谈，坐在投了共和主权党的会员旁边", en: "Began going once a month to an After Overtime evening, to sit beside members who had voted for the Sovereignty Party"}
+      - {when: "2049", kind: event, zh: "转岗税只管码头和仓库，在大会上带头嘘河口劳动党主席，第二天同她一起发传单", en: "Led the booing of the Estuary Labour chair at the congress over the limits of the retraining levy and handed out leaflets with her the next day"}
     party: {zh: "[[pty_dr7ssv]]（2012 年入党）", en: "[[pty_dr7ssv]] (joined 2012)"}
     member_of: [pty_dr7ssv]
     notes:
@@ -867,13 +1058,17 @@ cards:
       - {body: org_65js7a, zh: "[[org_65js7a]]会长", en: "President of the [[org_65js7a]]", since: "2043.04"}
     career:
       - {when: "1981.11", kind: born, zh: "生于[[div_e2nrvx]]，父亲是咖啡进口商，在她十二岁那年破产", en: "Born in [[div_e2nrvx]]; her father imported coffee and went bankrupt when she was twelve"}
-      - {when: "2000–2004", kind: study, zh: "[[poi_cbs4x8]]经济系毕业", en: "Studied economics at the [[poi_cbs4x8]]"}
-      - {when: "2004–2012", zh: "[[bld_8a4jew]]场内交易员，做小麦和海盐", en: "Floor trader at the [[bld_8a4jew]], dealing in wheat and sea salt"}
-      - {when: "2012–2021", zh: "在南美洲和东非为一家贸易行收购咖啡", en: "Bought coffee in South America and East Africa for a trading house"}
-      - {when: "2021–2034", zh: "与人合办大宗商品贸易行，做稀土和氢气", en: "Ran her own commodities house with a partner, trading rare earths and hydrogen"}
-      - {when: "2034–2037", zh: "卖出股份，任科普曼斯堡商会会长", en: "Sold her shares and became president of the Koopmansborg chamber"}
-      - {when: "2037–2043", zh: "[[org_65js7a]]理事，主管与工会的框架协议谈判", en: "Board member of the [[org_65js7a]], in charge of the framework talks with the unions"}
-      - {when: "2043.04–今", kind: post, body: org_65js7a, zh: "[[org_65js7a]]会长，2046 年、2049 年连任，理事会改为每月换一座城市召开", en: "President of the [[org_65js7a]], re-elected in 2046 and 2049; moved the monthly board meeting from city to city"}
+      - {when: "1993–2000", kind: study, zh: "科普曼斯堡的中学；家里的钢琴被搬走抵债那年入学", en: "Secondary school in Koopmansborg, begun in the year the family piano was carried off for debt"}
+      - {when: "2000–2004", kind: study, body: poi_cbs4x8, zh: "[[poi_cbs4x8]]经济系毕业", en: "Studied economics at the [[poi_cbs4x8]]"}
+      - {when: "2004–2012", kind: post, line: business, body: bld_8a4jew, zh: "在[[bld_8a4jew]]场内做小麦和海盐，当了八年交易员", en: "Dealt in wheat and sea salt for eight years as a floor trader at the [[bld_8a4jew]]"}
+      - {when: "2012–2021", kind: post, step: level, line: business, zh: "为一家贸易行常驻南美洲和东非收购咖啡，一杯杯试", en: "Bought coffee for a trading house in South America and East Africa, tasting every lot"}
+      - {when: "2021–2034", kind: post, step: level, line: business, zh: "与人合办大宗商品贸易行，做稀土和氢气", en: "Ran her own commodities house with a partner, trading rare earths and hydrogen"}
+      - {when: "2034–2037", kind: post, step: level, line: association, zh: "卖出贸易行的股份，任科普曼斯堡商会会长", en: "Sold her shares in the house and became president of the Koopmansborg chamber"}
+      - {when: "2037–2043", kind: post, step: up, line: association, body: org_65js7a, zh: "[[org_65js7a]]理事，主管每年秋天与工会的框架协议谈判", en: "Board member of the [[org_65js7a]], in charge of each autumn's framework talks with the unions"}
+      - {when: "2043.04–今", kind: post, step: up, line: association, body: org_65js7a, zh: "[[org_65js7a]]会长，2046 年、2049 年连任，代表两万八千家企业", en: "President of the [[org_65js7a]], which speaks for 28,000 firms; re-elected in 2046 and 2049"}
+      - {when: "2044", kind: event, zh: "理事会改为每月换一座城市召开，先去看当地倒闭的一家厂", en: "Moved the monthly board meeting from city to city, starting each time with a local factory that had closed"}
+      - {when: "2047", kind: event, zh: "反对恢复边境抽查，算出每辆卡车多停二十分钟，全国一年多付四亿马克", en: "Opposed the return of border checks with a sum: twenty minutes more for every lorry would cost the country 400 million marks a year"}
+      - {when: "2049", kind: event, zh: "同工会谈到凌晨，船上没有了咖啡，用煎锅炒了一包生豆", en: "Roasted green beans in the galley's frying pan when the coffee ran out during the night talks with the unions"}
     party: {zh: "无党派", en: "No party"}
     notes:
       zh: "四种旧货币之间的汇率，利斯贝特·贝尔斯曼至今能一口气算到小数点后三位，可惜 2030 年以后再也没有人问她了，只有孙子拿来当戏法看。父亲破产那年，家里的钢琴被搬走，她记住了搬运工的工钱是多少。咖啡她含一口就吐掉，报得出产地和在海上走了多少天，理事会里有人不服，蒙住袋子考她，至今没有赢过。做贸易三十年，她看重说话算数，搬去大公国避税的会员来请她吃饭，她照去，账单各付各的。去年工会谈判拖到凌晨，运河船上没有了咖啡，她从手提包里拿出一包生豆，用船上的煎锅炒了。"
@@ -893,12 +1088,17 @@ cards:
       - {body: org_x6gd5r, zh: "[[org_x6gd5r]]会长", en: "Chair of the [[org_x6gd5r]]", since: "2042.06"}
     career:
       - {when: "1995.08", kind: born, zh: "生于[[div_zphewg]]，父母经营一间自行车铺", en: "Born in [[div_zphewg]]; his parents kept a bicycle shop"}
-      - {when: "2013–2018", kind: study, zh: "[[poi_y00mv9]]微电子专业毕业", en: "Studied microelectronics at the [[poi_y00mv9]]"}
-      - {when: "2018–2022", zh: "在日本九州一座晶圆厂做蚀刻工程师", en: "Etch engineer at a wafer fab in Kyushu, Japan"}
-      - {when: "2022–2031", zh: "[[poi_x7976p]]良率工程师、制程经理", en: "Yield engineer and then process manager at [[poi_x7976p]]"}
-      - {when: "2031–2038", zh: "[[poi_vq2mxb]]筹建组组长，2034 年投产后任副厂长；2036 年回用水管接错，停产四天，负责任降职一级", en: "Led the team preparing [[poi_vq2mxb]] and became deputy manager when it opened in 2034; demoted a grade in 2036 when a wrongly joined recycling pipe stopped production for four days"}
-      - {when: "2038–2042", zh: "[[org_x6gd5r]]用水委员会主任", en: "Head of the water committee of the [[org_x6gd5r]]"}
-      - {when: "2042.06–今", kind: post, body: org_x6gd5r, zh: "[[org_x6gd5r]]会长，四次连任；让各厂每天公布回用水比例", en: "Chair of the [[org_x6gd5r]], four times re-elected; had the fabs post their water reuse rate every day"}
+      - {when: "2013–2018", kind: study, body: poi_y00mv9, zh: "[[poi_y00mv9]]微电子专业毕业", en: "Studied microelectronics at the [[poi_y00mv9]]"}
+      - {when: "2018–2022", kind: post, line: business, zh: "在日本九州一座晶圆厂做蚀刻工程师", en: "Etch engineer at a chip plant in Kyushu, Japan"}
+      - {when: "2022–2027", kind: post, step: level, line: business, body: poi_x7976p, zh: "回国进[[poi_x7976p]]当良率工程师，查每批硅片坏在哪一道工序", en: "Came home to [[poi_x7976p]] as a yield engineer, tracing which step had spoiled each batch of wafers"}
+      - {when: "2027–2031", kind: post, step: up, line: business, body: poi_x7976p, zh: "四个班的参数都要他签字，任[[poi_x7976p]]制程经理", en: "Signed the settings of all four shifts as process manager at [[poi_x7976p]]"}
+      - {when: "2031–2034", kind: post, step: up, line: business, body: poi_vq2mxb, zh: "[[poi_vq2mxb]]筹建组组长，从打桩管到投产，前后三年", en: "Led the team preparing [[poi_vq2mxb]] for three years, from the piling to the opening"}
+      - {when: "2033", kind: event, body: pty_ckkze7, zh: "加入[[pty_ckkze7]]", en: "Joined the [[pty_ckkze7]]"}
+      - {when: "2034–2036", kind: post, step: up, line: business, body: poi_vq2mxb, zh: "[[poi_vq2mxb]]副厂长", en: "Deputy manager of [[poi_vq2mxb]]"}
+      - {when: "2036–2038", kind: post, step: down, line: business, body: poi_vq2mxb, zh: "手下接错回用水管，停产四天，负责任降职一级，仍在二号厂；事故报告由他自己写", en: "Demoted a grade, but kept on at the same plant, after his staff joined a recycling pipe wrongly and stopped production for four days; wrote the accident report himself"}
+      - {when: "2038–2042", kind: post, step: up, line: association, body: org_x6gd5r, zh: "[[org_x6gd5r]]用水委员会主任，常去斯万布鲁格听水文学的课", en: "Head of the water committee of the [[org_x6gd5r]]; went to lectures on hydrology in Swaanbrugge"}
+      - {when: "2042.06–今", kind: post, step: up, line: association, body: org_x6gd5r, zh: "[[org_x6gd5r]]会长，四次连任；让各厂每天公布回用水比例", en: "Chair of the [[org_x6gd5r]], four times re-elected; had the chip plants post their water reuse rate every day"}
+      - {when: "2044", kind: event, zh: "把协会会议楼的走廊加宽两米，供各厂工程师站着说话", en: "Widened the corridor of the association's conference floor by two metres so that engineers from rival firms could stand and talk"}
     party: {zh: "[[pty_ckkze7]]（2033 年入党）", en: "[[pty_ckkze7]] (joined 2033)"}
     member_of: [pty_ckkze7]
     notes:
@@ -919,12 +1119,19 @@ cards:
       - {body: org_0hb7qc, zh: "[[org_0hb7qc]]主席", en: "Chair of the [[org_0hb7qc]]", since: "2037.03"}
     career:
       - {when: "1982.03", kind: born, zh: "生于[[div_vvffjc]]，家里七代种土豆", en: "Born in [[div_vvffjc]], seventh generation of a potato-growing family"}
-      - {when: "1998–2002", kind: study, zh: "农业学校毕业", en: "Trained at an agricultural school"}
-      - {when: "2002–2010", zh: "随父亲种地；2009 年左手被收获机绞伤，失去三根手指", en: "Farmed with his father; lost three fingers of his left hand in a harvester in 2009"}
-      - {when: "2010–2025", zh: "在梅伦迪克独自经营四十二公顷土豆田", en: "Ran forty-two hectares of potatoes on his own at Mölendiek"}
-      - {when: "2025–2031", zh: "[[org_0hb7qc]]菜农与土豆分部主任", en: "Head of the vegetable and potato section of the [[org_0hb7qc]]"}
-      - {when: "2031–2037", zh: "[[org_0hb7qc]]副主席，2037 年起诉种业公司的诉状由其签字", en: "Vice-Chair of the [[org_0hb7qc]]; his signature is on the suit brought against the seed company in 2037"}
-      - {when: "2037.03–今", kind: post, body: org_0hb7qc, zh: "[[org_0hb7qc]]主席，四次连任；种子官司打到 2046 年，判决准许农民自留自种", en: "Chair of the [[org_0hb7qc]], four times re-elected; the seed case ran until 2046, when the court let farmers sow what they had saved"}
+      - {when: "1988–1998", kind: study, zh: "索尔特科格县的村校和中学，秋天放假收土豆", en: "Village and secondary school in Soltkoog County, with the autumn holidays spent lifting potatoes"}
+      - {when: "1998–2002", kind: study, zh: "农业学校毕业，学大田作物", en: "Trained in arable farming at an agricultural school"}
+      - {when: "2002–2009.09", kind: post, line: manual, zh: "随父亲在索尔特科格县种土豆，做家里的第七代", en: "Farmed potatoes with his father in Soltkoog County, the seventh generation to do so"}
+      - {when: "2009.09–2010.03", kind: sick, zh: "左手被收获机绞伤，失去三根手指，养了一个冬天", en: "Lost three fingers of his left hand in a harvester and spent the winter recovering"}
+      - {when: "2010–2025", kind: post, step: level, line: manual, zh: "伤好后在梅伦迪克独自经营四十二公顷土豆田", en: "Once recovered, ran forty-two hectares of potatoes on his own at Mölendiek"}
+      - {when: "2025–2031", kind: post, step: level, line: association, body: org_0hb7qc, zh: "替会员统一买种薯，任[[org_0hb7qc]]菜农与土豆分部主任", en: "Bought seed potatoes for the members in bulk as head of the vegetable and potato section of the [[org_0hb7qc]]"}
+      - {when: "2031–2037", kind: post, step: up, line: association, body: org_0hb7qc, zh: "[[org_0hb7qc]]副主席，为种子的事同律师一起准备了官司", en: "Vice-Chair of the [[org_0hb7qc]], preparing the seed case with its lawyers"}
+      - {when: "2037", kind: event, zh: "在起诉种业公司的诉状上签字，争的是农民能不能自留种子", en: "Signed the suit against the seed company over whether farmers may keep their own seed"}
+      - {when: "2037.03–今", kind: post, step: up, line: association, body: org_0hb7qc, zh: "[[org_0hb7qc]]主席，四次连任，会员来电问能不能下种也由他听", en: "Chair of the [[org_0hb7qc]], four times re-elected; still takes calls from members asking whether they can plant"}
+      - {when: "2038", kind: event, zh: "带到法庭的一袋土豆发了芽，法官叫人搬到走廊", en: "The sack of potatoes he had brought to court sprouted, and the judge had it moved to the corridor"}
+      - {when: "2042", kind: event, zh: "会里一半年轻人开拖拉机进首都，他不跟去也不拦，只催还水泵", en: "Neither joined nor stopped the young members who drove to the capital, but asked for the pumps back"}
+      - {when: "2046", kind: event, zh: "种子官司打了九年，判决准许农民自留自种；同年得弗卢特功绩章", en: "After nine years the court let farmers sow what they had saved; received the Vloet Medal of Merit that year"}
+      - {when: "2048", kind: event, zh: "夏天枯水，与绿色左翼一同反对晶圆厂多用水", en: "Sided with the Green Left against the chip plants' demand for water in the dry summer"}
     party: {zh: "无党派", en: "No party"}
     notes:
       zh: "打了九年的种子官司，起因是埃弗特·迪克许斯从自家地窖里拿出来的一袋土豆，他把那袋子也带上了法庭，发了芽，法官让人搬到走廊里去。判决下来，他说赢了一半，然后回家把另一半种完。左手少了三根手指，不妨碍他开锁，他那把铜钥匙磨得最亮。会员打电话来问能不能下种，他叫人抓一把土贴着话筒捏碎，听完便说再等三天，或者马上去。八年前会里一半年轻人开着拖拉机进首都，后来另办了党，他没有跟去，也没有拦，只提醒他们把借走的水泵还回来，还欠一台。"
@@ -945,12 +1152,19 @@ cards:
       - {body: org_5pf7pc, zh: "[[org_5pf7pc]]总会议长", en: "Moderator of the [[org_5pf7pc]]", since: "2047.05"}
     career:
       - {when: "1986.06", kind: born, zh: "生于[[div_ahypyy]]，父亲看灯塔，祖父死于海难", en: "Born in [[div_ahypyy]]; her father kept a lighthouse and her grandfather was lost at sea"}
+      - {when: "1998–2004", kind: study, zh: "罗德克利弗的中学，周末才回灯塔", en: "Secondary school in Roodeklif, going home to the lighthouse at weekends"}
       - {when: "2004–2010", kind: study, zh: "斯万布鲁格神学院毕业", en: "Trained at the theological college in Swaanbrugge"}
-      - {when: "2010–2019", zh: "2010 年按立为牧师，任[[div_p16rp9]]一处村堂会牧师", en: "Ordained in 2010; minister of a village congregation near [[div_p16rp9]]"}
-      - {when: "2019–2030", zh: "[[div_bcyqa2]]港口牧师，常在夜里登外国船探访船员", en: "Harbour minister at [[div_bcyqa2]], often boarding foreign ships at night to visit the crews"}
-      - {when: "2030–2039", zh: "管理教会在[[div_bcyqa2]]的难民安置所", en: "Managed the church's refugee centre in [[div_bcyqa2]]"}
-      - {when: "2039–2047", zh: "回乡村堂会任牧师，2043 年起为总会议成员", en: "Returned to a village congregation; member of the General Synod from 2043"}
-      - {when: "2047.05–今", kind: post, body: org_5pf7pc, zh: "[[org_5pf7pc]]总会议长，任期至 2051 年", en: "Moderator of the [[org_5pf7pc]]; her term runs until 2051"}
+      - {when: "2010", kind: event, zh: "按立为归正教会牧师", en: "Ordained a minister of the Reformed Church"}
+      - {when: "2010–2019", kind: post, line: clergy, zh: "[[div_p16rp9]]一处村堂会牧师，会众多半是渔民家庭", en: "Minister of a village congregation near [[div_p16rp9]], most of it fishing families"}
+      - {when: "2019–2030", kind: post, step: level, line: clergy, zh: "常在夜里登外国船探访船员，任[[div_bcyqa2]]港口牧师", en: "Often boarded foreign ships at night to visit the crews, as harbour minister at [[div_bcyqa2]]"}
+      - {when: "2030–2039", kind: post, step: level, line: clergy, zh: "上岸管理教会在[[div_bcyqa2]]的难民安置所，前后九年", en: "Came ashore to manage the church's refugee centre in [[div_bcyqa2]] for nine years"}
+      - {when: "2034", kind: event, zh: "安置所改由归正教会与天主教会合办，两家合用一间厨房", en: "The centre became a joint one with the Catholic Church, with a single kitchen"}
+      - {when: "2039–2047", kind: post, step: level, line: clergy, zh: "离开港口，回乡间一处村堂会任牧师", en: "Left the port for the countryside and a village congregation again"}
+      - {when: "2043–2047", kind: side, line: clergy, body: org_5pf7pc, zh: "总会议成员，每年到奥斯特蒙德开会", en: "Member of the General Synod, travelling to Oostermond for its sessions"}
+      - {when: "2047.05–今", kind: post, step: up, line: clergy, body: org_5pf7pc, zh: "[[org_5pf7pc]]总会议长，任期至 2051 年", en: "Moderator of the [[org_5pf7pc]]; her term runs until 2051"}
+      - {when: "2047", kind: event, zh: "主持[[cfl_szfpnt]]中「盖斯耶号」遇难者的追思会，在帐篷外淋雨把悼词又念一遍", en: "Led the memorial service for the Geesje, lost in the [[cfl_szfpnt]], and read the address again in the rain to those outside the tent"}
+      - {when: "2048", kind: event, zh: "同[[bld_mgj1f1]]的人一起在沿海各堂试钟", en: "Tested the bells of the coastal churches with staff of the [[bld_mgj1f1]]"}
+      - {when: "2049", kind: event, zh: "有人要求冻结难民配额，她在讲坛上念 1571 年以来逃到本地的外乡人名单", en: "Answered the demand to freeze the refugee quota by reading from the pulpit the strangers who had found refuge here since 1571"}
     party: {zh: "无党派", en: "No party"}
     notes:
       zh: "明年五月任期一满，安特耶·凯尔克马就回村里去，行李里最重的是一只教堂的旧钟锤。她做了十一年港口牧师，学会用七种语言说「你的家人知道你在这里吗」。上任半年遇上「盖斯耶号」沉没，追思会来的人太多，她在帐篷外面淋着雨把悼词又念了一遍。她外套里缝着一只防水口袋，从前放登船证，如今放各村堂会报上来的名字，她说纸一湿，人就丢了第二回。冻结难民配额那个月她念外乡人名单，有长老写信抗议，说讲坛不是户籍处，她回了信，信里附上那位长老家的姓，排在第二十七个。"
@@ -969,13 +1183,19 @@ cards:
       - {body: org_y7p6kn, zh: "[[org_y7p6kn]]主席", en: "President of the [[org_y7p6kn]]", since: "2041.03"}
     career:
       - {when: "1978.09", kind: born, zh: "生于[[div_fepwz1]]，父亲是军营厨师，九个孩子中排行第八", en: "Born in [[div_fepwz1]], eighth of the nine children of an army cook"}
-      - {when: "1996–2003", zh: "在[[div_qm7byj]]的修院读哲学和神学", en: "Studied philosophy and theology at the seminary in [[div_qm7byj]]"}
-      - {when: "2003–2007", zh: "2003 年晋铎，任[[div_b20ab6]]副本堂", en: "Ordained priest in 2003; curate in [[div_b20ab6]]"}
-      - {when: "2007–2010", zh: "在罗马攻读教会法", en: "Studied canon law in Rome"}
-      - {when: "2010–2022", zh: "[[div_0dcy4f]]本堂神父，与归正教会合用一间暖气房过冬", en: "Parish priest in [[div_0dcy4f]]; shared one heated room with the Reformed congregation in winter"}
-      - {when: "2022–2033", zh: "斯滕堡教区副主教；2027 年公布教区隐瞒多年的虐待案卷，与两位老主教反目", en: "Vicar general of the diocese of Steenborg; in 2027 published abuse files the diocese had long concealed, which cost him the friendship of two old bishops"}
-      - {when: "2033–2041", zh: "斯滕堡教区主教", en: "Bishop of Steenborg"}
-      - {when: "2041.03–今", kind: post, body: org_y7p6kn, zh: "[[org_y7p6kn]]主席，仍任斯滕堡教区主教", en: "President of the [[org_y7p6kn]], still Bishop of Steenborg"}
+      - {when: "1984–1996", kind: study, zh: "海德坎普的教会小学和中学，校服轮到他已经传过三个哥哥", en: "Church schools in Heidekamp, in a uniform three brothers had worn before him"}
+      - {when: "1996–2003", kind: study, zh: "在[[div_qm7byj]]的修院读哲学和神学", en: "Studied philosophy and theology at the seminary in [[div_qm7byj]]"}
+      - {when: "2003", kind: event, zh: "晋铎，成为斯滕堡教区神父", en: "Ordained priest for the diocese of Steenborg"}
+      - {when: "2003–2007", kind: post, line: clergy, zh: "[[div_b20ab6]]副本堂，头一份差事是堂区的丧事", en: "Curate in [[div_b20ab6]], where he was given the funerals first"}
+      - {when: "2007–2010", kind: study, zh: "在罗马攻读教会法", en: "Studied canon law in Rome"}
+      - {when: "2010–2022", kind: post, step: up, line: clergy, zh: "[[div_0dcy4f]]本堂神父，与归正教会合用一间暖气房过冬", en: "Parish priest in [[div_0dcy4f]]; shared one heated room with the Reformed congregation in winter"}
+      - {when: "2022–2033", kind: post, step: up, line: clergy, zh: "斯滕堡教区副主教，管人事和案卷", en: "Vicar general of the diocese of Steenborg, in charge of its clergy and its files"}
+      - {when: "2027", kind: event, zh: "公布教区隐瞒多年的虐待案卷，与两位老主教反目", en: "Published abuse files the diocese had long concealed, which cost him the friendship of two old bishops"}
+      - {when: "2033–2041", kind: post, step: up, line: clergy, zh: "由副主教升任斯滕堡教区主教，主教府的厨房星期四归他用", en: "Raised from vicar general to Bishop of Steenborg, with the use of the palace kitchen on Thursdays"}
+      - {when: "2041.03–今", kind: post, step: up, line: clergy, body: org_y7p6kn, zh: "[[org_y7p6kn]]主席，仍任斯滕堡教区主教", en: "President of the [[org_y7p6kn]], still Bishop of Steenborg"}
+      - {when: "2043", kind: event, zh: "反对放宽安乐死年龄，输了表决，主教团转而开办安宁病房", en: "Opposed a lower age for euthanasia and lost the vote; the bishops opened hospices of their own"}
+      - {when: "2049", kind: event, zh: "各堂区一年认领两千四百户难民，内政部派人来学", en: "The parishes sponsored 2,400 refugee families in a year, and the interior ministry sent people to learn how"}
+      - {when: "2050", kind: event, zh: "因讲道太长被人数落，带厨房计时器上讲坛，响了三次", en: "Scolded at carnival for long sermons, took a kitchen timer into the pulpit; it rang three times"}
     party: {zh: "无党派", en: "No party"}
     notes:
       zh: "狂欢节最后一天，皮特尔·范林德博斯站在市政厅台阶上听人骂他，手里拿着评分牌，去年给了一位陶瓷女工九分，扣掉的一分是因为韵脚重复。被骂得最多的是讲道太长，今年他带了一只厨房计时器上讲坛，响了三次。他父亲是军营厨师，家里九个孩子，因此他问认领难民的家庭，先问锅有多大。星期四主教府的厨房归他，他照父亲的方子一锅煮六十人的扁豆，盐总是不够，神父们都自己带着盐来。2027 年他公布过教区的旧案卷，有位老主教到死没有再同他握手，那只伸出去的手他说至今还记得凉。"
@@ -993,12 +1213,16 @@ cards:
       - {body: org_qbtq5a, zh: "[[org_qbtq5a]]总编辑", en: "Editor-in-Chief of the [[org_qbtq5a]]", since: "2044.09"}
     career:
       - {when: "1994.01", kind: born, zh: "生于[[div_4pvwez]]，父亲开渡轮，母亲在中学教数学", en: "Born in [[div_4pvwez]]; her father was a ferry skipper and her mother taught mathematics at a secondary school"}
-      - {when: "2012–2017", kind: study, zh: "[[poi_cbs4x8]]统计学专业毕业", en: "Studied statistics at the [[poi_cbs4x8]]"}
-      - {when: "2017–2021", zh: "国家统计局抽样员，负责物价调查", en: "Sampling officer at the national statistics office, working on the price survey"}
-      - {when: "2021–2030", zh: "[[org_qbtq5a]]数据记者，2024 年因一篇算错失业率的报道公开道歉", en: "Data reporter at the [[org_qbtq5a]]; apologised in print in 2024 for a story that got the unemployment rate wrong"}
-      - {when: "2030–2038", zh: "[[org_qbtq5a]]核算编辑，设立「我们算错了」栏", en: "Checking editor of the [[org_qbtq5a]]; started the column \"We Got It Wrong\""}
-      - {when: "2038–2044", zh: "[[org_qbtq5a]]副总编辑，2043 年主管监控软件出口案的核实", en: "Deputy editor of the [[org_qbtq5a]]; in 2043 oversaw the checking of the surveillance software story"}
-      - {when: "2044.09–今", kind: post, body: org_qbtq5a, zh: "[[org_qbtq5a]]总编辑", en: "Editor-in-Chief of the [[org_qbtq5a]]"}
+      - {when: "2012–2017", kind: study, body: poi_cbs4x8, zh: "[[poi_cbs4x8]]统计学专业毕业", en: "Studied statistics at the [[poi_cbs4x8]]"}
+      - {when: "2017–2021", kind: post, line: finance, tier: centre, zh: "国家统计局抽样员，负责物价调查，定哪些店铺要去抄价", en: "Sampling officer at the national statistics office, choosing the shops for the price survey"}
+      - {when: "2021–2030", kind: post, step: level, line: media, body: org_qbtq5a, zh: "进[[org_qbtq5a]]当数据记者，写就业、物价和选举的数字", en: "Joined the [[org_qbtq5a]] as a data reporter, writing on jobs, prices and election figures"}
+      - {when: "2024", kind: event, zh: "把失业率的分母弄反，多报两万人，公开道歉", en: "Apologised in print for turning a fraction upside down and adding twenty thousand to the unemployed"}
+      - {when: "2030–2038", kind: post, step: up, line: media, body: org_qbtq5a, zh: "[[org_qbtq5a]]核算编辑，设立「我们算错了」栏", en: "Checking editor of the [[org_qbtq5a]]; started the column 'We Got It Wrong'"}
+      - {when: "2038–2044", kind: post, step: up, line: media, body: org_qbtq5a, zh: "调查报道和数字核对归她管，任[[org_qbtq5a]]副总编辑", en: "Ran investigations and the checking of figures as deputy editor of the [[org_qbtq5a]]"}
+      - {when: "2043", kind: event, zh: "主管监控软件出口案的核实，账单逐张重算", en: "Oversaw the checking of the surveillance software story, with every invoice added up again"}
+      - {when: "2044.09–今", kind: post, step: up, line: media, body: org_qbtq5a, zh: "[[org_qbtq5a]]总编辑，要新记者随头一篇稿子附纸写明数字可能错在哪一头", en: "Editor-in-Chief of the [[org_qbtq5a]]; has new reporters state with a first article which way its figure could be wrong"}
+      - {when: "2047", kind: event, zh: "[[cfl_szfpnt]]期间与[[org_6z0342]]交换头版，收到两千封退订信", en: "Exchanged front pages with [[org_6z0342]] during the [[cfl_szfpnt]] and received two thousand cancellations"}
+      - {when: "2049.11", kind: event, zh: "大选夜推迟四十分钟公布结果，等最后三座城市的误差算完", en: "Held back the election result for forty minutes until the margin of error for the last three cities had been worked out"}
     party: {zh: "无党派", en: "No party"}
     notes:
       zh: "「我们算错了」栏里的第一条更正，写的是诺尔·斯特龙斯马自己的名字：她当记者时把失业率的分母弄反了，多报了两万人。大选夜别家都在八点宣布结果，她让全编辑部等，四十分钟里有人啃完了一整盒铅笔，她在算最后三座城市的误差。新记者交头一篇稿子，得附一张纸，写明这个数字若是错了，会错在哪一头，有人附的纸比正文还长。总统打来电话催，她请对方先说自己是从哪里听来的数。她的办公桌上没有电脑，只有一把计算尺，编辑们说那是装样子，直到有一次停电，版面照样按时付印。"
@@ -1016,13 +1240,19 @@ cards:
       - {body: org_jj54qb, zh: "[[org_jj54qb]]执行主任", en: "Executive Director of the [[org_jj54qb]]", since: "2043.11"}
     career:
       - {when: "1985.10", kind: born, zh: "生于[[div_c14dda]]，母亲替养老金署处理申诉信", en: "Born in [[div_c14dda]]; her mother answered complaints for the pensions office"}
-      - {when: "2001–2004", zh: "假期在养老金署帮母亲拆申诉信", en: "Opened letters of appeal with her mother at the pensions office in the holidays"}
-      - {when: "2004–2010", kind: study, zh: "[[poi_a1v7we]]法律系毕业", en: "Studied law at the [[poi_a1v7we]]"}
-      - {when: "2010–2016", zh: "利赫特费尔德一家律师行的合同律师，替芯片公司写保密协议", en: "Contract lawyer with a firm in Lichtveld, drafting secrecy agreements for chip companies"}
-      - {when: "2016–2029", zh: "在[[div_5rx1zd]]开业，专办租客与劳工案件", en: "Practised on her own in [[div_5rx1zd]], for tenants and workers"}
-      - {when: "2029–2041", zh: "替一位被算法拒发养老金的老人连打十二年官司，2041 年胜诉", en: "Fought for twelve years for an old man refused his pension by an algorithm; won in 2041"}
-      - {when: "2041–2043", zh: "参与创办[[org_jj54qb]]，任首席律师；2043 年替公司门口的抗议者辩护", en: "Helped found the [[org_jj54qb]] as its chief lawyer; defended the protesters outside the company's gates in 2043"}
-      - {when: "2043.11–今", kind: post, body: org_jj54qb, zh: "[[org_jj54qb]]执行主任", en: "Executive Director of the [[org_jj54qb]]"}
+      - {when: "1997–2004", kind: study, zh: "利赫特费尔德的中学，每天从[[div_c14dda]]坐火车来回", en: "Secondary school in Lichtveld, by train each day from [[div_c14dda]]"}
+      - {when: "2001–2004", kind: early, line: service, zh: "假期在母亲上班的养老金署拆申诉信", en: "Opened letters of appeal in the holidays at the pensions office where her mother worked"}
+      - {when: "2004–2010", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]法律系毕业", en: "Studied law at the [[poi_a1v7we]]"}
+      - {when: "2010–2016", kind: post, line: practice, zh: "替芯片公司写保密协议，是利赫特费尔德一家律师行的合同律师", en: "Drafted secrecy agreements for chip companies as a contract lawyer with a firm in Lichtveld"}
+      - {when: "2016–2041", kind: post, step: level, line: practice, zh: "在[[div_5rx1zd]]自己开业，专办租客与劳工案件，不再接芯片公司的活", en: "Practised on her own in [[div_5rx1zd]], for tenants and workers and no longer for chip companies"}
+      - {when: "2029", kind: event, zh: "接下一位老人的案子：算法拒发了他的养老金", en: "Took on the case of an old man refused his pension by an algorithm"}
+      - {when: "2041", kind: event, zh: "养老金案打了十二年，胜诉时当事人九十一岁", en: "Won the pension case after twelve years, when her client was ninety-one"}
+      - {when: "2041–2043", kind: post, step: level, line: association, body: org_jj54qb, zh: "参与创办[[org_jj54qb]]，任首席律师，本钱出自那笔养老金赔偿", en: "Helped found the [[org_jj54qb]] on a share of the pension award and became its chief lawyer"}
+      - {when: "2043", kind: event, zh: "替公司门口的抗议者辩护，四十天里自己站了三十一天", en: "Defended the protesters outside the software company's gates and stood with them on thirty-one of the forty days"}
+      - {when: "2043.11–今", kind: post, step: up, line: association, body: org_jj54qb, zh: "[[org_jj54qb]]执行主任，手下四十三名职员和约一万两千名志愿者", en: "Executive Director of the [[org_jj54qb]], with a staff of forty-three and some twelve thousand volunteers"}
+      - {when: "2045", kind: event, zh: "退回一家芯片公司的两百万马克捐款，附上四百张给员工的小额表格", en: "Returned a chip firm's gift of two million marks with four hundred forms for its staff to give small sums themselves"}
+      - {when: "2047", kind: event, zh: "开放网络党有人要她删报告里的一段，她把往来邮件全部公布", en: "Published the whole exchange when people in the Open Net Party wanted a passage cut from a report"}
+      - {when: "2049", kind: event, zh: "大选前当着一百位市民拆解计票软件，用了十一个小时", en: "Before the election, had the vote-counting software taken apart in front of a hundred citizens, which took eleven hours"}
     party: {zh: "无党派", en: "No party"}
     notes:
       zh: "抗议的四十天里，格雷特耶·弗里坎普在公司门口站了三十一天，缺的九天在法庭上。她年轻时替芯片公司写保密协议，条款哪里藏着暗门，看两页就摸得出来，她说这是还债。看长合同，她把纸一页页贴成长条，挂在走廊墙上，说藏东西的人料不到有人会退后两步看。基金会成立的本钱来自一桩打了十二年的养老金官司，当事人等到判决时已经九十一岁，用头一个月补发的钱请她吃了煎饼。党里有人想改她的报告，她把往来邮件全公布了，连自己发火时写错的两个字也没有改。"
@@ -1040,13 +1270,20 @@ cards:
       - {body: org_9vptz5, zh: "[[org_9vptz5]]会长", en: "President of the [[org_9vptz5]]", since: "2042.09"}
     career:
       - {when: "1980.07", kind: born, zh: "生于[[div_gs4v4c]]，父亲是开闸工", en: "Born in [[div_gs4v4c]]; his father was a lock-hand"}
-      - {when: "1996–1999", zh: "课余替父亲开闸，记水位", en: "Worked the sluice for his father after school and logged the water level"}
-      - {when: "1999–2004", kind: study, zh: "[[poi_a1v7we]]水利工程专业毕业", en: "Studied hydraulic engineering at the [[poi_a1v7we]]"}
-      - {when: "2004–2013", zh: "[[div_r4chm0]]泵站技术员、站长", en: "Engineer and then superintendent of a pumping station at [[div_r4chm0]]"}
-      - {when: "2013–2019", zh: "受聘在孟加拉国参加海堤工程", en: "Worked under contract on sea embankments in Bangladesh"}
-      - {when: "2019–2034", zh: "[[bld_mgj1f1]]堤防检查处工程师、处长", en: "Engineer and then head of dike inspection at the [[bld_mgj1f1]]"}
-      - {when: "2034–2042", zh: "[[bld_mgj1f1]]副总工程师；2039 年二月风暴前要求加高的一段外堤未获拨款，风暴后公开批评财政部", en: "Deputy chief engineer of the [[bld_mgj1f1]]; publicly criticised the finance department after the storm of February 2039 for refusing money for a stretch of outer dike he had wanted raised"}
-      - {when: "2042.09–今", kind: post, body: org_9vptz5, zh: "退休后当选[[org_9vptz5]]会长，2046 年、2050 年连任；2049 年指出弗卢特大坝混凝土老化", en: "Elected President of the [[org_9vptz5]] on retiring; re-elected in 2046 and 2050; in 2049 reported that the concrete of the Vloet Dam was ageing"}
+      - {when: "1996–1999", kind: study, zh: "在[[div_gs4v4c]]念中学最后三年", en: "Last three years of secondary school in [[div_gs4v4c]]"}
+      - {when: "1996–1999", kind: early, line: manual, zh: "课余替父亲开闸，记水位", en: "Worked the sluice for his father after school and logged the water level"}
+      - {when: "1999–2004", kind: study, body: poi_a1v7we, zh: "[[poi_a1v7we]]水利工程专业毕业", en: "Studied hydraulic engineering at the [[poi_a1v7we]]"}
+      - {when: "2004–2008", kind: post, line: works, tier: local, zh: "在[[div_r4chm0]]一处泵站检修水泵和柴油机，是站里的技术员", en: "Maintained the pumps and diesels of a pumping station at [[div_r4chm0]] as its engineer"}
+      - {when: "2008–2013", kind: post, step: up, line: works, tier: local, zh: "同一泵站站长，夜里什么时候开泵由他定", en: "Superintendent of the same station, who decided when to pump at night"}
+      - {when: "2013–2019", kind: post, step: level, line: practice, zh: "辞去泵站，受聘在孟加拉国参加海堤工程，前后六年", en: "Left the station to work under contract for six years on sea embankments in Bangladesh"}
+      - {when: "2019–2028", kind: post, step: level, line: works, tier: centre, body: bld_mgj1f1, zh: "回国进[[bld_mgj1f1]]，任堤防检查处工程师，沿海堤一段段走着查", en: "Came home to the [[bld_mgj1f1]] as an engineer in dike inspection, walking the sea dikes length by length"}
+      - {when: "2028–2034", kind: post, step: up, line: works, tier: centre, body: bld_mgj1f1, zh: "每年开出要加固的堤段清单，任[[bld_mgj1f1]]堤防检查处处长", en: "Drew up the yearly list of lengths to be strengthened as head of dike inspection at the [[bld_mgj1f1]]"}
+      - {when: "2034–2042", kind: post, step: up, line: works, tier: centre, body: bld_mgj1f1, zh: "[[bld_mgj1f1]]副总工程师，为加固清单向政府要钱", en: "Deputy chief engineer of the [[bld_mgj1f1]], who had to ask the government to pay for the list"}
+      - {when: "2038", kind: event, zh: "要求加高一段外堤，没有拿到拨款", en: "Asked for a stretch of outer dike to be raised and was refused the money"}
+      - {when: "2039.02", kind: event, zh: "二月风暴过后公开批评[[bld_38c8fv]]", en: "Criticised the [[bld_38c8fv]] in public after the February storm"}
+      - {when: "2042.09–今", kind: post, step: level, line: association, body: org_9vptz5, zh: "退休后当选[[org_9vptz5]]会长，2046 年、2050 年连任", en: "Elected President of the [[org_9vptz5]] on retiring; re-elected in 2046 and 2050"}
+      - {when: "2045", kind: event, zh: "年会上小堤模型漏水，付了全场的酒钱，查了一夜", en: "Paid for everybody's drinks when the model dike leaked at the annual dinner, and spent the night looking for the crooked stone"}
+      - {when: "2049", kind: event, zh: "在[[poi_71df2v]]的廊道里敲了三个星期，指出混凝土老化，水位该降半米", en: "Spent three weeks tapping the galleries of the [[poi_71df2v]] and reported that the concrete was ageing and the water should come down half a metre"}
     party: {zh: "无党派", en: "No party"}
     notes:
       zh: "报告写了八年，迪尔克·斯卢伊塞马每年只改两个数字，封面倒是换过一次颜色，因为有人把去年的当成今年的寄了出去。去年他提着小锤子在弗卢特大坝的廊道里敲了三个星期，回来说混凝土比图纸上老得快，水位该降半米。算力中心的老板们请他吃饭，他带了自己的三明治。他的靴子从不刷，晾在办公室门口，来谈钱的人都得跨过去。开会争起数字，他就往玻璃杯里倒水，请大家先估有几厘米，量给他们看，再接着谈堤。晚宴那天小堤模型漏水，他付了全场的酒钱，查了一夜是谁放歪了石头。"

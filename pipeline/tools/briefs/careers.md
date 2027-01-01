@@ -233,10 +233,15 @@ the academy), each with the unit, and where it matters why they moved or what wa
 
 THE MIX FOR YOUR FILES, as counts of people (not percentages; the self-check counts them from the fields):
 {QUOTA}
-Where a line says "at least" (dept, tier, sector, abroad, plateau, side) the number is a floor, not a target to stop at: reach it,
-and beyond it write exactly what the cards say (the posts, the notes, the medals, what other cards say of them, the
-stations the old career had). Never drop or retype a true station to keep one of these low, and never add a
-crossing the person's life gives no reason for once the floor is met. The other lines are ranges: land inside them.
+Where a line says "at least" (dept, tier, sector, abroad, plateau, early, side) the number is a floor the STATE is held
+to, shared out to you as a guide. Write exactly what the cards say (the posts, the notes, the medals, what other cards
+say of them, the stations the old career had) and count afterwards. Never reach a floor with a loan, a secondment, an
+attachment, a course or a main post invented inside or beside a true station, by dividing a post, or by changing a
+label; never drop or retype a true station to stay low. A file of judges, guards or local councillors ends short of
+some floors: say so in the report, and it is accepted.
+The other lines (leap, setback, defeat, gap, detained, exile) are ranges, and these turns are yours to write, where the
+person's notes, the old career, or a gap or join between two old stations carries them. Land inside them if the lives
+allow it; a true one from the old career stands even where it takes you over.
 What each counts: dept: two lines of one sector among their posts. tier: posts at the centre and local posts.
 sector: posts in two sectors. abroad: any entry with `abroad`. plateau (passed over, or settled): a post that ended
 after nine years or more in it; or a post held now for nine years or more that was reached by a step `level` or
@@ -246,6 +251,11 @@ sick, care or sabbatical. detained: a `detained` with a post after it. exile: an
 side: a `side` that has ended, or one held now that answers no row of `posts` (the posts a card holds now beside
 its first are fixed and are not counted). forces / civil / elected are the populations the pack gives each person (civil counts everyone not
 of the forces).
+Unpaid help to a parent beside school or in the holidays (the shop, the boat, the farm) is a clause of `study`, also where
+the old career gave it an entry; work for an employer, and the call-up, is `early`. A suspension from one's work over
+weeks or months is `detained`, not an `event`.
+Vary the sentence: reviewers counted seven to nine posts in ten as "title, comma, one small fact". Some entries are a
+title and its place alone; some say first what was done; some say what changed.
 An invented early job is not the parent's trade at the parent's workplace (two reviews found that in eight of ten):
 give each a job of the place and the years, different from the next person's. Not every year away is for a newborn.
 No two of your people share a plot: not every detention is an accident, a suspension of some months and a return at

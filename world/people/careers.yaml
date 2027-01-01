@@ -22,11 +22,16 @@
 #   fewest a career of that age has (under 30, 30–39, 40–59, 60 and over); `most` the most.
 # conditions: what some states bear besides their family: the states, and the bands it sets in place of the family's.
 #   A state named here is on a side of a conflict card (build.py --check).
-# dept, tier, sector, abroad, plateau and side are floors (their upper bound is 100): the cards themselves settle most of them (a
+# dept, tier, sector, abroad, plateau, early and side are floors (their upper bound is 100): the cards themselves settle most of them (a
 #   headquarters post now and field commands before; a mayor who ran a plant; a staff course abroad; a peacekeeping
-#   medal; a council seat held beside a job), so a ceiling would ask writers to drop true stations. The calibration (M319) showed it: honest careers of
+#   medal; a council seat held beside a job; the call-up a state's law makes of everyone,
+#   the deckhand's years the old career gives), so a ceiling would ask writers to drop true stations. The calibration (M319) showed it: honest careers of
 #   Kastria and Severna stood above every ceiling first written here. The owner asked for more such careers, not fewer.
-#   The measures a writer adds (plateau … side) keep both bounds.
+#   `early` joined them in M320: in Revon, where the law calls everyone up, two people in three have one.
+#   It counts work for an employer, full-time work after school and the call-up; unpaid help in a parent's own trade
+#   beside school is a clause of `study`. The electoral floor was set at 20 before that line was drawn and is 15 since
+#   (Valkenoord stands at 18, Stroomland at 21, Vellamaa at 28); the other families' floors are to be judged at their wave.
+#   The measures a writer adds (leap, setback, defeat, gap, detained, exile) keep both bounds.
 # A band is held at a state where it stands for three people or more there, and in every case over all the states of
 # the family that bear it, together: no band here goes unheld. One person's grace either way. Every band can be met
 # from the facts a writer may not change (the rows of `posts`): build.py holds that too (atlas/careers.py reach_errors).
@@ -59,7 +64,7 @@ families:
       gap: [7, 11]
       detained: [1, 3]
       exile: [0, 3]
-      early: [20, 30]
+      early: [15, 100]
       side: [12, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a ruling party's cadres: rotation between centre and province, enterprise and government; the investigation that ends in a lower post (investigated and returned: 2–4%)
@@ -76,7 +81,7 @@ families:
       gap: [6, 10]
       detained: [2, 4]
       exile: [0, 3]
-      early: [25, 35]
+      early: [25, 100]
       side: [8, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a leader and a movement over everything: the farm or the provincial archive and the return; almost nobody abroad
@@ -93,7 +98,7 @@ families:
       gap: [5, 9]
       detained: [5, 8]
       exile: [0, 3]
-      early: [20, 30]
+      early: [20, 100]
       side: [8, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a strongman, a junta or a dominant party: officers as ministers and chairmen and back; the general retired early and recalled
@@ -110,7 +115,7 @@ families:
       gap: [6, 10]
       detained: [3, 6]
       exile: [0, 3]
-      early: [20, 30]
+      early: [20, 100]
       side: [10, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a monarch's or a dynasty's court: long tenures, the examination ladder, study abroad for the royal line
@@ -127,7 +132,7 @@ families:
       gap: [7, 11]
       detained: [1, 3]
       exile: [0, 3]
-      early: [12, 22]
+      early: [12, 100]
       side: [12, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # a religious order or teaching rules: decades in one house, clerical and administrative offices by turns
@@ -144,7 +149,7 @@ families:
       gap: [6, 10]
       detained: [1, 3]
       exile: [0, 3]
-      early: [10, 20]
+      early: [10, 100]
       side: [5, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # merchants, a company or a port: board, chamber, government and back; many side posts
@@ -161,7 +166,7 @@ families:
       gap: [7, 11]
       detained: [1, 3]
       exile: [0, 3]
-      early: [20, 30]
+      early: [20, 100]
       side: [20, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
   # communes, clans or a movement: a trade first and for years, one term of office, recall votes; shorter lists
@@ -178,7 +183,7 @@ families:
       gap: [8, 14]
       detained: [1, 3]
       exile: [0, 3]
-      early: [50, 75]
+      early: [50, 100]
       side: [15, 100]
     length: {median: {to_39: [5, 8], to_59: [7, 11], from_60: [9, 15]}, least: {to_29: 3, to_39: 3, to_59: 5, from_60: 7}, most: 24}
   # under an outside mandate or several states: careers across states and bodies; the camp generation, exile and return
@@ -195,7 +200,7 @@ families:
       gap: [7, 11]
       detained: [1, 3]
       exile: [3, 20]
-      early: [20, 30]
+      early: [20, 100]
       side: [12, 100]
     length: {median: {to_39: [7, 9], to_59: [10, 13], from_60: [14, 20]}, least: {to_29: 4, to_39: 5, to_59: 8, from_60: 11}, most: 24}
 conditions:
