@@ -3,8 +3,8 @@
 # agencies (Secretary of State, Controller, Public Utilities Commission, Air Resources Board, State Immigration and
 # Customs Enforcement, the National Guard), and the leaders of the five smaller parties. Mode 2 (presidential, satirical):
 # department heads come from tech-company policy offices, lobbying firms, private security, the police "precincts",
-# signature-gathering firms and the ranks of the laid-off, with a few former legislators and career officials. Hale was
-# first elected governor in 2046 (took office 2047.01) and re-elected in 2050.11 against Barrington, 61.3% to 38.7%.
+# signature-gathering firms and the ranks of the laid-off, with a few former legislators and career officials. Jordan was
+# first elected governor in 2046 (took office 2047.01) and re-elected in 2050.11 against House, 61.3% to 38.7%.
 # Roughly three in ten European American, three in ten Latino, three in ten African American, one in ten Asian American.
 # Common-law courts: state superior court, court of appeal, Supreme Court. Ranks 甲式. Honours: pomp low.
 cards:
@@ -21,15 +21,21 @@ cards:
       - {body: pty_tjjewx, zh: "[[pty_tjjewx]]党领袖", en: "Party leader of the [[pty_tjjewx]]", since: "2047.01"}
     career:
       - {when: "1995.06", kind: born, zh: "生于[[div_w1vh1a]]，父亲是好莱怪片场的灯光技师，母亲在公立中学教英语", en: "Born in [[div_w1vh1a]]; his father was a lighting technician on the Hollyweird studio lots, his mother taught English at a public high school"}
-      - {when: "2013", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2001–2013", kind: study, zh: "在[[div_w1vh1a]]读中小学，放学后到父亲干活的摄影棚里写作业", en: "School in [[div_w1vh1a]], his homework done on the sound stages where his father was working"}
+      - {when: "2013", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
       - {when: "2013–2017", kind: study, zh: "加州大学失落天使分校政治学系毕业，获文学学士学位", en: "BA in political science, University of California, Lost Angeles"}
       - {when: "2017–2020", kind: study, zh: "莫内特里法学院毕业，获法律博士学位", en: "JD, Monetary School of Law"}
-      - {when: "2020–2027", zh: "失落天使市检察官办公室副检察官，主办房屋租赁和驱逐纠纷", en: "Deputy city attorney in the Lost Angeles City Attorney's Office, handling tenancy and eviction cases"}
-      - {when: "2027–2035", zh: "[[div_w1vh1a]]市议员（[[div_jqddbd]]）", en: "Member of the [[div_w1vh1a]] city council for [[div_jqddbd]]"}
-      - {when: "2035–2043", zh: "[[div_w1vh1a]]市长；2039 年因警察分局收费表的风波被联署罢免，在罢免投票中以 54% 的反对票幸存", en: "Mayor of [[div_w1vh1a]]; in 2039 a petition over the police precincts' fee schedules forced a recall vote, which he survived with 54% voting no"}
-      - {when: "2043.01–2047.01", zh: "副州长", en: "Lieutenant Governor"}
-      - {when: "2046.11", zh: "在州长前两名初选中领先，大选中当选州长", en: "Led the top-two primary for governor and won the general election"}
-      - {when: "2047.01–今", zh: "州长，兼[[pty_tjjewx]]党领袖；2050 年 11 月以 61.3% 对 38.7% 击败[[per_107r01]]，当选连任", en: "Governor and party leader of the [[pty_tjjewx]]; re-elected in November 2050, beating [[per_107r01]] 61.3% to 38.7%"}
+      - {when: "2020–2027", kind: post, line: prosecution, tier: local, zh: "失落天使市检察官办公室副检察官，主办房屋租赁和驱逐纠纷", en: "Deputy city attorney in the Lost Angeles City Attorney's Office, handling tenancy and eviction cases"}
+      - {when: "2027–2035", kind: post, step: level, line: assembly, tier: local, body: div_w1vh1a, zh: "[[div_w1vh1a]]市议员（[[div_jqddbd]]）；2033 年 5 月那份把警察局经费砍掉四分之一的预算以十七票全票通过，其中有他一票", en: "Member of the [[div_w1vh1a]] city council for [[div_jqddbd]]; in May 2033 his was one of the seventeen votes, out of seventeen, for the budget that cut the police by a quarter"}
+      - {when: "2034.11", kind: event, zh: "[[cfl_d268fv]]停工的第二天，带着摄影师到公交站站了一个早上；四天后当选市长，对手说他靠的是那张照片", en: "On the second day of the stoppage in the [[cfl_d268fv]] he stood all morning at the bus stop with a photographer; four days later he was elected mayor, on the strength of the picture, his opponent said"}
+      - {when: "2035–2043", kind: post, step: up, line: executive, tier: local, body: div_w1vh1a, zh: "[[div_w1vh1a]]市长；2035 年 3 月在一家保龄球馆楼上签下结束[[cfl_d268fv]]的备忘录，后面附着各分局的价目表", en: "Mayor of [[div_w1vh1a]]; in March 2035, above a bowling alley, he signed the memorandum that closed the [[cfl_d268fv]], with the precincts' price list attached at the back"}
+      - {when: "2039", kind: event, zh: "价目表见报，市民联署罢免；54% 的人投了反对票，他留任", en: "The price list reached the papers and a petition forced a recall vote; 54% voted no and he stayed"}
+      - {when: "2042.11", kind: event, zh: "当选副州长，市长任期随后结束", en: "Elected Lieutenant Governor, which ended his time as mayor"}
+      - {when: "2043.01–2047.01", kind: post, step: up, line: executive, tier: centre, body: div_x2z14w, zh: "副州长；州长出州时由他代行职务，其余时间多半在各地剪彩", en: "Lieutenant Governor, acting as governor whenever the governor left the state and otherwise mostly cutting ribbons"}
+      - {when: "2046.11", kind: event, zh: "在州长前两名初选中领先，大选中当选州长", en: "Having led the top-two primary for governor, won the general election"}
+      - {when: "2047.01–今", kind: post, step: up, line: executive, tier: centre, body: div_x2z14w, zh: "州长；把无家可归、住房和治安各交给一个工作组，此后又陆续设了十来个", en: "Governor; handed homelessness, housing and public safety each to a working group, and has set up some ten more since"}
+      - {when: "2047.01–今", kind: side, line: party, body: pty_tjjewx, zh: "[[pty_tjjewx]]党领袖，随州长职务兼任", en: "Party leader of the [[pty_tjjewx]], a place that comes with the governorship"}
+      - {when: "2050.11", kind: event, zh: "以 61.3% 对 38.7% 击败[[per_107r01]]，连任州长", en: "Re-elected governor, beating [[per_107r01]] 61.3% to 38.7%"}
     party: {zh: "[[pty_tjjewx]]（2013 年入党）", en: "[[pty_tjjewx]] (joined 2013)"}
     member_of: [pty_tjjewx]
     faction: {zh: "捐款人圈", en: "Donors' Circle"}
@@ -54,15 +60,18 @@ cards:
       - {body: div_x2z14w, zh: "州众议员（[[div_xfjrth]]选区）", en: "Member of the State Assembly for [[div_xfjrth]]", since: "2038.12"}
     career:
       - {when: "1990.03", kind: born, zh: "生于[[div_jmxc1m]]，祖父在[[div_zs0myf]]打下家里的第一口油井，父亲经营一家油井服务公司和一座养牛场", en: "Born in [[div_jmxc1m]]; his grandfather sank the family's first well in [[div_zs0myf]], his father ran an oilfield services firm and a cattle ranch"}
+      - {when: "2004–2008", kind: study, zh: "在[[div_jmxc1m]]读高中，暑假在家里的牧场赶牛、补栅栏", en: "High school in [[div_jmxc1m]], with summers moving cattle and mending fences on the family ranch"}
       - {when: "2008–2012", kind: study, zh: "加州州立大学巴雷尔斯菲尔德分校石油工程系毕业，获理学学士学位", en: "BS in petroleum engineering, California State University, Barrelsfield"}
-      - {when: "2012", zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
-      - {when: "2012–2032", zh: "豪斯油井服务公司工程师，2020 年起任总裁，在[[div_xfjrth]]承包压裂作业", en: "Engineer at House Well Services, its president from 2020, contracting fracking work in [[div_xfjrth]]"}
-      - {when: "2032–2038", zh: "[[div_jmxc1m]]市议员", en: "Member of the [[div_jmxc1m]] city council"}
-      - {when: "2038.12–今", kind: post, body: div_x2z14w, zh: "州众议员（[[div_xfjrth]]选区）", en: "Member of the State Assembly for [[div_xfjrth]]"}
-      - {when: "2041–2045", zh: "州众议院自然资源委员会副主席", en: "Vice-chair of the Assembly Natural Resources Committee"}
-      - {when: "2045.01–今", kind: post, body: div_x2z14w, zh: "州众议院少数党领袖", en: "Minority Leader of the State Assembly"}
-      - {when: "2046.03–今", kind: post, body: pty_wnve4x, zh: "[[pty_wnve4x]]主席", en: "Chair of the [[pty_wnve4x]]"}
-      - {when: "2050", zh: "在州长前两名初选中排第二，11 月大选以 38.7% 对 61.3% 输给[[per_ddpf25]]", en: "Came second in the top-two primary for governor and lost the November election to [[per_ddpf25]], 38.7% to 61.3%"}
+      - {when: "2012", kind: event, body: pty_wnve4x, zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
+      - {when: "2012–2020", kind: post, line: business, zh: "回到父亲的豪斯油井服务公司当工程师，跟着压裂车队住在[[div_xfjrth]]的工地上", en: "Went home to his father's firm, House Well Services, as an engineer, living on site in [[div_xfjrth]] with the fracking crews"}
+      - {when: "2020–2032", kind: post, step: up, line: business, zh: "接手公司，任总裁；钻井许可一年比一年难批，活计从打新井慢慢变成给旧井封口", en: "Took over the firm as president; drilling permits grew harder to get each year, and the work shifted from new wells to plugging old ones"}
+      - {when: "2032–2038", kind: post, step: level, line: assembly, tier: local, body: div_jmxc1m, zh: "[[div_jmxc1m]]市议员；在会上反对市里关于油井离住宅多远的每一版规定", en: "Member of the [[div_jmxc1m]] city council, voting against every version of its rule on how far a well must stand from a house"}
+      - {when: "2038.11", kind: event, zh: "在共和党得票最高的[[div_xfjrth]]选区，决选的两人都是共和党人，他胜过[[per_jxf3jw]]，当选州众议员", en: "Elected to the State Assembly in [[div_xfjrth]], the Republicans' best district, in a run-off between two Republicans, the other being [[per_jxf3jw]]"}
+      - {when: "2038.12–今", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "州众议员（[[div_xfjrth]]选区）；每届都提取消汽油税的议案，没有一次走出委员会", en: "Member of the State Assembly for [[div_xfjrth]]; every session he tables a bill to abolish the gas tax, and none has left committee"}
+      - {when: "2041–2045", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "州众议院自然资源委员会副主席；上一年 12 月[[per_511959]]争议长时，共和党人整齐地把票投给了在任议长，这个席位是谢礼", en: "Vice-chair of the Assembly Natural Resources Committee, the Speaker's thanks for a solid Republican vote when [[per_511959]] had tried for the chair the December before"}
+      - {when: "2045.01–今", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "州众议院少数党领袖；议事厅的着装规定为他的波洛领带加了一条例外", en: "Minority Leader of the State Assembly; the chamber's dress code gained an exception for his bolo tie"}
+      - {when: "2046.03–今", kind: side, line: party, body: pty_wnve4x, zh: "[[pty_wnve4x]]主席；每年夏天在后山区主持党的射击、套牛和越野摩托比赛", en: "Chair of the [[pty_wnve4x]]; every summer he hosts its shooting, roping and dirt-bike contests in the Backcountry"}
+      - {when: "2050.11", kind: defeated, zh: "在州长前两名初选中排第二，大选以 38.7% 对 61.3% 输给[[per_ddpf25]]", en: "Second in the top-two primary for governor, lost the general election to [[per_ddpf25]], 38.7% to 61.3%"}
     party: {zh: "[[pty_wnve4x]]（2012 年入党）", en: "[[pty_wnve4x]] (joined 2012)"}
     member_of: [pty_wnve4x]
     faction: {zh: "石油与牧场派", en: "Oil and Ranch wing"}
@@ -84,14 +93,18 @@ cards:
       - {body: div_x2z14w, zh: "州众议员（[[div_ymeec8]]选区）", en: "Member of the State Assembly for [[div_ymeec8]]", since: "2030.12"}
     career:
       - {when: "1987.08", kind: born, zh: "生于[[div_91r9b3]]，父亲是州政府印刷厂的排字工，母亲在州议会大厦开电梯", en: "Born in [[div_91r9b3]]; his father was a typesetter at the State Printing Office, his mother ran a lift in the Capitol"}
+      - {when: "1992–2005", kind: study, zh: "在[[div_91r9b3]]读中小学，放学后坐在州议会大厦的走廊里等母亲下班", en: "School in [[div_91r9b3]], the afternoons spent in the Capitol's corridors waiting for his mother's shift to end"}
       - {when: "2005–2009", kind: study, zh: "萨克拉钱托州立大学历史系毕业，获文学学士学位", en: "BA in history, Sacramoney State University"}
-      - {when: "2009", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2009–2018", zh: "州众议院议员助理，后任[[pty_tjjewx]]党团的预算顾问", en: "Legislative aide in the State Assembly, later budget adviser to the [[pty_tjjewx]] caucus"}
-      - {when: "2018–2030", zh: "[[div_ymeec8]]游说公司「国会大道战略」合伙人，代理警察工会、监狱看守工会和两家电力公司", en: "Partner at Capitol Avenue Strategies, a lobbying firm in [[div_ymeec8]], representing the police union, the prison guards' union and two power companies"}
-      - {when: "2030.12–今", kind: post, body: div_x2z14w, zh: "州众议员（[[div_ymeec8]]选区）", en: "Member of the State Assembly for [[div_ymeec8]]"}
-      - {when: "2034–2036", zh: "州众议院预算委员会主席", en: "Chair of the Assembly Budget Committee"}
-      - {when: "2036–2042", zh: "州众议院多数党领袖", en: "Majority Leader of the State Assembly"}
-      - {when: "2042.01–今", kind: post, body: div_x2z14w, zh: "州众议院议长", en: "Speaker of the Assembly"}
+      - {when: "2009", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2009–2014", kind: post, line: assembly, tier: centre, body: div_x2z14w, zh: "州众议院议员助理，替议员读法案，把看不懂的条款用一句话写在页边", en: "Legislative aide in the State Assembly, reading bills for a member and putting each opaque clause into one sentence in the margin"}
+      - {when: "2014–2018", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "[[pty_tjjewx]]众议院党团的预算顾问，学会了哪一票值哪一条减免", en: "Budget adviser to the [[pty_tjjewx]] caucus in the Assembly, where he learned which vote was worth which tax break"}
+      - {when: "2018–2030", kind: post, step: up, line: business, zh: "[[div_ymeec8]]游说公司「国会大道战略」合伙人，代理警察工会、监狱看守工会和两家电力公司", en: "Partner at Capitol Avenue Strategies, a lobbying firm in [[div_ymeec8]], representing the police union, the prison guards' union and two power companies"}
+      - {when: "2030.11", kind: event, zh: "当选州众议员，他的老主顾成了他要投票管的人", en: "Elected to the State Assembly, where he would be voting on his old clients"}
+      - {when: "2030.12–今", kind: post, step: level, line: assembly, tier: centre, body: div_x2z14w, zh: "州众议员（[[div_ymeec8]]选区）；选区里登记的说客比餐馆多", en: "Member of the State Assembly for [[div_ymeec8]], a district with more registered lobbyists than restaurants"}
+      - {when: "2034–2036", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "州众议院预算委员会主席；[[cfl_d268fv]]里警卫队守路口四个多月的开支没有科目可列，他记进了山火预备金，从前的主顾打来电话道谢", en: "Chair of the Assembly Budget Committee; the Guard's four months at the crossings in the [[cfl_d268fv]] had no heading in the budget, so he booked them to the wildfire reserve, and old clients telephoned their thanks"}
+      - {when: "2036–2042", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "州众议院多数党领袖，安排议程，也替本党点票", en: "Majority Leader of the State Assembly, setting its calendar and counting his party's votes"}
+      - {when: "2040.12", kind: defeated, zh: "新一届开幕时与在任议长争议长席位，共和党人全部投给对方，他差三票；议长仍留他当多数党领袖，因为找不到第二个点得清票的人", en: "Challenged the sitting Speaker for the chair as the new session opened; the Republicans all voted for his rival and he fell three short. The Speaker kept him on as Majority Leader, having nobody else who could count votes"}
+      - {when: "2042.01–今", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "州众议院议长；民主党离三分之二差两席，每逢预算季他同加速党和拔插头联盟逐个谈条件", en: "Speaker of the Assembly; with the Democrats two seats short of two-thirds, every budget season he bargains member by member with the Accelerate Party and the Unplug League"}
     party: {zh: "[[pty_tjjewx]]（2009 年入党）", en: "[[pty_tjjewx]] (joined 2009)"}
     member_of: [pty_tjjewx]
     faction: {zh: "萨克拉钱托机器", en: "Sacramoney Machine"}
@@ -114,14 +127,17 @@ cards:
       - {body: div_x2z14w, zh: "联邦关系厅厅长", en: "Secretary of Federal Relations", since: "2047.01"}
     career:
       - {when: "1996.01", kind: born, zh: "生于[[div_3mdaee]]，父亲是[[div_jmthr1]]口岸的报关代理，母亲在学校食堂掌勺", en: "Born in [[div_3mdaee]]; his father was a customs broker at the [[div_jmthr1]] crossing, his mother a school-cafeteria cook"}
-      - {when: "2014", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2001–2014", kind: study, zh: "在[[div_jmthr1]]读中小学，晚饭桌上听父亲讲哪种货单会被退回来", en: "School in [[div_jmthr1]], with talk at supper of which manifests came back and why"}
+      - {when: "2014", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
       - {when: "2014–2018", kind: study, zh: "加州大学圣遣返分校政治学系毕业", en: "BA in political science, University of California, San Deportes"}
       - {when: "2018–2020", kind: study, zh: "在华盛顿一所大学读公共政策，获硕士学位", en: "Master's in public policy at a university in Washington"}
-      - {when: "2020–2028", zh: "美国联邦众议员办公室立法助理，后任幕僚长", en: "Legislative assistant, then chief of staff, in a US congressman's office"}
-      - {when: "2028–2036", zh: "[[div_3mdaee]]市议员（[[div_jmthr1]]）", en: "Member of the [[div_3mdaee]] city council for [[div_jmthr1]]"}
-      - {when: "2037.01–2047.01", zh: "代表加利福尼亚自治州的美国联邦众议员，任众议院国土安全委员会委员", en: "US Representative for the California Autonomous State, sitting on the House Homeland Security Committee"}
-      - {when: "2046.11", zh: "在前两名初选决出的同党对决中以 49.2% 对 50.8% 落选", en: "Lost his seat 49.2% to 50.8% in a same-party run-off produced by the top-two primary"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "联邦关系厅厅长", en: "Secretary of Federal Relations"}
+      - {when: "2020–2024", kind: post, line: assembly, tier: centre, zh: "美国联邦众议员办公室立法助理", en: "Legislative assistant in a US congressman's office"}
+      - {when: "2024–2028", kind: post, step: up, line: assembly, tier: centre, zh: "升任同一位众议员的幕僚长，选民来信由他签名，感谢信由他手写", en: "Chief of staff to the same congressman; constituents' letters went out over his signature, and the thank-you notes he wrote by hand"}
+      - {when: "2028–2036", kind: post, step: level, line: assembly, tier: local, body: div_3mdaee, zh: "回乡任[[div_3mdaee]]市议员（[[div_jmthr1]]），为口岸排队的货车司机争来两排公厕", en: "Home again as a member of the [[div_3mdaee]] city council for [[div_jmthr1]], where he won two rows of public lavatories for the lorry drivers queueing at the crossing"}
+      - {when: "2036.11", kind: event, zh: "当选美国联邦众议员", en: "Elected to the US House of Representatives"}
+      - {when: "2037.01–2047.01", kind: post, step: up, line: assembly, tier: centre, zh: "代表加利福尼亚自治州的美国联邦众议员，任众议院国土安全委员会委员；南海岸钢墙的维护费年年从他手里过", en: "US Representative for the California Autonomous State, on the House Homeland Security Committee, through which the upkeep of the steel wall on the south coast passed every year"}
+      - {when: "2046.11", kind: defeated, zh: "前两名初选决出两名民主党人，大选中他以 49.2% 对 50.8% 落选", en: "Lost his seat 49.2% to 50.8%, in a run-off between two Democrats produced by the top-two primary"}
+      - {when: "2047.01–今", kind: post, step: up, line: executive, tier: centre, body: div_x2z14w, zh: "联邦关系厅厅长，应[[per_ddpf25]]之请入阁；每年在华盛顿住四个月，要供水、救灾和高铁的钱", en: "Secretary of Federal Relations, brought into the cabinet by [[per_ddpf25]]; spends four months a year in Washington asking for water, disaster and high-speed rail money"}
     party: {zh: "[[pty_tjjewx]]（2014 年入党）", en: "[[pty_tjjewx]] (joined 2014)"}
     member_of: [pty_tjjewx]
     notes:
@@ -141,18 +157,20 @@ cards:
       - {body: div_x2z14w, zh: "财政厅厅长", en: "Director of Finance", since: "2047.01"}
     career:
       - {when: "1999.05", kind: born, zh: "生于[[div_35n7cb]]，父母都是当地芯片厂的工程师", en: "Born in [[div_35n7cb]]; both her parents were engineers at a local chip plant"}
+      - {when: "2004–2017", kind: study, zh: "在[[div_35n7cb]]读中小学；那所小学后来改成了机房", en: "School in [[div_35n7cb]], in a primary school since turned into a server hall"}
       - {when: "2017–2021", kind: study, zh: "贝叶斯理工学院经济学系毕业，获学士学位", en: "BA in economics, Bayesian Institute of Technology"}
-      - {when: "2021–2026", zh: "贝叶斯理工学院经济学博士，研究州与地方的公共财政", en: "PhD in economics, Bayesian Institute of Technology, on state and local public finance"}
-      - {when: "2026–2032", zh: "州财政厅预算司分析员，2030 年起任预算司副司长", en: "Analyst in the Budget Division of the state Department of Finance, deputy head of the division from 2030"}
-      - {when: "2032–2042", zh: "闭源智能公司税务副总裁，代表公司与州政府谈判数据中心税收抵免", en: "Vice-president for tax at ClosedSource Intelligence, negotiating the data-centre tax credit with the state on the company's behalf"}
-      - {when: "2042", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2042–2046", zh: "州议会立法分析办公室主任", en: "Director of the Legislative Analyst's Office"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "财政厅厅长", en: "Director of Finance"}
+      - {when: "2021–2026", kind: study, zh: "贝叶斯理工学院经济学博士，研究州与地方的公共财政", en: "PhD in economics, Bayesian Institute of Technology, on state and local public finance"}
+      - {when: "2026–2030", kind: post, line: finance, tier: centre, body: bld_77a522, zh: "州财政厅预算司分析员，每年 1 月把各厅要的数加起来，再减到付得起", en: "Analyst in the Budget Division of the state Department of Finance, adding up each January what the departments wanted and cutting it to what could be paid"}
+      - {when: "2030–2032", kind: post, step: up, line: finance, tier: centre, body: bld_77a522, zh: "任州财政厅预算司副司长", en: "Deputy head of the Budget Division in the same department"}
+      - {when: "2032–2042", kind: post, step: up, line: business, body: org_tervq2, zh: "转到[[org_tervq2]]任税务副总裁，坐到谈判桌另一边，替公司谈数据中心的税收抵免；那项抵免后来写进了州法典", en: "Crossed the table to [[org_tervq2]] as vice-president for tax and negotiated the data-centre tax credit for the company; it is now in the California Codes"}
+      - {when: "2042", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2042–2046", kind: post, step: level, line: finance, tier: centre, zh: "州议会立法分析办公室主任，给每份预算案写一本没有几个议员读完的评注", en: "Director of the Legislative Analyst's Office, which writes on each budget bill a commentary that few members finish"}
+      - {when: "2047.01–今", kind: post, step: up, line: finance, tier: centre, body: div_x2z14w, zh: "财政厅厅长；当年谈下来的那项抵免，如今由她的厅负责执行", en: "Director of Finance; the credit she once negotiated is now administered by her own department"}
     party: {zh: "[[pty_tjjewx]]（2042 年入党）", en: "[[pty_tjjewx]] (joined 2042)"}
     member_of: [pty_tjjewx]
     notes:
       zh: "布丽安·约翰逊生在[[div_35n7cb]]还有人住的年代，她读书的小学如今是一座机房。她读完经济学博士进了州财政厅，六年后转到闭源智能，替公司和州政府谈数据中心的税收抵免；那项抵免后来写进了州法典，如今由她自己的厅负责执行。她做过四年立法分析办公室主任，2047 年出任财政厅厅长。全州人均产值约九万美元，收入中位数却不到两万，她编的每一份预算都要先算清楚这两个数字之间的距离，再算清楚议会还差几票到三分之二。"
-      en: "Brianne Johnson was born when [[div_35n7cb]] still had residents; her primary school is now a server hall. After a doctorate in economics she joined the state Department of Finance, then moved six years later to ClosedSource Intelligence, where she negotiated the data-centre tax credit with the state; that credit is now in the California Codes and administered by her own department. She ran the Legislative Analyst's Office for four years and became Director of Finance in 2047. Output per head in the state is about 90,000 dollars while the median income is under 20,000; each budget she draws up begins by measuring the gap between those two numbers, and then the number of votes still missing for two-thirds."
+      en: "Brianne Johnson was born when [[div_35n7cb]] still had residents; her primary school is now a server hall. After a doctorate in economics she joined the state Department of Finance, then moved six years later to ClosedAI, where she negotiated the data-centre tax credit with the state; that credit is now in the California Codes and administered by her own department. She ran the Legislative Analyst's Office for four years and became Director of Finance in 2047. Output per head in the state is about 90,000 dollars while the median income is under 20,000; each budget she draws up begins by measuring the gap between those two numbers, and then the number of votes still missing for two-thirds."
     honours:
       - {order: ord_g1bkrc, years: [2044]}
     look: "sleek blonde bob, tortoiseshell glasses, slim, fleece vest over silk blouse"
@@ -169,13 +187,17 @@ cards:
       - {body: div_x2z14w, zh: "司法厅厅长", en: "Attorney General (Department of Justice)", since: "2047.01"}
     career:
       - {when: "1985.12", kind: born, zh: "生于[[div_w1vh1a]]，父亲是公交车司机，母亲是公立医院的护士", en: "Born in [[div_w1vh1a]]; his father drove a city bus, his mother was a nurse at the public hospital"}
+      - {when: "1999–2003", kind: study, zh: "在[[div_w1vh1a]]读公立高中，是校辩论队队员", en: "Public high school in [[div_w1vh1a]], where he was on the debating team"}
       - {when: "2003–2007", kind: study, zh: "加州大学失落天使分校英语系毕业", en: "BA in English, University of California, Lost Angeles"}
+      - {when: "2007", kind: event, body: pty_tjjewx, zh: "登记为[[pty_tjjewx]]选民", en: "Registered as a voter of the [[pty_tjjewx]]"}
       - {when: "2007–2010", kind: study, zh: "贝叶斯法学院毕业，获法律博士学位", en: "JD, Bayesian School of Law"}
-      - {when: "2010–2022", zh: "失落天使市检察官办公室副检察官，2017 年起任公共诚信科科长，起诉过两名向摊贩收保护费的分局警官", en: "Deputy city attorney in Lost Angeles, head of the Public Integrity Unit from 2017; prosecuted two precinct officers for taking protection money from street vendors"}
-      - {when: "2022–2033", zh: "加利福尼亚联邦检察官办公室助理联邦检察官，主办公共腐败案件", en: "Assistant US Attorney in the US Attorney's Office for California, handling public corruption cases"}
-      - {when: "2033–2040", zh: "失落天使一家律师事务所的合伙人，从事刑事辩护和内部调查", en: "Partner at a Lost Angeles law firm, in criminal defence and internal investigations"}
-      - {when: "2040–2046", zh: "州高等法院失落天使分院法官（刑事庭）", en: "Judge of the Superior Court, Lost Angeles, Criminal Division"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "司法厅厅长（无党籍专家）", en: "Attorney General, heading the Department of Justice as a non-partisan expert"}
+      - {when: "2010–2017", kind: post, line: prosecution, tier: local, zh: "失落天使市检察官办公室副检察官，从酒后驾车和店铺盗窃办起", en: "Deputy city attorney in Lost Angeles, starting on drink-driving and shoplifting"}
+      - {when: "2017–2022", kind: post, step: up, line: prosecution, tier: local, zh: "升任公共诚信科科长；起诉过两名向摊贩收保护费的分局警官，两人改判缓刑，回了原来的分局", en: "Head of the Public Integrity Unit; prosecuted two precinct officers for taking protection money from street vendors, who got suspended sentences and went back to their precincts"}
+      - {when: "2022–2033", kind: post, step: level, line: prosecution, tier: local, zh: "加利福尼亚联邦检察官办公室助理联邦检察官，十一年里办的全是公共腐败案", en: "Assistant US Attorney in the US Attorney's Office for California, with nothing but public corruption on his desk"}
+      - {when: "2033–2040", kind: post, step: level, line: practice, zh: "失落天使一家律师事务所的合伙人，做刑事辩护和内部调查；受市里委托查[[cfl_d268fv]]中公交站的枪击，查明两边的子弹出自同一个仓库，报告只印三份，他自己锁起一份", en: "Partner at a Lost Angeles law firm, in criminal defence and internal investigations; engaged by the city to look into the bus-stop shooting in the [[cfl_d268fv]], he traced both sides' bullets to one warehouse. Three copies were printed, and he locked one away"}
+      - {when: "2040", kind: event, zh: "出任法官，改为无党籍登记", en: "Re-registered with no party on becoming a judge"}
+      - {when: "2040–2046", kind: post, step: level, line: bench, tier: local, zh: "州高等法院失落天使分院法官（刑事庭），碰上自己从前起诉过的被告，就把案子转给隔壁庭", en: "Judge of the Superior Court, Lost Angeles, Criminal Division; defendants he had once prosecuted he passed to the court next door"}
+      - {when: "2047.01–今", kind: post, step: up, line: interior, tier: centre, body: div_x2z14w, zh: "司法厅厅长，以无党籍专家身份入阁；要求各分局公布地盘和收费表，迄今有三个照办", en: "Attorney General, heading the Department of Justice as a non-partisan expert; he told every precinct to publish its territory and its fees, and three have"}
     party: {zh: "无党派（2007 年登记为民主党，2040 年出任法官时改为无党籍登记）", en: "Non-partisan (registered Democrat from 2007; re-registered with no party on becoming a judge in 2040)"}
     notes:
       zh: "马修·威廉斯在市检察官办公室干了十二年，其中五年主管公共诚信科，起诉过两名向摊贩收保护费的分局警官，两人后来都被改判缓刑，回到原来的分局。他在联邦检察官办公室办了十一年腐败案，做过七年律所合伙人和六年刑事法官，2047 年以无党籍专家的身份出任司法厅厅长，是内阁里两个无党籍成员之一。他上任后要求各市警察局公布各分局的地盘和收费表，迄今有三个分局照办。他每天早上在州议会大厦外的公园里跑五公里，随身带一本纸质的州法典。"
@@ -196,13 +218,16 @@ cards:
       - {body: div_x2z14w, zh: "公共安全与移民执法厅厅长", en: "Secretary of Public Safety and Immigration Enforcement", since: "2047.01"}
     career:
       - {when: "1994.07", kind: born, zh: "生于[[div_jysn35]]，父亲是铁路货场的调度员，母亲在超市收银", en: "Born in [[div_jysn35]]; his father was a rail-yard dispatcher, his mother a supermarket cashier"}
-      - {when: "2012–2016", zh: "在美国陆军宪兵部队服役，驻德国和韩国，退役时为上士", en: "Served in the US Army Military Police in Germany and Korea, leaving as a staff sergeant"}
-      - {when: "2016–2020", zh: "靠退伍军人助学金读完加州州立大学仓储帝国分校刑事司法系", en: "BA in criminal justice, California State University, Warehouse Empire, on veterans' benefits"}
-      - {when: "2020–2034", zh: "失落天使警察局巡警、警长，2030–2034 年任[[div_16m2n3]]分局局长", en: "Patrol officer and sergeant in the Lost Angeles Police Department; commander of the [[div_16m2n3]] precinct 2030–2034"}
-      - {when: "2034–2044", zh: "堡垒盾安保公司执行副总裁，负责富豪住宅区和拘押中心的安保合同", en: "Executive vice-president of Bastion Shield Security, running its contracts for gated estates and detention centres"}
-      - {when: "2039", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2044–2046", zh: "州移民与海关执法局副局长", en: "Deputy Director of State Immigration and Customs Enforcement"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "公共安全与移民执法厅厅长", en: "Secretary of Public Safety and Immigration Enforcement"}
+      - {when: "2008–2012", kind: study, zh: "在[[div_jysn35]]读高中，毕业前一个月签了入伍合同", en: "High school in [[div_jysn35]]; he signed his enlistment papers a month before leaving"}
+      - {when: "2012–2016", kind: early, line: service, zh: "在美国陆军宪兵部队服役，驻德国和韩国，退役时为上士", en: "Served in the US Army Military Police in Germany and Korea, leaving as a staff sergeant"}
+      - {when: "2016–2020", kind: study, zh: "靠退伍军人助学金读完加州州立大学仓储帝国分校刑事司法系", en: "BA in criminal justice, California State University, Warehouse Empire, on veterans' benefits"}
+      - {when: "2020–2025", kind: post, line: police, tier: local, body: bld_ts98x6, zh: "失落天使警察局巡警", en: "Patrol officer in the Lost Angeles Police Department"}
+      - {when: "2025–2030", kind: post, step: up, line: police, tier: local, body: bld_ts98x6, zh: "升警长，带一个巡逻班，兼管外景队封街时的执勤表", en: "Sergeant with a patrol squad, who also drew up the duty roster whenever a film crew closed a street"}
+      - {when: "2030–2034", kind: post, step: up, line: police, tier: local, body: bld_ts98x6, zh: "[[div_16m2n3]]分局局长；[[cfl_d268fv]]里起先哪边也不帮，只收外景队的钱，一名穿警服的群众演员被打死后，自己垫钱做了第一批印着「演员」的荧光布，当年夏天离职", en: "Commander of the [[div_16m2n3]] precinct; in the [[cfl_d268fv]] he at first backed neither side and took only the film crews' money. After an extra in police uniform was shot dead he paid out of his own pocket for the first fluorescent cloths marked ACTOR, and left that summer"}
+      - {when: "2034–2044", kind: post, step: up, line: business, body: org_qb8zek, zh: "[[org_qb8zek]]执行副总裁，管富豪住宅区和拘押中心的合同；有人说分局的客户名单跟着他一起来了", en: "Executive vice-president of [[org_qb8zek]], running its contracts for gated estates and detention centres; some say the precinct's client list came with him"}
+      - {when: "2039", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2044–2046", kind: post, step: level, line: police, tier: centre, body: bld_wn9g9c, zh: "州移民与海关执法局副局长，局长是[[per_34tk81]]；从前卖给拘押中心的看守合同，改由他来验收", en: "Deputy Director of State Immigration and Customs Enforcement under [[per_34tk81]], now inspecting the kind of detention contract he used to sell"}
+      - {when: "2047.01–今", kind: post, step: up, line: interior, tier: centre, body: div_x2z14w, zh: "公共安全与移民执法厅厅长，成了老上司的上级；让各分局把收费表贴在门口", en: "Secretary of Public Safety and Immigration Enforcement, now above his former chief; has each precinct post its fee schedule at the door"}
     party: {zh: "[[pty_tjjewx]]（2039 年入党）", en: "[[pty_tjjewx]] (joined 2039)"}
     member_of: [pty_tjjewx]
     notes:
@@ -225,18 +250,20 @@ cards:
       - {body: div_x2z14w, zh: "教育厅厅长", en: "Superintendent of Education", since: "2047.01"}
     career:
       - {when: "2002.04", kind: born, zh: "生于[[div_r7wm1v]]，母亲是小学教师，父亲在港口开叉车", en: "Born in [[div_r7wm1v]]; his mother taught primary school, his father drove a forklift at the port"}
+      - {when: "2007–2020", kind: study, zh: "在[[div_r7wm1v]]读中小学，高中最后一年替低年级学生补数学", en: "School in [[div_r7wm1v]]; in his last year he coached younger pupils in mathematics"}
       - {when: "2020–2024", kind: study, zh: "加州州立大学斯塔克顿分校教育学系毕业", en: "BA in education, California State University, Stuckton"}
-      - {when: "2024–2032", zh: "[[div_r7wm1v]]一所公立中学的数学教师", en: "Mathematics teacher at a public secondary school in [[div_r7wm1v]]"}
-      - {when: "2028", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2032–2038", zh: "[[div_zqpg46]]一所高中的校长", en: "Principal of a high school in [[div_zqpg46]]"}
-      - {when: "2038–2044", zh: "教育科技公司「学伴」政策副总裁，推广用模型批改作业", en: "Vice-president for policy at the ed-tech company StudyBuddy, promoting model-graded homework"}
-      - {when: "2044–2046", zh: "失落天使联合学区总监", en: "Superintendent of the Lost Angeles Unified School District"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "教育厅厅长", en: "Superintendent of Education, heading the Department of Education"}
+      - {when: "2021–2023", kind: early, line: manual, zh: "番茄收获季到罐头厂上夜班记数，各班组的产量用粉笔写在一块黑板上；厂里换成屏幕时，他把黑板搬回了家", en: "Worked nights as a tally clerk at a cannery in the tomato season, chalking each crew's output on a blackboard; when the plant went over to screens he took the board home"}
+      - {when: "2024–2032", kind: post, line: school, zh: "[[div_r7wm1v]]一所公立中学的数学教师，不许学生交模型写的作业，自己也不用模型批改", en: "Mathematics teacher at a public secondary school in [[div_r7wm1v]], where he took no homework written by a model and marked none with one"}
+      - {when: "2028", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2032–2038", kind: post, step: up, line: school, zh: "[[div_zqpg46]]一所高中的校长；2036 年市财政破产，他裁掉了音乐课和一半的校车", en: "Principal of a high school in [[div_zqpg46]]; when the city went bankrupt in 2036 he cut music and half the school buses"}
+      - {when: "2038–2044", kind: post, step: up, line: business, zh: "教育科技公司「学伴」政策副总裁，到各学区推广用模型批改作业", en: "Vice-president for policy at the ed-tech company StudyBuddy, taking model-graded homework round the school districts"}
+      - {when: "2044–2046", kind: post, step: up, line: social, tier: local, zh: "失落天使联合学区总监，接手时学区和老东家的合同还有三年", en: "Superintendent of the Lost Angeles Unified School District, which had three years to run on a contract with his old company"}
+      - {when: "2047.01–今", kind: post, step: up, line: social, tier: centre, body: div_x2z14w, zh: "教育厅厅长；给全州初中生发了平板电脑，自己开会用粉笔写议程", en: "Superintendent of Education, heading the department; gave every middle-school pupil in the state a tablet, and chalks up his own agendas"}
     party: {zh: "[[pty_tjjewx]]（2028 年入党）", en: "[[pty_tjjewx]] (joined 2028)"}
     member_of: [pty_tjjewx]
     notes:
-      zh: "戴维·斯图尔特在[[div_r7wm1v]]教了八年数学，当了六年校长，之后去一家教育科技公司推广用模型批改作业，六年后回到公立系统当失落天使联合学区的总监。2047 年出任教育厅厅长时，他的厅的预算已经比州移民与海关执法局少。他给全州的初中生配了平板电脑，拔插头联盟随即提案要求收回，联盟青年组织开设的打字机和纸质地图课程报名人数反而创了新高。他至今在办公室里留着一块黑板，开会时用粉笔写议程。"
-      en: "David Stewart taught mathematics in [[div_r7wm1v]] for eight years and was a principal for six, then promoted model-graded homework for an ed-tech company before returning to the public system as superintendent of the Lost Angeles Unified School District. When he took over the Department of Education in 2047, its budget was already smaller than that of State Immigration and Customs Enforcement. He gave every middle-school pupil in the state a tablet; the Unplug League at once tabled a bill to take them back, and enrolment in its youth wing's typewriter and paper-map classes reached a record. He still keeps a blackboard in his office and chalks up the agenda for meetings."
+      zh: "戴维·斯图尔特在[[div_r7wm1v]]教了八年数学，当了六年校长，之后去一家教育科技公司推广用模型批改作业，六年后回到公立系统当失落天使联合学区的总监。2047 年出任教育厅厅长时，他的厅的预算已经比州移民与海关执法局少。他给全州的初中生配了平板电脑，拔插头联盟随即提案要求收回，联盟青年组织开设的打字机和纸质地图课程报名人数反而创了新高。他至今在办公室里留着一块黑板，是大学时在罐头厂上夜班记数用的那块，开会时用粉笔写议程。"
+      en: "David Stewart taught mathematics in [[div_r7wm1v]] for eight years and was a principal for six, then promoted model-graded homework for an ed-tech company before returning to the public system as superintendent of the Lost Angeles Unified School District. When he took over the Department of Education in 2047, its budget was already smaller than that of State Immigration and Customs Enforcement. He gave every middle-school pupil in the state a tablet; the Unplug League at once tabled a bill to take them back, and enrolment in its youth wing's typewriter and paper-map classes reached a record. He still keeps a blackboard in his office, the one he chalked tallies on as a student on the cannery's night shift, and chalks up the agenda for meetings."
     honours:
       - {name: {zh: "斯塔克顿市年度教师", en: "Stuckton City Teacher of the Year"}, years: [2030]}
     look: "short black hair with a fade, neat moustache, wiry build, cardigan under blazer"
@@ -253,13 +280,18 @@ cards:
       - {body: div_x2z14w, zh: "交通与高铁厅厅长", en: "Secretary of Transportation and High-Speed Rail", since: "2047.01"}
     career:
       - {when: "1983.09", kind: born, zh: "生于[[div_03k9fc]]，父母是杏仁园的采摘工", en: "Born in [[div_03k9fc]]; his parents picked almonds"}
+      - {when: "1989–2001", kind: study, zh: "在[[div_03k9fc]]读中小学，8 月开学前跟父母下园子摇树、扫果", en: "School in [[div_03k9fc]]; each August, before term, he shook trees and swept nuts beside his parents"}
       - {when: "2001–2006", kind: study, zh: "加州州立大学阿尔蒙多分校土木工程系毕业", en: "BS in civil engineering, California State University, Almondo"}
-      - {when: "2006–2022", zh: "州交通厅中央谷地工程处工程师，参与杏仁领道的拓宽", en: "Engineer in the state Department of Transportation's Central Valley office, working on the widening of the Almond state route"}
-      - {when: "2009", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2022–2034", zh: "加州高速铁路管理局总工程师办公室工程师，2030–2034 年任中央谷地段项目主任", en: "Engineer in the chief engineer's office of the California High-Speed Rail Authority; Central Valley segment project director 2030–2034"}
-      - {when: "2034–2042", zh: "[[div_03k9fc]]市长", en: "Mayor of [[div_03k9fc]]"}
-      - {when: "2042.12–2046.12", zh: "州参议员（[[div_r0qhbd]]选区），任交通委员会主席", en: "State Senator for [[div_r0qhbd]], chairing the Transportation Committee"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "交通与高铁厅厅长", en: "Secretary of Transportation and High-Speed Rail"}
+      - {when: "2006–2022", kind: post, line: works, tier: local, zh: "州交通厅中央谷地工程处工程师，参与杏仁领道的拓宽，先修辅道，再修主道，再回头补辅道", en: "Engineer in the state Department of Transportation's Central Valley office, on the widening of the Almond state route: the side lanes, then the main lanes, then the side lanes again"}
+      - {when: "2009", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2011", kind: event, zh: "取得注册土木工程师执照，此后图纸可以由他签字", en: "Licensed as a professional civil engineer and able to sign drawings himself"}
+      - {when: "2022–2030", kind: post, step: level, line: works, tier: centre, zh: "加州高速铁路管理局总工程师办公室工程师，核算高架桥和路基", en: "Engineer in the chief engineer's office of the California High-Speed Rail Authority, checking viaducts and embankments"}
+      - {when: "2030–2034", kind: post, step: up, line: works, tier: centre, zh: "中央谷地段项目主任，管从[[div_r7wm1v]]往南铺轨；往北的两公里也是那时铺的", en: "Central Valley segment project director, laying track south from [[div_r7wm1v]] and the two kilometres that go north"}
+      - {when: "2034–2042", kind: post, step: up, line: executive, tier: local, body: div_03k9fc, zh: "[[div_03k9fc]]市长；任内一半时间在跟管理局争工地留下的路由谁来补", en: "Mayor of [[div_03k9fc]], half of whose time went on arguing with his old Authority over who should mend the roads its sites had broken"}
+      - {when: "2042.11", kind: event, zh: "当选州参议员", en: "Elected to the State Senate"}
+      - {when: "2042.12–2046.12", kind: post, step: level, line: assembly, tier: centre, body: div_x2z14w, zh: "州参议员（[[div_r0qhbd]]选区），任交通委员会主席，给他修过的那条线批追加款", en: "State Senator for [[div_r0qhbd]] and chair of the Transportation Committee, voting supplementary money for the line he had built"}
+      - {when: "2045", kind: event, zh: "中央谷地段通车，坐首班车从[[div_r7wm1v]]到荒漠枢纽，此后每年坐一次全程", en: "The Central Valley segment opened; he rode the first train from [[div_r7wm1v]] to the desert junction, and has ridden the whole line once a year since"}
+      - {when: "2047.01–今", kind: post, step: up, line: works, tier: centre, body: div_x2z14w, zh: "交通与高铁厅厅长；办公室墙上挂的是实际完工的线路图，比党的宣传册上短得多", en: "Secretary of Transportation and High-Speed Rail; the map on his office wall shows what has been built, a good deal less than the party brochure's"}
     party: {zh: "[[pty_tjjewx]]（2009 年入党）", en: "[[pty_tjjewx]] (joined 2009)"}
     member_of: [pty_tjjewx]
     notes:
@@ -281,12 +313,15 @@ cards:
       - {body: div_x2z14w, zh: "住房与无家可归者厅厅长", en: "Secretary of Housing and Homelessness", since: "2047.01"}
     career:
       - {when: "2004.02", kind: born, zh: "生于[[div_w1vh1a]]，父母在[[div_7jac05]]经营一家洗衣店", en: "Born in [[div_w1vh1a]]; her parents ran a laundromat in [[div_7jac05]]"}
+      - {when: "2009–2022", kind: study, zh: "在[[div_7jac05]]读中小学，在洗衣店的折衣台上写作业，帮不识英文的客人念房东的信", en: "School in [[div_7jac05]]; she did her homework on the laundromat's folding table and read landlords' letters aloud to customers without English"}
       - {when: "2022–2026", kind: study, zh: "加州大学失落天使分校城市规划系毕业", en: "BA in urban planning, University of California, Lost Angeles"}
-      - {when: "2026", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2026–2034", zh: "失落天使一个租户权益组织的组织者", en: "Organiser for a tenants' rights group in Lost Angeles"}
-      - {when: "2034–2043", zh: "创办并经营「人民之声签名公司」，按签名计价为公投提案征集签名", en: "Founded and ran Voice of the People Signatures, gathering petition signatures for ballot measures at a price per signature"}
-      - {when: "2043–2046", zh: "[[div_w1vh1a]]市议员（[[div_7jac05]]）", en: "Member of the [[div_w1vh1a]] city council for [[div_7jac05]]"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "住房与无家可归者厅厅长，兼任三个无家可归问题工作组的召集人", en: "Secretary of Housing and Homelessness; convenor of three of the working groups on homelessness"}
+      - {when: "2026", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2026–2034", kind: post, line: association, zh: "失落天使一个租户权益组织的组织者；[[cfl_d268fv]]里挨家收集两个分局各收一次钱的收据，攒了一千四百对，没有衙门肯收，几箱都搬进了父母的洗衣店", en: "Organiser for a tenants' rights group in Lost Angeles; in the [[cfl_d268fv]] she went door to door for the receipts of people charged by two precincts at once, and had fourteen hundred pairs. No office would take them, and the boxes went to her parents' laundromat"}
+      - {when: "2034–2043", kind: post, step: level, line: business, zh: "创办并经营「人民之声签名公司」，按签名计价；有一季同时替租金管制提案和反对它的提案征集签名，两边都通过了核验", en: "Founded and ran Voice of the People Signatures, paid by the signature; one season it gathered them for a rent-control measure and for the measure against it, and both qualified"}
+      - {when: "2042.11", kind: event, zh: "当选[[div_w1vh1a]]市议员，提名所需的签名由自己的公司征集", en: "Elected to the [[div_w1vh1a]] city council, her nomination signatures gathered by her own firm"}
+      - {when: "2043–2046", kind: post, step: level, line: assembly, tier: local, body: div_w1vh1a, zh: "[[div_w1vh1a]]市议员（[[div_7jac05]]），在会上主张房东加租前须先公布空置的房间数", en: "Member of the [[div_w1vh1a]] city council for [[div_7jac05]], arguing that landlords should publish their empty rooms before raising a rent"}
+      - {when: "2047.01–今", kind: post, step: up, line: social, tier: centre, body: div_x2z14w, zh: "住房与无家可归者厅厅长；每次开会都摆一张空椅子，留给还没找到住处的人", en: "Secretary of Housing and Homelessness; her office sets out an empty chair at each meeting for those still without a home"}
+      - {when: "2047–今", kind: side, line: social, zh: "三个无家可归问题工作组的召集人，其中一个专门评估其他工作组", en: "Convenor of three of the working groups on homelessness, one of which exists to evaluate the others"}
     party: {zh: "[[pty_tjjewx]]（2026 年入党）", en: "[[pty_tjjewx]] (joined 2026)"}
     member_of: [pty_tjjewx]
     faction: {zh: "进步核心", en: "Progressive Core"}
@@ -309,19 +344,20 @@ cards:
       - {body: div_x2z14w, zh: "算法与民政厅厅长", en: "Secretary of Algorithms and Civil Affairs", since: "2048.06"}
     career:
       - {when: "2008.11", kind: born, zh: "生于[[div_35n7cb]]，父亲是芯片厂的工艺工程师，母亲是软件测试员", en: "Born in [[div_35n7cb]]; his father was a process engineer at a chip plant, his mother a software tester"}
+      - {when: "2014–2026", kind: study, zh: "在[[div_35n7cb]]读中小学，同学一户户搬走，空出来的房子改成机房", en: "School in [[div_35n7cb]], as his classmates' families moved out and their houses were turned into server halls"}
       - {when: "2026–2030", kind: study, zh: "贝叶斯理工学院计算机科学系毕业", en: "BS in computer science, Bayesian Institute of Technology"}
-      - {when: "2030–2036", zh: "咯咯园软件工程师", en: "Software engineer at Giggle Gardens"}
-      - {when: "2036–2040", zh: "闭源智能产品经理", en: "Product manager at ClosedSource Intelligence"}
-      - {when: "2040", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2040–2047", zh: "闭源智能政策副总裁，负责对州议会和联邦政府的游说", en: "Vice-president for policy at ClosedSource Intelligence, in charge of lobbying the state legislature and the federal government"}
-      - {when: "2047.03–2048.06", zh: "州长办公厅人工智能顾问，主持民政厅改组", en: "AI adviser in the Governor's Office, overseeing the reorganisation of the Department of Civil Affairs"}
-      - {when: "2048.06–今", kind: post, body: div_x2z14w, zh: "算法与民政厅厅长（该厅由原民政厅改组而成）", en: "Secretary of Algorithms and Civil Affairs (the department formed from the former Department of Civil Affairs)"}
+      - {when: "2030–2036", kind: post, line: business, body: bld_6agh0p, zh: "[[bld_6agh0p]]软件工程师，写自动回信的功能，也写替人读自动回信的功能", en: "Software engineer at the [[bld_6agh0p]], writing a feature that answered people's letters and another that read the answers for them"}
+      - {when: "2036–2040", kind: post, step: up, line: business, body: org_tervq2, zh: "到[[org_tervq2]]任产品经理，管卖给各级政府的公文模型", en: "Product manager at [[org_tervq2]], in charge of the document models sold to governments"}
+      - {when: "2040", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2040–2047", kind: post, step: up, line: business, body: org_tervq2, zh: "升任[[org_tervq2]]政策副总裁，负责对州议会和联邦政府的游说；讲稿坚持自己写", en: "Vice-president for policy at [[org_tervq2]], lobbying the state legislature and the federal government from speeches he insisted on writing himself"}
+      - {when: "2047.03–2048.06", kind: post, step: level, line: executive, tier: centre, body: bld_ew2csp, zh: "州长办公厅人工智能顾问，主持民政厅改组，给新厅写了职责，也写了厅长的任职条件", en: "AI adviser in the Governor's Office, overseeing the reorganisation of the Department of Civil Affairs; he drafted the new department's duties and the qualifications for its head"}
+      - {when: "2048.06–今", kind: post, step: leap, line: interior, tier: centre, body: div_x2z14w, zh: "三十九岁出任由民政厅改组而成的算法与民政厅厅长；既登记出生和婚姻，也核定哪些公文可以由模型签发", en: "At thirty-nine, Secretary of Algorithms and Civil Affairs, the department made out of Civil Affairs; it registers births and marriages and decides which documents a model may sign"}
     party: {zh: "[[pty_tjjewx]]（2040 年入党）", en: "[[pty_tjjewx]] (joined 2040)"}
     member_of: [pty_tjjewx]
     faction: {zh: "捐款人圈", en: "Donors' Circle"}
     notes:
       zh: "亚历山大·科尔是内阁里最年轻的成员。他在两家科技公司做了十年工程师和产品经理，又替闭源智能游说了七年，2047 年进州长办公厅当人工智能顾问，主持把民政厅改组成算法与民政厅，第二年自己当了厅长。这个厅既办出生、婚姻登记，也给模型发许可证、核定哪些公文可以由模型签发。他坚持自己写演讲稿，民主党党代会要求每篇演讲稿里「至少有一个真人想出来的笑话」的决议就是他起草的。批评者指出他持有的闭源智能股票尚未出售，他的回答是这些股票正由一个模型托管。"
-      en: "Alexander Cole is the youngest member of the cabinet. He spent ten years as an engineer and product manager at two tech companies and seven lobbying for ClosedSource Intelligence, joined the Governor's Office in 2047 as AI adviser to turn the Department of Civil Affairs into the Department of Algorithms and Civil Affairs, and became its head the following year. The department registers births and marriages, licenses models and decides which official documents a model may sign. He insists on writing his own speeches, and drafted the party convention's resolution that every speech contain 'at least one joke thought up by a human'. Critics note that he has not yet sold his ClosedSource shares; he answers that they are held in trust by a model."
+      en: "Alexander Cole is the youngest member of the cabinet. He spent ten years as an engineer and product manager at two tech companies and seven lobbying for ClosedAI, joined the Governor's Office in 2047 as AI adviser to turn the Department of Civil Affairs into the Department of Algorithms and Civil Affairs, and became its head the following year. The department registers births and marriages, licenses models and decides which official documents a model may sign. He insists on writing his own speeches, and drafted the party convention's resolution that every speech contain 'at least one joke thought up by a human'. Critics note that he has not yet sold his ClosedAI shares; he answers that they are held in trust by a model."
     honours:
       - {order: ord_wgyxvz, years: [2043]}
     look: "messy brown hair, short stubble, slim, grey hoodie under navy blazer"
@@ -338,18 +374,22 @@ cards:
       - {body: div_x2z14w, zh: "劳动与自动化失业厅厅长", en: "Secretary of Labor and Automation Unemployment", since: "2047.01"}
     career:
       - {when: "1997.03", kind: born, zh: "生于[[div_7zxffd]]，父亲是航空公司的机械师，母亲是银行柜员", en: "Born in [[div_7zxffd]]; her father was an airline mechanic, her mother a bank teller"}
+      - {when: "2002–2015", kind: study, zh: "在[[div_7zxffd]]读中小学，校服颜色要由业主委员会批准", en: "School in [[div_7zxffd]], where the homeowners' association had to approve the colour of the uniform"}
       - {when: "2015–2019", kind: study, zh: "加州大学贝叶斯分校社会学系毕业", en: "BA in sociology, University of California, Bayesian"}
-      - {when: "2019–2029", zh: "无所谓平台客服专员，后任客服主管", en: "Customer-service agent, then customer-service manager, at Whatever Platforms"}
-      - {when: "2029–2043", zh: "无所谓平台人力资源总监，经手公司三轮以模型替换客服的裁员", en: "Director of human resources at Whatever Platforms, handling three rounds of lay-offs in which customer service was handed to models"}
-      - {when: "2043", zh: "本人的职位被模型取代；结业于州劳动厅的「再就业提示词课程」", en: "Her own post was given to a model; completed the state labour department's 'Re-employment Prompting Course'"}
-      - {when: "2044", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2044–2046", zh: "「被替代者协会」共同创办人兼主席", en: "Co-founder and president of the Association of the Replaced"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "劳动与自动化失业厅厅长", en: "Secretary of Labor and Automation Unemployment"}
+      - {when: "2019–2023", kind: early, line: service, body: bld_yy52zx, zh: "无所谓平台客服专员，戴着耳机接电话，每通不得超过六分钟", en: "Customer-service agent at Meh Platforms, on a headset, six minutes a call at most"}
+      - {when: "2023–2029", kind: post, line: business, body: bld_yy52zx, zh: "无所谓平台客服主管，替新来的人写应答稿；那些稿子后来拿去训练了模型", en: "Customer-service manager at Meh Platforms; the scripts she wrote for new agents were later used to train the model"}
+      - {when: "2029–2043", kind: post, step: up, line: business, body: bld_yy52zx, zh: "无所谓平台人力资源总监，经手三轮以模型替换客服的裁员，每封通知都当面交", en: "Director of human resources at Meh Platforms; handled three rounds of lay-offs in which customer service went to models, handing over every notice in person"}
+      - {when: "2043", kind: removed, zh: "第四轮裁员轮到人力资源部，她的职位交给模型，通知由模型发来", en: "The fourth round reached human resources; her post went to a model, which also sent the notice"}
+      - {when: "2043–2044", kind: idle, zh: "失业在家，没有救济可领，登记后只领到一份课程表", en: "Out of work; there was no benefit to draw, and registering got her a course timetable"}
+      - {when: "2043", kind: study, body: bld_ja6abt, zh: "修完州劳动厅八周的「再就业提示词课程」，结业时得到一只纪念杯", en: "Completed the state labour department's eight-week Re-employment Prompt Course and was given a commemorative mug"}
+      - {when: "2044", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2044–2046", kind: post, step: level, line: association, zh: "与同期学员一起创办「被替代者协会」，任主席；早期会员里有她亲手裁掉的人", en: "Founded the Association of the Replaced with others from the course and became its president; among the early members were people she had laid off herself"}
+      - {when: "2047.01–今", kind: post, step: up, line: social, tier: centre, body: div_x2z14w, zh: "劳动与自动化失业厅厅长；把那门课程从八周缩到六周，加了一节写简历的课", en: "Secretary of Labor and Automation Unemployment; cut the course from eight weeks to six and added a session on writing a CV"}
     party: {zh: "[[pty_tjjewx]]（2044 年入党）", en: "[[pty_tjjewx]] (joined 2044)"}
     member_of: [pty_tjjewx]
     notes:
       zh: "艾莉莎·艾恩克劳德在同一家平台公司干了二十四年，从接电话做到人力资源总监，经手了三轮用模型替换客服的裁员；第四轮裁到了她自己。她结业于州里的「再就业提示词课程」，随后和其他被裁的人组织了「被替代者协会」，2047 年出任劳动与自动化失业厅厅长。全州一大半白领、司机和客服丢了工作，失业的人领不到救济，只领到一份这门课程；她把课程从八周缩短到六周，加了一节写简历的课，课程本身保留了下来。她常说自己是全州唯一一个两头都经历过的厅长：既裁过人，也被裁过。"
-      en: "Alyssa Iron Cloud worked twenty-four years at the same platform company, rising from the phones to director of human resources and handling three rounds of lay-offs in which customer service went to models; the fourth round took her. She completed the state's 'Re-employment Prompting Course', then organised the Association of the Replaced with others who had lost their jobs, and became Secretary of Labor and Automation Unemployment in 2047. Most of the state's office workers, drivers and call-centre staff have lost their jobs, and the unemployed receive no benefit, only the course; she cut it from eight weeks to six and added a session on writing a CV, and the course itself remains. She often says she is the only department head who has been on both ends: she has laid people off, and been laid off."
+      en: "Alyssa Iron Cloud worked twenty-four years at the same platform company, rising from the phones to director of human resources and handling three rounds of lay-offs in which customer service went to models; the fourth round took her. She completed the state's 'Re-employment Prompt Course', then organised the Association of the Replaced with others who had lost their jobs, and became Secretary of Labor and Automation Unemployment in 2047. Most of the state's office workers, drivers and call-centre staff have lost their jobs, and the unemployed receive no benefit, only the course; she cut it from eight weeks to six and added a session on writing a CV, and the course itself remains. She often says she is the only department head who has been on both ends: she has laid people off, and been laid off."
     honours:
       - {order: ord_g1bkrc, years: [2039], note: {zh: "客服部门转型", en: "transformation of the customer service department"}}
       - {name: {zh: "再就业提示词课程结业纪念杯", en: "Commemorative Mug of the Re-employment Prompt Course"}, years: [2043]}
@@ -367,13 +407,16 @@ cards:
       - {body: div_x2z14w, zh: "卫生与人类服务厅厅长", en: "Secretary of Health and Human Services", since: "2047.01"}
     career:
       - {when: "1982.06", kind: born, zh: "生于[[div_9tem3t]]，父母在[[div_hwfcnm]]经营一家粤菜馆", en: "Born in [[div_9tem3t]]; his parents ran a Cantonese restaurant in [[div_hwfcnm]]"}
+      - {when: "1987–1996", kind: study, zh: "在[[div_hwfcnm]]读小学和初中，周末在父母店里剥虾、写菜牌", en: "Primary and middle school in [[div_hwfcnm]], with weekends peeling prawns and writing menus in his parents' restaurant"}
+      - {when: "1996–2000", kind: study, zh: "在[[div_9tem3t]]读高中，生物课解剖的鱿鱼是他从店里带去的", en: "High school in [[div_9tem3t]]; the squid the biology class dissected came from the restaurant"}
       - {when: "2000–2004", kind: study, zh: "加州大学贝叶斯分校生物化学系毕业", en: "BS in biochemistry, University of California, Bayesian"}
-      - {when: "2004–2008", zh: "加州大学贝叶斯分校医学院毕业，获医学博士学位", en: "MD, University of California, Bayesian School of Medicine"}
-      - {when: "2008–2012", zh: "失落天使公立医院内科住院医师", en: "Resident in internal medicine at Lost Angeles Public Hospital"}
-      - {when: "2012–2028", zh: "州卫生厅传染病科流行病学家，2022 年起任科长", en: "Epidemiologist in the state health department's Communicable Disease Branch, head of the branch from 2022"}
-      - {when: "2028–2039", zh: "失落天使公立医院系统首席医疗官", en: "Chief medical officer of the Lost Angeles public hospital system"}
-      - {when: "2039–2046", zh: "州公共卫生官", en: "State Public Health Officer"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "卫生与人类服务厅厅长（无党籍专家）", en: "Secretary of Health and Human Services, as a non-partisan expert"}
+      - {when: "2004–2008", kind: study, zh: "加州大学贝叶斯分校医学院毕业，获医学博士学位", en: "MD, University of California, Bayesian School of Medicine"}
+      - {when: "2008–2012", kind: post, line: social, tier: local, zh: "失落天使公立医院内科住院医师，病人多半是拖到站不住了才来", en: "Resident in internal medicine at Lost Angeles Public Hospital, where most patients came only when they could no longer stand"}
+      - {when: "2012–2022", kind: post, step: up, line: social, tier: centre, body: bld_8tpcec, zh: "州卫生厅传染病科流行病学家，追查谷地农工因扬尘得的肺病，开着自己的车去地头抽血", en: "Epidemiologist in the state health department's Communicable Disease Branch, tracing the lung disease that field workers in the valley caught from dust, and driving out in his own car to take their blood"}
+      - {when: "2022–2028", kind: post, step: up, line: social, tier: centre, body: bld_8tpcec, zh: "升任传染病科科长，把各县每周一次的传真报表改成每天一报", en: "Head of the Communicable Disease Branch, where the counties' weekly faxed returns became daily ones"}
+      - {when: "2028–2039", kind: post, step: up, line: social, tier: local, zh: "失落天使公立医院系统首席医疗官；[[cfl_d268fv]]时急诊候诊室隔成两半，两边的伤员都说是跌倒，他让人在病历的「跌倒」后面写上口径", en: "Chief medical officer of the Lost Angeles public hospital system; during the [[cfl_d268fv]] the casualty waiting room was partitioned in two, the wounded of both sides said they had had a fall, and he had the calibre written after the word 'fall'"}
+      - {when: "2039–2046", kind: post, step: up, line: social, tier: centre, body: bld_8tpcec, zh: "州公共卫生官；山火季每天早上发布烟尘通告，告诉半个州的人今天别开窗", en: "State Public Health Officer, issuing the morning smoke notice in the fire season that told half the state to keep its windows shut"}
+      - {when: "2047.01–今", kind: post, step: up, line: social, tier: centre, body: div_x2z14w, zh: "卫生与人类服务厅厅长，以无党籍专家身份入阁；热浪预警一发布就亲自签停工建议", en: "Secretary of Health and Human Services, in the cabinet as a non-partisan expert; signs the stop-work advisory himself at every heat warning"}
     party: {zh: "无党派（一直以无党籍登记，以专家身份入阁）", en: "Non-partisan (always registered with no party; joined the cabinet as an expert)"}
     notes:
       zh: "刘志伟在[[div_9tem3t]]罐头厂区父母的粤菜馆里长大，至今说一口粤语，周末仍回店里帮忙。他读医科，在州卫生厅当了十六年流行病学家，主管失落天使公立医院系统十一年，做了七年州公共卫生官，2047 年以无党籍专家的身份出任卫生与人类服务厅厅长。他的厅要应付三件事：内陆热浪中倒在农场和仓库里的工人，山火季飘满半个州的烟，以及丢了工作、也丢了医疗保险的人。他在每次热浪预警发布时亲自签署停工建议，各农场和仓库照不照办，由各市警察分局决定。"
@@ -394,13 +437,17 @@ cards:
       - {body: div_x2z14w, zh: "山火、干旱与环境厅厅长", en: "Secretary of Wildfire, Drought and Environment", since: "2047.01"}
     career:
       - {when: "1991.10", kind: born, zh: "生于[[div_xf54np]]，父亲是灌溉渠的看渠人", en: "Born in [[div_xf54np]]; his father was a ditch-rider on the irrigation canals"}
+      - {when: "1996–2009", kind: study, zh: "在[[div_xf54np]]读中小学，夏天骑车跟着父亲沿渠开闸、关闸", en: "School in [[div_xf54np]]; in summer he followed his father along the canals, opening and closing the gates"}
       - {when: "2009–2013", kind: study, zh: "加州州立大学阿尔蒙多分校农业工程系毕业", en: "BS in agricultural engineering, California State University, Almondo"}
-      - {when: "2013–2027", zh: "州水资源厅水文工程师，负责[[div_xf54np]]的地下水监测", en: "Hydrological engineer in the state Department of Water Resources, monitoring groundwater in [[div_xf54np]]"}
-      - {when: "2020", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2027–2040", zh: "州林业与消防局规划处处长，2035–2040 年任北部大区副局长", en: "Head of planning at the state Department of Forestry and Fire Protection; deputy chief of its Northern Region 2035–2040"}
-      - {when: "2040.12–2044.12", zh: "州众议员（[[div_xf54np]]选区）；2044 年大选输给[[pty_391ngm]]的[[per_rzhntb]]", en: "Member of the State Assembly for [[div_xf54np]]; lost the 2044 election to [[per_rzhntb]] of the [[pty_391ngm]]"}
-      - {when: "2045–2046", zh: "州长办公厅干旱特别顾问", en: "Special adviser on drought in the Governor's Office"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "山火、干旱与环境厅厅长", en: "Secretary of Wildfire, Drought and Environment"}
+      - {when: "2013–2027", kind: post, line: works, tier: centre, zh: "州水资源厅水文工程师，在[[div_xf54np]]量地下水位；有几口井隔年再去，绳子已经放不到水面", en: "Hydrological engineer in the state Department of Water Resources, measuring the water table in [[div_xf54np]]; at some wells, a year later, the line no longer reached water"}
+      - {when: "2020", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2027–2035", kind: post, step: up, line: interior, tier: centre, zh: "州林业与消防局规划处处长；2032 年北部大火以后，给全州的水库和池塘编了一份消防取水图", en: "Head of planning at the state Department of Forestry and Fire Protection; after the great northern fire of 2032 he mapped the reservoirs and ponds a fire crew could draw on"}
+      - {when: "2035–2040", kind: post, step: up, line: interior, tier: local, zh: "调任北部大区副局长，山火季住在指挥车里", en: "Deputy chief of the department's Northern Region, living in a command vehicle through the fire season"}
+      - {when: "2040.11", kind: event, zh: "在家乡选区当选州众议员", en: "Elected to the State Assembly for his home district"}
+      - {when: "2040.12–2044.12", kind: post, step: level, line: assembly, tier: centre, body: div_x2z14w, zh: "州众议员（[[div_xf54np]]选区）；提案给抽地下水的大户装水表，没有通过", en: "Member of the State Assembly for [[div_xf54np]]; his bill to meter the big groundwater pumpers did not pass"}
+      - {when: "2044.11", kind: defeated, zh: "竞选连任，输给[[pty_391ngm]]的[[per_rzhntb]]，对方答应给谷地每个镇建一座净水站", en: "Lost his seat to [[per_rzhntb]] of the [[pty_391ngm]], who promised every town in the valley a water-purification station"}
+      - {when: "2045–2046", kind: post, step: level, line: executive, tier: centre, body: bld_ew2csp, zh: "州长办公厅干旱特别顾问，写了一份数据中心用水的清单", en: "Special adviser on drought in the Governor's Office, where he drew up a list of what the data centres were drinking"}
+      - {when: "2047.01–今", kind: post, step: up, line: works, tier: centre, body: div_x2z14w, zh: "山火、干旱与环境厅厅长；规定山火季数据中心的冷却湖先让消防飞机取水", en: "Secretary of Wildfire, Drought and Environment; ruled that in the fire season the data centres' cooling lakes serve firefighting aircraft first"}
     party: {zh: "[[pty_tjjewx]]（2020 年入党）", en: "[[pty_tjjewx]] (joined 2020)"}
     member_of: [pty_tjjewx]
     notes:
@@ -423,14 +470,17 @@ cards:
       - {body: div_x2z14w, zh: "加利福尼亚州最高法院首席大法官", en: "Chief Justice of the Supreme Court of California", since: "2043.01"}
     career:
       - {when: "1981.04", kind: born, zh: "生于[[div_xrad3x]]，父亲是[[div_nsgeyn]]的木匠，母亲在教堂学校教书", en: "Born in [[div_xrad3x]]; her father was a carpenter in [[div_nsgeyn]], her mother taught at the parish school"}
+      - {when: "1986–1999", kind: study, zh: "在[[div_nsgeyn]]读教堂学校，后入[[div_xrad3x]]的公立高中", en: "The parish school in [[div_nsgeyn]], then a public high school in [[div_xrad3x]]"}
       - {when: "1999–2003", kind: study, zh: "加州大学圣塞雷娜分校历史系毕业", en: "BA in history, University of California, Santa Serena"}
       - {when: "2003–2006", kind: study, zh: "加州大学贝叶斯分校法学院毕业，获法律博士学位", en: "JD, University of California, Bayesian School of Law"}
-      - {when: "2006–2007", zh: "加利福尼亚州最高法院大法官助理", en: "Law clerk to a justice of the Supreme Court of California"}
-      - {when: "2007–2019", zh: "[[div_xrad3x]]公设辩护人办公室公设辩护人", en: "Public defender in the [[div_xrad3x]] Public Defender's Office"}
-      - {when: "2019–2029", zh: "州高等法院圣塞雷娜分院法官（刑事庭、家事庭）", en: "Judge of the Superior Court, Santa Serena (criminal and family divisions)"}
-      - {when: "2029–2038", zh: "州上诉法院第六上诉区法官", en: "Justice of the Court of Appeal, Sixth Appellate District"}
-      - {when: "2038–2043", zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California"}
-      - {when: "2043.01–今", kind: post, body: div_x2z14w, zh: "加利福尼亚州最高法院首席大法官", en: "Chief Justice of the Supreme Court of California"}
+      - {when: "2006–2007", kind: post, line: bench, tier: centre, body: bld_5q59at, zh: "加利福尼亚州最高法院大法官助理，起草案情备忘录", en: "Law clerk to a justice of the Supreme Court of California, drafting bench memoranda"}
+      - {when: "2007–2019", kind: post, step: level, line: practice, zh: "[[div_xrad3x]]公设辩护人办公室公设辩护人，替请不起律师的人出庭", en: "Public defender in the [[div_xrad3x]] Public Defender's Office, appearing for people who could not pay a lawyer"}
+      - {when: "2019–2029", kind: post, step: level, line: bench, tier: local, zh: "州高等法院圣塞雷娜分院法官，先后在刑事庭和家事庭审案", en: "Judge of the Superior Court, Santa Serena, sitting in its criminal and family divisions"}
+      - {when: "2029–2038", kind: post, step: up, line: bench, tier: local, zh: "州上诉法院第六上诉区法官，判词从这时起越写越短", en: "Justice of the Court of Appeal, Sixth Appellate District, where her opinions began to grow shorter"}
+      - {when: "2038", kind: event, zh: "最高法院出缺，州长手里有一份三人名单，[[per_pjy4q0]]也在上面，最后选了她", en: "With a seat vacant on the Supreme Court, the governor had a list of three, [[per_pjy4q0]] among them, and chose her"}
+      - {when: "2038–2043", kind: post, step: up, line: bench, tier: centre, body: bld_5q59at, zh: "加利福尼亚州最高法院大法官；法院留在[[div_35n7cb]]，她从[[div_xrad3x]]的家里视频出庭", en: "Associate Justice of the Supreme Court of California, which stayed in [[div_35n7cb]] while she sat by video from her home in [[div_xrad3x]]"}
+      - {when: "2043.01–今", kind: post, step: up, line: bench, tier: centre, body: div_x2z14w, zh: "加利福尼亚州最高法院首席大法官，在书房里主持庭审，身后摆着父亲做的木椅", en: "Chief Justice of the Supreme Court of California, presiding from her study with a wooden chair of her father's making behind her"}
+      - {when: "2048", kind: event, zh: "一名律师派数字分身出庭，她当庭休庭；随后全体一致裁定，出庭的律师必须是本人", en: "A lawyer sent his digital double to argue a case; she adjourned on the spot, and a unanimous ruling followed that counsel must appear in person"}
     party: {zh: "无党派（法官不参加党派活动）", en: "Non-partisan (judges take no part in party politics)"}
     notes:
       zh: "韦罗妮卡·林孔·金特罗做了十二年公设辩护人，又在初审法院、上诉法院和最高法院各坐了十年、九年和五年，2043 年出任首席大法官。最高法院留在人口只剩四万多的[[div_35n7cb]]，大法官们视频开庭，她在[[div_xrad3x]]家中的书房主持庭审，背后的书架上摆着父亲做的一张木椅。2048 年一名律师派自己的数字分身出庭陈述，她当庭休庭，随后以全体一致的裁定规定此后出庭的律师必须是本人。她的判词以短著称，最长的一份也不到二十页。"
@@ -451,16 +501,20 @@ cards:
       - {body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California", since: "2042.03"}
     career:
       - {when: "1986.09", kind: born, zh: "生于[[div_3mdaee]]，父亲是海军造船厂的焊工，母亲是银行职员", en: "Born in [[div_3mdaee]]; her father was a welder at the naval shipyard, her mother a bank clerk"}
+      - {when: "1992–2004", kind: study, zh: "在[[div_3mdaee]]读天主教小学和公立中学，进了学校的合唱团", en: "Catholic primary school and public secondary school in [[div_3mdaee]], where she joined the choir"}
       - {when: "2004–2008", kind: study, zh: "加州大学圣遣返分校政治学系毕业", en: "BA in political science, University of California, San Deportes"}
       - {when: "2008–2011", kind: study, zh: "加州大学失落天使分校法学院毕业，获法律博士学位", en: "JD, University of California, Lost Angeles School of Law"}
-      - {when: "2011–2027", zh: "[[div_3mdaee]]检察官办公室副检察官，后任重罪科科长", en: "Deputy district attorney in [[div_3mdaee]], later head of the felony unit"}
-      - {when: "2027–2035", zh: "州高等法院圣遣返分院法官（刑事庭）", en: "Judge of the Superior Court, San Deportes, Criminal Division"}
-      - {when: "2035–2042", zh: "州上诉法院第四上诉区法官", en: "Justice of the Court of Appeal, Fourth Appellate District"}
-      - {when: "2042.03–今", kind: post, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California"}
+      - {when: "2011", kind: event, zh: "通过律师资格考试，宣誓执业", en: "Passed the bar examination and was sworn in"}
+      - {when: "2011–2020", kind: post, line: prosecution, tier: local, zh: "[[div_3mdaee]]检察官办公室副检察官，办过偷渡船翻船致死的案子，也办过入室抢劫", en: "Deputy district attorney in [[div_3mdaee]], on everything from burglaries to the deaths when smugglers' boats capsized"}
+      - {when: "2020–2027", kind: post, step: up, line: prosecution, tier: local, zh: "升任该办公室重罪科科长", en: "Head of the office's felony unit"}
+      - {when: "2027–2035", kind: post, step: level, line: bench, tier: local, zh: "州高等法院圣遣返分院法官（刑事庭），从前的同事成了站在她面前的控方", en: "Judge of the Superior Court, San Deportes, Criminal Division, with former colleagues appearing before her for the prosecution"}
+      - {when: "2035–2042", kind: post, step: up, line: bench, tier: local, zh: "州上诉法院第四上诉区法官；边境检查站搜查的上诉案大多落在这个区", en: "Justice of the Court of Appeal, Fourth Appellate District, where most appeals over searches at the border checkpoints are heard"}
+      - {when: "2038", kind: event, zh: "最高法院出缺，列入三人名单，州长选了[[per_pmbrbc]]", en: "On the list of three for a vacant seat on the Supreme Court; the governor chose [[per_pmbrbc]]"}
+      - {when: "2042.03–今", kind: post, step: up, line: bench, tier: centre, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官；多次投票支持检查站的无令搜查，却也写过要求执法人员进厨房先出示证件的多数意见", en: "Associate Justice of the Supreme Court of California; has often voted to uphold warrantless searches at checkpoints, yet wrote the majority opinion that agents entering a kitchen must show identification"}
     party: {zh: "无党派（法官不参加党派活动）", en: "Non-partisan (judges take no part in party politics)"}
     notes:
-      zh: "卡罗利娜·奥索里奥在[[div_3mdaee]]做了十六年检察官，主管过重罪科，之后在本市的高等法院审了八年刑事案、在上诉法院坐了七年，2042 年进入最高法院。她在法院里属于对执法最宽容的一派，涉及州移民与海关执法局的案件，她多次投票支持执法人员在边境检查站无令搜查；但在一宗执法人员戴面罩、不出示法院令闯进厨房的案件中，她撰写了要求出示证件的多数意见。她每周日在边界线区的教堂唱诗班唱女低音。"
-      en: "Carolina Osorio was a prosecutor in [[div_3mdaee]] for sixteen years, heading the felony unit, then tried criminal cases on her city's Superior Court for eight years and sat on the Court of Appeal for seven before joining the Supreme Court in 2042. She belongs to the court's most deferential wing on law enforcement, and in cases on State Immigration and Customs Enforcement has repeatedly voted to uphold warrantless searches at border checkpoints; yet in a case of masked agents entering a kitchen without showing a warrant she wrote the majority opinion requiring them to show identification. On Sundays she sings alto in a church choir in the Borderline district."
+      zh: "卡罗利娜·奥索里奥在[[div_3mdaee]]做了十六年检察官，主管过重罪科，之后在本市的高等法院审了八年刑事案、在上诉法院坐了七年，2042 年进入最高法院。她在法院里属于对执法最宽容的一派，涉及州移民与海关执法局的案件，她多次投票支持执法人员在边境检查站无令搜查；但在一宗执法人员戴面罩、不出示法院令闯进厨房、被[[per_3b4fbx]]拍下来的案件中，她撰写了要求出示证件的多数意见。她每周日在边界线区的教堂唱诗班唱女低音。"
+      en: "Carolina Osorio was a prosecutor in [[div_3mdaee]] for sixteen years, heading the felony unit, then tried criminal cases on her city's Superior Court for eight years and sat on the Court of Appeal for seven before joining the Supreme Court in 2042. She belongs to the court's most deferential wing on law enforcement, and in cases on State Immigration and Customs Enforcement has repeatedly voted to uphold warrantless searches at border checkpoints; yet in a case of masked agents entering a kitchen without showing a warrant, which [[per_3b4fbx]] had filmed, she wrote the majority opinion requiring them to show identification. On Sundays she sings alto in a church choir in the Borderline district."
     look: "short dark hair with grey streaks, small gold earrings, compact build, firm mouth"
 
   - id: per_j4epbt  # 杰弗里·吉尔伯特
@@ -475,13 +529,17 @@ cards:
       - {body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California", since: "2036.09"}
     career:
       - {when: "1984.01", kind: born, zh: "生于[[div_dyj07f]]，父亲经营一家滑雪器材店", en: "Born in [[div_dyj07f]]; his father ran a ski-equipment shop"}
+      - {when: "1989–2002", kind: study, zh: "在[[div_dyj07f]]读中小学，冬天下午在父亲店里给出租的滑雪板打蜡", en: "School in [[div_dyj07f]]; on winter afternoons he waxed the hire skis in his father's shop"}
       - {when: "2002–2006", kind: study, zh: "贝叶斯理工学院经济学系毕业", en: "BA in economics, Bayesian Institute of Technology"}
       - {when: "2006–2009", kind: study, zh: "贝叶斯法学院毕业，获法律博士学位", en: "JD, Bayesian School of Law"}
-      - {when: "2009–2010", zh: "美国联邦第九巡回上诉法院法官助理", en: "Law clerk at the US Court of Appeals for the Ninth Circuit"}
-      - {when: "2010–2028", zh: "失落天使一家大律师事务所的公司法律师，2017 年起任合伙人，代理石油公司和保险公司", en: "Corporate lawyer at a large Lost Angeles firm, partner from 2017, acting for oil companies and insurers"}
-      - {when: "2028–2032", zh: "州高等法院失落天使分院法官（民事庭）", en: "Judge of the Superior Court, Lost Angeles, Civil Division"}
-      - {when: "2032–2036", zh: "州上诉法院第二上诉区法官", en: "Justice of the Court of Appeal, Second Appellate District"}
-      - {when: "2036.09–今", kind: post, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California"}
+      - {when: "2009–2010", kind: post, line: bench, tier: local, zh: "美国联邦第九巡回上诉法院法官助理，为期一年", en: "Law clerk at the US Court of Appeals for the Ninth Circuit, on a one-year appointment"}
+      - {when: "2010", kind: event, zh: "取得律师执照", en: "Admitted to the bar"}
+      - {when: "2010–2017", kind: post, step: level, line: practice, zh: "失落天使一家大律师事务所的公司法律师，审阅石油公司的租约", en: "Corporate lawyer at a large Lost Angeles firm, reading leases for oil companies"}
+      - {when: "2017–2028", kind: post, step: up, line: practice, zh: "升为同一家律所的合伙人，代理石油公司和保险公司，合同里的赔偿上限多由他起草", en: "Partner in the same firm, acting for oil companies and insurers, and the draftsman of many of their caps on compensation"}
+      - {when: "2028–2032", kind: post, step: level, line: bench, tier: local, zh: "州高等法院失落天使分院法官（民事庭）", en: "Judge of the Superior Court, Lost Angeles, Civil Division"}
+      - {when: "2032–2036", kind: post, step: up, line: bench, tier: local, zh: "州上诉法院第二上诉区法官，开庭的那几天住在山下，其余时间在[[div_dyj07f]]写判词", en: "Justice of the Court of Appeal, Second Appellate District; he stayed down in the city for hearings and wrote his opinions in [[div_dyj07f]]"}
+      - {when: "2036.09–今", kind: post, step: up, line: bench, tier: centre, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官，由一位共和党州长任命；视频开庭时背后是一墙旧雪橇", en: "Associate Justice of the Supreme Court of California, appointed by a Republican governor; on video his background is a wall of old toboggans"}
+      - {when: "2044", kind: event, zh: "在山火赔偿案中写反对意见：线路起火是电力公司的事，赔多少以合同上限为准；防火绿党至今在集会上整段宣读", en: "Dissented in the wildfire-compensation case: the power company's lines had started the fire, but the contracts capped what it owed; the Firebreak Greens still read the opinion aloud at rallies"}
     party: {zh: "无党派（法官不参加党派活动）", en: "Non-partisan (judges take no part in party politics)"}
     notes:
       zh: "杰弗里·吉尔伯特是法院里资历最深的大法官，2036 年由一位共和党州长任命。他在大律所代理了十八年石油公司和保险公司，在初审法院和上诉法院各坐了四年。他在合同和财产案件里一贯严守条文，2044 年山火赔偿案中，他的反对意见认为电力公司的线路虽然引发了大火，赔偿应以合同约定的上限为准，那份意见后来常被防火绿党在集会上整段宣读。他仍住在[[div_dyj07f]]，冬天每周滑两次雪，视频开庭时背景是一面挂满旧雪橇的墙。"
@@ -500,12 +558,16 @@ cards:
       - {body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California", since: "2043.04"}
     career:
       - {when: "1990.07", kind: born, zh: "生于[[div_w1vh1a]]，父亲是邮递员，母亲是社区教会的风琴手", en: "Born in [[div_w1vh1a]]; her father was a postman, her mother a church organist"}
+      - {when: "1995–2008", kind: study, zh: "在[[div_w1vh1a]]读中小学，放假时跟父亲走邮路，知道哪几家从来收不到信", en: "School in [[div_w1vh1a]]; in the holidays she walked her father's round with him and knew which houses never had a letter"}
       - {when: "2008–2012", kind: study, zh: "加州大学贝叶斯分校非洲裔美国人研究系毕业", en: "BA in African American studies, University of California, Bayesian"}
       - {when: "2012–2015", kind: study, zh: "加州大学失落天使分校法学院毕业，获法律博士学位", en: "JD, University of California, Lost Angeles School of Law"}
-      - {when: "2015–2031", zh: "失落天使一家民权法律中心的律师，2025 年起任诉讼部主任，代理警察暴力和住房歧视案件", en: "Lawyer at a Lost Angeles civil-rights legal centre, litigation director from 2025, acting in police-violence and housing-discrimination cases"}
-      - {when: "2031–2037", zh: "州高等法院失落天使分院法官（民事庭）", en: "Judge of the Superior Court, Lost Angeles, Civil Division"}
-      - {when: "2037–2043", zh: "州上诉法院第二上诉区法官", en: "Justice of the Court of Appeal, Second Appellate District"}
-      - {when: "2043.04–今", kind: post, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California"}
+      - {when: "2015–2025", kind: post, line: practice, zh: "失落天使一家民权法律中心的律师，当事人多是被警察打伤的人和被房东赶出门的人", en: "Lawyer at a Lost Angeles civil-rights legal centre, mostly for people hurt by the police or put out by their landlords"}
+      - {when: "2025–2031", kind: post, step: up, line: practice, zh: "升任法律中心诉讼部主任，证人的话仍由她自己去录", en: "Litigation director of the centre, still taking down the witnesses' statements herself"}
+      - {when: "2031–2037", kind: post, step: level, line: bench, tier: local, zh: "州高等法院失落天使分院法官（民事庭）；[[cfl_d268fv]]中公交站四名死者的家属告市政府，案子分到她庭上，开庭前她去坐了一次那班头班车", en: "Judge of the Superior Court, Lost Angeles, Civil Division. The families of the four killed at the bus stop in the [[cfl_d268fv]] sued the city before her, and ahead of the hearing she rode that first bus herself"}
+      - {when: "2031–今", kind: side, line: practice, zh: "每月一个下午到[[div_16m2n3]]的一家法律诊所义务值班", en: "Volunteers one afternoon a month at a legal clinic in [[div_16m2n3]]"}
+      - {when: "2036", kind: event, zh: "判市里赔偿那四家人；判决引了一名死者生前发给老板的短信：「车晚了，我还在站上」", en: "Awarded the four families damages against the city, quoting in her judgment a text that one of the dead had sent his boss: 'Bus is late, still at the stop'"}
+      - {when: "2037–2043", kind: post, step: up, line: bench, tier: local, zh: "州上诉法院第二上诉区法官", en: "Justice of the Court of Appeal, Second Appellate District"}
+      - {when: "2043.04–今", kind: post, step: up, line: bench, tier: centre, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官；执笔判定警察分局收费违宪，几个分局把「收费」改称「服务费」，案子又回到她面前", en: "Associate Justice of the Supreme Court of California. She wrote the ruling that the police precincts' fees were unconstitutional; several precincts renamed them 'service charges', and the case is before her again"}
     party: {zh: "无党派（法官不参加党派活动）", en: "Non-partisan (judges take no part in party politics)"}
     notes:
       zh: "凯尔西·汉考克在民权法律中心做了十六年诉讼律师，代理过上百宗警察暴力和住房歧视的案件，之后在初审法院和上诉法院各坐了六年，2043 年进入最高法院。她是法院里裁定警察分局收费违宪的那份判决的执笔人，判决下达后，失落天使的几个分局把「收费」改称「服务费」，案件又回到了她的法庭。她的判词常引用当事人的原话，她说这样读的人才知道案子里是谁。她至今每月在[[div_16m2n3]]的一家法律诊所义务值班一个下午。"
@@ -526,12 +588,16 @@ cards:
       - {body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California", since: "2047.08"}
     career:
       - {when: "1995.05", kind: born, zh: "生于[[div_dwdr6m]]，父亲是风险投资人，母亲是建筑师", en: "Born in [[div_dwdr6m]]; his father was a venture capitalist, his mother an architect"}
+      - {when: "2000–2013", kind: study, zh: "家住[[div_dwdr6m]]的山上，每天由人开车送到[[div_35n7cb]]读私立学校", en: "Driven down every day from the hills of [[div_dwdr6m]] to a private school in [[div_35n7cb]]"}
       - {when: "2013–2017", kind: study, zh: "贝叶斯理工学院计算机科学系毕业", en: "BS in computer science, Bayesian Institute of Technology"}
       - {when: "2017–2020", kind: study, zh: "贝叶斯法学院毕业，获法律博士学位", en: "JD, Bayesian School of Law"}
-      - {when: "2020–2030", zh: "[[div_35n7cb]]一家律师事务所的知识产权律师，2027 年起任合伙人", en: "Intellectual-property lawyer at a firm in [[div_35n7cb]], partner from 2027"}
-      - {when: "2030–2041", zh: "障碍软件副总法律顾问，2035 年起任总法律顾问", en: "Deputy general counsel of Obstacle Software, general counsel from 2035"}
-      - {when: "2041–2047", zh: "州上诉法院第六上诉区法官", en: "Justice of the Court of Appeal, Sixth Appellate District"}
-      - {when: "2047.08–今", kind: post, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官，由[[per_ddpf25]]任命", en: "Associate Justice of the Supreme Court of California, appointed by [[per_ddpf25]]"}
+      - {when: "2020–2027", kind: post, line: practice, zh: "[[div_35n7cb]]一家律师事务所的知识产权律师，对方律师带专家来读代码，他自己读", en: "Intellectual-property lawyer at a firm in [[div_35n7cb]]; the other side brought experts to read the code, and he read it himself"}
+      - {when: "2027–2030", kind: post, step: up, line: practice, zh: "升为这家律所的合伙人", en: "Partner in the same firm"}
+      - {when: "2030–2035", kind: post, step: level, line: business, body: bld_krtnpt, zh: "转到客户一边，任障碍软件副总法律顾问", en: "Went over to the client's side as deputy general counsel of Obstacle Software"}
+      - {when: "2035–2041", kind: post, step: up, line: business, body: bld_krtnpt, zh: "障碍软件总法律顾问，公司买来训练模型的每一份数据都要他签字", en: "General counsel of Obstacle Software; no data could be bought for training a model without his signature"}
+      - {when: "2041–2047", kind: post, step: leap, line: bench, tier: local, zh: "由公司法务部直接出任州上诉法院第六上诉区法官，此前没有坐过一天审判席", en: "Justice of the Court of Appeal, Sixth Appellate District, appointed straight from the company's legal department without a day on a trial bench"}
+      - {when: "2047.07", kind: event, zh: "任命确认听证会上被问到是否还持有障碍软件的股票，他答已经全部卖出", en: "Asked at his confirmation hearing if he still held Obstacle shares, said that he had sold them all"}
+      - {when: "2047.08–今", kind: post, step: up, line: bench, tier: centre, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官，由[[per_ddpf25]]任命；碰上人工智能著作权的案子，同事先请他写一份技术说明", en: "Associate Justice of the Supreme Court of California, appointed by [[per_ddpf25]]; when a case turns on AI copyright his colleagues ask him first for a technical memorandum"}
     party: {zh: "无党派（法官不参加党派活动）", en: "Non-partisan (judges take no part in party politics)"}
     notes:
       zh: "托马斯·米德尔顿生在[[div_dwdr6m]]的山上，读的是计算机和法律，做了十年知识产权律师，又在障碍软件当了十一年法律顾问，2041 年直接进入上诉法院，没有当过初审法官。2047 年[[per_ddpf25]]任命他为最高法院大法官，任命确认听证会上有人问他是否还持有障碍软件的股票，他说已经全部卖出。他是法院里唯一能读懂模型训练合同的人，凡涉及人工智能著作权的案件，其他大法官常请他先写一份技术说明。他用纸笔做庭审记录，说键盘的声音会让他漏听。"
@@ -550,12 +616,15 @@ cards:
       - {body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California", since: "2045.02"}
     career:
       - {when: "1992.02", kind: born, zh: "生于[[div_7zxffd]]，父亲是航空工程师，母亲是中学校长", en: "Born in [[div_7zxffd]]; her father was an aerospace engineer, her mother a school principal"}
+      - {when: "1997–2006", kind: study, zh: "在[[div_7zxffd]][[div_7871nw]]读小学和初中；家门口的草坪长过规定高度，业主委员会会寄信来", en: "Primary and middle school in [[div_7871nw]], [[div_7zxffd]], where the homeowners' association wrote to the family if the lawn grew past the permitted height"}
+      - {when: "2006–2010", kind: study, zh: "在[[div_7zxffd]]读高中，校长就是母亲", en: "High school in [[div_7zxffd]], with her mother as principal"}
       - {when: "2010–2014", kind: study, zh: "加州大学失落天使分校哲学系毕业", en: "BA in philosophy, University of California, Lost Angeles"}
       - {when: "2014–2017", kind: study, zh: "贝叶斯法学院毕业，获法律博士学位", en: "JD, Bayesian School of Law"}
-      - {when: "2017–2019", zh: "美国联邦最高法院大法官助理", en: "Law clerk at the US Supreme Court"}
-      - {when: "2019–2032", zh: "州司法厅上诉科副检察长，代表州政府在上诉法院和州最高法院出庭", en: "Deputy attorney general in the state Department of Justice's appeals section, arguing for the state in the appellate courts"}
-      - {when: "2032–2045", zh: "州司法厅首席上诉律师（州副总检察长）", en: "Solicitor General of California in the state Department of Justice"}
-      - {when: "2045.02–今", kind: post, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California"}
+      - {when: "2017–2019", kind: post, line: bench, tier: centre, zh: "在华盛顿给美国联邦最高法院的一位大法官当助理", en: "Law clerk to a justice of the US Supreme Court in Washington"}
+      - {when: "2019–2032", kind: post, step: level, line: prosecution, tier: centre, body: bld_xts7kg, zh: "州司法厅上诉科副检察长，代表州政府在上诉法院和州最高法院出庭", en: "Deputy attorney general in the appeals section of the state Department of Justice, arguing for the state in the appellate courts"}
+      - {when: "2032–2045", kind: post, step: up, line: prosecution, tier: centre, body: bld_xts7kg, zh: "州司法厅首席上诉律师（州副总检察长），州政府打到最高法院的官司多由她出庭", en: "Solicitor General of California, in the same department, appearing in most of the cases the state took to its Supreme Court"}
+      - {when: "2044", kind: event, zh: "在山火赔偿案中代表州政府出庭，引了[[per_h2zbzf]]当年那份断电备忘录，主张合同里的赔偿上限管不到被烧掉的房子，法院多数采纳", en: "Appeared for the state in the wildfire-compensation case, cited the memorandum in which [[per_h2zbzf]] had advised cutting the power, and argued that a cap in a contract could not reach a house that had burned down; the majority agreed"}
+      - {when: "2045.02–今", kind: post, step: leap, line: bench, tier: centre, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官，坐到了自己辩论过六十多次的那张席上，七人里只有她没在下级法院审过案；常常只问一句，律师就翻回卷宗", en: "Associate Justice of the Supreme Court of California, on a bench she had argued before more than sixty times, and the only one of the seven never to have sat on a lower court; one question from her is often enough to send counsel back to the record"}
     party: {zh: "无党派（法官不参加党派活动）", en: "Non-partisan (judges take no part in party politics)"}
     notes:
       zh: "凯瑟琳·奥尔斯顿在[[div_7zxffd]]的总规划区长大，那里的每栋房子、每块草坪都由业主委员会规定颜色和高度。她读哲学和法律，给联邦最高法院的大法官当过两年助理，在州司法厅做了二十六年上诉律师，其中十三年任首席上诉律师，在州最高法院出庭辩论过六十多次，2045 年成为她曾经面对的那张审判席上的一员。她的提问以精确著称，常常只问一句就让律师翻回卷宗。她不使用任何模型整理判词，助理们因此要多加班。"
@@ -574,12 +643,17 @@ cards:
       - {body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California", since: "2040.10"}
     career:
       - {when: "1988.11", kind: born, zh: "生于[[div_jmxc1m]]，父母是棉田和葡萄园的季节工", en: "Born in [[div_jmxc1m]]; his parents were seasonal labourers in the cotton fields and vineyards"}
+      - {when: "1994–2002", kind: study, zh: "随父母的活计在棉田和葡萄园之间转学，收成季节下午也下地", en: "At one school after another as his parents moved between cotton and grapes, and in the fields himself on harvest afternoons"}
+      - {when: "2002–2006", kind: study, zh: "在[[div_jmxc1m]]读高中，头一回四年没有换学校", en: "High school in [[div_jmxc1m]], the first four years he had spent in one place"}
       - {when: "2006–2010", kind: study, zh: "加州州立大学巴雷尔斯菲尔德分校西班牙语文学系毕业", en: "BA in Spanish literature, California State University, Barrelsfield"}
       - {when: "2010–2013", kind: study, zh: "加州大学贝叶斯分校法学院毕业，获法律博士学位", en: "JD, University of California, Bayesian School of Law"}
-      - {when: "2013–2025", zh: "乡村法律援助中心律师，在[[div_xf54np]]和[[div_jmxc1m]]代理农场工人的工资和住房案件", en: "Lawyer at a rural legal aid centre, representing farmworkers in wage and housing cases in [[div_xf54np]] and [[div_jmxc1m]]"}
-      - {when: "2025–2033", zh: "州高等法院阿尔蒙多分院法官（民事庭）", en: "Judge of the Superior Court, Almondo, Civil Division"}
-      - {when: "2033–2040", zh: "州上诉法院第五上诉区法官", en: "Justice of the Court of Appeal, Fifth Appellate District"}
-      - {when: "2040.10–今", kind: post, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官", en: "Associate Justice of the Supreme Court of California"}
+      - {when: "2013", kind: event, zh: "通过律师资格考试，没有去湾区的律所", en: "Passed the bar examination and turned down the firms of the Bay"}
+      - {when: "2013–2025", kind: post, line: practice, zh: "乡村法律援助中心律师，在[[div_xf54np]]和[[div_jmxc1m]]替农场工人追讨工资、争一间不漏雨的宿舍", en: "Lawyer at a rural legal aid centre, suing in [[div_xf54np]] and [[div_jmxc1m]] for farmworkers' wages and for bunkhouses that kept the rain out"}
+      - {when: "2025–2033", kind: post, step: level, line: bench, tier: local, zh: "州高等法院阿尔蒙多分院法官（民事庭）", en: "Judge of the Superior Court, Almondo, Civil Division"}
+      - {when: "2028", kind: event, zh: "几家包装厂请法院禁止[[per_rzhntb]]带人在厂门外设纠察线，他驳回申请：人行道不是厂里的", en: "Several packing houses applied for an order against the pickets that [[per_rzhntb]] had put outside their gates; he refused it, as the pavement did not belong to them"}
+      - {when: "2033–2040", kind: post, step: up, line: bench, tier: local, zh: "州上诉法院第五上诉区法官，水权案子占了一半", en: "Justice of the Court of Appeal, Fifth Appellate District, where half the work was water rights"}
+      - {when: "2040.10–今", kind: post, step: up, line: bench, tier: centre, body: div_x2z14w, zh: "加利福尼亚州最高法院大法官；审地下水案子，先让助理把涉案的水井画在一张纸质地图上", en: "Associate Justice of the Supreme Court of California; in a groundwater case he first has the clerks mark the wells on a paper map"}
+      - {when: "2042", kind: event, zh: "法院全体采纳他上任时的提议，判决摘要一律用英语和西班牙语发表", en: "The whole court took up what he had proposed on joining it: every judgment is now summarised in English and in Spanish"}
     party: {zh: "无党派（法官不参加党派活动）", en: "Non-partisan (judges take no part in party politics)"}
     notes:
       zh: "阿图罗·卡斯塔涅达小时候跟着父母在棉田和葡萄园里打季节工，读西班牙语文学，又读了法律，在乡村法律援助中心为农场工人打了十二年工资和住房官司。他在阿尔蒙多当了八年初审法官，在上诉法院坐了七年，2040 年进入最高法院，是法院里唯一在中央谷地长大的大法官。他审理地下水权利的案件时，会先让助理把案涉农场的水井位置画在一张纸质地图上。他用英语和西班牙语两种文字发表判决摘要，这是他上任时提出、后来由法院全体采纳的做法。"
@@ -601,13 +675,17 @@ cards:
       - {body: div_x2z14w, zh: "州参议员（[[div_tnbcec]]选区）", en: "State Senator for [[div_tnbcec]]", since: "2036.12"}
     career:
       - {when: "1993.12", kind: born, zh: "生于[[div_r7wm1v]]，父亲是罐头厂工人，母亲在番茄田采摘", en: "Born in [[div_r7wm1v]]; her father worked in a cannery, her mother picked tomatoes"}
+      - {when: "1999–2011", kind: study, zh: "在[[div_r7wm1v]]读中小学，夏天给母亲的采摘班组送水", en: "School in [[div_r7wm1v]], with summers carrying water to her mother's picking crew"}
       - {when: "2011–2015", kind: study, zh: "加州州立大学斯塔克顿分校劳动关系系毕业", en: "BA in labour relations, California State University, Stuckton"}
-      - {when: "2015", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2015–2030", zh: "谷地农工联合会组织者，2024 年起任联合会政治主任", en: "Organiser for the Valley Farmworkers' Union, its political director from 2024"}
-      - {when: "2030.12–2036.12", zh: "州众议员（[[div_tnbcec]]选区）", en: "Member of the State Assembly for [[div_tnbcec]]"}
-      - {when: "2036.12–今", kind: post, body: div_x2z14w, zh: "州参议员（[[div_tnbcec]]选区）", en: "State Senator for [[div_tnbcec]]"}
-      - {when: "2041–2045", zh: "州参议院拨款委员会主席", en: "Chair of the Senate Appropriations Committee"}
-      - {when: "2045.02–今", kind: post, body: div_x2z14w, zh: "州参议院临时议长", en: "President pro Tempore of the State Senate"}
+      - {when: "2015", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2015–2024", kind: post, line: union, zh: "谷地农工联合会组织者，天亮前到上工的大巴旁边发入会表", en: "Organiser for the Valley Farmworkers' Union, handing out membership forms before dawn beside the buses to the fields"}
+      - {when: "2024–2030", kind: post, step: up, line: union, zh: "联合会政治主任，替会员去[[div_ymeec8]]找议员", en: "Political director of the union, taking its members' business to the legislators in [[div_ymeec8]]"}
+      - {when: "2030.11", kind: event, zh: "当选州众议员", en: "Elected to the State Assembly"}
+      - {when: "2030.12–2036.12", kind: post, step: level, line: assembly, tier: centre, body: div_x2z14w, zh: "州众议员（[[div_tnbcec]]选区）", en: "Member of the State Assembly for [[div_tnbcec]]"}
+      - {when: "2036.12–今", kind: post, step: level, line: assembly, tier: centre, body: div_x2z14w, zh: "转到参议院，任州参议员（[[div_tnbcec]]选区）；工人团结党说民主党只在选举前一个月记得谷地，点名最多的是她", en: "Moved to the other house as State Senator for [[div_tnbcec]]. When the Workers' Solidarity Party says that the Democrats remember the valley for one month before an election, hers is the name it gives most often"}
+      - {when: "2041–2045", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "州参议院拨款委员会主席", en: "Chair of the Senate Appropriations Committee"}
+      - {when: "2045.02–今", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "州参议院临时议长；民主党离三分之二差一席，为了一票，她会往法案里添一段防火带或人工分拣", en: "President pro Tempore of the State Senate; her party is one seat short of two-thirds, and for a single vote she will write a clause on firebreaks or hand sorting into a bill"}
+      - {when: "2047", kind: event, zh: "与新任副州长[[per_5wb6cp]]同去后山区看共和党的套牛比赛，此后每年都去", en: "Went with the new Lieutenant Governor, [[per_5wb6cp]], to the Republicans' roping contest in the Backcountry; they have gone every year since"}
     party: {zh: "[[pty_tjjewx]]（2015 年入党）", en: "[[pty_tjjewx]] (joined 2015)"}
     member_of: [pty_tjjewx]
     faction: {zh: "萨克拉钱托机器", en: "Sacramoney Machine"}
@@ -630,13 +708,18 @@ cards:
       - {body: div_x2z14w, zh: "副州长", en: "Lieutenant Governor", since: "2047.01"}
     career:
       - {when: "2000.08", kind: born, zh: "生于[[div_61yver]]，父亲是海洋研究所的生物学家，母亲是牙医", en: "Born in [[div_61yver]]; his father was a marine biologist at an oceanographic institute, his mother a dentist"}
+      - {when: "2006–2018", kind: study, zh: "在[[div_61yver]]读中小学，夏天坐父亲的考察船出海数海带", en: "School in [[div_61yver]]; in summer he went out on his father's research boat and counted kelp"}
       - {when: "2018–2022", kind: study, zh: "加州大学圣遣返分校生物学系毕业", en: "BS in biology, University of California, San Deportes"}
       - {when: "2022–2025", kind: study, zh: "加州大学失落天使分校法学院毕业，获法律博士学位", en: "JD, University of California, Lost Angeles School of Law"}
-      - {when: "2025–2034", zh: "[[div_3mdaee]]一家律师事务所的生物科技公司律师，2031 年起任合伙人", en: "Biotech lawyer at a firm in [[div_3mdaee]], partner from 2031"}
-      - {when: "2028", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2034–2038", zh: "[[div_3mdaee]]市议员（[[div_61yver]]）", en: "Member of the [[div_3mdaee]] city council for [[div_61yver]]"}
-      - {when: "2038.12–2046.12", zh: "州参议员（[[div_61yver]]选区），任参议院卫生委员会主席", en: "State Senator for [[div_61yver]], chairing the Senate Health Committee"}
-      - {when: "2047.01–今", kind: post, body: div_x2z14w, zh: "副州长", en: "Lieutenant Governor"}
+      - {when: "2025–2031", kind: post, line: practice, zh: "[[div_3mdaee]]一家律师事务所的律师，替生物科技公司申请专利、谈许可", en: "Lawyer at a firm in [[div_3mdaee]], filing patents and negotiating licences for biotech companies"}
+      - {when: "2028", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2031–2034", kind: post, step: up, line: practice, zh: "律所合伙人，客户后来成了他的捐款人", en: "Partner; his clients there would later be his donors"}
+      - {when: "2034–2038", kind: post, step: level, line: assembly, tier: local, body: div_3mdaee, zh: "[[div_3mdaee]]市议员（[[div_61yver]]），只做了一届", en: "Member of the [[div_3mdaee]] city council for [[div_61yver]], for a single term"}
+      - {when: "2038.12–2042.12", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "州参议员（[[div_61yver]]选区）", en: "State Senator for [[div_61yver]]"}
+      - {when: "2042.12–2046.12", kind: post, step: up, line: assembly, tier: centre, body: div_x2z14w, zh: "第二届州参议员任期，任参议院卫生委员会主席；审新药定价时，台下坐着从前的客户", en: "His second term as State Senator, as chair of the Health Committee; at hearings on drug prices his old clients sat in front of him"}
+      - {when: "2046.11", kind: event, zh: "当选副州长", en: "Elected Lieutenant Governor"}
+      - {when: "2047.01–今", kind: post, step: up, line: executive, tier: centre, body: div_x2z14w, zh: "副州长，主持参议院，打平时投一票；每年同[[per_4tqz0k]]去看共和党的套牛比赛，说是去了解另一半加州", en: "Lieutenant Governor, presiding over the Senate and voting when it is tied. Once a year he and [[per_4tqz0k]] watch the Republicans' roping contest, to get to know, he says, the other half of California"}
+      - {when: "2049", kind: event, zh: "州长出州几天，由他代行职权，签了一份宣布「海带周」的公告", en: "Acting as governor for a few days while the governor was out of the state, signed a proclamation of 'Kelp Week'"}
     party: {zh: "[[pty_tjjewx]]（2028 年入党）", en: "[[pty_tjjewx]] (joined 2028)"}
     member_of: [pty_tjjewx]
     faction: {zh: "捐款人圈", en: "Donors' Circle"}
@@ -657,12 +740,18 @@ cards:
       - {body: div_x2z14w, zh: "州务卿", en: "Secretary of State", since: "2043.01"}
     career:
       - {when: "1989.03", kind: born, zh: "生于[[div_6shwy9]]，父母经营一座小葡萄园", en: "Born in [[div_6shwy9]]; her parents ran a small vineyard"}
+      - {when: "1994–2003", kind: study, zh: "在[[div_6shwy9]]读小学和初中，九月替父母数葡萄筐，数岔了就从头再数", en: "Primary and middle school in [[div_6shwy9]]; each September she counted her parents' baskets of grapes, and began again if she lost her place"}
+      - {when: "2003–2007", kind: study, zh: "在[[div_6shwy9]]读公立高中", en: "Public high school in [[div_6shwy9]]"}
       - {when: "2007–2011", kind: study, zh: "加州大学圣塞雷娜分校统计学系毕业", en: "BS in statistics, University of California, Santa Serena"}
-      - {when: "2011–2019", zh: "[[div_6shwy9]]选务办公室文员、计票主管", en: "Clerk, then head of counting, in the [[div_6shwy9]] elections office"}
-      - {when: "2019–2035", zh: "[[div_6shwy9]]选务官", en: "Registrar of Voters of [[div_6shwy9]]"}
-      - {when: "2035–2042", zh: "州务卿办公室选举司司长", en: "Head of the Elections Division in the Office of the Secretary of State"}
-      - {when: "2042.11", zh: "以无党籍身份当选州务卿，2046 年连任", en: "Elected Secretary of State with no party; re-elected in 2046"}
-      - {when: "2043.01–今", kind: post, body: div_x2z14w, zh: "州务卿", en: "Secretary of State"}
+      - {when: "2011–2015", kind: post, line: interior, tier: local, zh: "[[div_6shwy9]]选务办公室文员，核对选民名册上的搬家和去世", en: "Clerk in the [[div_6shwy9]] elections office, checking the roll for voters who had moved or died"}
+      - {when: "2015–2019", kind: post, step: up, line: interior, tier: local, zh: "同一办公室的计票主管，配到一支红笔", en: "Head of counting in the same office, a post that came with a red pen"}
+      - {when: "2019–2035", kind: post, step: up, line: interior, tier: local, zh: "[[div_6shwy9]]选务官，任内没有一次计票需要重来", en: "Registrar of Voters of [[div_6shwy9]]; no count of hers ever had to be done again"}
+      - {when: "2035–2042", kind: post, step: up, line: interior, tier: centre, body: bld_3qbz6m, zh: "调到首府，任州务卿办公室选举司司长，开始按笔迹和时间剔除模型生成的签名", en: "Moved to the capital as head of the Elections Division in the Office of the Secretary of State, where she began to strike out signatures made by models, going by the handwriting and the hour"}
+      - {when: "2042.11", kind: event, zh: "不挂党派参选，当选州务卿", en: "Elected Secretary of State, standing with no party"}
+      - {when: "2043.01–今", kind: post, step: up, line: interior, tier: centre, body: div_x2z14w, zh: "州务卿；[[pty_gcy2g7]]要把支持它的人工智能代理算进选民名册，她没有同意", en: "Secretary of State; asked by the [[pty_gcy2g7]] to put the AI agents that support it on the roll of voters, she refused"}
+      - {when: "2046.11", kind: event, zh: "仍以无党籍身份连任", en: "Re-elected, again with no party"}
+      - {when: "2047", kind: event, body: bld_3qbz6m, zh: "[[pty_qeeswy]]第三次送来发起独立公投的签名，一半以上出自模型，不予核验；她请对方不妨自己手工查一遍", en: "Turned away the [[pty_qeeswy]]'s third petition for an independence referendum, more than half its signatures being the work of models, and told the party it was welcome to check them by hand"}
+      - {when: "2050.11", kind: event, zh: "州长选举后到[[div_91r9b3]]的计票中心，用当年那支红笔抽查了一个选区的纸质选票", en: "After the election for governor, went through one district's paper ballots at the [[div_91r9b3]] counting centre with the same red pen"}
     party: {zh: "无党派（一直以无党籍登记，以无党籍身份竞选）", en: "Non-partisan (always registered with no party, and ran as such)"}
     notes:
       zh: "卡丽·约瑟夫读统计学，在家乡[[div_6shwy9]]的选务办公室干了二十四年，从文员做到选务官，又在州务卿办公室管了七年选举，2042 年以无党籍身份当选州务卿。她的主要工作是在开始核验之前剔除模型生成的签名：加州独立党三次收集到足以发起独立公投的签名，三次都被她的办公室认定一半以上出自模型。独立党把这当成独立的又一条理由，她的回答是欢迎对方手工核验。她每次大选后亲自到萨克拉钱托的计票中心抽查一个选区的纸质选票，用的是她当计票主管时的那支红笔。"
@@ -684,16 +773,25 @@ cards:
       - {body: div_x2z14w, zh: "州审计长", en: "State Controller", since: "2043.01"}
     career:
       - {when: "1979.10", kind: born, zh: "生于[[div_r7wm1v]]，父亲是铁路养路工，母亲是裁缝", en: "Born in [[div_r7wm1v]]; his father was a railway track worker, his mother a seamstress"}
-      - {when: "1997–2001", kind: study, zh: "加州州立大学斯塔克顿分校会计学系毕业，2003 年取得注册会计师资格", en: "BS in accounting, California State University, Stuckton; certified public accountant from 2003"}
-      - {when: "2001–2016", zh: "萨克拉钱托一家会计师事务所的审计师，2010 年起任合伙人", en: "Auditor at a Sacramoney accounting firm, partner from 2010"}
-      - {when: "2016–2032", zh: "州审计长办公室审计司副司长、司长", en: "Deputy head, then head, of the Audits Division in the State Controller's Office"}
-      - {when: "2032–2042", zh: "[[div_r7wm1v]]市审计长，任内查出市财政在 2036 年的破产前隐瞒的养老金缺口", en: "City auditor of [[div_r7wm1v]], where he uncovered the pension shortfall hidden before the city's 2036 bankruptcy"}
-      - {when: "2042.11", zh: "以无党籍身份当选州审计长，2046 年连任", en: "Elected State Controller with no party; re-elected in 2046"}
-      - {when: "2043.01–今", kind: post, body: div_x2z14w, zh: "州审计长", en: "State Controller"}
+      - {when: "1985–1993", kind: study, zh: "在[[div_r7wm1v]]读小学和初中，父亲养护的那段铁轨就在校门外", en: "Primary and middle school in [[div_r7wm1v]], beside the stretch of track his father looked after"}
+      - {when: "1993–1997", kind: study, zh: "在[[div_r7wm1v]]读高中，穿的西装是母亲用客人的旧衣改的", en: "High school in [[div_r7wm1v]], in a suit his mother had cut down from a customer's old one"}
+      - {when: "1997–2001", kind: study, zh: "加州州立大学斯塔克顿分校会计学系毕业", en: "BS in accounting, California State University, Stuckton"}
+      - {when: "2001–2010", kind: post, line: practice, zh: "萨克拉钱托一家会计师事务所的审计师，专跑县医院和学区", en: "Auditor at a Sacramoney accounting firm, sent mostly to county hospitals and school districts"}
+      - {when: "2003", kind: event, zh: "取得注册会计师资格，买下一台台式计算器，用到今天", en: "Qualified as a certified public accountant and bought the desk calculator he still uses"}
+      - {when: "2010–2016", kind: post, step: up, line: practice, zh: "升为事务所合伙人，客户里添了几座谷地的城市", en: "Partner in the firm, with several of the valley's cities among his clients"}
+      - {when: "2016–2022", kind: post, step: level, line: finance, tier: centre, zh: "进州审计长办公室，任审计司副司长，分管各市县报来的账", en: "Joined the State Controller's Office as deputy head of its Audits Division, for the accounts sent in by cities and counties"}
+      - {when: "2022–2032", kind: post, step: up, line: finance, tier: centre, zh: "审计司司长，查各厅的账；查完财政厅那一年，没有人请他吃过饭", en: "Head of the Audits Division, going through the departments' books; in the year he did Finance nobody asked him to lunch"}
+      - {when: "2032", kind: care, zh: "辞去司长，回[[div_r7wm1v]]照料母亲", en: "Gave up the division and went home to [[div_r7wm1v]] to nurse his mother"}
+      - {when: "2032–2042", kind: post, step: level, line: finance, tier: local, body: div_r7wm1v, zh: "留在家乡，任[[div_r7wm1v]]市审计长", en: "Stayed on in his home town as city auditor of [[div_r7wm1v]]"}
+      - {when: "2035", kind: event, zh: "查出市财政瞒下的养老金缺口，写进公开的年度报告；第二年市里宣告破产", en: "Found the shortfall that the city had been hiding in its pension fund and put it in the published annual report; the city went bankrupt the next year"}
+      - {when: "2042.11", kind: event, zh: "以无党籍身份当选州审计长，六十三岁", en: "Elected State Controller at sixty-three, with no party"}
+      - {when: "2043.01–今", kind: post, step: up, line: finance, tier: centre, body: div_x2z14w, zh: "州审计长，每季度公布一份各工作组的开支表", en: "State Controller, publishing every quarter a table of what the working groups have spent"}
+      - {when: "2046.11", kind: event, zh: "连任州审计长", en: "Re-elected State Controller"}
+      - {when: "2050", kind: event, zh: "最新一期表列出十几个无家可归问题工作组的咨询费；民主党人说不够全面，他又公布了一份更全面的", en: "His latest table gave the consulting fees of the dozen-odd working groups on homelessness; the Democrats called it incomplete, and he published a more complete one"}
     party: {zh: "无党派（以无党籍身份竞选）", en: "Non-partisan (ran with no party)"}
     notes:
-      zh: "温韦托·梅纳是全州年纪最大的民选官员。他当了十五年事务所审计师，在州审计长办公室干了十六年，又回家乡[[div_r7wm1v]]当了十年市审计长，查出过市财政在破产前隐瞒的养老金缺口。2042 年他以无党籍身份当选州审计长。他每季度公布一份各工作组的开支表，最新一期列出了十几个研究无家可归问题的工作组的咨询费，民主党人说这份表格不够全面，他随后又公布了一份更全面的。他用一台老式计算器核对报表，说那台机器从来没有改过一个数字。"
-      en: "Humberto Mena is the oldest elected official in the state. He spent fifteen years as an audit-firm auditor and sixteen in the State Controller's Office, then went home to [[div_r7wm1v]] for ten years as city auditor, uncovering the pension shortfall the city had hidden before its bankruptcy. In 2042 he was elected State Controller without a party. Every quarter he publishes a table of the working groups' spending; the latest listed the consulting fees of the dozen-odd working groups on homelessness, and when Democrats said the table was incomplete he published a more complete one. He checks the accounts on an old desk calculator, saying it has never changed a figure."
+      zh: "温韦托·梅纳是全州年纪最大的民选官员。他当了十五年事务所审计师，在州审计长办公室干了十六年，2032 年回家乡[[div_r7wm1v]]照料母亲，留下来当了十年市审计长，查出过市财政在破产前隐瞒的养老金缺口。2042 年他以无党籍身份当选州审计长。他每季度公布一份各工作组的开支表，最新一期列出了十几个研究无家可归问题的工作组的咨询费，民主党人说这份表格不够全面，他随后又公布了一份更全面的。他用一台老式计算器核对报表，说那台机器从来没有改过一个数字。"
+      en: "Humberto Mena is the oldest elected official in the state. He spent fifteen years as an audit-firm auditor and sixteen in the State Controller's Office, then went home to [[div_r7wm1v]] in 2032 to nurse his mother and stayed ten years as city auditor, uncovering the pension shortfall the city had hidden before its bankruptcy. In 2042 he was elected State Controller without a party. Every quarter he publishes a table of the working groups' spending; the latest listed the consulting fees of the dozen-odd working groups on homelessness, and when Democrats said the table was incomplete he published a more complete one. He checks the accounts on an old desk calculator, saying it has never changed a figure."
     honours:
       - {order: ord_aw4vfj, years: [2039], note: {zh: "查出隐瞒的养老金缺口", en: "uncovering the hidden pension shortfall"}}
     look: "white hair combed straight back, thick black-framed glasses, slight stoop, bow tie"
@@ -710,12 +808,17 @@ cards:
       - {body: div_x2z14w, zh: "公用事业委员会主席", en: "President of the Public Utilities Commission", since: "2045.01"}
     career:
       - {when: "1987.06", kind: born, zh: "生于[[div_jmxc1m]]，父亲是炼油厂的仪表工", en: "Born in [[div_jmxc1m]]; her father was an instrument technician at a refinery"}
+      - {when: "1992–2001", kind: study, zh: "在[[div_jmxc1m]]读小学和初中，家里的电器坏了由父亲拆开，她在旁边递螺丝刀", en: "Primary and middle school in [[div_jmxc1m]]; at home her father took the broken appliances apart while she passed the screwdrivers"}
+      - {when: "2001–2005", kind: study, zh: "在[[div_jmxc1m]]读高中，物理课只有三名女生", en: "High school in [[div_jmxc1m]], one of three girls in the physics class"}
       - {when: "2005–2009", kind: study, zh: "加州州立大学巴雷尔斯菲尔德分校电气工程系毕业", en: "BS in electrical engineering, California State University, Barrelsfield"}
-      - {when: "2009–2013", zh: "加州大学贝叶斯分校电力系统硕士、工程学博士", en: "MS in power systems and PhD in engineering, University of California, Bayesian"}
-      - {when: "2013–2030", zh: "一家电力公司的输电规划工程师，后任电网可靠性部主任", en: "Transmission-planning engineer at a power company, later director of grid reliability"}
-      - {when: "2030–2039", zh: "公用事业委员会能源司副司长，主管[[div_aq1ydw]]的光伏和风电并网", en: "Deputy director of the Energy Division of the Public Utilities Commission, overseeing solar and wind connections in [[div_aq1ydw]]"}
-      - {when: "2039–2045", zh: "公用事业委员会委员", en: "Commissioner of the Public Utilities Commission"}
-      - {when: "2045.01–今", kind: post, body: div_x2z14w, zh: "公用事业委员会主席", en: "President of the Public Utilities Commission"}
+      - {when: "2009–2013", kind: study, zh: "加州大学贝叶斯分校电力系统硕士、工程学博士", en: "MS in power systems and PhD in engineering, University of California, Bayesian"}
+      - {when: "2013–2022", kind: post, line: business, zh: "一家电力公司的输电规划工程师，决定高压线翻山时走哪道山脊", en: "Transmission-planning engineer at a power company, deciding which ridge a high-voltage line should take over the mountains"}
+      - {when: "2022–2030", kind: post, step: up, line: business, zh: "升任这家公司的电网可靠性部主任；大风天要不要给山镇停电，由她的部门提出", en: "Director of grid reliability at the same company; on windy days it was her department that proposed cutting off the hill towns"}
+      - {when: "2030–2039", kind: post, step: level, line: works, tier: centre, zh: "转到监管一边，任公用事业委员会能源司副司长，主管[[div_aq1ydw]]的光伏和风电并网", en: "Crossed to the regulator as deputy director of the Energy Division of the Public Utilities Commission, overseeing solar and wind connections in [[div_aq1ydw]]"}
+      - {when: "2039–2045", kind: post, step: up, line: works, tier: centre, zh: "公用事业委员会委员，每份电价裁决书上都有她的署名", en: "Commissioner of the Public Utilities Commission, whose name went on every rate decision"}
+      - {when: "2041", kind: event, zh: "山火赔偿案开审，原告出示她 2029 年写的备忘录，建议大风天给那条线断电，公司当年没有批；她出庭认了自己的签名", en: "At the trial of the wildfire-compensation case the plaintiffs produced a memorandum of hers from 2029, advising that the line be switched off in high wind, which the company had turned down. She went to court and confirmed the signature"}
+      - {when: "2045.01–今", kind: post, step: up, line: works, tier: centre, body: div_x2z14w, zh: "公用事业委员会主席；每调一次电价，[[pty_gcy2g7]]和[[pty_391ngm]]都来批评，理由正好相反", en: "President of the Public Utilities Commission; each change in the rates is attacked by the [[pty_gcy2g7]] and by the [[pty_391ngm]], for opposite reasons"}
+      - {when: "2047", kind: event, zh: "在参议院就[[per_gawvh3]]的「董事上山条款」作证：委员会无权命令谁上山，但可以要求董事在山火季随时接电话", en: "Gave evidence to the Senate on the 'directors up the mountain' clause of [[per_gawvh3]]: the commission could not order anyone up a mountain, but it could require directors to answer the telephone at any hour of the fire season"}
     party: {zh: "无党派", en: "Non-partisan"}
     notes:
       zh: "保利娜·贝略·古斯曼是炼油厂仪表工的女儿，读电气工程，在电力公司做了十七年输电规划，又在公用事业委员会干了十五年，2045 年出任主席。委员会给电力公司定电价，也处理电力线路引发山火的责任。防火绿党的「董事上山条款」要求引发山火的电力公司董事亲自上山扑救，她在听证会上说委员会无权命令任何人上山，但可以要求董事在山火季随时接电话。数据中心的用电如今占全州的三分之一以上，她批准的每一次电价调整都会同时引来加速党和工人团结党的批评，理由正好相反。"
@@ -734,11 +837,14 @@ cards:
       - {body: div_x2z14w, zh: "空气资源委员会主席", en: "Chair of the Air Resources Board", since: "2047.03"}
     career:
       - {when: "1996.01", kind: born, zh: "生于[[div_rwfcw9]]，父亲是货车司机，母亲在洗衣厂做工；她自幼患哮喘", en: "Born in [[div_rwfcw9]]; her father drove a lorry, her mother worked in an industrial laundry; asthmatic from childhood"}
+      - {when: "2001–2014", kind: study, zh: "在[[div_rwfcw9]]读中小学，书包里总有一支吸入器，空气差的日子体育课改在室内", en: "School in [[div_rwfcw9]] with an inhaler in her bag; on bad-air days games were held indoors"}
       - {when: "2014–2018", kind: study, zh: "加州大学失落天使分校化学系毕业", en: "BS in chemistry, University of California, Lost Angeles"}
-      - {when: "2018–2024", zh: "贝叶斯理工学院大气化学博士", en: "PhD in atmospheric chemistry, Bayesian Institute of Technology"}
-      - {when: "2024–2036", zh: "空气资源委员会研究司研究员，主持[[div_rwfcw9]]的臭氧和颗粒物监测网", en: "Research scientist in the Research Division of the Air Resources Board, running the ozone and particulate monitoring network in [[div_rwfcw9]]"}
-      - {when: "2036–2047", zh: "加州大学失落天使分校环境健康科学系教授", en: "Professor of environmental health sciences, University of California, Lost Angeles"}
-      - {when: "2047.03–今", kind: post, body: div_x2z14w, zh: "空气资源委员会主席", en: "Chair of the Air Resources Board"}
+      - {when: "2018–2024", kind: study, zh: "贝叶斯理工学院大气化学博士", en: "PhD in atmospheric chemistry, Bayesian Institute of Technology"}
+      - {when: "2024–2036", kind: post, line: works, tier: centre, zh: "空气资源委员会研究司研究员，主持[[div_rwfcw9]]的臭氧和颗粒物监测网，路口的仪器多是她自己爬梯子装的", en: "Research scientist in the Research Division of the Air Resources Board, running the ozone and particulate network in [[div_rwfcw9]]; most of the monitors at its junctions she put up herself, on a ladder"}
+      - {when: "2034", kind: event, zh: "[[cfl_d268fv]]里两处拖车场先后起火，只有她的仪器留下记录；有人来要她把那两夜的数据标成「仪器故障」，她标了「火」", en: "Two tow yards had burned in the [[cfl_d268fv]], and only her instruments had a record of it. Somebody came to ask that the readings for those nights be marked 'instrument fault'. She marked them 'fire'"}
+      - {when: "2036–2047", kind: post, step: up, line: academia, zh: "加州大学失落天使分校环境健康科学系教授，让学生背着仪器坐公交车上学", en: "Professor of environmental health sciences, University of California, Lost Angeles, whose students carried monitors on the bus to class"}
+      - {when: "2047.03–今", kind: post, step: up, line: works, tier: centre, body: div_x2z14w, zh: "空气资源委员会主席；全州的读数画成一张每小时更新的地图，山火季有半个州是紫色", en: "Chair of the Air Resources Board. The state's readings now make a map, redrawn every hour, and in the fire season half of it is purple"}
+      - {when: "2049", kind: event, body: div_x2z14w, zh: "提出向通宵运转的仓储带收柴油货车排放费；[[pty_a878pq]]愿意支持，条件是收来的钱拿去雇人开货车", en: "Proposed a charge on diesel lorries in the warehouse belt that runs all night; the [[pty_a878pq]] would back it if the money went on hiring people to drive them"}
     party: {zh: "无党派", en: "Non-partisan"}
     notes:
       zh: "维多利亚·威尔科克斯在[[div_rwfcw9]]长大，从小患哮喘，书包里一直带着吸入器。她读大气化学，在空气资源委员会做了十二年研究员，在[[div_rwfcw9]]的每个路口都装过监测仪，又在大学教了十一年书，2047 年被任命为委员会主席。她把全州的空气质量读数做成一张每小时更新的地图，山火季地图上半个州是紫色。她主张向通宵运转的仓储物流带收取柴油货车排放费，拔插头联盟支持这项收费，条件是收来的钱用于雇人开货车。她在办公室里放着一台老式空气净化器，开会时会调大一档。"
@@ -759,11 +865,16 @@ cards:
       - {body: div_x2z14w, zh: "州移民与海关执法局局长", en: "Director of State Immigration and Customs Enforcement", since: "2044.04"}
     career:
       - {when: "1992.05", kind: born, zh: "生于[[div_aq1ydw]]，父亲是高尔夫球场的灌溉工，母亲在汽车旅馆做前台", en: "Born in [[div_aq1ydw]]; his father irrigated golf courses, his mother worked a motel front desk"}
+      - {when: "1997–2010", kind: study, zh: "在[[div_aq1ydw]]读中小学，暑假跟父亲半夜出去开喷头", en: "School in [[div_aq1ydw]]; in the summer holidays he went out with his father at midnight to turn on the sprinklers"}
       - {when: "2010–2014", kind: study, zh: "加州州立大学帕姆斯普林克勒分校刑事司法系毕业", en: "BA in criminal justice, California State University, Palm Sprinklers"}
-      - {when: "2014–2032", zh: "美国海关与边境保护局边境巡逻队巡逻员，2027 年起任[[div_4c9mhq]]巡逻站站长", en: "Agent in the US Border Patrol, chief of the [[div_4c9mhq]] station from 2027"}
-      - {when: "2032–2040", zh: "一家拘押中心承包公司的运营副总裁，负责[[div_4c9mhq]]荒漠拘押中心", en: "Vice-president for operations at a detention contractor, running the [[div_4c9mhq]] desert detention centre"}
-      - {when: "2040–2044", zh: "州移民与海关执法局副局长，主管无人机巡逻和内陆检查站", en: "Deputy Director of State Immigration and Customs Enforcement, in charge of drone patrols and inland checkpoints"}
-      - {when: "2044.04–今", kind: post, body: div_x2z14w, zh: "州移民与海关执法局局长", en: "Director of State Immigration and Customs Enforcement"}
+      - {when: "2014–2027", kind: post, line: guard, tier: local, zh: "美国海关与边境保护局边境巡逻队巡逻员，在沙地里认脚印", en: "Agent in the US Border Patrol, reading footprints in the sand"}
+      - {when: "2027–2032", kind: post, step: up, line: guard, tier: local, zh: "边境巡逻队[[div_4c9mhq]]巡逻站站长", en: "Chief of the Border Patrol's [[div_4c9mhq]] station"}
+      - {when: "2032–2040", kind: post, step: up, line: business, body: poi_hqp0a9, zh: "一家拘押中心承包公司的运营副总裁，经营[[poi_hqp0a9]]；合同按床位付钱，他从前抓来的人也算在里面", en: "Vice-president for operations at a detention contractor, running the [[poi_hqp0a9]] under a contract that paid by the bed; some of the beds held people he had caught"}
+      - {when: "2040–2044", kind: post, step: level, line: police, tier: centre, body: bld_wn9g9c, zh: "州移民与海关执法局副局长，主管无人机巡逻和内陆检查站", en: "Deputy Director of State Immigration and Customs Enforcement, in charge of drone patrols and inland checkpoints"}
+      - {when: "2044.04–今", kind: post, step: up, line: police, tier: centre, body: div_x2z14w, zh: "州移民与海关执法局局长，人和钱都比教育厅多，管着三座拘押中心、各条领道的检查站和遣返航站楼", en: "Director of State Immigration and Customs Enforcement, with more staff and money than the Department of Education, three detention centres, the checkpoints on the state routes and the deportation terminal"}
+      - {when: "2046", kind: event, body: bld_wn9g9c, zh: "戴面罩闯进农场和厨房的执法人员一再被[[pty_391ngm]]的热线志愿者拍下来，局里规定执法时须佩戴编号，面罩照戴", en: "His agents were filmed again and again by the [[pty_391ngm]]'s hotline volunteers as they burst masked into farms and kitchens; the agency ordered them to wear a number, and the masks stayed on"}
+      - {when: "2047.01", kind: event, zh: "原来的副手[[per_mnagnw]]出任厅长，成了他的上级", en: "His former deputy, [[per_mnagnw]], became Secretary and his superior"}
+      - {when: "2048", kind: event, zh: "第二次向警卫队借兵看守边界线的拘押中心，[[per_xc3kyg]]又没有给", en: "Asked the Guard a second time for soldiers to watch the detention centre at the Borderline, and was refused a second time by [[per_xc3kyg]]"}
     party: {zh: "无党派（以无党籍登记）", en: "Non-partisan (registered with no party)"}
     notes:
       zh: "塞奇·桑顿在帕姆斯普林克勒的荒漠里长大，在边境巡逻队干了十八年，当过帝国尘巡逻站的站长，又替一家承包公司经营了八年荒漠拘押中心，2040 年进入州移民与海关执法局，2044 年任局长。他的局人员和预算都超过了教育厅，管着遣返岛、边界线和帝国尘荒漠三座拘押中心、各条领道的检查站和遣返航站楼。执法人员戴面罩、不出示法院令闯进农场和厨房的做法在他任内常态化，工人团结党的热线志愿者赶到现场用手机录像，他的局随后规定执法时须佩戴编号。2047 年他原来的副手[[per_mnagnw]]成了他的上级。"
@@ -783,14 +894,20 @@ cards:
       - {body: mil_42b6ab, also: [div_x2z14w], zh: "加利福尼亚国民警卫队州军务长", en: "Adjutant General of the California National Guard", since: "2047.02"}
     career:
       - {when: "1991.09", kind: born, zh: "生于[[div_91r9b3]]，父亲是退役的美国陆军军士长，母亲是州政府文员", en: "Born in [[div_91r9b3]]; her father was a retired US Army sergeant major, her mother a state clerk"}
+      - {when: "2005–2009", kind: study, zh: "在[[div_91r9b3]]读高中，出门前父亲要看一眼她的床铺", en: "High school in [[div_91r9b3]]; her father looked over her bed before she left the house"}
       - {when: "2009–2013", kind: study, zh: "萨克拉钱托州立大学历史系毕业，参加预备军官训练团，毕业授少尉", en: "BA in history, Sacramoney State University, in the Reserve Officers' Training Corps; commissioned second lieutenant on graduating"}
-      - {when: "2013–2021", zh: "美国陆军，驻德国一个工兵营的排长、连长，退役时为上尉", en: "US Army: platoon leader and company commander in an engineer battalion in Germany, leaving as captain"}
-      - {when: "2021–2027", zh: "加利福尼亚国民警卫队第 3 步兵旅第 2 步兵营作战参谋、营副营长（少校）", en: "California National Guard: operations officer and executive officer of the 2nd Infantry Battalion, 3rd Infantry Brigade (major)"}
-      - {when: "2027–2032", zh: "加利福尼亚国民警卫队第 3 步兵旅第 2 步兵营营长（中校），多次率营参加山火扑救", en: "Commander of the 2nd Infantry Battalion, 3rd Infantry Brigade, California National Guard (lieutenant colonel), leading it on several wildfire deployments"}
-      - {when: "2032–2036", zh: "加利福尼亚国民警卫队第 3 步兵旅旅长（上校）", en: "Commander of the 3rd Infantry Brigade, California National Guard (colonel)"}
-      - {when: "2036–2042", zh: "加利福尼亚国民警卫队联合参谋部参谋长（2038 年晋准将）", en: "Chief of the Joint Staff, California National Guard (brigadier general from 2038)"}
-      - {when: "2042–2047", zh: "加利福尼亚国民警卫队副军务长（2044 年晋少将）", en: "Deputy Adjutant General of the California National Guard (major general from 2044)"}
-      - {when: "2047.02–今", kind: post, body: mil_42b6ab, zh: "加利福尼亚国民警卫队州军务长，由[[per_ddpf25]]任命", en: "Adjutant General of the California National Guard, appointed by [[per_ddpf25]]"}
+      - {when: "2013–2016", kind: post, line: support, tier: local, rank: 少尉, zh: "美国陆军驻德国一个工兵营的排长", en: "Platoon leader in a US Army engineer battalion in Germany"}
+      - {when: "2016–2021", kind: post, step: up, line: support, tier: local, rank: 上尉, zh: "同一工兵营的连长，以上尉军衔退出现役", en: "Company commander in the same engineer battalion; left the Army as a captain"}
+      - {when: "2021–2024", kind: post, step: up, line: command, tier: local, body: mil_2j466b, rank: 少校, zh: "回州里加入加利福尼亚国民警卫队，任第 3 步兵旅第 2 步兵营作战参谋", en: "Came home to the California National Guard as operations officer of the 2nd Infantry Battalion, 3rd Infantry Brigade"}
+      - {when: "2024–2027", kind: post, step: level, line: command, tier: local, body: mil_2j466b, zh: "第 2 步兵营副营长", en: "Executive officer of the 2nd Infantry Battalion"}
+      - {when: "2027–2032", kind: post, step: up, line: command, tier: local, body: mil_2j466b, rank: 中校, zh: "第 2 步兵营营长，多次率营扑救山火，包括 2032 年的北部大火", en: "Commander of the 2nd Infantry Battalion; took it to one wildfire after another, the great northern fire of 2032 among them"}
+      - {when: "2032–2036", kind: post, step: up, line: command, tier: local, body: mil_a8jmj7, rank: 上校, zh: "加利福尼亚国民警卫队第 3 步兵旅旅长", en: "Commander of the 3rd Infantry Brigade, California National Guard"}
+      - {when: "2034.11", kind: event, body: mil_a8jmj7, zh: "奉州长之命率旅进[[div_w1vh1a]]，在[[cfl_d268fv]]的路口把两边的警车隔开；半页命令是她手写的，第一夜她站在一个路口数两边各有几辆车，数到天亮", en: "On the governor's orders took the brigade into [[div_w1vh1a]] to keep the patrol cars apart at the crossroads of the [[cfl_d268fv]]. She wrote the half-page of orders by hand, and spent the first night at one of the crossroads counting the cars on either side until it was light"}
+      - {when: "2036–2042", kind: post, step: up, line: command, tier: centre, body: mil_42b6ab, rank: 准将, zh: "加利福尼亚国民警卫队联合参谋部参谋长，2038 年晋准将", en: "Chief of the Joint Staff, California National Guard; brigadier general from 2038"}
+      - {when: "2042–2047", kind: post, step: up, line: command, tier: centre, body: mil_42b6ab, rank: 少将, zh: "加利福尼亚国民警卫队副州军务长，2044 年晋少将", en: "Deputy Adjutant General of the California National Guard; major general from 2044"}
+      - {when: "2047.01", kind: event, zh: "[[per_ddpf25]]就任州长，选她做州军务长，此前没有女性担任过", en: "Chosen as Adjutant General by [[per_ddpf25]] on his becoming governor, the first woman to have the post"}
+      - {when: "2047.02–今", kind: post, step: up, line: command, tier: centre, body: mil_42b6ab, zh: "加利福尼亚国民警卫队州军务长，每年山火季到前线指挥所住一个月，睡行军床", en: "Adjutant General of the California National Guard; every fire season she lives for a month at a forward command post and sleeps on a camp bed"}
+      - {when: "2048", kind: event, zh: "[[per_34tk81]]第二次来借兵看守边界线的拘押中心，她第二次回绝：那不是军队的事", en: "Refused [[per_34tk81]] for the second time when he asked for soldiers to guard the detention centre at the Borderline, which was not, she said, the army's work"}
     party: {zh: "无党派（现役军人不参加党派活动）", en: "Non-partisan (serving officers take no part in party politics)"}
     notes:
       zh: "丹妮尔·鲍威尔是军士长的女儿，大学读历史，在美国陆军的工兵营服役八年，回州里加入国民警卫队，从营作战参谋一路做到旅长、参谋长和副军务长，2047 年由[[per_ddpf25]]任命为州军务长，是第一位担任此职的女性。国民警卫队一年里大半时间在扑山火，其余时间被派去帮各条领道的检查站维持秩序，她两次拒绝把部队派到边界线去替州移民与海关执法局看守拘押中心，理由是那不是军队的事。她每年山火季到前线指挥所住一个月，睡行军床。"
@@ -812,17 +929,20 @@ cards:
       - {body: pty_gcy2g7, zh: "[[pty_gcy2g7]]人类发言人", en: "Human Spokesperson of the [[pty_gcy2g7]]", since: "2045.06"}
     career:
       - {when: "2014.04", kind: born, zh: "生于[[div_35n7cb]]，父母都是软件公司的早期员工", en: "Born in [[div_35n7cb]]; both her parents were early employees of software companies"}
-      - {when: "2032–2035", zh: "贝叶斯理工学院符号系统专业肄业，退学去创业", en: "Studied symbolic systems at the Bayesian Institute of Technology; left without a degree to found a start-up"}
-      - {when: "2035–2039", zh: "与人合办一家聊天机器人公司，公司被全景监狱技术收购", en: "Co-founded a chatbot company, later bought by Panopticon Technologies"}
-      - {when: "2039–2045", zh: "闭源智能提示词工程师，后任产品主管", en: "Prompt engineer, then head of product, at ClosedSource Intelligence"}
-      - {when: "2043", zh: "参与发起主张为数据中心松绑的游说团体，即[[pty_gcy2g7]]的前身", en: "Helped found the lobby for deregulating data centres that became the [[pty_gcy2g7]]"}
-      - {when: "2045.06–今", kind: post, body: pty_gcy2g7, zh: "[[pty_gcy2g7]]人类发言人", en: "Human Spokesperson of the [[pty_gcy2g7]]"}
-    party: {zh: "[[pty_gcy2g7]]（2043 年参与创党）", en: "[[pty_gcy2g7]] (founding member, 2043)"}
+      - {when: "2020–2032", kind: study, zh: "在[[div_35n7cb]]读中小学，最后两年的功课由家里订的一个模型辅导", en: "School in [[div_35n7cb]], coached for the last two years by a model her parents subscribed to"}
+      - {when: "2032–2035", kind: study, zh: "贝叶斯理工学院符号系统专业肄业，退学去创业", en: "Studied symbolic systems at the Bayesian Institute of Technology; left without a degree to found a start-up"}
+      - {when: "2035–2039", kind: post, line: business, zh: "与人合办一家聊天机器人公司，客户多是不想自己回邮件的人", en: "Co-founder of a chatbot company, whose customers were mostly people who would rather not answer their own mail"}
+      - {when: "2039", kind: event, zh: "公司卖给[[org_h9q3qd]]的创始人[[per_pwn4w2]]，机器人拿去训练他的数字分身", en: "The company was sold to [[per_pwn4w2]], founder of [[org_h9q3qd]], who used the bot to train his digital double"}
+      - {when: "2039–2042", kind: post, step: level, line: business, body: org_tervq2, zh: "[[org_tervq2]]提示词工程师", en: "Prompt engineer at [[org_tervq2]]"}
+      - {when: "2042–2045", kind: post, step: up, line: business, body: org_tervq2, zh: "升任[[org_tervq2]]产品主管，每周写一份更新说明", en: "Head of product at [[org_tervq2]], where she wrote the release notes every week"}
+      - {when: "2043", kind: event, zh: "参与发起主张为数据中心松绑的游说团体，两年后改组为政党", en: "Helped found the lobby for deregulating data centres that became a party two years later"}
+      - {when: "2045.06–今", kind: post, step: up, line: party, tier: centre, body: pty_gcy2g7, zh: "[[pty_gcy2g7]]人类发言人；政纲由模型起草，[[per_9badqr]]核对是否合法，她照着念，记者问起上周的话，她请对方看更新说明", en: "Human Spokesperson of the [[pty_gcy2g7]]. A model drafts the platform, [[per_9badqr]] checks that it is legal and she reads it out; reporters who bring up last week's words are referred to the release notes"}
+    party: {zh: "[[pty_gcy2g7]]（2045 年参与创党）", en: "[[pty_gcy2g7]] (founding member, 2045)"}
     member_of: [pty_gcy2g7]
     faction: {zh: "满油门派", en: "Full Throttle"}
     notes:
       zh: "奎因·伍德在[[div_35n7cb]]长大，大学没读完就去创业，后来在闭源智能做提示词工程师和产品主管，2045 年游说团体改组为政党时出任「人类发言人」。党员们普遍认为真正的领导者是党部机房里一个名叫「创始人-7」的模型；州宪法规定候选人必须是年满十八岁的自然人，模型只能在幕后起草政纲，由她在台前照着念。政纲每周更新一次，她的发言也随之更新，记者常常拿她上周的话问她这周的立场，她的回答是请对方查阅更新说明。她本人从不参加竞选，说自己只是一个接口。"
-      en: "Quinn Wood grew up in [[div_35n7cb]], left university to found a start-up, and later worked as a prompt engineer and head of product at ClosedSource Intelligence; when the lobby reorganised as a party in 2045 she became its 'Human Spokesperson'. Members widely believe that the real leader is a model called Founder-7 in the party's server room; since the state constitution requires candidates to be natural persons aged eighteen or over, the model drafts the platform behind the scenes and she reads it out in front. The platform is updated weekly and her statements with it; when reporters put last week's words to her she refers them to the release notes. She has never stood for office herself, calling herself an interface."
+      en: "Quinn Wood grew up in [[div_35n7cb]], left university to found a start-up, and later worked as a prompt engineer and head of product at ClosedAI; when the lobby reorganised as a party in 2045 she became its 'Human Spokesperson'. Members widely believe that the real leader is a model called Founder-7 in the party's server room; since the state constitution requires candidates to be natural persons aged eighteen or over, the model drafts the platform behind the scenes and she reads it out in front. The platform is updated weekly and her statements with it; when reporters put last week's words to her she refers them to the release notes. She has never stood for office herself, calling herself an interface."
     honours:
       - {order: ord_wgyxvz, years: [2044]}
     look: "platinum pixie cut, clear-framed glasses, slender, black turtleneck, unblinking gaze"
@@ -840,18 +960,22 @@ cards:
       - {body: div_x2z14w, zh: "州众议员（[[div_s76w0x]]选区）", en: "Member of the State Assembly for [[div_s76w0x]]", since: "2046.12"}
     career:
       - {when: "2003.02", kind: born, zh: "生于[[div_jysn35]]，父亲是长途货车司机，母亲在仓库分拣", en: "Born in [[div_jysn35]]; his father drove long-haul lorries, his mother sorted parcels in a warehouse"}
+      - {when: "2008–2017", kind: study, zh: "在[[div_jysn35]]读小学和初中，父亲不在家的晚上跟祖母去教堂", en: "Primary and middle school in [[div_jysn35]]; on nights when his father was on the road he went to church with his grandmother"}
       - {when: "2017–2021", kind: study, zh: "[[div_sc80nv]]公立高中毕业", en: "Graduated from a public high school in [[div_sc80nv]]"}
-      - {when: "2021–2026", zh: "仓库叉车工、分拣工", en: "Forklift driver and sorter in warehouses"}
-      - {when: "2026–2043", zh: "快递司机，跑[[div_jysn35]]到[[div_s76w0x]]的线路", en: "Delivery driver on the route from [[div_jysn35]] to [[div_s76w0x]]"}
-      - {when: "2043", zh: "线路被无人机接管当天，把车停在州议会门口，在挡风玻璃上写下「人做的事，留给人做」；随后参与组织物流园门口的司机罢工帐篷营", en: "On the day drones took over his route, parked his van outside the State Capitol and wrote 'Leave human work to humans' on the windscreen; then helped organise the drivers' strike camp at the logistics park gates"}
-      - {when: "2044.09–今", kind: post, body: pty_a878pq, zh: "帐篷营的参与者组建[[pty_a878pq]]，当选主席", en: "Elected chair when the strike camp's members founded the [[pty_a878pq]]"}
-      - {when: "2046.12–今", kind: post, body: div_x2z14w, zh: "州众议员（[[div_s76w0x]]选区）", en: "Member of the State Assembly for [[div_s76w0x]]"}
+      - {when: "2021–2026", kind: early, line: manual, zh: "在[[div_sc80nv]]的仓库里开叉车、分拣，手环记着他的步数", en: "Drove a forklift and sorted parcels in the warehouses of [[div_sc80nv]], with a band on his wrist that counted his steps"}
+      - {when: "2026–2043", kind: early, line: service, zh: "快递司机，跑[[div_jysn35]]到[[div_s76w0x]]的线路，沿途哪家有狗、哪家的老人要等人说两句话，他都知道", en: "Delivery driver on the route from [[div_jysn35]] to [[div_s76w0x]]; he knew which houses had a dog, and where an old person was waiting for a word or two"}
+      - {when: "2043", kind: removed, zh: "线路交给无人机，他和同线的司机当天停工", en: "His route was given to drones, and he and the other drivers on it were stood down the same day"}
+      - {when: "2043", kind: event, zh: "当天把车开到州议会门口停下，在挡风玻璃上写「人做的事，留给人做」", en: "That day he drove to the State Capitol, parked outside and wrote 'Human work for humans' on the windscreen"}
+      - {when: "2043–2044", kind: post, line: association, zh: "参与组织物流园门口的司机罢工帐篷营，好莱怪的演员和配音员后来也搬了进来", en: "Helped organise the drivers' strike camp at the logistics park gates, where actors and voice artists from Hollyweird later put up tents of their own"}
+      - {when: "2044.09–今", kind: post, step: up, line: party, tier: centre, body: pty_a878pq, zh: "帐篷营解散时，参与者组建[[pty_a878pq]]，选他当主席；他请[[per_6pc65a]]来管账，与支部来往只用传真和信", en: "Chair of the [[pty_a878pq]], elected when the camp broke up and its people founded a party; he asked [[per_6pc65a]] to keep the accounts, and writes to the branches only by fax and letter"}
+      - {when: "2046.11", kind: event, zh: "在从前送货的那片荒漠当选州众议员，不少选民认得他的车", en: "Elected to the State Assembly for the stretch of desert where he used to deliver; a good many of the voters knew his van"}
+      - {when: "2046.12–今", kind: side, line: assembly, body: div_x2z14w, zh: "州众议员（[[div_s76w0x]]选区）；议会发的平板电脑没有拆封，立在书架上当书立", en: "Member of the State Assembly for [[div_s76w0x]]; the tablet issued to him is still in its box, holding up the books on his shelf"}
     party: {zh: "[[pty_a878pq]]（2044 年创党）", en: "[[pty_a878pq]] (founder, 2044)"}
     member_of: [pty_a878pq]
     faction: {zh: "仓库地板派", en: "Warehouse Floor"}
     notes:
       zh: "卡拉尼·赫林高中毕业就进了仓库，开了十七年快递车，跑的是[[div_jysn35]]到高原荒漠的线路。2043 年他的线路被无人机接管，那天他把车停在州议会门口，在挡风玻璃上写下「人做的事，留给人做」，这句话后来成了拔插头联盟的口号。帐篷营解散时，参与者决定自己组党，选他当了主席。2046 年他当选州众议员。他不用电子邮件，和支部靠传真和信件联络；州议会给每位议员配的平板电脑，他至今没有拆封，放在议员办公室的书架上当书立。"
-      en: "Kalani Herring went into the warehouses straight from high school and drove a delivery van for seventeen years on the run from [[div_jysn35]] to the high desert. In 2043 drones took over his route; that day he parked his van outside the State Capitol and wrote 'Leave human work to humans' on the windscreen, words that became the Unplug League's slogan. When the strike camp broke up its members chose to form their own party and made him chair. He was elected to the State Assembly in 2046. He uses no e-mail, keeping in touch with the branches by fax and letter; the tablet the legislature issues to every member is still in its box on his office shelf, serving as a bookend."
+      en: "Kalani Herring went into the warehouses straight from high school and drove a delivery van for seventeen years on the run from [[div_jysn35]] to the high desert. In 2043 drones took over his route; that day he parked his van outside the State Capitol and wrote 'Human work for humans' on the windscreen, words that became the Unplug League's slogan. When the strike camp broke up its members chose to form their own party and made him chair. He was elected to the State Assembly in 2046. He uses no e-mail, keeping in touch with the branches by fax and letter; the tablet the legislature issues to every member is still in its box on his office shelf, serving as a bookend."
     look: "shaggy brown hair, full beard, big and burly, faded work jacket, calloused hands"
 
   - id: per_pgx9pb  # 萝丝·霍顿
@@ -866,11 +990,16 @@ cards:
       - {body: pty_qeeswy, zh: "[[pty_qeeswy]]主席", en: "Chair of the [[pty_qeeswy]]", since: "2042.05"}
     career:
       - {when: "2005.09", kind: born, zh: "生于[[div_n4pw55]]，父母在[[div_jytczs]]经营一家家庭酒庄", en: "Born in [[div_n4pw55]]; her parents ran a family winery in [[div_jytczs]]"}
+      - {when: "2011–2023", kind: study, zh: "在[[div_6shwy9]]读中小学，周末给父母的品酒室洗杯子", en: "School in [[div_6shwy9]], with weekends washing glasses for her parents' tasting room"}
       - {when: "2023–2027", kind: study, zh: "加州大学圣塞雷娜分校葡萄栽培与酿酒学系毕业", en: "BS in viticulture and enology, University of California, Santa Serena"}
-      - {when: "2027–2034", zh: "在家里的酒庄当酿酒师助理，兼做品酒室导览", en: "Assistant winemaker at the family winery, also leading tasting-room tours"}
-      - {when: "2034–2042", zh: "葡萄酒博主，视频以在酒窖里朗读独立宣言草稿出名", en: "Wine blogger, known for videos reading a draft declaration of independence in the cellar"}
-      - {when: "2038", zh: "加入[[pty_qeeswy]]", en: "Joined the [[pty_qeeswy]]"}
-      - {when: "2042.05–今", kind: post, body: pty_qeeswy, zh: "[[pty_qeeswy]]主席", en: "Chair of the [[pty_qeeswy]]"}
+      - {when: "2027–2034", kind: post, line: business, zh: "在家里的酒庄当酿酒师助理，兼做品酒室导览，发现客人听故事比听酸度认真", en: "Assistant winemaker at the family winery, also taking the tasting-room tours, on which visitors listened harder to a story than to the acidity"}
+      - {when: "2034–2042", kind: post, step: level, line: media, zh: "做葡萄酒博主，在酒窖里对着一架手机拍", en: "Wine blogger, filming in the cellar with a telephone on a stand"}
+      - {when: "2036", kind: event, zh: "第一次在酒窖里朗读独立宣言的草稿，看的人比看品酒的多十倍", en: "Read a draft declaration of independence aloud in the cellar for the first time; ten times as many people watched as for a tasting"}
+      - {when: "2038", kind: event, body: pty_qeeswy, zh: "加入[[pty_qeeswy]]", en: "Joined the [[pty_qeeswy]]"}
+      - {when: "2042.05–今", kind: post, step: up, line: party, tier: centre, body: pty_qeeswy, zh: "[[pty_qeeswy]]主席，上任就请来[[per_chba7n]]当执行主任；集会在葡萄园里开，她的演讲排在品酒之后", en: "Chair of the [[pty_qeeswy]], who sent at once for [[per_chba7n]] as executive director; rallies are held in vineyards, and her speech comes after the tasting"}
+      - {when: "2044.11", kind: defeated, zh: "竞选[[div_6shwy9]]市长，在决选中以 47.8% 对 52.2% 输给共和党人；同一天[[per_09wbn4]]选上了市议员", en: "Ran for mayor of [[div_6shwy9]] and lost the run-off to a Republican, 47.8% to 52.2%, on the day [[per_09wbn4]] won her seat on the council"}
+      - {when: "2047", kind: event, zh: "党第三次收齐发起独立公投的签名，州务卿[[per_e8zdq7]]认定一半以上出自模型；党成立委员会，准备手工核验下一批", en: "The party filed its third petition for an independence referendum. The Secretary of State, [[per_e8zdq7]], found that models had produced more than half the signatures, and a committee was set up to check the next batch by hand"}
+      - {when: "2048.11", kind: event, zh: "这一次让[[per_09wbn4]]出面竞选市长，自己在葡萄园里替她主持集会，赢了", en: "This time she left the race for mayor to [[per_09wbn4]], chaired her rallies in the vineyards, and saw her win"}
     party: {zh: "[[pty_qeeswy]]（2038 年入党）", en: "[[pty_qeeswy]] (joined 2038)"}
     member_of: [pty_qeeswy]
     faction: {zh: "酒乡派", en: "Wine Country"}
@@ -894,11 +1023,17 @@ cards:
       - {body: div_x2z14w, zh: "州众议员（[[div_xf54np]]选区）", en: "Member of the State Assembly for [[div_xf54np]]", since: "2044.12"}
     career:
       - {when: "1994.05", kind: born, zh: "生于[[div_03k9fc]]，父母是从[[div_xf54np]]的一个园子到另一个园子打工的采摘工", en: "Born in [[div_03k9fc]]; her parents were pickers moving from orchard to orchard across [[div_xf54np]]"}
-      - {when: "2008–2028", zh: "在[[div_xf54np]]的杏仁园当采摘工，农闲时在包装厂做工；在社区学院夜校读完副学士学位", en: "Almond picker in the orchards of [[div_xf54np]], working in the packing houses in the off-season; associate degree from community-college night classes"}
-      - {when: "2028", zh: "组织谷地第一次包装厂罢工", en: "Organised the valley's first packing-house strike"}
-      - {when: "2028–2040", zh: "渴谷采摘工互助会干事、会长", en: "Organiser, then president, of the Thirsty Valley Pickers' Mutual Aid Society"}
-      - {when: "2040.04–今", kind: post, body: pty_391ngm, zh: "互助会与失落天使厨房工人工会合并组建[[pty_391ngm]]，当选主席", en: "Elected chair when the society merged with the Lost Angeles kitchen workers' union to form the [[pty_391ngm]]"}
-      - {when: "2044.12–今", kind: post, body: div_x2z14w, zh: "州众议员（[[div_xf54np]]选区），2044 年大选击败[[pty_tjjewx]]的[[per_q5re50]]", en: "Member of the State Assembly for [[div_xf54np]], having beaten [[per_q5re50]] of the [[pty_tjjewx]] in 2044"}
+      - {when: "2000–2008", kind: study, zh: "跟着父母换园子，小学和初中换了七所", en: "Seven schools before she was fourteen, as her parents changed orchards"}
+      - {when: "2008–2028", kind: early, line: manual, zh: "在[[div_xf54np]]的杏仁园当采摘工，农闲时进包装厂，站在传送带旁拣坏果", en: "Almond picker in the orchards of [[div_xf54np]], and in the packing houses out of season, taking the bad nuts off the belt"}
+      - {when: "2014–2019", kind: study, zh: "在[[div_03k9fc]]的社区学院上夜校，读完副学士学位", en: "Evening classes at a community college in [[div_03k9fc]], ending in an associate degree"}
+      - {when: "2028", kind: event, zh: "组织谷地第一次包装厂罢工；厂方请法院撤掉门口的纠察线，法官[[per_7a4t4c]]没有准", en: "Organised the valley's first packing-house strike; the owners went to court to have the pickets removed from their gates, and the judge, [[per_7a4t4c]], would not do it"}
+      - {when: "2028–2033", kind: post, line: association, zh: "渴谷采摘工互助会干事，开一辆旧皮卡逐镇登记会员", en: "Organiser for the Thirsty Valley Pickers' Mutual Aid Society, signing up members town by town from an old pick-up"}
+      - {when: "2033–2040", kind: post, step: up, line: association, zh: "当选互助会会长，农闲的月份免收会费", en: "Elected president of the society, which charged no dues in the months without work"}
+      - {when: "2039", kind: event, zh: "热浪中谷地连着几天没有停工，州议会正在表决给数据中心减免水费；互助会开会，决定不再投民主党", en: "In a heatwave work in the valley went on for days while the legislature voted to cut the data centres' water charges; the society met and resolved to vote Democratic no longer"}
+      - {when: "2040.04–今", kind: post, step: up, line: party, tier: centre, body: pty_391ngm, zh: "互助会与失落天使厨房工人工会合并组建[[pty_391ngm]]，当选主席；城里的会员归[[per_3b4fbx]]管，她留在谷地", en: "Chair of the [[pty_391ngm]], elected when the society merged with the Lost Angeles kitchen workers' union to form it; the city members are left to [[per_3b4fbx]], and she has stayed in the valley"}
+      - {when: "2044.11", kind: event, body: div_x2z14w, zh: "在家乡选区击败[[pty_tjjewx]]的[[per_q5re50]]，当选州众议员", en: "Elected to the State Assembly for her home district, beating [[per_q5re50]] of the [[pty_tjjewx]]"}
+      - {when: "2044.12–今", kind: side, line: assembly, body: div_x2z14w, zh: "州众议员（[[div_xf54np]]选区）；每次发言英语说一遍，西班牙语再说一遍", en: "Member of the State Assembly for [[div_xf54np]]; she makes every speech twice, in English and then in Spanish"}
+      - {when: "2050.11", kind: event, zh: "以 65% 对 35% 击败共和党对手，保住议席", en: "Held the seat against a Republican, 65% to 35%"}
     party: {zh: "[[pty_391ngm]]（2040 年创党）", en: "[[pty_391ngm]] (founder, 2040)"}
     member_of: [pty_391ngm]
     faction: {zh: "田间派", en: "Field wing"}
@@ -922,18 +1057,23 @@ cards:
       - {body: div_x2z14w, zh: "州参议员（[[div_qayjg1]]选区）", en: "State Senator for [[div_qayjg1]]", since: "2046.12"}
     career:
       - {when: "1998.08", kind: born, zh: "生于[[div_57c6nv]]，父亲是锯木厂工人，母亲是护林员", en: "Born in [[div_57c6nv]]; his father worked in a sawmill, his mother was a forest ranger"}
+      - {when: "2003–2016", kind: study, zh: "在[[div_57c6nv]]读中小学，夏天随母亲住在林子里的护林站", en: "School in [[div_57c6nv]], with summers at his mother's ranger station in the woods"}
       - {when: "2016–2020", kind: study, zh: "谦卑湾州立学院林学系毕业", en: "BS in forestry, Humbled Bay State College"}
-      - {when: "2020–2038", zh: "州林业与消防局空降消防员，山火季从飞机上跳进火场开辟隔离带，2032 年起任空降消防队队长", en: "Smokejumper with the state Department of Forestry and Fire Protection, parachuting into fires to cut firebreaks; jump-crew leader from 2032"}
-      - {when: "2036–2041", zh: "[[div_v78vjn]]志愿消防队联络网协调人", en: "Coordinator of the volunteer fire brigades' network in [[div_v78vjn]]"}
-      - {when: "2038–2046", zh: "[[div_v78vjn]]市议员", en: "Member of the [[div_v78vjn]] city council"}
-      - {when: "2041.03–今", kind: post, body: pty_h0bv4g, zh: "志愿消防队联络网改组为[[pty_h0bv4g]]，当选主席", en: "Elected chair when the volunteer brigades' network became the [[pty_h0bv4g]]"}
-      - {when: "2046.12–今", kind: post, body: div_x2z14w, zh: "州参议员（[[div_qayjg1]]选区）", en: "State Senator for [[div_qayjg1]]"}
+      - {when: "2020–2032", kind: post, line: interior, tier: local, zh: "州林业与消防局空降消防员，山火季从飞机上跳进火场，砍出隔离带", en: "Smokejumper with the state Department of Forestry and Fire Protection, parachuting into fires to cut firebreaks"}
+      - {when: "2032–2038", kind: post, step: up, line: interior, tier: local, zh: "北部大火那年起任空降消防队队长", en: "Jump-crew leader from the year of the great northern fire"}
+      - {when: "2036", kind: event, zh: "带队跳进烧掉半个山镇的那场大火，左前臂烧伤；养伤的几个星期，他逐个给各镇的志愿消防队打电话", en: "Led his crew into the fire that burned half a mountain town and had his left forearm burnt; in the weeks it took to heal he telephoned the volunteer brigades of one town after another"}
+      - {when: "2036–2041", kind: side, line: association, zh: "[[div_v78vjn]]志愿消防队联络网协调人，通讯和排班交给[[per_y0n62b]]", en: "Coordinator of the volunteer fire brigades' network in [[div_v78vjn]], with [[per_y0n62b]] on the radios and the rosters"}
+      - {when: "2038–2046", kind: post, step: level, line: assembly, tier: local, body: div_v78vjn, zh: "不再跳伞，任[[div_v78vjn]]市议员", en: "Gave up jumping for a seat on the [[div_v78vjn]] city council"}
+      - {when: "2041.03–今", kind: post, step: up, line: party, tier: centre, body: pty_h0bv4g, zh: "联络网改组为[[pty_h0bv4g]]，当选主席，在废弃的瞭望塔里办公；最早入党的人里有[[per_45xz7g]]，前一年他还代表共和党竞选过[[div_57c6nv]]市长", en: "Chair of the [[pty_h0bv4g]], elected when the network became a party, with an abandoned lookout tower for its office; among the first to join was [[per_45xz7g]], who the year before had run for mayor of [[div_57c6nv]] as a Republican"}
+      - {when: "2046.11", kind: event, zh: "当选覆盖整个北部的州参议员", en: "Elected to the State Senate for the whole of the north"}
+      - {when: "2046.12–今", kind: side, line: assembly, body: div_x2z14w, zh: "州参议员（[[div_qayjg1]]选区）", en: "State Senator for [[div_qayjg1]]"}
+      - {when: "2047", kind: event, zh: "第一次提出「董事上山条款」，[[per_h2zbzf]]到会作证，表决没有通过；此后每年提一次，每年上一次新闻", en: "Moved his 'directors up the mountain' clause for the first time; [[per_h2zbzf]] gave evidence and it was voted down. He has moved it every year since, and every year it has made the news"}
     party: {zh: "[[pty_h0bv4g]]（2041 年创党）", en: "[[pty_h0bv4g]] (founder, 2041)"}
     member_of: [pty_h0bv4g]
     faction: {zh: "锯木厂派", en: "Sawmill wing"}
     notes:
-      zh: "威廉·贝利是锯木厂工人和护林员的儿子，读林学，当了十八年空降消防员，山火季从飞机上跳进火场开辟隔离带，党的名字就来自这种隔离带。一场大火烧掉了半个山镇以后，他把北部几个山镇的志愿消防队联络网改造成了防火绿党，第一个拿下的是[[div_v78vjn]]市议会。2046 年他当选覆盖整个北部的参议员。他每年在参议院提出「董事上山条款」，每次都被否决，每次都上新闻。党的总部设在一座废弃的防火瞭望塔里，山上一冒烟，他主持的会议就立刻延期。"
-      en: "The son of a sawmill worker and a forest ranger, William Bailey studied forestry and spent eighteen years as a smokejumper, parachuting into fires to cut firebreaks, the breaks that gave his party its name. After a fire burned half a mountain town, he turned the north's network of volunteer fire brigades into the Firebreak Greens, which first won the [[div_v78vjn]] city council. In 2046 he was elected senator for the whole north. Every year he moves the 'directors up the mountain' clause in the Senate; every year it is defeated and makes the news. The party's headquarters is an abandoned fire lookout tower, and whenever smoke rises on the mountain, the meeting he is chairing is adjourned at once."
+      zh: "威廉·贝利是锯木厂工人和护林员的儿子，读林学，当了十八年空降消防员，山火季从飞机上跳进火场开辟隔离带，党的名字就来自这种隔离带。一场大火烧掉了半个山镇，也烧伤了他的左臂，此后他把北部几个山镇的志愿消防队联络网改造成了防火绿党，第一个拿下的是[[div_v78vjn]]市议会。2046 年他当选覆盖整个北部的参议员。他每年在参议院提出「董事上山条款」，每次都被否决，每次都上新闻。党的总部设在一座废弃的防火瞭望塔里，山上一冒烟，他主持的会议就立刻延期。"
+      en: "The son of a sawmill worker and a forest ranger, William Bailey studied forestry and spent eighteen years as a smokejumper, parachuting into fires to cut firebreaks, the breaks that gave his party its name. After a fire in which half a mountain town burned and his own left arm was burnt, he turned the north's network of volunteer fire brigades into the Firebreak Greens, which first won the [[div_v78vjn]] city council. In 2046 he was elected senator for the whole north. Every year he moves the 'directors up the mountain' clause in the Senate; every year it is defeated and makes the news. The party's headquarters is an abandoned fire lookout tower, and whenever smoke rises on the mountain, the meeting he is chairing is adjourned at once."
     honours:
       - {order: ord_05mkk7, years: [2032], note: {zh: "扑救山火", en: "wildfire service"}}
     look: "weathered tan face, short reddish-brown beard, wiry and tall, burn scar on left forearm"

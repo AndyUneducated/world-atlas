@@ -1,6 +1,7 @@
 # Person cards (M219): California Autonomous State (div_x2z14w), part 2: the eighteen city mayors and the executive
 # directors of the seven parties. Mayors are elected citywide in top-two primaries in November of even years and take
-# office in December; the results quoted on the city cards are each mayor's latest election. Party executive directors
+# office in December; the results quoted on the city cards are each mayor's latest election, or
+# that of 2046 where the re-election of 2050.11 has no figure. Party executive directors
 # run the party offices under the leaders on the main California card file. Mode 2, satirical. Honours: pomp low.
 cards:
   - id: per_cjnebf  # 麦文杰
@@ -15,13 +16,16 @@ cards:
       - {body: div_91r9b3, zh: "[[div_91r9b3]]市长", en: "Mayor of [[div_91r9b3]]", since: "2046.12"}
     career:
       - {when: "1992.10", kind: born, zh: "生于[[div_91r9b3]]，父母从香港移民来，在[[div_3r66dn]]开一家杂货店", en: "Born in [[div_91r9b3]]; his parents, immigrants from Hong Kong, kept a grocery in [[div_3r66dn]]"}
+      - {when: "1998–2010", kind: study, zh: "在[[div_3r66dn]]上学，住在店铺楼上；河水上涨的日子，放学后替家里搬沙袋", en: "At school in [[div_3r66dn]], living over the shop; on days when the river was rising he shifted sandbags for his parents after class"}
       - {when: "2010–2015", kind: study, zh: "萨克拉钱托州立大学土木工程系毕业，获理学学士学位", en: "BS in civil engineering, Sacramoney State University"}
-      - {when: "2015–2030", zh: "州水利局三角洲堤防处工程师，2025 年起任堤防巡查科科长", en: "Engineer in the Delta Levees Division of the State Department of Water Resources; head of the levee inspection section from 2025"}
-      - {when: "2018", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2030–2038", zh: "[[div_3r66dn]]社区规划委员会委员、主席", en: "Member, then chair, of the [[div_3r66dn]] community planning board"}
-      - {when: "2038.12–2046.12", zh: "[[div_91r9b3]]市议员（[[div_3r66dn]]），任市议会防洪与基础设施委员会主席", en: "Member of the [[div_91r9b3]] city council for [[div_3r66dn]], chairing its flood control and infrastructure committee"}
-      - {when: "2046.11", zh: "在市长前两名初选中领先，大选中当选市长", en: "Led the top-two primary for mayor and won the general election"}
-      - {when: "2046.12–今", kind: post, body: div_91r9b3, zh: "[[div_91r9b3]]市长；2050 年 11 月在决选中以 63.7% 击败共和党对手连任", en: "Mayor of [[div_91r9b3]]; re-elected in November 2050, beating a Republican with 63.7% in the run-off"}
+      - {when: "2015–2025", kind: post, line: works, tier: centre, zh: "州水利局三角洲堤防处工程师，分段登记三角洲堤坝的裂缝", en: "Engineer in the Delta Levees Division of the State Department of Water Resources, recording the cracks in the Delta embankments stretch by stretch"}
+      - {when: "2018", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2025–2030", kind: post, step: up, line: works, tier: centre, zh: "升任三角洲堤防处堤防巡查科科长，冬季涨水时带人上堤", en: "Promoted to head of the division's levee inspection section, which went out on the banks whenever the winter water rose"}
+      - {when: "2030–2038", kind: post, step: level, line: interior, tier: local, zh: "离开州水利局，任[[div_3r66dn]]社区规划委员会委员，后任主席", en: "Left the state service for the [[div_3r66dn]] community planning board, first as a member, then as its chair"}
+      - {when: "2038.12–2046.12", kind: post, step: level, line: assembly, tier: local, body: div_91r9b3, zh: "[[div_91r9b3]]市议员（[[div_3r66dn]]），任市议会防洪与基础设施委员会主席", en: "Member of the [[div_91r9b3]] city council for [[div_3r66dn]], chairing its flood control and infrastructure committee"}
+      - {when: "2046.11", kind: event, zh: "在市长前两名初选中领先，大选中当选市长", en: "Led the top-two primary for mayor and won the general election"}
+      - {when: "2046.12–今", kind: post, step: up, line: executive, tier: local, body: div_91r9b3, zh: "[[div_91r9b3]]市长；上任后把市长办公室搬进[[div_3r66dn]]一座旧泵站", en: "Mayor of [[div_91r9b3]]; on taking office moved the mayor's office into an old pumping station in [[div_3r66dn]]"}
+      - {when: "2050.11", kind: event, zh: "在决选中以 63.7% 击败共和党对手，连任市长", en: "Re-elected mayor, beating a Republican with 63.7% in the run-off"}
     party: {zh: "[[pty_tjjewx]]（2018 年入党）", en: "[[pty_tjjewx]] (joined 2018)"}
     member_of: [pty_tjjewx]
     notes:
@@ -43,14 +47,18 @@ cards:
       - {body: div_w1vh1a, zh: "[[div_w1vh1a]]市长", en: "Mayor of [[div_w1vh1a]]", since: "2046.12"}
     career:
       - {when: "2000.02", kind: born, zh: "生于[[div_w1vh1a]][[div_16m2n3]]，父亲是片场的化妆师，母亲在县医院当护士", en: "Born in [[div_16m2n3]], [[div_w1vh1a]]; her father was a studio make-up artist, her mother a nurse at the county hospital"}
+      - {when: "2006–2018", kind: study, zh: "在[[div_16m2n3]]上学，课后待在父亲的化妆间里背别人的台词", en: "At school in [[div_16m2n3]], spending the afternoons in her father's make-up room learning other people's lines"}
       - {when: "2018–2022", kind: study, zh: "加州大学失落天使分校电影与电视系毕业，获文学学士学位", en: "BA in film and television, University of California, Lost Angeles"}
-      - {when: "2022", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2022–2037", zh: "一家流媒体公司的剧本开发助理，2032 年起任内容策略副总裁", en: "Script development assistant at a streaming company, its vice-president for content strategy from 2032"}
-      - {when: "2037", zh: "所在部门由剧本生成模型取代，全员被裁；同年修完「再就业提示词课程」", en: "Laid off with her whole department when it was replaced by a script-generating model; completed a 're-employment prompt course' the same year"}
-      - {when: "2037–2038", zh: "片场失业者互助会组织者", en: "Organiser of a mutual-aid group for laid-off studio workers"}
-      - {when: "2038.12–2046.12", zh: "[[div_w1vh1a]]市议员（[[div_16m2n3]]）", en: "Member of the [[div_w1vh1a]] city council for [[div_16m2n3]]"}
-      - {when: "2046.11", zh: "在两名民主党人对决的决选中以 51.0% 对 49.0% 当选市长，落选者第二天宣布下一届再战", en: "Elected mayor 51.0% to 49.0% in a run-off between two Democrats; the loser announced the next day that he would run again"}
-      - {when: "2046.12–今", kind: post, body: div_w1vh1a, zh: "[[div_w1vh1a]]市长", en: "Mayor of [[div_w1vh1a]]"}
+      - {when: "2022", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2022–2032", kind: post, line: media, zh: "在一家流媒体公司做剧本开发，从助理做起", en: "In script development at a streaming company, starting as an assistant"}
+      - {when: "2032–2037", kind: post, step: up, line: media, zh: "升任公司内容策略副总裁；公司买下的一部警匪戏，拍摄时碰上[[cfl_d268fv]]，一直没有播", en: "Its vice-president for content strategy; a police drama the company had bought was caught on location in the [[cfl_d268fv]] and was never shown"}
+      - {when: "2037", kind: removed, zh: "整个部门由剧本生成模型取代，全员被裁，她也在内", en: "Laid off with her whole department when a script-generating model took its place"}
+      - {when: "2037", kind: study, body: bld_ja6abt, zh: "在[[bld_ja6abt]]修完「再就业提示词课程」，结业作业由人工智能批改", en: "Completed the 're-employment prompt course' at the [[bld_ja6abt]], where the final assignment was marked by an artificial intelligence"}
+      - {when: "2037–2038", kind: post, step: level, line: association, body: org_s25c3y, zh: "拿着被裁部门的名册逐个问房租还差多少，由此办起[[org_s25c3y]]，第二年把位子交给[[per_432d9g]]", en: "Went down the roll of the laid-off department asking what each still owed in rent, and out of that list made the [[org_s25c3y]]; handed her place there to [[per_432d9g]] the year after"}
+      - {when: "2038.12–2046.12", kind: post, step: level, line: assembly, tier: local, body: div_w1vh1a, zh: "[[div_w1vh1a]]市议员（[[div_16m2n3]]），父亲化过妆的片场就在选区里", en: "Member of the [[div_w1vh1a]] city council for [[div_16m2n3]], where the studios her father had worked for stand"}
+      - {when: "2046.11", kind: event, zh: "在两名民主党人对决的决选中以 51.0% 对 49.0% 当选市长，落选者第二天宣布下一届再战", en: "Elected mayor 51.0% to 49.0% in a run-off between two Democrats; the loser announced the next day that he would run again"}
+      - {when: "2046.12–今", kind: post, step: up, line: executive, tier: local, body: div_w1vh1a, zh: "[[div_w1vh1a]]市长；市议会 17 席全是同党，反对她的议员也在其中", en: "Mayor of [[div_w1vh1a]]; all 17 council members are of her own party, those who oppose her included"}
+      - {when: "2050.11", kind: event, zh: "连任市长，决选的对手还是上次那一位", en: "Re-elected mayor, against the same man as last time in the run-off"}
     party: {zh: "[[pty_tjjewx]]（2022 年入党）", en: "[[pty_tjjewx]] (joined 2022)"}
     member_of: [pty_tjjewx]
     notes:
@@ -74,12 +82,13 @@ cards:
       - {when: "2009.07", kind: born, zh: "生于[[div_35n7cb]][[div_zjfaw0]]，父亲是芯片公司的销售总监，母亲是专利律师", en: "Born in [[div_zjfaw0]], [[div_35n7cb]]; his father was a chip company's sales director, his mother a patent lawyer"}
       - {when: "2027–2031", kind: study, zh: "贝叶斯理工学院管理科学与工程系毕业，获理学学士学位", en: "BS in management science and engineering, Bayesian Institute of Technology"}
       - {when: "2031–2033", kind: study, zh: "贝叶斯理工学院商学院毕业，获工商管理硕士学位", en: "MBA, Bayesian Institute of Technology"}
-      - {when: "2033–2040", zh: "一家机器人出租车公司的运营经理，后任车队运营副总裁", en: "Operations manager, later vice-president for fleet operations, at a robotaxi company"}
-      - {when: "2040–2045", zh: "[[div_zjfaw0]]一家数据中心开发商的首席运营官，负责算力岛的二期工程", en: "Chief operating officer of a data-centre developer in [[div_zjfaw0]], in charge of the second phase on Compute Island"}
-      - {when: "2045.06", zh: "加入[[pty_gcy2g7]]", en: "Joined the [[pty_gcy2g7]]"}
-      - {when: "2046.12–2048.12", zh: "[[div_35n7cb]]市政董事会董事", en: "Member of the [[div_35n7cb]] municipal board of directors"}
-      - {when: "2048.11", zh: "以 64.3% 的得票击败共和党对手，当选市长兼首席执行官", en: "Elected Mayor and Chief Executive Officer with 64.3%, beating a Republican"}
-      - {when: "2048.12–今", kind: post, body: div_35n7cb, zh: "[[div_35n7cb]]市长兼首席执行官，由一个人工智能「辅佐」", en: "Mayor and Chief Executive Officer of [[div_35n7cb]], 'assisted' by an artificial intelligence"}
+      - {when: "2033–2040", kind: post, line: business, zh: "一家机器人出租车公司的运营经理，后任车队运营副总裁", en: "Operations manager, later vice-president for fleet operations, at a robotaxi company"}
+      - {when: "2040–2045", kind: post, step: up, line: business, zh: "[[div_zjfaw0]]一家数据中心开发商的首席运营官，在[[poi_27c6j9]]盖二期机房", en: "Chief operating officer of a data-centre developer in [[div_zjfaw0]], building the second phase of the [[poi_27c6j9]]"}
+      - {when: "2045.06", kind: event, body: pty_gcy2g7, zh: "加入[[pty_gcy2g7]]", en: "Joined the [[pty_gcy2g7]]"}
+      - {when: "2046.11", kind: event, body: pty_gcy2g7, zh: "[[pty_gcy2g7]]第一次参选就拿下市政董事会，他是当选的董事之一", en: "Won a seat when the [[pty_gcy2g7]] took the municipal board at its first election"}
+      - {when: "2046.12–2048.12", kind: post, step: level, line: assembly, tier: local, body: div_35n7cb, zh: "[[div_35n7cb]]市政董事会董事，会议纪要已由人工智能撰写", en: "Member of the [[div_35n7cb]] municipal board of directors, whose minutes were already being written by an artificial intelligence"}
+      - {when: "2048.11", kind: event, zh: "以 64.3% 的得票击败共和党对手，当选市长兼首席执行官", en: "Elected Mayor and Chief Executive Officer with 64.3%, beating a Republican"}
+      - {when: "2048.12–今", kind: post, step: up, line: executive, tier: local, body: div_35n7cb, zh: "[[div_35n7cb]]市长兼首席执行官，由一个人工智能「辅佐」；每季度向市民开一次「业绩说明会」", en: "Mayor and Chief Executive Officer of [[div_35n7cb]], 'assisted' by an artificial intelligence; holds an 'earnings call' for residents every quarter"}
     party: {zh: "[[pty_gcy2g7]]（2045 年入党）", en: "[[pty_gcy2g7]] (joined 2045)"}
     member_of: [pty_gcy2g7]
     notes:
@@ -102,14 +111,17 @@ cards:
     career:
       - {when: "1983.12", kind: born, zh: "生于[[div_35n7cb]]，父亲是一家半导体公司的创始工程师", en: "Born in [[div_35n7cb]]; his father was a founding engineer of a semiconductor company"}
       - {when: "2001–2005", kind: study, zh: "贝叶斯理工学院电气工程系毕业，获理学学士学位", en: "BS in electrical engineering, Bayesian Institute of Technology"}
-      - {when: "2005–2009", zh: "一家存储芯片公司的产品工程师", en: "Product engineer at a memory-chip company"}
-      - {when: "2009–2011", zh: "贝叶斯理工学院商学院毕业，获工商管理硕士学位", en: "MBA, Bayesian Institute of Technology"}
-      - {when: "2011–2036", zh: "沙丘路一家风险投资公司的合伙人，2023 年起任管理合伙人", en: "Partner at a venture capital firm on Sand Hill Road, managing partner from 2023"}
-      - {when: "2036–2046", zh: "替三户庄园主管理联合家族办公室，任首席执行官", en: "Chief executive of a joint family office serving three estate-owning families"}
-      - {when: "2040", zh: "参与起草设立[[div_dwdr6m]]的联名请愿书，请愿把半岛山地从[[div_35n7cb]]划出", en: "Helped draft the joint petition to carve the peninsula hills out of [[div_35n7cb]] as [[div_dwdr6m]]"}
-      - {when: "2045", zh: "退出[[pty_wnve4x]]，加入[[pty_gcy2g7]]", en: "Left the [[pty_wnve4x]] for the [[pty_gcy2g7]]"}
-      - {when: "2046.11", zh: "以 55.8% 的得票击败共和党人，当选市长", en: "Elected mayor with 55.8%, beating a Republican"}
-      - {when: "2046.12–今", kind: post, body: div_dwdr6m, zh: "[[div_dwdr6m]]市长", en: "Mayor of [[div_dwdr6m]]"}
+      - {when: "2005", kind: event, body: pty_wnve4x, zh: "毕业那年加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]] in the year he graduated"}
+      - {when: "2005–2009", kind: post, line: business, zh: "一家存储芯片公司的产品工程师，自己做过四年芯片", en: "Product engineer at a memory-chip company, four years of making chips himself"}
+      - {when: "2009–2011", kind: study, zh: "贝叶斯理工学院商学院毕业，获工商管理硕士学位", en: "MBA, Bayesian Institute of Technology"}
+      - {when: "2011–2023", kind: post, step: up, line: business, zh: "沙丘路一家风险投资公司的合伙人", en: "Partner at a venture capital firm on Sand Hill Road"}
+      - {when: "2023–2036", kind: post, step: up, line: business, zh: "升任这家公司的管理合伙人；投过的公司里，有三家的创始人后来搬进了半岛山地的庄园", en: "The firm's managing partner; the founders of three companies it had backed later moved to estates in the peninsula hills"}
+      - {when: "2036–2046", kind: post, step: level, line: business, zh: "替其中三户庄园主管理联合家族办公室，任首席执行官", en: "Chief executive of a joint family office for three of those estate-owning households"}
+      - {when: "2040", kind: event, zh: "参与起草设立[[div_dwdr6m]]的联名请愿书，请愿把半岛山地从[[div_35n7cb]]划出，不再向那里交税", en: "Helped draft the joint petition to carve the peninsula hills out of [[div_35n7cb]], and out of reach of its taxes, as [[div_dwdr6m]]"}
+      - {when: "2045", kind: event, body: pty_gcy2g7, zh: "退出[[pty_wnve4x]]，加入[[pty_gcy2g7]]", en: "Left the [[pty_wnve4x]] for the [[pty_gcy2g7]]"}
+      - {when: "2046.11", kind: event, zh: "候选人由各家的家族办公室事先商定，他以 55.8% 的得票击败共和党人，当选市长", en: "Elected mayor with 55.8%, beating a Republican, the candidates having been settled beforehand among the family offices"}
+      - {when: "2046.12–今", kind: post, step: up, line: executive, tier: local, body: div_dwdr6m, zh: "[[div_dwdr6m]]市长，主持轮流在各家庄园举行的市议会", en: "Mayor of [[div_dwdr6m]], in the chair of a council that meets at each estate in turn"}
+      - {when: "2050.11", kind: event, zh: "连任市长", en: "Re-elected mayor"}
     party: {zh: "[[pty_gcy2g7]]（2045 年入党；此前 2005–2045 年为[[pty_wnve4x]]党员）", en: "[[pty_gcy2g7]] (joined 2045; a member of the [[pty_wnve4x]] 2005–2045)"}
     member_of: [pty_gcy2g7]
     notes:
@@ -131,14 +143,16 @@ cards:
       - {body: div_3mdaee, zh: "[[div_3mdaee]]市长", en: "Mayor of [[div_3mdaee]]", since: "2048.12"}
     career:
       - {when: "1993.05", kind: born, zh: "生于[[div_3mdaee]][[div_jmthr1]]，父亲是海军造船厂的焊工，母亲在洗衣房做工", en: "Born in [[div_jmthr1]], [[div_3mdaee]]; his father was a welder at the navy shipyard, his mother worked in a laundry"}
-      - {when: "2011–2015", zh: "美国海军陆战队士兵，退役时为中士", en: "Enlisted in the US Marine Corps, leaving as a sergeant"}
-      - {when: "2015–2019", zh: "加州大学圣遣返分校刑事司法系毕业，获文学学士学位", en: "BA in criminal justice, University of California, San Deportes"}
-      - {when: "2019–2033", zh: "美国边境巡逻队巡逻员，在[[div_jmthr1]]口岸一带执勤，2028 年起任督察", en: "Agent of the US Border Patrol around the [[div_jmthr1]] crossing, a supervisor from 2028"}
-      - {when: "2020", zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
-      - {when: "2033–2040", zh: "一家私人安保公司的区域经理，承包拘押中心的看守和押运，2037 年起任副总裁", en: "Regional manager, later vice-president from 2037, of a private security firm contracting guards and transport for detention centres"}
-      - {when: "2040.12–2048.12", zh: "[[div_3mdaee]]市议员（[[div_j1wv5r]]）", en: "Member of the [[div_3mdaee]] city council for [[div_j1wv5r]]"}
-      - {when: "2048.11", zh: "以 50.4% 对 49.6% 险胜民主党对手，当选市长", en: "Elected mayor, edging out a Democrat 50.4% to 49.6%"}
-      - {when: "2048.12–今", kind: post, body: div_3mdaee, zh: "[[div_3mdaee]]市长；市议会两党各 8 席，靠[[pty_gcy2g7]]的 1 席组成多数", en: "Mayor of [[div_3mdaee]]; with the council split 8–8, governs through a majority made with the [[pty_gcy2g7]]'s one seat"}
+      - {when: "2011–2015", kind: early, line: service, zh: "高中毕业后参加美国海军陆战队，服役四年，退役时为中士", en: "Enlisted in the US Marine Corps from school and served four years, leaving as a sergeant"}
+      - {when: "2015–2019", kind: study, zh: "加州大学圣遣返分校刑事司法系毕业，获文学学士学位", en: "BA in criminal justice, University of California, San Deportes"}
+      - {when: "2019–2028", kind: post, line: guard, tier: local, zh: "美国边境巡逻队巡逻员，在家乡[[div_jmthr1]]的口岸一带执勤", en: "Agent of the US Border Patrol, working around the crossing at home in [[div_jmthr1]]"}
+      - {when: "2020", kind: event, body: pty_wnve4x, zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
+      - {when: "2028–2033", kind: post, step: up, line: guard, tier: local, zh: "仍在[[div_jmthr1]]口岸，改任边境巡逻队督察，带一个班次", en: "Still at the [[div_jmthr1]] crossing, now a Border Patrol supervisor in charge of a shift"}
+      - {when: "2033–2037", kind: post, step: level, line: business, zh: "转入一家私人安保公司任区域经理，承包拘押中心的看守和押运", en: "Moved to a private security firm as regional manager, contracting guards and transport for detention centres"}
+      - {when: "2037–2040", kind: post, step: up, line: business, zh: "安保公司副总裁，仍管拘押中心的生意", en: "Vice-president of the firm, with the detention-centre business still his"}
+      - {when: "2040.12–2048.12", kind: post, step: level, line: assembly, tier: local, body: div_3mdaee, zh: "[[div_3mdaee]]市议员（[[div_j1wv5r]]）", en: "Member of the [[div_3mdaee]] city council for [[div_j1wv5r]]"}
+      - {when: "2048.11", kind: event, zh: "以 50.4% 对 49.6% 险胜民主党对手，当选市长", en: "Elected mayor, edging out a Democrat 50.4% to 49.6%"}
+      - {when: "2048.12–今", kind: post, step: up, line: executive, tier: local, body: div_3mdaee, zh: "[[div_3mdaee]]市长；市议会两党各 8 席，靠[[pty_gcy2g7]]的 1 席组成多数", en: "Mayor of [[div_3mdaee]]; with the council split 8–8, governs through a majority made with the [[pty_gcy2g7]]'s one seat"}
     party: {zh: "[[pty_wnve4x]]（2020 年入党）", en: "[[pty_wnve4x]] (joined 2020)"}
     member_of: [pty_wnve4x]
     notes:
@@ -161,13 +175,16 @@ cards:
       - {body: div_jysn35, zh: "[[div_jysn35]]市长", en: "Mayor of [[div_jysn35]]", since: "2044.12"}
     career:
       - {when: "1998.09", kind: born, zh: "生于[[div_jysn35]][[div_aca2hs]]，父亲是铁路货场的调车员，母亲在罐头厂做工", en: "Born in [[div_aca2hs]], [[div_jysn35]]; her father was a switchman in the rail freight yard, her mother a cannery worker"}
-      - {when: "2016–2021", zh: "在[[div_sc80nv]]的配送中心当分拣工，同时在社区学院夜校读完副学士学位", en: "Sorter at a distribution centre in [[div_sc80nv]], earning an associate degree at community-college night classes"}
-      - {when: "2021–2034", zh: "内陆仓储工人工会车间代表，2028 年起任地方分会秘书长", en: "Shop steward of the Inland Warehouse Workers' Union, secretary of its local from 2028"}
-      - {when: "2024", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2032–2034", zh: "加州州立大学巴雷尔斯菲尔德分校劳动关系专业毕业，获文学学士学位（在职）", en: "BA in labour relations, California State University, Barrelsfield (part-time)"}
-      - {when: "2034.12–2044.12", zh: "[[div_jysn35]]市议员（[[div_sc80nv]]），任市议会劳动与经济发展委员会主席", en: "Member of the [[div_jysn35]] city council for [[div_sc80nv]], chairing its labour and economic development committee"}
-      - {when: "2044.11", zh: "当选市长", en: "Elected mayor"}
-      - {when: "2044.12–今", kind: post, body: div_jysn35, zh: "[[div_jysn35]]市长；2048 年 11 月在决选中以 62.6% 击败[[pty_gcy2g7]]对手连任", en: "Mayor of [[div_jysn35]]; re-elected in November 2048, beating the [[pty_gcy2g7]]'s candidate with 62.6% in the run-off"}
+      - {when: "2016–2021", kind: early, line: manual, zh: "高中毕业就进[[div_sc80nv]]的配送中心，在分拣线上干了五年", en: "Went from high school straight on to the sorting line of a distribution centre in [[div_sc80nv]]"}
+      - {when: "2016–2021", kind: study, zh: "下班后上社区学院夜校，读完副学士学位", en: "Associate degree at community-college night classes, after her shifts"}
+      - {when: "2021–2028", kind: post, line: union, zh: "内陆仓储工人工会车间代表，替分拣线上的工人谈工时和定额", en: "Shop steward of the Inland Warehouse Workers' Union, bargaining over hours and quotas for the sorting line"}
+      - {when: "2024", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2028–2034", kind: post, step: up, line: union, zh: "当选内陆仓储工人工会地方分会秘书长，仍兼车间代表", en: "Secretary of the Inland Warehouse Workers' Union local, still a shop steward as well"}
+      - {when: "2034.12–2044.12", kind: post, step: level, line: assembly, tier: local, body: div_jysn35, zh: "[[div_jysn35]]市议员（[[div_sc80nv]]），任市议会劳动与经济发展委员会主席，推动通过了货架不得高过工人伸手所及的条例", en: "Member of the [[div_jysn35]] city council for [[div_sc80nv]], chairing its labour and economic development committee and carrying an ordinance that no shelf might stand above a worker's reach"}
+      - {when: "2041–2043", kind: study, zh: "在职读完加州州立大学巴雷尔斯菲尔德分校劳动关系专业，获文学学士学位", en: "Finished a BA in labour relations part-time, California State University, Barrelsfield"}
+      - {when: "2044.11", kind: event, zh: "在决选中胜出，当选市长", en: "Won the run-off and was elected mayor"}
+      - {when: "2044.12–今", kind: post, step: up, line: executive, tier: local, body: div_jysn35, zh: "[[div_jysn35]]市长；每年劳动节在高原荒漠的履约中心门口给夜班工人发咖啡", en: "Mayor of [[div_jysn35]]; spends each Labour Day at the gates of a fulfilment centre in the high desert, giving coffee to the night shift"}
+      - {when: "2048.11", kind: event, zh: "在决选中以 62.6% 击败主张让全市仓库熄灯的加速党对手，连任市长", en: "Re-elected with 62.6% in the run-off against the Accelerate Party's candidate, who had promised lights-out warehouses across the city"}
     party: {zh: "[[pty_tjjewx]]（2024 年入党）", en: "[[pty_tjjewx]] (joined 2024)"}
     member_of: [pty_tjjewx]
     notes:
@@ -190,13 +207,15 @@ cards:
     career:
       - {when: "2002.03", kind: born, zh: "生于[[div_7zxffd]][[div_7871nw]]，父母从香港移民来，父亲是建筑师，母亲是会计", en: "Born in [[div_7871nw]], [[div_7zxffd]]; her parents had emigrated from Hong Kong, her father an architect, her mother an accountant"}
       - {when: "2020–2024", kind: study, zh: "加州大学失落天使分校城市规划系毕业，获文学学士学位", en: "BA in urban planning, University of California, Lost Angeles"}
-      - {when: "2024–2026", zh: "加州大学失落天使分校城市规划硕士", en: "Master of urban planning, University of California, Lost Angeles"}
-      - {when: "2026–2039", zh: "[[div_7871nw]]总开发商的规划部规划师，2034 年起任社区设计准则科科长", en: "Planner in the planning department of the master developer of [[div_7871nw]]; head of community design guidelines from 2034"}
-      - {when: "2039–2046", zh: "[[div_2jmm39]]业主委员会主席，主持修订外墙颜色、草坪高度和垃圾桶摆放的细则", en: "President of the [[div_2jmm39]] homeowners' association, overseeing revisions to the rules on wall colours, lawn height and bin placement"}
-      - {when: "2045.06", zh: "加入[[pty_gcy2g7]]", en: "Joined the [[pty_gcy2g7]]"}
-      - {when: "2046.12–2048.12", zh: "[[div_7zxffd]]市议员（[[div_2jmm39]]）", en: "Member of the [[div_7zxffd]] city council for [[div_2jmm39]]"}
-      - {when: "2048.11", zh: "在决选中以 61.6% 的得票击败共和党对手，当选市长", en: "Elected mayor with 61.6% in the run-off, beating a Republican"}
-      - {when: "2048.12–今", kind: post, body: div_7zxffd, zh: "[[div_7zxffd]]市长；在市议会与[[pty_wnve4x]]组成多数", en: "Mayor of [[div_7zxffd]], governing with a council majority made with the [[pty_wnve4x]]"}
+      - {when: "2024–2026", kind: study, zh: "加州大学失落天使分校城市规划硕士", en: "Master of urban planning, University of California, Lost Angeles"}
+      - {when: "2026–2034", kind: post, line: business, zh: "回到[[div_7871nw]]，在总开发商的规划部当规划师，画新村落的街道", en: "Back in [[div_7871nw]] as a planner with its master developer, drawing the streets of new villages"}
+      - {when: "2034–2039", kind: post, step: up, line: business, zh: "总开发商规划部社区设计准则科科长，从画街道改为写规矩", en: "Head of community design guidelines in the developer's planning department, writing rules now rather than drawing streets"}
+      - {when: "2039–2046", kind: post, step: level, line: association, zh: "[[div_2jmm39]]业主委员会主席，主持修订外墙颜色、草坪高度和垃圾桶摆放的细则", en: "President of the [[div_2jmm39]] homeowners' association, overseeing revisions to the rules on wall colours, lawn height and bin placement"}
+      - {when: "2045.06", kind: event, body: pty_gcy2g7, zh: "加入[[pty_gcy2g7]]，主张用摄像头和模型代替业主委员会的人工巡查", en: "Joined the [[pty_gcy2g7]], arguing that cameras and models should replace the association's human patrols"}
+      - {when: "2046.11", kind: event, zh: "在[[div_2jmm39]]当选市议员", en: "Won the city council seat for [[div_2jmm39]]"}
+      - {when: "2046.12–2048.12", kind: post, step: level, line: assembly, tier: local, body: div_7zxffd, zh: "[[div_7zxffd]]市议员（[[div_2jmm39]]），只做了半届", en: "Member of the [[div_7zxffd]] city council for [[div_2jmm39]], for half a term"}
+      - {when: "2048.11", kind: event, zh: "在决选中以 61.6% 的得票击败共和党对手，当选市长", en: "Elected mayor with 61.6% in the run-off, beating a Republican"}
+      - {when: "2048.12–今", kind: post, step: up, line: executive, tier: local, body: div_7zxffd, zh: "[[div_7zxffd]]市长；在市议会与[[pty_wnve4x]]的 1 席组成多数", en: "Mayor of [[div_7zxffd]], governing with a council majority made with the [[pty_wnve4x]]'s single seat"}
     party: {zh: "[[pty_gcy2g7]]（2045 年入党）", en: "[[pty_gcy2g7]] (joined 2045)"}
     member_of: [pty_gcy2g7]
     notes:
@@ -218,13 +237,17 @@ cards:
       - {body: div_03k9fc, zh: "[[div_03k9fc]]市长", en: "Mayor of [[div_03k9fc]]", since: "2042.12"}
     career:
       - {when: "1988.04", kind: born, zh: "生于[[div_03k9fc]][[div_r0qhbd]]，家里三代种杏仁", en: "Born in [[div_r0qhbd]], [[div_03k9fc]], to three generations of almond growers"}
+      - {when: "2002–2006", kind: study, zh: "在[[div_r0qhbd]]读高中，收获季请假回自家园子帮忙", en: "High school in [[div_r0qhbd]], with leave at harvest to help in the family orchards"}
       - {when: "2006–2010", kind: study, zh: "加州州立大学巴雷尔斯菲尔德分校农业科学系毕业，获理学学士学位", en: "BS in agricultural science, California State University, Barrelsfield"}
-      - {when: "2010–2022", zh: "在家里的杏仁园做园长，2018 年把园子卖给一家养老基金，留任经理", en: "Managed the family almond orchards; sold them to a pension fund in 2018 and stayed on as manager"}
-      - {when: "2014", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2022–2034", zh: "[[div_xf54np]]灌溉区总经理，负责分配地下水抽取配额", en: "General manager of the [[div_xf54np]] irrigation district, allocating groundwater pumping quotas"}
-      - {when: "2034.12–2042.12", zh: "[[div_03k9fc]]市议员（[[div_r0qhbd]]），任市议会水资源委员会主席", en: "Member of the [[div_03k9fc]] city council for [[div_r0qhbd]], chairing its water committee"}
-      - {when: "2042.11", zh: "当选市长", en: "Elected mayor"}
-      - {when: "2042.12–今", kind: post, body: div_03k9fc, zh: "[[div_03k9fc]]市长；2046 年连任，2050 年 11 月在决选中以 59.3% 击败[[pty_391ngm]]的对手再次连任", en: "Mayor of [[div_03k9fc]]; re-elected in 2046 and again in November 2050, beating the candidate of the [[pty_391ngm]] with 59.3% in the run-off"}
+      - {when: "2010–2018", kind: post, line: business, zh: "接手家里的杏仁园，自任园长", en: "Took over the family almond orchards and ran them himself"}
+      - {when: "2014", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2018–2022", kind: post, step: level, line: business, zh: "把园子卖给一家养老基金，自己留下来当经理，领工资", en: "Sold the orchards to a pension fund and stayed on as their manager, on a salary"}
+      - {when: "2022–2034", kind: post, step: up, line: works, tier: local, zh: "[[div_xf54np]]灌溉区总经理，给谷地各家分配抽取地下水的配额", en: "General manager of the [[div_xf54np]] irrigation district, sharing out the valley's groundwater pumping quotas"}
+      - {when: "2034.12–2042.12", kind: post, step: level, line: assembly, tier: local, body: div_03k9fc, zh: "[[div_03k9fc]]市议员（[[div_r0qhbd]]），任市议会水资源委员会主席", en: "Member of the [[div_03k9fc]] city council for [[div_r0qhbd]], chairing its water committee"}
+      - {when: "2042.11", kind: event, zh: "[[per_avp3ry]]转去竞选州参议员，他当选市长", en: "Elected mayor as [[per_avp3ry]] left the office to run for the State Senate"}
+      - {when: "2042.12–今", kind: post, step: up, line: executive, tier: local, body: div_03k9fc, zh: "[[div_03k9fc]]市长；办公室墙上挂着一张 1988 年的谷地地图", en: "Mayor of [[div_03k9fc]]; a 1988 map of the valley hangs on his office wall"}
+      - {when: "2046.11", kind: event, zh: "连任市长", en: "Re-elected mayor"}
+      - {when: "2050.11", kind: event, zh: "在决选中以 59.3% 击败工人团结党的对手，第三次当选市长", en: "Elected mayor for a third term with 59.3% in the run-off against the Workers' Solidarity candidate"}
     party: {zh: "[[pty_tjjewx]]（2014 年入党）", en: "[[pty_tjjewx]] (joined 2014)"}
     member_of: [pty_tjjewx]
     notes:
@@ -247,12 +270,14 @@ cards:
     career:
       - {when: "1995.11", kind: born, zh: "生于[[div_jmxc1m]][[div_zs0myf]]，父亲是钻井工，母亲在教会学校教书", en: "Born in [[div_zs0myf]], [[div_jmxc1m]]; her father was a drilling hand, her mother taught at a church school"}
       - {when: "2013–2017", kind: study, zh: "加州州立大学巴雷尔斯菲尔德分校地质学系毕业，获理学学士学位", en: "BS in geology, California State University, Barrelsfield"}
-      - {when: "2017–2032", zh: "一家石油公司的油藏地质师，2027 年起任[[div_xfjrth]]区块勘探主管", en: "Reservoir geologist at an oil company, exploration manager for the [[div_xfjrth]] block from 2027"}
-      - {when: "2022", zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
-      - {when: "2032–2040", zh: "[[div_jmxc1m]]石油与商业协会执行会长", en: "Executive president of the [[div_jmxc1m]] Oil and Business Association"}
-      - {when: "2040.12–2048.12", zh: "[[div_jmxc1m]]市议员（[[div_xfjrth]]）", en: "Member of the [[div_jmxc1m]] city council for [[div_xfjrth]]"}
-      - {when: "2048.11", zh: "在两名共和党人对决的决选中以 52.2% 当选市长", en: "Elected mayor with 52.2% in a run-off between two Republicans"}
-      - {when: "2048.12–今", kind: post, body: div_jmxc1m, zh: "[[div_jmxc1m]]市长", en: "Mayor of [[div_jmxc1m]]"}
+      - {when: "2017–2027", kind: post, line: business, zh: "一家石油公司的油藏地质师，靠岩心和测井曲线估算地下还剩多少油", en: "Reservoir geologist at an oil company, estimating from cores and well logs how much was left underground"}
+      - {when: "2022", kind: event, body: pty_wnve4x, zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
+      - {when: "2027–2032", kind: post, step: up, line: business, zh: "升任这家公司[[div_xfjrth]]区块的勘探主管", en: "The company's exploration manager for the [[div_xfjrth]] block"}
+      - {when: "2032–2040", kind: post, step: level, line: association, zh: "[[div_jmxc1m]]石油与商业协会执行会长，替油田公司向州里争取钻井许可", en: "Executive president of the [[div_jmxc1m]] Oil and Business Association, lobbying the state for drilling permits on the oilfield companies' behalf"}
+      - {when: "2038.11", kind: defeated, zh: "竞选[[div_xfjrth]]选区的州众议员，在两名共和党人的对决中输给时任市议员的[[per_107r01]]", en: "Ran for the Assembly in [[div_xfjrth]] and lost an all-Republican run-off to [[per_107r01]], then a city councillor"}
+      - {when: "2040.12–2048.12", kind: post, step: level, line: assembly, tier: local, body: div_jmxc1m, zh: "改从市里做起，任[[div_jmxc1m]]市议员（[[div_xfjrth]]），主张由市里自己发放钻井许可", en: "Started again at city level, as member of the [[div_jmxc1m]] council for [[div_xfjrth]], arguing that the city should issue its own drilling permits"}
+      - {when: "2048.11", kind: event, zh: "在两名共和党人对决的决选中以 52.2% 当选市长", en: "Elected mayor with 52.2% in a run-off between two Republicans"}
+      - {when: "2048.12–今", kind: post, step: up, line: executive, tier: local, body: div_jmxc1m, zh: "[[div_jmxc1m]]市长，办公室窗外就是一台抽油机", en: "Mayor of [[div_jmxc1m]], with a pumpjack at work outside her office window"}
     party: {zh: "[[pty_wnve4x]]（2022 年入党）", en: "[[pty_wnve4x]] (joined 2022)"}
     member_of: [pty_wnve4x]
     notes:
@@ -273,12 +298,16 @@ cards:
     career:
       - {when: "2003.06", kind: born, zh: "生于[[div_r7wm1v]][[div_zqpg46]]，父亲是内河港的装卸工，母亲在学区开校车", en: "Born in [[div_zqpg46]], [[div_r7wm1v]]; her father was a stevedore at the river port, her mother drove a school bus"}
       - {when: "2021–2025", kind: study, zh: "萨克拉钱托州立大学教育学系毕业，获文学学士学位和教师资格", en: "BA in education with a teaching credential, Sacramoney State University"}
-      - {when: "2025–2038", zh: "[[div_zqpg46]]公立中学数学教师，2033 年起任数学教研组长", en: "Mathematics teacher at a public high school in [[div_zqpg46]], head of mathematics from 2033"}
-      - {when: "2028", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2038–2042", zh: "[[div_r7wm1v]]联合学区委员会委员", en: "Member of the [[div_r7wm1v]] Unified School District board"}
-      - {when: "2042.12–2046.12", zh: "[[div_r7wm1v]]市议员（[[div_zqpg46]]）", en: "Member of the [[div_r7wm1v]] city council for [[div_zqpg46]]"}
-      - {when: "2046.11", zh: "当选市长", en: "Elected mayor"}
-      - {when: "2046.12–今", kind: post, body: div_r7wm1v, zh: "[[div_r7wm1v]]市长；2048 年因高速铁路站的停车费风波被联署罢免，在罢免投票中幸存；2050 年 11 月在决选中以 62.9% 击败共和党对手连任", en: "Mayor of [[div_r7wm1v]]; survived a 2048 recall vote over parking charges at the high-speed rail station; re-elected in November 2050 with 62.9% in the run-off against a Republican"}
+      - {when: "2025–2033", kind: post, line: school, zh: "[[div_zqpg46]]一所公立中学的数学教师，学生的家长有一半上夜班", en: "Mathematics teacher at a public high school in [[div_zqpg46]], where half the parents worked nights"}
+      - {when: "2028", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2033–2038", kind: post, step: up, line: school, zh: "还在这所中学，接任数学教研组长", en: "Head of mathematics at the same school"}
+      - {when: "2038–2042", kind: post, step: level, line: assembly, tier: local, body: div_r7wm1v, zh: "离开讲台，当选[[div_r7wm1v]]联合学区委员会委员", en: "Gave up the classroom for an elected seat on the board of the [[div_r7wm1v]] Unified School District"}
+      - {when: "2042.12–2046.12", kind: post, step: level, line: assembly, tier: local, body: div_r7wm1v, zh: "[[div_r7wm1v]]市议员（[[div_zqpg46]]），高铁的终点站就在选区里", en: "Member of the [[div_r7wm1v]] city council for [[div_zqpg46]], the district where the high-speed line ends"}
+      - {when: "2046.11", kind: event, zh: "当选市长", en: "Elected mayor"}
+      - {when: "2046.12–今", kind: post, step: up, line: executive, tier: local, body: div_r7wm1v, zh: "[[div_r7wm1v]]市长，管着全州收入中位数最低的城市", en: "Mayor of [[div_r7wm1v]], the city with the lowest median income in the state"}
+      - {when: "2046–今", kind: side, line: school, zh: "每周一个下午回原来的中学代课，教三角函数", en: "Goes back to her old school one afternoon a week as a substitute teacher, for trigonometry"}
+      - {when: "2048", kind: event, zh: "市里给高速铁路站的停车场收费，引出一场联署罢免，她在投票中幸存", en: "Survived a recall vote brought by petition over the city's parking charges at the high-speed rail station"}
+      - {when: "2050.11", kind: event, zh: "在决选中以 62.9% 击败共和党对手，连任市长", en: "Re-elected with 62.9% in the run-off against a Republican"}
     party: {zh: "[[pty_tjjewx]]（2028 年入党）", en: "[[pty_tjjewx]] (joined 2028)"}
     member_of: [pty_tjjewx]
     notes:
@@ -300,14 +329,16 @@ cards:
       - {body: div_xrad3x, zh: "[[div_xrad3x]]市长", en: "Mayor of [[div_xrad3x]]", since: "2046.12"}
     career:
       - {when: "1996.12", kind: born, zh: "生于[[div_xrad3x]][[div_nsgeyn]]，父亲是渔船船长，母亲在传教站博物馆当讲解员", en: "Born in [[div_nsgeyn]], [[div_xrad3x]]; her father was a fishing-boat skipper, her mother a guide at the mission museum"}
+      - {when: "2002–2014", kind: study, zh: "在[[div_nsgeyn]]码头边的公立学校读到高中毕业", en: "Public schools by the docks of [[div_nsgeyn]], through to the end of high school"}
       - {when: "2014–2018", kind: study, zh: "加州大学圣塞雷娜分校海洋生物学系毕业，获理学学士学位", en: "BS in marine biology, University of California, Santa Serena"}
-      - {when: "2018–2024", zh: "加州大学圣塞雷娜分校海洋生物学博士", en: "PhD in marine biology, University of California, Santa Serena"}
-      - {when: "2024–2036", zh: "加州大学圣塞雷娜分校海洋科学研究所研究员，研究海上油井对海藻林的影响", en: "Researcher at the Marine Science Institute, University of California, Santa Serena, studying the effects of offshore wells on kelp forests"}
-      - {when: "2030", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2036–2042", zh: "海岸守护联盟执行主任", en: "Executive director of the Coastal Guardians Alliance"}
-      - {when: "2042.12–2046.12", zh: "[[div_xrad3x]]市议员（[[div_nsgeyn]]）", en: "Member of the [[div_xrad3x]] city council for [[div_nsgeyn]]"}
-      - {when: "2046.11", zh: "在决选中以 50.5% 的得票险胜共和党对手，当选市长", en: "Elected mayor with 50.5% in the run-off, narrowly beating a Republican"}
-      - {when: "2046.12–今", kind: post, body: div_xrad3x, zh: "[[div_xrad3x]]市长", en: "Mayor of [[div_xrad3x]]"}
+      - {when: "2018–2024", kind: study, zh: "加州大学圣塞雷娜分校海洋生物学博士", en: "PhD in marine biology, University of California, Santa Serena"}
+      - {when: "2024–2036", kind: post, line: academia, zh: "加州大学圣塞雷娜分校海洋科学研究所研究员，研究海上油井对海藻林的影响", en: "Researcher at the Marine Science Institute, University of California, Santa Serena, studying the effects of offshore wells on kelp forests"}
+      - {when: "2030", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2036–2042", kind: post, step: up, line: association, zh: "海岸守护联盟执行主任，替渔民和潜水店打了几场官司", en: "Executive director of the Coastal Guardians Alliance, which went to court several times for fishermen and dive shops"}
+      - {when: "2042.12–2046.12", kind: post, step: level, line: assembly, tier: local, body: div_xrad3x, zh: "[[div_xrad3x]]市议员（[[div_nsgeyn]]）", en: "Member of the [[div_xrad3x]] city council for [[div_nsgeyn]]"}
+      - {when: "2046.11", kind: event, zh: "在决选中以 50.5% 的得票险胜共和党对手，当选市长", en: "Elected mayor with 50.5% in the run-off, narrowly beating a Republican"}
+      - {when: "2046.12–今", kind: post, step: up, line: executive, tier: local, body: div_xrad3x, zh: "[[div_xrad3x]]市长；在 11 席的市议会里只多一票，每次表决前先问有没有人请病假", en: "Mayor of [[div_xrad3x]]; with a majority of one on a council of eleven, asks before every division whether anyone is off sick"}
+      - {when: "2050.11", kind: event, zh: "连任市长", en: "Re-elected mayor"}
     party: {zh: "[[pty_tjjewx]]（2030 年入党）", en: "[[pty_tjjewx]] (joined 2030)"}
     member_of: [pty_tjjewx]
     notes:
@@ -331,12 +362,15 @@ cards:
     career:
       - {when: "1991.08", kind: born, zh: "生于[[div_9tem3t]][[div_hwfcnm]]，父母都在沙丁鱼罐头厂做工", en: "Born in [[div_hwfcnm]], [[div_9tem3t]]; both her parents worked in a sardine cannery"}
       - {when: "2009–2013", kind: study, zh: "加州州立大学莫内特里湾分校酒店管理系毕业，获理学学士学位", en: "BS in hospitality management, California State University, Monetary Bay"}
-      - {when: "2013–2030", zh: "[[div_hwfcnm]]一家海景酒店的前台、客房部经理，2025 年起任总经理", en: "Receptionist, then housekeeping manager, at a seafront hotel in [[div_hwfcnm]]; its general manager from 2025"}
-      - {when: "2016", zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
-      - {when: "2030–2036", zh: "[[div_9tem3t]]旅游局局长", en: "Director of the [[div_9tem3t]] tourism bureau"}
-      - {when: "2036.12–2044.12", zh: "[[div_9tem3t]]市议员（[[div_hwfcnm]]）", en: "Member of the [[div_9tem3t]] city council for [[div_hwfcnm]]"}
-      - {when: "2044.11", zh: "当选市长", en: "Elected mayor"}
-      - {when: "2044.12–今", kind: post, body: div_9tem3t, zh: "[[div_9tem3t]]市长；2048 年 11 月在决选中以 64.2% 击败共和党对手连任", en: "Mayor of [[div_9tem3t]]; re-elected in November 2048, beating a Republican with 64.2% in the run-off"}
+      - {when: "2013–2017", kind: early, line: service, zh: "[[div_hwfcnm]]一家海景酒店的前台，由父母待过的那家罐头厂改成", en: "Receptionist at a seafront hotel in [[div_hwfcnm]], converted from the cannery where her parents had worked"}
+      - {when: "2016", kind: event, body: pty_tjjewx, zh: "加入[[pty_tjjewx]]", en: "Joined the [[pty_tjjewx]]"}
+      - {when: "2017–2025", kind: post, line: business, zh: "升任[[div_hwfcnm]]这家酒店的客房部经理", en: "Housekeeping manager at the same hotel in [[div_hwfcnm]]"}
+      - {when: "2025–2030", kind: post, step: up, line: business, zh: "酒店总经理；从前台算起，在这座楼里一共干了十七年", en: "The hotel's general manager, seventeen years in the one building by the time she left"}
+      - {when: "2030–2036", kind: post, step: level, line: works, tier: local, body: div_9tem3t, zh: "[[div_9tem3t]]旅游局局长，在[[div_qx3brb]]的海岸公路收费站旁开出「观景附加费」窗口", en: "Director of the [[div_9tem3t]] tourism bureau; opened a 'scenic surcharge' window beside the coast-road toll booth in [[div_qx3brb]]"}
+      - {when: "2036.12–2044.12", kind: post, step: level, line: assembly, tier: local, body: div_9tem3t, zh: "[[div_9tem3t]]市议员（[[div_hwfcnm]]）", en: "Member of the [[div_9tem3t]] city council for [[div_hwfcnm]]"}
+      - {when: "2044.11", kind: event, zh: "当选市长", en: "Elected mayor"}
+      - {when: "2044.12–今", kind: post, step: up, line: executive, tier: local, body: div_9tem3t, zh: "[[div_9tem3t]]市长；每年向市议会解释一次附加费为什么又多了一项", en: "Mayor of [[div_9tem3t]]; explains to the council once a year why there is one more surcharge"}
+      - {when: "2048.11", kind: event, zh: "在决选中以 64.2% 击败共和党对手，连任市长", en: "Re-elected with 64.2% in the run-off against a Republican"}
     party: {zh: "[[pty_tjjewx]]（2016 年入党）", en: "[[pty_tjjewx]] (joined 2016)"}
     member_of: [pty_tjjewx]
     notes:
@@ -358,13 +392,16 @@ cards:
       - {body: div_6shwy9, zh: "[[div_6shwy9]]市长", en: "Mayor of [[div_6shwy9]]", since: "2048.12"}
     career:
       - {when: "2007.05", kind: born, zh: "生于[[div_6shwy9]][[div_jytczs]]，父亲是葡萄园的灌溉技师，母亲经营一家小旅馆", en: "Born in [[div_jytczs]], [[div_6shwy9]]; her father was a vineyard irrigation technician, her mother kept a small inn"}
-      - {when: "2025–2029", kind: study, zh: "加州大学圣塞雷娜分校葡萄栽培与酿酒学系毕业，获理学学士学位", en: "BS in viticulture and enology, University of California, Santa Serena"}
-      - {when: "2029–2040", zh: "[[div_jytczs]]一家酒庄的侍酒师，2035 年起任品酒室经理", en: "Sommelier at a winery in [[div_jytczs]], tasting-room manager from 2035"}
-      - {when: "2038", zh: "加入[[pty_qeeswy]]", en: "Joined the [[pty_qeeswy]]"}
-      - {when: "2040–2044", zh: "[[div_6shwy9]]葡萄种植者协会公共事务主任", en: "Public affairs director of the [[div_6shwy9]] Grape Growers' Association"}
-      - {when: "2044.12–2048.12", zh: "[[div_6shwy9]]市议员（[[div_jytczs]]）", en: "Member of the [[div_6shwy9]] city council for [[div_jytczs]]"}
-      - {when: "2048.11", zh: "在决选中以 55.6% 对 44.4% 击败共和党对手，当选市长，是全州唯一的[[pty_qeeswy]]市长", en: "Elected mayor 55.6% to 44.4% over a Republican in the run-off, the only mayor of the [[pty_qeeswy]] in the state"}
-      - {when: "2048.12–今", kind: post, body: div_6shwy9, zh: "[[div_6shwy9]]市长；[[pty_qeeswy]]在市议会只有 3 席，与刚被她击败的[[pty_wnve4x]]组成多数，议长归共和党", en: "Mayor of [[div_6shwy9]]; with only three council seats, the [[pty_qeeswy]] formed a majority with the [[pty_wnve4x]] she had just beaten, the speakership going to the Republicans"}
+      - {when: "2025–2029", kind: study, zh: "加州大学圣塞雷娜分校葡萄栽培与酿酒学系毕业，获理学学士学位；[[per_pgx9pb]]是高两届的同学", en: "BS in viticulture and enology, University of California, Santa Serena; [[per_pgx9pb]] was two years ahead of her"}
+      - {when: "2029–2035", kind: post, line: business, zh: "[[div_jytczs]]一家酒庄的侍酒师，在自己长大的山谷里给客人讲酒", en: "Sommelier at a winery in [[div_jytczs]], talking visitors through the wines of the valley she grew up in"}
+      - {when: "2035–2040", kind: post, step: up, line: business, zh: "升任这家酒庄的品酒室经理，客人多是从湾区来的", en: "Manager of the winery's tasting room, most of whose guests came up from the Bay"}
+      - {when: "2038", kind: event, body: pty_qeeswy, zh: "随[[per_pgx9pb]]加入[[pty_qeeswy]]", en: "Followed [[per_pgx9pb]] into the [[pty_qeeswy]]"}
+      - {when: "2040–2044", kind: post, step: up, line: association, zh: "[[div_6shwy9]]葡萄种植者协会公共事务主任，替种植者同州里和记者打交道", en: "Public affairs director of the [[div_6shwy9]] Grape Growers' Association, dealing with the state and the press on the growers' behalf"}
+      - {when: "2042.06", kind: defeated, zh: "代表[[pty_qeeswy]]竞选州众议员，初选排第三，大选只取前两名", en: "Stood for the Assembly for the [[pty_qeeswy]] and came third in a primary that sends two to the general election"}
+      - {when: "2044.11", kind: event, zh: "当选市议员；同一天党主席[[per_pgx9pb]]竞选市长落败", en: "Won a seat on the city council; the same day the party's chair, [[per_pgx9pb]], lost the race for mayor"}
+      - {when: "2044.12–2048.12", kind: post, step: level, line: assembly, tier: local, body: div_6shwy9, zh: "[[div_6shwy9]]市议员（[[div_jytczs]]）", en: "Member of the [[div_6shwy9]] city council for [[div_jytczs]]"}
+      - {when: "2048.11", kind: event, zh: "在决选中以 55.6% 对 44.4% 击败共和党对手，当选市长，是全州唯一的独立党市长", en: "Elected mayor 55.6% to 44.4% over a Republican in the run-off, the Independence Party's only mayor in the state"}
+      - {when: "2048.12–今", kind: post, step: up, line: executive, tier: local, body: div_6shwy9, zh: "[[div_6shwy9]]市长；本党在市议会只有 3 席，与刚被她击败的[[pty_wnve4x]]组成多数，议长归共和党", en: "Mayor of [[div_6shwy9]]; her own party holding only three council seats, formed a majority with the [[pty_wnve4x]] she had just beaten, the speakership going to the Republicans"}
     party: {zh: "[[pty_qeeswy]]（2038 年入党）", en: "[[pty_qeeswy]] (joined 2038)"}
     member_of: [pty_qeeswy]
     notes:
@@ -387,12 +424,16 @@ cards:
     career:
       - {when: "2001.01", kind: born, zh: "生于[[div_v78vjn]][[div_2t7y15]]，父亲是伐木工，母亲在山镇小学教书", en: "Born in [[div_2t7y15]], [[div_v78vjn]]; her father was a logger, her mother a teacher at a mountain-town school"}
       - {when: "2019–2023", kind: study, zh: "谦卑湾州立学院护理系毕业，获理学学士学位", en: "BS in nursing, Humbled Bay State College"}
-      - {when: "2023–2041", zh: "[[div_taah7d]]社区医院急诊科护士，2034 年起任急诊科护士长", en: "Emergency nurse at the [[div_taah7d]] community hospital, charge nurse of the emergency department from 2034"}
-      - {when: "2029–2041", zh: "[[div_2t7y15]]志愿消防队队员、医疗官", en: "Volunteer firefighter and medical officer in the [[div_2t7y15]] brigade"}
-      - {when: "2041.03", zh: "随志愿消防队联络网加入[[pty_h0bv4g]]", en: "Joined the [[pty_h0bv4g]] with the volunteer brigades' network"}
-      - {when: "2042.12–2046.12", zh: "[[div_v78vjn]]市议员（[[div_2t7y15]]），任市议会公共卫生委员会主席", en: "Member of the [[div_v78vjn]] city council for [[div_2t7y15]], chairing its public health committee"}
-      - {when: "2046.11", zh: "在两名防火绿党人对决的决选中以 51.6% 当选市长", en: "Elected mayor with 51.6% in a run-off between two Firebreak Greens"}
-      - {when: "2046.12–今", kind: post, body: div_v78vjn, zh: "[[div_v78vjn]]市长", en: "Mayor of [[div_v78vjn]]"}
+      - {when: "2023–2034", kind: post, line: social, tier: local, zh: "[[div_taah7d]]社区医院急诊科护士", en: "Nurse in the emergency department of the [[div_taah7d]] community hospital"}
+      - {when: "2029–2041", kind: side, line: association, zh: "[[div_2t7y15]]志愿消防队队员，任医疗官，山火季在烟里给伤员包扎", en: "Volunteer firefighter and medical officer in the [[div_2t7y15]] brigade, bandaging the injured in the smoke during fire season"}
+      - {when: "2034–2041", kind: post, step: up, line: social, tier: local, zh: "升任[[div_taah7d]]社区医院急诊科护士长", en: "Charge nurse of the emergency department at the [[div_taah7d]] community hospital"}
+      - {when: "2036", kind: event, zh: "大火烧掉半个山镇的那一夜，在临时救护站守了三十个小时，把病人往外转移", en: "Was at the field aid station for thirty hours the night half the mountain town burned, getting patients out"}
+      - {when: "2041.03", kind: event, body: pty_h0bv4g, zh: "随志愿消防队联络网加入[[pty_h0bv4g]]", en: "Joined the [[pty_h0bv4g]] with the volunteer brigades' network"}
+      - {when: "2042.12–2046.12", kind: post, step: level, line: assembly, tier: local, body: div_v78vjn, zh: "[[div_v78vjn]]市议员（[[div_2t7y15]]），任市议会公共卫生委员会主席", en: "Member of the [[div_v78vjn]] city council for [[div_2t7y15]], chairing its public health committee"}
+      - {when: "2046.11", kind: event, zh: "在两名防火绿党人对决的决选中以 51.6% 当选市长", en: "Elected mayor with 51.6% in a run-off between two Firebreak Greens"}
+      - {when: "2046.12–今", kind: post, step: up, line: executive, tier: local, body: div_v78vjn, zh: "[[div_v78vjn]]市长；市议会全是同党，争的多半是隔离带该修多宽", en: "Mayor of [[div_v78vjn]]; the whole council is of her party and argues mostly about how wide the firebreaks should be"}
+      - {when: "2046–今", kind: side, line: social, zh: "每个山火季仍回急诊科值两个夜班", en: "Still works two night shifts in the emergency department every fire season"}
+      - {when: "2050.11", kind: event, zh: "连任市长", en: "Re-elected mayor"}
     party: {zh: "[[pty_h0bv4g]]（2041 年入党）", en: "[[pty_h0bv4g]] (joined 2041)"}
     member_of: [pty_h0bv4g]
     notes:
@@ -415,17 +456,22 @@ cards:
     career:
       - {when: "1987.10", kind: born, zh: "生于[[div_57c6nv]][[div_j311rd]]，家里在熔岩高原上养牛", en: "Born in [[div_j311rd]], [[div_57c6nv]], to a cattle-ranching family on the lava plateau"}
       - {when: "2005–2009", kind: study, zh: "谦卑湾州立学院林学系毕业，获理学学士学位", en: "BS in forestry, Humbled Bay State College"}
-      - {when: "2009–2028", zh: "州林业与消防局消防员，在[[div_qayjg1]]的消防站从消防员升到站长", en: "Firefighter with the state Department of Forestry and Fire Protection, rising from firefighter to station chief in [[div_qayjg1]]"}
-      - {when: "2028–2040", zh: "[[div_57c6nv]]消防局局长", en: "Chief of the [[div_57c6nv]] fire department"}
-      - {when: "2040–2044", zh: "回[[div_j311rd]]经营家里的牧场，兼任高原牧场主协会防火委员会主席", en: "Returned to run the family ranch in [[div_j311rd]], chairing the fire committee of the plateau ranchers' association"}
-      - {when: "2041", zh: "退出[[pty_wnve4x]]，加入[[pty_h0bv4g]]", en: "Left the [[pty_wnve4x]] for the [[pty_h0bv4g]]"}
-      - {when: "2044.11", zh: "当选市长", en: "Elected mayor"}
-      - {when: "2044.12–今", kind: post, body: div_57c6nv, zh: "[[div_57c6nv]]市长；2048 年 11 月以 53.3% 击败共和党对手连任", en: "Mayor of [[div_57c6nv]]; re-elected in November 2048, beating a Republican with 53.3%"}
+      - {when: "2008", kind: event, body: pty_wnve4x, zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
+      - {when: "2009–2018", kind: post, line: interior, tier: local, zh: "州林业与消防局消防员，派在[[div_qayjg1]]的消防站", en: "Firefighter with the state Department of Forestry and Fire Protection, at its station in [[div_qayjg1]]"}
+      - {when: "2018–2028", kind: post, step: up, line: interior, tier: local, zh: "在同一个局做到[[div_qayjg1]]消防站站长", en: "Station chief in [[div_qayjg1]] for the same department"}
+      - {when: "2028–2040", kind: post, step: up, line: interior, tier: local, body: div_57c6nv, zh: "[[div_57c6nv]]消防局局长，管着全州面积第二大的市", en: "Chief of the [[div_57c6nv]] fire department, covering the second-largest city in the state by area"}
+      - {when: "2040.11", kind: defeated, zh: "辞去局长职务，代表[[pty_wnve4x]]竞选市长，在决选中落败", en: "Gave up the fire department to run for mayor for the [[pty_wnve4x]], and lost the run-off"}
+      - {when: "2040–2044", kind: post, step: level, line: business, zh: "回[[div_j311rd]]经营家里的牧场", en: "Went home to run the family ranch in [[div_j311rd]]"}
+      - {when: "2040–2044", kind: side, line: association, zh: "高原牧场主协会防火委员会主席", en: "Chair of the fire committee of the plateau ranchers' association"}
+      - {when: "2041", kind: event, body: pty_h0bv4g, zh: "山火烧到自家牧场的围栏，州里的救灾拨款晚了七个月；退出[[pty_wnve4x]]，加入[[pty_h0bv4g]]", en: "A wildfire reached the ranch's fence line and the state's disaster money came seven months late; left the [[pty_wnve4x]] for the [[pty_h0bv4g]]"}
+      - {when: "2044.11", kind: event, zh: "第二次竞选市长，以防火绿党人的身份当选", en: "Elected mayor at the second attempt, this time as a Firebreak Green"}
+      - {when: "2044.12–今", kind: post, step: up, line: executive, tier: local, body: div_57c6nv, zh: "[[div_57c6nv]]市长；每天早上先开皮卡去喂牛，再到市政厅", en: "Mayor of [[div_57c6nv]]; drives out to feed the cattle every morning before going to City Hall"}
+      - {when: "2048.11", kind: event, zh: "以 53.3% 击败共和党对手，连任市长", en: "Re-elected with 53.3% over a Republican"}
     party: {zh: "[[pty_h0bv4g]]（2041 年入党；此前 2008–2041 年为[[pty_wnve4x]]党员）", en: "[[pty_h0bv4g]] (joined 2041; a member of the [[pty_wnve4x]] 2008–2041)"}
     member_of: [pty_h0bv4g]
     notes:
-      zh: "威廉·贝斯特是熔岩高原上的牧场主之子，读林学，在州消防局干了十九年，又当了十二年[[div_57c6nv]]消防局局长。他是三十多年的共和党人，2041 年一场山火烧到他家牧场的围栏，州里的救灾拨款晚了七个月，他随即退党，加入刚成立的防火绿党。2044 年他当选市长，2048 年以 53.3% 击败共和党对手连任；共和党在市里的总票数其实最多，却只拿到 2 席，防火绿党占 7 席。他说话慢，每句话之间要停一下，记者说采访他一小时只能写出半页纸。他仍然每天早上开着皮卡去喂牛。"
-      en: "William Best, a rancher's son from the lava plateau, studied forestry, served nineteen years with the state fire service and twelve as chief of the [[div_57c6nv]] fire department. A Republican for over thirty years, he left the party in 2041 after a wildfire reached his family's fence line and the state's disaster money arrived seven months late, and joined the newly founded Firebreak Greens. Elected mayor in 2044, he was re-elected in 2048 with 53.3% over a Republican; the Republicans actually won the most votes citywide but only two council seats, against the Greens' seven. He speaks slowly, pausing between sentences, and reporters say an hour's interview yields half a page. He still drives his pickup out to feed the cattle every morning."
+      zh: "威廉·贝斯特是熔岩高原上的牧场主之子，读林学，在州消防局干了十九年，又当了十二年[[div_57c6nv]]消防局局长。他是三十多年的共和党人，2040 年辞去局长职务，代表共和党竞选市长落败。2041 年一场山火烧到他家牧场的围栏，州里的救灾拨款晚了七个月，他随即退党，加入刚成立的防火绿党。2044 年他当选市长，2048 年以 53.3% 击败共和党对手连任；共和党在市里的总票数其实最多，却只拿到 2 席，防火绿党占 7 席。他说话慢，每句话之间要停一下，记者说采访他一小时只能写出半页纸。他仍然每天早上开着皮卡去喂牛。"
+      en: "William Best, a rancher's son from the lava plateau, studied forestry, served nineteen years with the state fire service and twelve as chief of the [[div_57c6nv]] fire department. A Republican for over thirty years, he gave up the fire department in 2040 to run for mayor for the party, and lost. He left it in 2041 after a wildfire reached his family's fence line and the state's disaster money arrived seven months late, and joined the newly founded Firebreak Greens. Elected mayor in 2044, he was re-elected in 2048 with 53.3% over a Republican; the Republicans actually won the most votes citywide but only two council seats, against the Greens' seven. He speaks slowly, pausing between sentences, and reporters say an hour's interview yields half a page. He still drives his pickup out to feed the cattle every morning."
     honours:
       - {order: ord_05mkk7, years: [2038], note: {zh: "扑救山火", en: "wildfire service"}}
     look: "white crew cut, weathered leathery face, grey handlebar moustache, tall and rangy"
@@ -442,13 +488,17 @@ cards:
       - {body: div_aq1ydw, zh: "[[div_aq1ydw]]市长", en: "Mayor of [[div_aq1ydw]]", since: "2046.12"}
     career:
       - {when: "1985.03", kind: born, zh: "生于[[div_aq1ydw]][[div_g96sq9]]，父亲是高尔夫球场的场地管理员，母亲在度假酒店当厨师", en: "Born in [[div_g96sq9]], [[div_aq1ydw]]; his father was a golf-course groundskeeper, his mother a resort cook"}
+      - {when: "1999–2003", kind: study, zh: "在[[div_g96sq9]]读高中，暑假帮父亲给球场浇草", en: "High school in [[div_g96sq9]], helping his father water the greens in the holidays"}
       - {when: "2003–2007", kind: study, zh: "加州大学圣遣返分校土木工程系毕业，获理学学士学位", en: "BS in civil engineering, University of California, San Deportes"}
-      - {when: "2007–2019", zh: "一家球场建造公司的工程师，负责沙漠球场的喷灌系统", en: "Engineer at a golf-course construction firm, building desert sprinkler systems"}
-      - {when: "2014", zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
-      - {when: "2019–2038", zh: "创办希尔兹球场开发公司，在[[div_g96sq9]]和[[div_4c9mhq]]建成十四座高尔夫球场", en: "Founded Shields Links Development, building fourteen golf courses in [[div_g96sq9]] and [[div_4c9mhq]]"}
-      - {when: "2038.12–2046.12", zh: "[[div_aq1ydw]]市议员（[[div_g96sq9]]），任市议会水权委员会主席", en: "Member of the [[div_aq1ydw]] city council for [[div_g96sq9]], chairing its water rights committee"}
-      - {when: "2046.11", zh: "在两名共和党人对决的决选中以 52.6% 当选市长", en: "Elected mayor with 52.6% in a run-off between two Republicans"}
-      - {when: "2046.12–今", kind: post, body: div_aq1ydw, zh: "[[div_aq1ydw]]市长", en: "Mayor of [[div_aq1ydw]]"}
+      - {when: "2007–2019", kind: post, line: business, zh: "一家球场建造公司的工程师，负责沙漠球场的喷灌系统", en: "Engineer at a golf-course construction firm, building desert sprinkler systems"}
+      - {when: "2014", kind: event, body: pty_wnve4x, zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
+      - {when: "2019–2038", kind: post, step: level, line: business, zh: "创办希尔兹球场开发公司，在[[div_g96sq9]]和[[div_4c9mhq]]建成十四座高尔夫球场", en: "Founded Shields Links Development, which built fourteen golf courses in [[div_g96sq9]] and [[div_4c9mhq]]"}
+      - {when: "2038.11", kind: event, zh: "在[[div_g96sq9]]当选市议员", en: "Won the city council seat for [[div_g96sq9]]"}
+      - {when: "2038.12–2046.12", kind: post, step: level, line: assembly, tier: local, body: div_aq1ydw, zh: "[[div_aq1ydw]]市议员（[[div_g96sq9]]），任市议会水权委员会主席，州里每一次限水令都由他出面申请豁免", en: "Member of the [[div_aq1ydw]] city council for [[div_g96sq9]], chairing its water rights committee and applying for an exemption from every state water restriction"}
+      - {when: "2042.11", kind: event, zh: "连任市议员", en: "Re-elected to the city council"}
+      - {when: "2046.11", kind: event, zh: "在两名共和党人对决的决选中以 52.6% 当选市长", en: "Elected mayor with 52.6% in a run-off between two Republicans"}
+      - {when: "2046.12–今", kind: post, step: up, line: executive, tier: local, body: div_aq1ydw, zh: "[[div_aq1ydw]]市长；把市政厅的草坪换成仙人掌，球场照旧每晚喷灌", en: "Mayor of [[div_aq1ydw]]; replaced the City Hall lawn with cacti, while the golf courses go on sprinkling every night"}
+      - {when: "2050.11", kind: event, zh: "连任市长", en: "Re-elected mayor"}
     party: {zh: "[[pty_wnve4x]]（2014 年入党）", en: "[[pty_wnve4x]] (joined 2014)"}
     member_of: [pty_wnve4x]
     notes:
@@ -471,13 +521,14 @@ cards:
     career:
       - {when: "1995.01", kind: born, zh: "生于[[div_dyj07f]][[div_9fqezr]]，父亲是滑雪场的缆车技师，母亲是滑雪教练", en: "Born in [[div_9fqezr]], [[div_dyj07f]]; his father was a ski-lift mechanic, his mother a ski instructor"}
       - {when: "2013–2017", kind: study, zh: "加州州立大学巴雷尔斯菲尔德分校工商管理系毕业，获理学学士学位", en: "BS in business administration, California State University, Barrelsfield"}
-      - {when: "2017–2026", zh: "[[div_9fqezr]]一家滑雪度假村的巡逻队员、雪场运营经理", en: "Ski patroller, then mountain operations manager, at a ski resort in [[div_9fqezr]]"}
-      - {when: "2020", zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
-      - {when: "2026–2036", zh: "一家度假地产公司的销售总监，在雪道旁出售分时度假公寓", en: "Sales director of a resort property company, selling timeshare flats beside the ski runs"}
-      - {when: "2036–2040", zh: "[[div_9n9342]]一家地产公司破产后的债务重组经理", en: "Debt restructuring manager of a bankrupt property company in [[div_9n9342]]"}
-      - {when: "2040.12–2048.12", zh: "[[div_dyj07f]]市议员（[[div_9fqezr]]）", en: "Member of the [[div_dyj07f]] city council for [[div_9fqezr]]"}
-      - {when: "2048.11", zh: "在两名共和党人对决的决选中以 51.6% 当选市长", en: "Elected mayor with 51.6% in a run-off between two Republicans"}
-      - {when: "2048.12–今", kind: post, body: div_dyj07f, zh: "[[div_dyj07f]]市长", en: "Mayor of [[div_dyj07f]]"}
+      - {when: "2017–2021", kind: early, line: service, zh: "[[div_9fqezr]]一家滑雪度假村的巡逻队员，冬天清早先上山查雪道", en: "Ski patroller at a resort in [[div_9fqezr]], first up the mountain on winter mornings to check the runs"}
+      - {when: "2020", kind: event, body: pty_wnve4x, zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
+      - {when: "2021–2026", kind: post, line: business, zh: "升任[[div_9fqezr]]这家度假村的雪场运营经理", en: "Mountain operations manager at the same resort in [[div_9fqezr]]"}
+      - {when: "2026–2036", kind: post, step: up, line: business, zh: "一家度假地产公司的销售总监，在雪道旁卖出两千多套分时度假公寓", en: "Sales director of a resort property company, which under him sold more than two thousand timeshare flats beside the ski runs"}
+      - {when: "2036–2040", kind: post, step: level, line: business, zh: "[[div_9n9342]]地产崩盘后，到破产的公司任债务重组经理，经手的坏账有不少是自己当年卖出去的", en: "After the property crash in [[div_9n9342]], debt restructuring manager of the bankrupt company; a good many of the bad debts were on flats he had sold"}
+      - {when: "2040.12–2048.12", kind: post, step: level, line: assembly, tier: local, body: div_dyj07f, zh: "[[div_dyj07f]]市议员（[[div_9fqezr]]）", en: "Member of the [[div_dyj07f]] city council for [[div_9fqezr]]"}
+      - {when: "2048.11", kind: event, zh: "在两名共和党人对决的决选中以 51.6% 当选市长", en: "Elected mayor with 51.6% in a run-off between two Republicans"}
+      - {when: "2048.12–今", kind: post, step: up, line: executive, tier: local, body: div_dyj07f, zh: "[[div_dyj07f]]市长，主抓人工造雪的用水配额和雪道旁的停车费", en: "Mayor of [[div_dyj07f]], chiefly occupied with the water allocation for artificial snow and parking charges beside the runs"}
     party: {zh: "[[pty_wnve4x]]（2020 年入党）", en: "[[pty_wnve4x]] (joined 2020)"}
     member_of: [pty_wnve4x]
     notes:
@@ -497,13 +548,16 @@ cards:
       - {body: div_943qb5, zh: "[[div_943qb5]]市长", en: "Mayor of [[div_943qb5]]", since: "2048.12"}
     career:
       - {when: "1999.11", kind: born, zh: "生于[[div_w1vh1a]][[div_rwfcw9]]，父母从香港移民来，经营一家报税行", en: "Born in [[div_rwfcw9]], [[div_w1vh1a]]; her parents, immigrants from Hong Kong, ran a tax-preparation shop"}
+      - {when: "2005–2017", kind: study, zh: "在[[div_rwfcw9]]上学，十二岁起在父母的柜台后帮顾客填个人所得税表", en: "At school in [[div_rwfcw9]]; from the age of twelve filled in customers' income tax returns behind her parents' counter"}
       - {when: "2017–2021", kind: study, zh: "加州大学失落天使分校会计学系毕业，获理学学士学位，同年取得注册会计师资格", en: "BS in accounting, University of California, Lost Angeles; qualified as a certified public accountant the same year"}
-      - {when: "2021–2032", zh: "一家国际会计师事务所的税务顾问，2028 年起任跨境税务合伙人", en: "Tax adviser at an international accounting firm, cross-border tax partner from 2028"}
-      - {when: "2028", zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
-      - {when: "2032–2044", zh: "迁居[[div_x972yz]]，创办一家信托服务公司，为一千四百多家公司提供注册地址", en: "Moved to [[div_x972yz]] and founded a trust services company providing registered addresses for more than 1,400 companies"}
-      - {when: "2044.12–2048.12", zh: "[[div_943qb5]]业主大会成员（[[div_x972yz]]）", en: "Member of the [[div_943qb5]] Owners' Assembly for [[div_x972yz]]"}
-      - {when: "2048.11", zh: "在两名共和党人对决的决选中以 51.4% 当选市长", en: "Elected mayor with 51.4% in a run-off between two Republicans"}
-      - {when: "2048.12–今", kind: post, body: div_943qb5, zh: "[[div_943qb5]]市长", en: "Mayor of [[div_943qb5]]"}
+      - {when: "2021–2028", kind: post, line: practice, zh: "一家国际会计师事务所的税务顾问，专做跨境税务", en: "Tax adviser at an international accounting firm, on cross-border work"}
+      - {when: "2028", kind: event, body: pty_wnve4x, zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
+      - {when: "2028–2032", kind: post, step: up, line: practice, zh: "升任这家事务所的跨境税务合伙人", en: "The firm's partner for cross-border tax"}
+      - {when: "2032–2044", kind: post, step: level, line: business, zh: "迁居[[div_x972yz]]，创办一家信托服务公司，为一千四百多家公司提供注册地址", en: "Moved to [[div_x972yz]] and founded a trust services company providing registered addresses for more than 1,400 companies"}
+      - {when: "2044.11", kind: event, zh: "当选市议会「业主大会」成员", en: "Elected to the city's council, the Owners' Assembly"}
+      - {when: "2044.12–2048.12", kind: post, step: level, line: assembly, tier: local, body: div_943qb5, zh: "[[div_943qb5]]业主大会成员（[[div_x972yz]]）", en: "Member of the [[div_943qb5]] Owners' Assembly for [[div_x972yz]]"}
+      - {when: "2048.11", kind: event, zh: "在两名共和党人对决的决选中以 51.4% 当选市长，计票的会计师事务所注册地址也在岛上", en: "Elected mayor with 51.4% in a run-off between two Republicans, counted by an accounting firm whose registered address is also on the islands"}
+      - {when: "2048.12–今", kind: post, step: up, line: executive, tier: local, body: div_943qb5, zh: "[[div_943qb5]]市长；业主大会 7 席里本党只有 3 席，[[pty_gcy2g7]]有 4 席", en: "Mayor of [[div_943qb5]]; her party has three of the Owners' Assembly's seven seats, the [[pty_gcy2g7]] four"}
     party: {zh: "[[pty_wnve4x]]（2028 年入党）", en: "[[pty_wnve4x]] (joined 2028)"}
     member_of: [pty_wnve4x]
     notes:
@@ -525,18 +579,20 @@ cards:
       - {body: pty_tjjewx, zh: "[[pty_tjjewx]]执行主任", en: "Executive Director of the [[pty_tjjewx]]", since: "2043.03"}
     career:
       - {when: "2004.07", kind: born, zh: "生于[[div_w1vh1a]][[div_3rwj4m]]，父亲是码头吊车司机，母亲是教会的风琴手", en: "Born in [[div_3rwj4m]], [[div_w1vh1a]]; her father was a dock crane operator, her mother a church organist"}
-      - {when: "2022", zh: "加入[[pty_tjjewx]]，参加党的青年团", en: "Joined the [[pty_tjjewx]] and its Young Democrats"}
+      - {when: "2022", kind: event, body: pty_tjjewx, zh: "十八岁加入[[pty_tjjewx]]，参加党的青年组织「青年民主党人」", en: "Joined the [[pty_tjjewx]] and its Young Democrats at eighteen"}
       - {when: "2022–2026", kind: study, zh: "萨克拉钱托州立大学政治学系毕业，获文学学士学位", en: "BA in political science, Sacramoney State University"}
-      - {when: "2026–2030", zh: "[[pty_tjjewx]][[div_w1vh1a]]党部外联干事，负责[[div_3rwj4m]]的选民登记", en: "Field organiser in the [[div_w1vh1a]] office of the [[pty_tjjewx]], running voter registration in [[div_3rwj4m]]"}
-      - {when: "2030–2034", zh: "[[pty_tjjewx]]州党部选举数据处处长", en: "Head of the voter data unit at the state headquarters of the [[pty_tjjewx]]"}
-      - {when: "2034–2035", zh: "[[per_ddpf25]]竞选失落天使市长的竞选经理", en: "Campaign manager for [[per_ddpf25]]'s run for mayor of Lost Angeles"}
-      - {when: "2035–2040", zh: "失落天使市长办公室副幕僚长", en: "Deputy chief of staff in the Lost Angeles mayor's office"}
-      - {when: "2040–2043", zh: "[[pty_tjjewx]]州党部副执行主任，主管筹款", en: "Deputy executive director of the [[pty_tjjewx]] state party, in charge of fundraising"}
-      - {when: "2043.03–今", kind: post, body: pty_tjjewx, zh: "[[pty_tjjewx]]执行主任；主持 2046 年和 2050 年两次州长选举的竞选", en: "Executive Director of the [[pty_tjjewx]]; ran the party's campaigns in the 2046 and 2050 governor's races"}
+      - {when: "2026–2030", kind: post, line: party, tier: local, body: pty_tjjewx, zh: "[[pty_tjjewx]][[div_w1vh1a]]党部外联干事，在家乡[[div_3rwj4m]]挨户登记选民", en: "Field organiser in the [[div_w1vh1a]] office of the [[pty_tjjewx]], registering voters door to door at home in [[div_3rwj4m]]"}
+      - {when: "2030–2034", kind: post, step: up, line: party, tier: centre, body: pty_tjjewx, zh: "[[pty_tjjewx]]州党部选举数据处处长，管全州的选民名单", en: "Head of the voter data unit at the state headquarters of the [[pty_tjjewx]], in charge of the lists for the whole state"}
+      - {when: "2034–2035", kind: post, step: level, line: party, tier: local, zh: "[[per_ddpf25]]竞选失落天使市长的竞选经理；[[cfl_d268fv]]里全城停工那三天，她取消了所有集会，只留公交站那一场", en: "Campaign manager for [[per_ddpf25]]'s run for mayor of Lost Angeles; for the three days the city stopped work in the [[cfl_d268fv]] she called off every appearance but the one at the bus stop"}
+      - {when: "2035–2040", kind: post, step: up, line: executive, tier: local, body: div_w1vh1a, zh: "随[[per_ddpf25]]进市政厅，任失落天使市长办公室副幕僚长", en: "Went into City Hall with [[per_ddpf25]] as deputy chief of staff in the Lost Angeles mayor's office"}
+      - {when: "2040–2043", kind: post, step: up, line: party, tier: centre, body: pty_tjjewx, zh: "回到[[pty_tjjewx]]州党部任副执行主任，主管筹款", en: "Back at the [[pty_tjjewx]] state party as deputy executive director, in charge of fundraising"}
+      - {when: "2043.03–今", kind: post, step: up, line: party, tier: centre, body: pty_tjjewx, zh: "[[pty_tjjewx]]执行主任，一年主持两百多场募款晚宴", en: "Executive Director of the [[pty_tjjewx]], hosting more than two hundred donor dinners a year"}
+      - {when: "2046.11", kind: event, zh: "主持[[per_ddpf25]]的州长竞选，获胜", en: "Ran [[per_ddpf25]]'s campaign for governor, and won it"}
+      - {when: "2050.11", kind: event, zh: "再次主持州长竞选，以 61.3% 获胜，投票率不到一半", en: "Ran the governor's campaign again and won it with 61.3%, on a turnout below one half"}
     party: {zh: "[[pty_tjjewx]]（2022 年入党）", en: "[[pty_tjjewx]] (joined 2022)"}
     member_of: [pty_tjjewx]
     notes:
-      zh: "萨拉·戴维森是码头吊车司机的女儿，在[[div_3rwj4m]]长大，十八岁加入民主党青年团。她从基层的选民登记做起，管过州党部的选民数据，2034 年给[[per_ddpf25]]当市长竞选经理，此后一直是他的班底。2043 年她出任党的执行主任，主持了黑尔的两次州长选举，2050 年那一次投票率不到一半，她说赢下一半里的六成就是全部。党部的工作大半是筹款，她每年主持两百多场募款晚宴，自己从不吃晚宴上的菜，散场后去码头边一家卖炸鱼的小店。她的电话从不静音，据说只在教会唱诗时调成震动。"
+      zh: "萨拉·戴维森是码头吊车司机的女儿，在[[div_3rwj4m]]长大，十八岁加入民主党青年团。她从基层的选民登记做起，管过州党部的选民数据，2034 年给[[per_ddpf25]]当市长竞选经理，此后一直是他的班底。2043 年她出任党的执行主任，主持了乔丹的两次州长选举，2050 年那一次投票率不到一半，她说赢下一半里的六成就是全部。党部的工作大半是筹款，她每年主持两百多场募款晚宴，自己从不吃晚宴上的菜，散场后去码头边一家卖炸鱼的小店。她的电话从不静音，据说只在教会唱诗时调成震动。"
       en: "Sarah Davidson, a dock crane operator's daughter, grew up in [[div_3rwj4m]] and joined the Young Democrats at eighteen. She started in grassroots voter registration, ran the state party's voter data, and in 2034 managed [[per_ddpf25]]'s campaign for mayor, staying in his circle ever since. Executive Director since 2043, she has run both of Jordan's governor's races; of the 2050 one, held on a turnout below one half, she says winning six in ten of that half is winning everything. Most of the office's work is fundraising; she hosts more than two hundred donor dinners a year, never eats the food, and afterwards goes to a fried-fish stand by the docks. Her phone is never silenced, switched to vibrate, it is said, only during church hymns."
     look: "sleek straightened bob, small diamond studs, tall, phone always in hand"
 
@@ -552,16 +608,19 @@ cards:
       - {body: pty_wnve4x, zh: "[[pty_wnve4x]]执行主任", en: "Executive Director of the [[pty_wnve4x]]", since: "2046.04"}
     career:
       - {when: "2002.02", kind: born, zh: "生于[[div_3mdaee]][[div_ad0sg9]]，父母经营一家墨西哥面包房", en: "Born in [[div_ad0sg9]], [[div_3mdaee]]; his parents ran a Mexican bakery"}
-      - {when: "2020–2024", zh: "加州大学圣遣返分校经济学系毕业，获文学学士学位，在校时任大学共和党人俱乐部主席", en: "BA in economics, University of California, San Deportes, where he chaired the College Republicans"}
-      - {when: "2021", zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
-      - {when: "2024–2030", zh: "[[pty_wnve4x]][[div_3mdaee]]党部外联干事、拉丁裔选民外联主任", en: "Field organiser, then director of Latino outreach, at the [[div_3mdaee]] office of the [[pty_wnve4x]]"}
-      - {when: "2030–2038", zh: "一家政治咨询公司的民调分析师，后任合伙人，为共和党候选人做西班牙语选区的竞选", en: "Pollster, later partner, at a political consultancy running Spanish-language campaigns for Republican candidates"}
-      - {when: "2038–2046", zh: "州众议员[[per_107r01]]的幕僚长，2045 年起兼任少数党党团政策主任", en: "Chief of staff to Assembly member [[per_107r01]]; also policy director of the minority caucus from 2045"}
-      - {when: "2046.04–今", kind: post, body: pty_wnve4x, zh: "[[pty_wnve4x]]执行主任；2050 年主持[[per_107r01]]的州长竞选", en: "Executive Director of the [[pty_wnve4x]]; ran [[per_107r01]]'s 2050 campaign for governor"}
+      - {when: "2008–2020", kind: study, zh: "在[[div_ad0sg9]]上学，凌晨三点先帮父母揉完面团再去学校", en: "At school in [[div_ad0sg9]], after helping his parents knead the dough at three in the morning"}
+      - {when: "2020–2024", kind: study, zh: "加州大学圣遣返分校经济学系毕业，获文学学士学位，在校时任大学共和党人俱乐部主席", en: "BA in economics, University of California, San Deportes, where he chaired the College Republicans"}
+      - {when: "2021", kind: event, body: pty_wnve4x, zh: "加入[[pty_wnve4x]]", en: "Joined the [[pty_wnve4x]]"}
+      - {when: "2024–2030", kind: post, line: party, tier: local, body: pty_wnve4x, zh: "[[pty_wnve4x]][[div_3mdaee]]党部外联干事，后任拉丁裔选民外联主任", en: "Field organiser, then director of Latino outreach, at the [[div_3mdaee]] office of the [[pty_wnve4x]]"}
+      - {when: "2030–2038", kind: post, step: level, line: business, zh: "一家政治咨询公司的民调分析师，后任合伙人，为共和党候选人做西班牙语选区的竞选", en: "Pollster, later partner, at a political consultancy running Spanish-language campaigns for Republican candidates"}
+      - {when: "2038–2046", kind: post, step: level, line: assembly, tier: centre, zh: "州众议员[[per_107r01]]的幕僚长，随他从新议员做到少数党领袖", en: "Chief of staff to Assembly member [[per_107r01]], from his first term until he led the minority"}
+      - {when: "2045–2046", kind: side, line: assembly, zh: "兼任众议院少数党党团政策主任", en: "Policy director of the Assembly's minority caucus as well"}
+      - {when: "2046.04–今", kind: post, step: up, line: party, tier: centre, body: pty_wnve4x, zh: "[[pty_wnve4x]]执行主任，由新任党主席[[per_107r01]]请来", en: "Executive Director of the [[pty_wnve4x]], at the request of its new chair, [[per_107r01]]"}
+      - {when: "2050.11", kind: event, zh: "主持[[per_107r01]]的州长竞选，以 38.7% 落败；他在选后报告里写明，拉丁裔选民中的得票多了三个百分点", en: "Ran [[per_107r01]]'s campaign for governor, lost with 38.7%, and recorded in the post-election report a gain of three points among Latino voters"}
     party: {zh: "[[pty_wnve4x]]（2021 年入党）", en: "[[pty_wnve4x]] (joined 2021)"}
     member_of: [pty_wnve4x]
     notes:
-      zh: "卡洛斯·弗洛雷斯在[[div_ad0sg9]]父母的面包房里长大，凌晨三点帮着揉面团。他在大学里当过共和党人俱乐部主席，此后一直在党内做拉丁裔选民的工作，又在咨询公司做了八年西班牙语选区的民调。2038 年起他给[[per_107r01]]当幕僚长，2046 年巴林顿当选党主席后请他出任执行主任。2050 年他主持巴林顿的州长竞选，以 38.7% 落败，他在选后报告里写道，共和党在拉丁裔选民中的得票比上一届多了三个百分点。他把面包房的老秤摆在党部办公室里，用来称每天收到的竞选邮件。"
+      zh: "卡洛斯·弗洛雷斯在[[div_ad0sg9]]父母的面包房里长大，凌晨三点帮着揉面团。他在大学里当过共和党人俱乐部主席，此后一直在党内做拉丁裔选民的工作，又在咨询公司做了八年西班牙语选区的民调。2038 年起他给[[per_107r01]]当幕僚长，2046 年豪斯当选党主席后请他出任执行主任。2050 年他主持豪斯的州长竞选，以 38.7% 落败，他在选后报告里写道，共和党在拉丁裔选民中的得票比上一届多了三个百分点。他把面包房的老秤摆在党部办公室里，用来称每天收到的竞选邮件。"
       en: "Carlos Flores grew up in his parents' bakery in [[div_ad0sg9]], helping knead dough at three in the morning. He chaired the College Republicans and has worked on Latino voters for the party ever since, apart from eight years polling Spanish-language districts at a consultancy. From 2038 he was chief of staff to [[per_107r01]], who made him executive director after becoming party chair in 2046. He ran House's 2050 campaign for governor, lost with 38.7%, and wrote in the post-election report that the party's share among Latino voters had risen three points. The bakery's old scales sit in the party office, where he uses them to weigh each day's campaign mail."
     look: "black hair gelled back, trimmed goatee, stocky, rolled-up white shirtsleeves"
 
@@ -577,17 +636,19 @@ cards:
       - {body: pty_gcy2g7, zh: "[[pty_gcy2g7]]执行主任", en: "Executive Director of the [[pty_gcy2g7]]", since: "2045.06"}
     career:
       - {when: "2013.09", kind: born, zh: "生于[[div_35n7cb]][[div_x7fvyg]]，父亲是数据中心的电力工程师，母亲在硬件公司做采购", en: "Born in [[div_x7fvyg]], [[div_35n7cb]]; his father was a data-centre power engineer, his mother a hardware company buyer"}
+      - {when: "2019–2031", kind: study, zh: "在[[div_x7fvyg]]上学，家就在父亲看管的机房旁边", en: "School in [[div_x7fvyg]], living beside the server hall his father looked after"}
       - {when: "2031–2035", kind: study, zh: "贝叶斯理工学院计算机科学系毕业，获理学学士学位", en: "BS in computer science, Bayesian Institute of Technology"}
-      - {when: "2035–2040", zh: "闭源智能基础设施部工程师，负责数据中心的冷却调度", en: "Engineer in the infrastructure department of ClosedSource Intelligence, scheduling data-centre cooling"}
-      - {when: "2040–2043", zh: "闭源智能政府事务部经理，负责向州政府申请用电和用水许可", en: "Manager in the government affairs department of ClosedSource Intelligence, applying to the state for power and water permits"}
-      - {when: "2043–2045", zh: "参与发起主张为数据中心松绑的游说团体，任政策主任", en: "Co-founder and policy director of the lobby for deregulating data centres"}
-      - {when: "2045.06", zh: "游说团体改组为[[pty_gcy2g7]]，加入并参与起草党章", en: "Joined the [[pty_gcy2g7]] when the lobby reorganised as a party, helping draft its constitution"}
-      - {when: "2045.06–今", kind: post, body: pty_gcy2g7, zh: "[[pty_gcy2g7]]执行主任，负责党部机房和模型「创始人-7」的运维预算", en: "Executive Director of the [[pty_gcy2g7]], responsible for the budget of the party's server room and the model Founder-7"}
+      - {when: "2035–2040", kind: post, line: business, body: org_tervq2, zh: "[[org_tervq2]]基础设施部工程师，负责数据中心的冷却调度", en: "Engineer in the infrastructure department of [[org_tervq2]], scheduling data-centre cooling"}
+      - {when: "2040–2043", kind: post, step: up, line: business, body: org_tervq2, zh: "[[org_tervq2]]政府事务部经理，一张一张向州政府申请用电和用水许可", en: "Manager in the government affairs department of [[org_tervq2]], applying to the state for power and water permits one by one"}
+      - {when: "2043–2045", kind: post, step: level, line: association, zh: "与[[per_2ewh1f]]一起发起主张为数据中心松绑的游说团体，任政策主任", en: "Co-founder, with [[per_2ewh1f]], and policy director of the lobby for deregulating data centres"}
+      - {when: "2045.06", kind: event, body: pty_gcy2g7, zh: "游说团体改组为[[pty_gcy2g7]]，他起草了党章里「候选人须为年满十八岁的自然人」一条", en: "Joined the [[pty_gcy2g7]] when the lobby reorganised as a party, and drafted the clause of its constitution requiring candidates to be natural persons of eighteen or over"}
+      - {when: "2045.06–今", kind: post, step: up, line: party, tier: centre, body: pty_gcy2g7, zh: "[[pty_gcy2g7]]执行主任，负责党部机房和模型「创始人-7」的运维预算", en: "Executive Director of the [[pty_gcy2g7]], responsible for the budget of the party's server room and the model Founder-7"}
+      - {when: "2048", kind: event, body: pty_gcy2g7, zh: "本党一位众议员在议事厅念出「作为一个语言模型，我无法……」，对手剪成广告播了一个竞选季；此后的讲稿先由他看一遍", en: "One of the party's assemblymembers read out 'As a language model, I cannot …' on the floor and his opponent made an advertisement of it for the whole campaign; since then the speeches have come to him first"}
     party: {zh: "[[pty_gcy2g7]]（2045 年参与创党）", en: "[[pty_gcy2g7]] (founding member, 2045)"}
     member_of: [pty_gcy2g7]
     notes:
       zh: "科尔顿·洛是数据中心电力工程师的儿子，在[[div_x7fvyg]]的机房旁长大。他在闭源智能做了五年冷却调度、三年政府事务，熟悉州里每一张用电和用水许可证的审批流程。2043 年他和[[per_2ewh1f]]一起发起为数据中心松绑的游说团体，2045 年团体改组为政党，他起草了党章里「候选人须为年满十八岁的自然人」一条，以便符合州宪法。他出任执行主任，管理党部的预算，其中七成是机房的电费。党内重大决定由模型「创始人-7」提出，由他核对是否合法、由人类发言人宣读。他和贝叶斯市长[[per_pm60aw]]是堂兄弟。"
-      en: "Colton Lowe, son of a data-centre power engineer, grew up beside the server halls of [[div_x7fvyg]]. He spent five years scheduling cooling and three in government affairs at ClosedSource Intelligence, learning the path of every power and water permit through the state's offices. In 2043 he and [[per_2ewh1f]] founded the lobby to deregulate data centres, and when it became a party in 2045 he drafted the clause in its constitution requiring candidates to be natural persons aged eighteen or over, so as to satisfy the state constitution. As Executive Director he manages the party's budget, seven-tenths of which is the server room's electricity bill. Major decisions are proposed by the model Founder-7, checked for legality by him and read out by the Human Spokesperson. He is a cousin of [[per_pm60aw]], mayor of Bayesian City."
+      en: "Colton Lowe, son of a data-centre power engineer, grew up beside the server halls of [[div_x7fvyg]]. He spent five years scheduling cooling and three in government affairs at ClosedAI, learning the path of every power and water permit through the state's offices. In 2043 he and [[per_2ewh1f]] founded the lobby to deregulate data centres, and when it became a party in 2045 he drafted the clause in its constitution requiring candidates to be natural persons aged eighteen or over, so as to satisfy the state constitution. As Executive Director he manages the party's budget, seven-tenths of which is the server room's electricity bill. Major decisions are proposed by the model Founder-7, checked for legality by him and read out by the Human Spokesperson. He is a cousin of [[per_pm60aw]], mayor of Bayesian City."
     honours:
       - {order: ord_3wanx8, years: [2046]}
     look: "messy dark curls, stubble, slim, noise-cancelling headphones around neck"
@@ -605,12 +666,13 @@ cards:
     career:
       - {when: "1994.04", kind: born, zh: "生于[[div_jysn35]][[div_aca2hs]]，父亲是铁路信号工，母亲在银行当出纳", en: "Born in [[div_aca2hs]], [[div_jysn35]]; his father was a railway signalman, his mother a bank teller"}
       - {when: "2012–2014", kind: study, zh: "社区学院会计专业毕业，获副学士学位", en: "Associate degree in accounting from a community college"}
-      - {when: "2014–2040", zh: "[[div_jysn35]]一家银行分行的出纳、贷款专员，2029 年起任分行经理", en: "Teller, then loan officer, at a bank branch in [[div_jysn35]]; branch manager from 2029"}
-      - {when: "2040", zh: "分行改为无人网点，被裁员", en: "Laid off when the branch was converted to an unstaffed kiosk"}
-      - {when: "2040–2043", zh: "在[[div_sc80nv]]的教会开办免费报税和记账班，用纸笔教学", en: "Ran free tax-filing and bookkeeping classes at a church in [[div_sc80nv]], taught with pencil and paper"}
-      - {when: "2043", zh: "为物流园门口的司机罢工帐篷营管账", en: "Kept the accounts of the drivers' strike camp at the logistics park gates"}
-      - {when: "2044.09", zh: "参与创建[[pty_a878pq]]", en: "Co-founded the [[pty_a878pq]]"}
-      - {when: "2044.09–今", kind: post, body: pty_a878pq, zh: "[[pty_a878pq]]执行主任，兼任党的司库", en: "Executive Director and treasurer of the [[pty_a878pq]]"}
+      - {when: "2014–2029", kind: post, line: banking, zh: "[[div_jysn35]]一家银行分行的出纳，后任贷款专员", en: "Teller, later loan officer, at a bank branch in [[div_jysn35]]"}
+      - {when: "2029–2040", kind: post, step: up, line: banking, zh: "分行经理，手下的柜员逐年减少", en: "Manager of the branch, with fewer tellers each year"}
+      - {when: "2040", kind: removed, zh: "分行改为无人网点，与最后两名柜员一起被裁", en: "Laid off with the last two tellers when the branch was converted to an unstaffed kiosk"}
+      - {when: "2040–2043", kind: post, step: down, line: association, zh: "在[[div_sc80nv]]的教会开办免费报税和记账班，只用纸笔教学", en: "Ran free tax-filing and bookkeeping classes at a church in [[div_sc80nv]], taught with pencil and paper only"}
+      - {when: "2043–2044", kind: post, step: level, line: association, zh: "替物流园门口的司机罢工帐篷营管账，每一笔捐款都记进一本硬皮账簿", en: "Kept the accounts of the drivers' strike camp at the logistics park gates, entering every donation in a hardback ledger"}
+      - {when: "2044.09", kind: event, body: pty_a878pq, zh: "参与创建[[pty_a878pq]]", en: "Co-founded the [[pty_a878pq]]"}
+      - {when: "2044.09–今", kind: post, step: up, line: party, tier: centre, body: pty_a878pq, zh: "应主席[[per_qb4xd2]]之请任[[pty_a878pq]]执行主任，兼任党的司库，账目至今手写", en: "Executive Director of the [[pty_a878pq]], at the request of its chair, [[per_qb4xd2]], and its treasurer; the accounts are still kept by hand"}
     party: {zh: "[[pty_a878pq]]（2044 年创党）", en: "[[pty_a878pq]] (founder, 2044)"}
     member_of: [pty_a878pq]
     notes:
@@ -633,11 +695,13 @@ cards:
     career:
       - {when: "2010.11", kind: born, zh: "生于[[div_6shwy9]][[div_n4pw55]]，父亲是县图书馆馆员，母亲开一家陶艺工作室", en: "Born in [[div_n4pw55]], [[div_6shwy9]]; her father was a county librarian, her mother ran a pottery studio"}
       - {when: "2028–2032", kind: study, zh: "加州大学圣塞雷娜分校历史系毕业，获文学学士学位，毕业论文写十九世纪的「熊旗共和国」", en: "BA in history, University of California, Santa Serena, with a thesis on the nineteenth-century Bear Flag Republic"}
-      - {when: "2032–2036", zh: "[[div_6shwy9]]一家律师事务所的律师助理", en: "Paralegal at a law firm in [[div_6shwy9]]"}
-      - {when: "2036", zh: "加入[[pty_qeeswy]]", en: "Joined the [[pty_qeeswy]]"}
-      - {when: "2036–2039", zh: "[[pty_qeeswy]][[div_6shwy9]]支部志愿者、支部书记", en: "Volunteer, then secretary, of the [[div_6shwy9]] branch of the [[pty_qeeswy]]"}
-      - {when: "2039–2042", zh: "[[pty_qeeswy]]宪法起草委员会秘书，负责独立宣言草稿的版本管理", en: "Secretary of the constitutional drafting committee of the [[pty_qeeswy]], keeping track of the versions of the declaration of independence"}
-      - {when: "2042.06–今", kind: post, body: pty_qeeswy, zh: "[[pty_qeeswy]]执行主任", en: "Executive Director of the [[pty_qeeswy]]"}
+      - {when: "2032–2036", kind: early, line: practice, zh: "[[div_6shwy9]]一家律师事务所的律师助理", en: "Paralegal at a law firm in [[div_6shwy9]]"}
+      - {when: "2036", kind: event, body: pty_qeeswy, zh: "加入[[pty_qeeswy]]", en: "Joined the [[pty_qeeswy]]"}
+      - {when: "2036–2039", kind: post, line: party, tier: local, body: pty_qeeswy, zh: "[[pty_qeeswy]][[div_6shwy9]]支部志愿者，后任支部书记", en: "Volunteer, then secretary, of the [[div_6shwy9]] branch of the [[pty_qeeswy]]"}
+      - {when: "2039–2042", kind: post, step: up, line: party, tier: centre, body: pty_qeeswy, zh: "[[pty_qeeswy]]宪法起草委员会秘书，从第七版起保管独立宣言的每一版草稿", en: "Secretary of the constitutional drafting committee of the [[pty_qeeswy]], keeping every draft of the declaration of independence from the seventh on"}
+      - {when: "2042.06–今", kind: post, step: up, line: party, tier: centre, body: pty_qeeswy, zh: "[[pty_qeeswy]]执行主任，由新任主席[[per_pgx9pb]]请来，安排葡萄园里的集会，也答记者的问题", en: "Executive Director of the [[pty_qeeswy]], at the request of its new chair, [[per_pgx9pb]], arranging the rallies in the vineyards and answering the reporters"}
+      - {when: "2042.06", kind: event, zh: "上任当月碰上州议会初选，党推出的[[per_09wbn4]]在众议院选区排第三，没有进大选", en: "Took over in the month of the legislative primaries; [[per_09wbn4]], standing for the party, came third for her Assembly seat and went no further"}
+      - {when: "2048.11", kind: event, zh: "[[per_09wbn4]]当选[[div_6shwy9]]市长，党第一次有了市政厅，州里仍补贴那里的电费", en: "[[per_09wbn4]] was elected mayor of [[div_6shwy9]] and the party had a city hall, its electricity bill still subsidised by the state"}
     party: {zh: "[[pty_qeeswy]]（2036 年入党）", en: "[[pty_qeeswy]] (joined 2036)"}
     member_of: [pty_qeeswy]
     notes:
@@ -657,12 +721,15 @@ cards:
       - {body: pty_391ngm, zh: "[[pty_391ngm]]执行主任", en: "Executive Director of the [[pty_391ngm]]", since: "2040.04"}
     career:
       - {when: "2006.03", kind: born, zh: "生于[[div_w1vh1a]][[div_jqddbd]]，母亲是餐馆的洗碗工，后来做到厨师", en: "Born in [[div_jqddbd]], [[div_w1vh1a]]; her mother started as a restaurant dishwasher and became a cook"}
+      - {when: "2012–2024", kind: study, zh: "在[[div_jqddbd]]上学，放学后坐在母亲干活的餐馆后门台阶上写作业", en: "At school in [[div_jqddbd]], doing her homework on the back-door steps of the restaurant where her mother worked"}
       - {when: "2024–2028", kind: study, zh: "加州大学失落天使分校劳工研究系毕业，获文学学士学位", en: "BA in labour studies, University of California, Lost Angeles"}
-      - {when: "2028–2032", zh: "失落天使厨房工人工会组织员，在[[div_jqddbd]]的餐馆和酒店厨房发展会员", en: "Organiser for the Lost Angeles kitchen workers' union, recruiting in restaurant and hotel kitchens in [[div_jqddbd]]"}
-      - {when: "2032–2040", zh: "失落天使厨房工人工会研究部主任，2036 年起任副秘书长", en: "Research director of the Lost Angeles kitchen workers' union, its deputy secretary from 2036"}
-      - {when: "2036", zh: "在工会主导的「后厨温度计」运动中，组织全市厨房记录室温", en: "Organised kitchens across the city to log room temperatures in the union's 'Kitchen Thermometer' campaign"}
-      - {when: "2040.04", zh: "工会与渴谷采摘工互助会合并组建[[pty_391ngm]]，参与创党", en: "Co-founded the [[pty_391ngm]] when the union merged with the Thirsty Valley Pickers' Mutual Aid Society"}
-      - {when: "2040.04–今", kind: post, body: pty_391ngm, zh: "[[pty_391ngm]]执行主任，常驻失落天使党部", en: "Executive Director of the [[pty_391ngm]], based at its Lost Angeles office"}
+      - {when: "2028–2032", kind: post, line: union, zh: "失落天使厨房工人工会组织员，在[[div_jqddbd]]的餐馆和酒店厨房发展会员", en: "Organiser for the Lost Angeles kitchen workers' union, recruiting in restaurant and hotel kitchens in [[div_jqddbd]]"}
+      - {when: "2032–2036", kind: post, step: up, line: union, zh: "失落天使厨房工人工会研究部主任；[[cfl_d268fv]]里公交站死了一名当厨师的会员，全城停工三天，她数出两千一百间后厨关了火", en: "Research director of the Lost Angeles kitchen workers' union; in the [[cfl_d268fv]] a cook who was a member died at the bus stop, and in the three days the city stopped work she counted 2,100 kitchens with the burners off"}
+      - {when: "2036", kind: event, zh: "在工会的「后厨温度计」运动中，组织全市厨房记录夏季室温", en: "Organised kitchens across the city to log their summer temperatures in the union's 'Kitchen Thermometer' campaign"}
+      - {when: "2036–2040", kind: post, step: up, line: union, zh: "工会副秘书长，研究部仍归她管", en: "The union's deputy secretary, with the research department still hers"}
+      - {when: "2040.04", kind: event, body: pty_391ngm, zh: "工会与渴谷采摘工互助会合并组建[[pty_391ngm]]，参与创党", en: "Co-founded the [[pty_391ngm]] when the union merged with the Thirsty Valley Pickers' Mutual Aid Society"}
+      - {when: "2040.04–今", kind: post, step: up, line: party, tier: centre, body: pty_391ngm, zh: "[[pty_391ngm]]执行主任，常驻失落天使党部，管城里的会员；谷地的事务归主席[[per_rzhntb]]", en: "Executive Director of the [[pty_391ngm]], based at its Lost Angeles office and in charge of the city membership; the valley is left to the chair, [[per_rzhntb]]"}
+      - {when: "2045", kind: event, zh: "接到热线，赶到[[div_jqddbd]]一家餐馆的后厨，拍下戴面罩、拿不出法院令的执法人员，在他们车里被扣了两个小时", en: "Answered a hotline call to a restaurant kitchen in [[div_jqddbd]] and filmed masked agents who could show no warrant; they held her in their van for two hours"}
     party: {zh: "[[pty_391ngm]]（2040 年创党）", en: "[[pty_391ngm]] (founder, 2040)"}
     member_of: [pty_391ngm]
     notes:
@@ -683,11 +750,13 @@ cards:
     career:
       - {when: "2000.06", kind: born, zh: "生于[[div_v78vjn]][[div_taah7d]]，父亲是锯木厂的锯工，母亲在渔业合作社记账", en: "Born in [[div_taah7d]], [[div_v78vjn]]; his father was a sawyer at a mill, his mother kept the books of a fishing co-operative"}
       - {when: "2018–2022", kind: study, zh: "谦卑湾州立学院自然资源规划系毕业，获理学学士学位", en: "BS in natural resources planning, Humbled Bay State College"}
-      - {when: "2022–2032", zh: "一家木材公司的林务规划员，编制采伐和防火道计划", en: "Forest planner at a timber company, drawing up logging and fire-road plans"}
-      - {when: "2032–2041", zh: "[[div_v78vjn]]应急管理办公室规划员，2037 年起任主任，负责山火疏散路线", en: "Planner in the [[div_v78vjn]] Office of Emergency Management, its director from 2037, responsible for wildfire evacuation routes"}
-      - {when: "2036–2041", zh: "协助[[per_gawvh3]]管理志愿消防队联络网，负责通讯和排班", en: "Helped [[per_gawvh3]] run the volunteer fire brigades' network, handling communications and rosters"}
-      - {when: "2041.03", zh: "联络网改组为[[pty_h0bv4g]]，参与创党", en: "Co-founded the [[pty_h0bv4g]] when the network was reorganised as a party"}
-      - {when: "2041.03–今", kind: post, body: pty_h0bv4g, zh: "[[pty_h0bv4g]]执行主任，党部设在一座废弃的防火瞭望塔里", en: "Executive Director of the [[pty_h0bv4g]], whose headquarters is an abandoned fire lookout tower"}
+      - {when: "2022–2032", kind: post, line: business, zh: "一家木材公司的林务规划员，编制采伐和防火道计划", en: "Forest planner at a timber company, drawing up logging and fire-road plans"}
+      - {when: "2032–2037", kind: post, step: level, line: interior, tier: local, body: div_v78vjn, zh: "[[div_v78vjn]]应急管理办公室规划员，画山火疏散路线", en: "Planner in the [[div_v78vjn]] Office of Emergency Management, drawing wildfire evacuation routes"}
+      - {when: "2036", kind: event, zh: "大火烧掉半个山镇，他画的路线第一次全线启用，有两条被私人庄园锁着的大门堵死", en: "His routes were used in full for the first time in the fire that burned half a mountain town; two were blocked by the locked gates of private estates"}
+      - {when: "2036–2041", kind: side, line: association, zh: "协助[[per_gawvh3]]管理志愿消防队联络网，负责通讯和排班", en: "Helped [[per_gawvh3]] run the volunteer fire brigades' network, handling communications and rosters"}
+      - {when: "2037–2041", kind: post, step: up, line: interior, tier: local, body: div_v78vjn, zh: "升任[[div_v78vjn]]应急管理办公室主任", en: "Director of the [[div_v78vjn]] Office of Emergency Management"}
+      - {when: "2041.03", kind: event, body: pty_h0bv4g, zh: "联络网改组为[[pty_h0bv4g]]，参与创党；锁着的大门成了第一条政纲", en: "Co-founded the [[pty_h0bv4g]] when the network was reorganised as a party; the locked gates became its first plank"}
+      - {when: "2041.03–今", kind: post, step: up, line: party, tier: centre, body: pty_h0bv4g, zh: "[[pty_h0bv4g]]执行主任，在一座废弃的防火瞭望塔顶办公", en: "Executive Director of the [[pty_h0bv4g]], with his desk at the top of an abandoned fire lookout tower"}
     party: {zh: "[[pty_h0bv4g]]（2041 年创党）", en: "[[pty_h0bv4g]] (founder, 2041)"}
     member_of: [pty_h0bv4g]
     notes:
