@@ -9,7 +9,7 @@
 # the state proclaimed over his coffin the same month; Iron Guard, Legionary Army and Court of Honour 2018; Church of
 # the Vigil 2018; Legion State Bank, Registry of Oaths, Central Union of Cooperatives and Legion Academy 2019; Legionary
 # Police 2020; volunteer legions in the Southern War from 2023; Captain Dafikely 2018.01–2040.10, Captain
-# Ratsimandresy from 2040.11. Death names are never written on a card. Honours: pomp high, cult (names only).
+# Sakovavy from 2040.11. Death names are never written on a card. Honours: pomp high, cult (names only).
 cards:
   - id: per_d9z780  # 西特拉卡·萨科瓦维
     state: div_q7nhd9
@@ -33,17 +33,23 @@ cards:
       - {body: pty_pafnk1, zh: "[[pty_pafnk1]]队长、军团元老院主席", en: "Captain of the [[pty_pafnk1]] and Chairman of its Legionary Senate", since: "2040.11"}
     career:
       - {when: "1984.04", kind: born, zh: "生于[[div_a1sa6r]]港区，父亲是港务局的引航艇舵手，家中六个孩子", en: "Born in the harbour district of [[div_a1sa6r]], one of six children of a pilot-boat helmsman of the port authority"}
-      - {when: "1998–2002", zh: "[[div_a1sa6r]]公立中学肄业，随父亲在引航艇上做水手", en: "Left the [[div_a1sa6r]] state secondary school without finishing and worked as a deckhand on his father's pilot boat"}
-      - {when: "2003–2007", zh: "在联合共和国陆军西海岸步兵团服义务兵役，以下士退伍", en: "Conscript in the United Republic Army's West Coast Infantry Regiment; discharged as a corporal"}
-      - {when: "2007–2013", zh: "[[div_a1sa6r]]港务局港口警卫队警卫、班长", en: "Guard and then squad leader in the port police of the [[div_a1sa6r]] port authority"}
-      - {when: "2013.03", zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2014–2017", zh: "兄弟会港区护卫巢巢长，负责集会的警戒和创立者的随身护卫", en: "Nest leader of the Brotherhood's harbour guard nest, in charge of guarding meetings and the founder's person"}
-      - {when: "2017.06–2018.01", zh: "[[cfl_j7k475]]中率兄弟会港区武装队伍在[[div_a1sa6r]]港口作战，2018 年 1 月港口之战中负伤", en: "In the [[cfl_j7k475]] led the Brotherhood's armed band in the harbour fighting at [[div_a1sa6r]]; wounded in the Battle of the Port in January 2018"}
-      - {when: "2018–2022", zh: "铁卫团首都大队大队长", en: "Leader of the Iron Guard Capital Detachment"}
-      - {when: "2022–2030", zh: "铁卫团副总指挥，主管队长府和军团元老院的警卫", en: "Deputy Commander of the Iron Guard, in charge of guarding the Captain's Residence and the Legionary Senate"}
-      - {when: "2030–2040", zh: "铁卫团总指挥；2030 年起任军团元老院元老", en: "Commander of the Iron Guard; from 2030 a senator of the Legionary Senate"}
-      - {when: "2040.11", zh: "由军团元老院在[[bld_2h676g]]推举为队长，在创团队长的石龛前宣誓就职", en: "Chosen Captain by the Legionary Senate in [[bld_2h676g]] and sworn in before the founding Captain's niche"}
-      - {when: "2040.11–今", zh: "队长、[[pty_pafnk1]]队长；住在[[bld_sgzv73]]，每天清晨在院内小礼拜堂主持守夜祈祷", en: "Captain of the state and of the [[pty_pafnk1]]; lives at [[bld_sgzv73]] and leads the vigil prayer in its chapel every morning"}
+      - {when: "1990–1997", kind: study, zh: "[[div_a1sa6r]]港区小学", en: "Primary school in the harbour district of [[div_a1sa6r]]"}
+      - {when: "1998–2002", kind: study, zh: "[[div_a1sa6r]]公立中学，没有读完", en: "Attended the [[div_a1sa6r]] state secondary school without finishing"}
+      - {when: "1998–2002", kind: early, line: manual, zh: "课余在港务局的引航艇上做水手，与父亲同船", en: "Deckhand out of school hours on a pilot boat of the port authority, his father's"}
+      - {when: "2003–2007", kind: early, line: service, zh: "在联合共和国陆军西海岸步兵团服义务兵役，以下士退伍", en: "Conscript in the United Republic Army's West Coast Infantry Regiment; discharged as a corporal"}
+      - {when: "2007–2010", kind: post, line: police, tier: local, zh: "[[div_a1sa6r]]港务局港口警卫队警卫，守货场和舷梯", en: "Guard in the port police of the [[div_a1sa6r]] port authority, on the yards and gangways"}
+      - {when: "2010–2013", kind: post, step: up, line: police, tier: local, zh: "升任港口警卫队班长，带夜班", en: "Squad leader in the same port police, on nights"}
+      - {when: "2013.03", kind: event, zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2014–2017", kind: post, step: level, line: guard, tier: local, body: pty_pafnk1, zh: "兄弟会港区护卫巢巢长，负责集会的警戒和创立者的随身护卫", en: "Nest leader of the Brotherhood's harbour guard nest, in charge of guarding meetings and the founder's person"}
+      - {when: "2017.06–2018.01", kind: post, step: level, line: guard, tier: local, body: pty_pafnk1, zh: "[[cfl_j7k475]]中率兄弟会港区武装队伍在[[div_a1sa6r]]港口作战", en: "In the [[cfl_j7k475]] led the Brotherhood's armed band in the harbour fighting at [[div_a1sa6r]]"}
+      - {when: "2018.01", kind: event, zh: "港口之战中左前臂中弹，创立者死在这一战", en: "Shot through the left forearm in the battle for the port, in which the founder was killed"}
+      - {when: "2018–2022", kind: post, step: up, line: guard, tier: local, body: mil_3bm75r, rank: 大队长, zh: "[[mil_3bm75r]]大队长，在首都组建城市大队", en: "Leader of the [[mil_3bm75r]], raising the city detachment in the capital"}
+      - {when: "2022–2030", kind: post, step: up, line: guard, tier: centre, body: mil_jhmg5z, rank: 副总指挥, zh: "铁卫团副总指挥，主管队长府和军团元老院的警卫；任内铁卫团向[[cfl_tqpyhf]]中的志愿军团派驻督察组", en: "Deputy Commander of the Iron Guard, in charge of guarding the Captain's Residence and the Legionary Senate; in his time the Guard attached an inspection team to the Volunteer Legion in the [[cfl_tqpyhf]]"}
+      - {when: "2030–2040", kind: post, step: up, line: guard, tier: centre, body: mil_jhmg5z, rank: 总指挥, zh: "铁卫团总指挥，队长府、军团元老院和荣誉法庭的警卫都归他", en: "Commander of the Iron Guard, answerable for guarding the Captain's Residence, the Legionary Senate and the Court of Honour"}
+      - {when: "2030–2040", kind: side, line: assembly, body: div_q7nhd9, zh: "军团元老院元老，铁卫团总指挥任内一直在席", en: "Senator of the Legionary Senate throughout his years as Commander of the Iron Guard"}
+      - {when: "2040.11", kind: event, body: div_q7nhd9, zh: "由军团元老院在[[bld_2h676g]]推举为队长，在创团队长的石龛前宣誓就职", en: "Chosen Captain by the Legionary Senate in the [[bld_2h676g]] and sworn in before the founding Captain's niche"}
+      - {when: "2040.11–今", kind: post, step: up, line: executive, tier: centre, body: div_q7nhd9, zh: "队长、国家元首，终身任职；住在[[bld_sgzv73]]，每天清晨在院内小礼拜堂主持守夜祈祷", en: "Captain and head of state, for life; lives at the [[bld_sgzv73]] and leads the vigil prayer in its chapel every morning"}
+      - {when: "2040.11–今", kind: side, line: party, body: pty_pafnk1, zh: "[[pty_pafnk1]]队长、军团元老院主席", en: "Captain of the [[pty_pafnk1]] and Chairman of its Legionary Senate"}
     party: {zh: "[[pty_pafnk1]]（2013 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2013)"}
     member_of: [pty_pafnk1]
     faction: {zh: "卫队派", en: "Guard Wing"}
@@ -54,7 +60,7 @@ cards:
       - {order: ord_7ctg0h, years: [2040]}
       - {order: ord_e7nh0h, years: [2040]}
       - {order: ord_bb2wvt, years: [2041]}
-      - {order: ord_epze0j, years: [2018, 2040]}
+      - {order: ord_epze0j, years: [2018]}
       - {order: ord_17bgj7, years: [2018, 2022, 2030]}
       - {order: ord_a5fh61, years: [2041]}
       - {order: ord_5b3yje, years: [2042]}
@@ -88,18 +94,21 @@ cards:
       - {zh: "创团队长", en: "Founding Captain"}
       - {zh: "复生之道的宣讲者", en: "Preacher of the Way of Resurrection"}
     posts:
-      - {body: div_q7nhd9, zh: "创团队长", en: "Founding Captain", since: "2012.11", until: "2018.01"}
+      - {body: pty_pafnk1, zh: "创团队长", en: "Founding Captain", since: "2012.11", until: "2018.01"}
     career:
       - {when: "1965.07", kind: born, zh: "生于[[div_taqb88]]湖边的一个村子，父亲是天主教堂区的要理教师", en: "Born in a lakeside village at [[div_taqb88]]; his father was a catechist of the Catholic parish"}
+      - {when: "1971–1977", kind: study, zh: "堂区小学，父亲教他那一班的要理", en: "Parish primary school, where his father took his class for catechism"}
+      - {when: "1977–1983", kind: study, zh: "[[div_taqb88]]公立中学", en: "The [[div_taqb88]] state secondary school"}
       - {when: "1983–1990", kind: study, zh: "西海岸神学院毕业，主修教会史和拉丁文，未领受神职", en: "Studied church history and Latin at the West Coast Seminary; did not take holy orders"}
-      - {when: "1990–2017", zh: "西海岸神学院教师，讲授教会史和拉诺瓦语文", en: "Teacher of church history and Ranovan at the West Coast Seminary"}
-      - {when: "2012.11", zh: "在神学院的地下墓室与十二名学生和神父宣誓，创立大天使兄弟会，任兄弟会队长", en: "Founded the Brotherhood of the Archangel in the seminary's crypt, swearing the oath with twelve students and priests, and became its Captain"}
-      - {when: "2013–2017", zh: "在西海岸各城的堂区巡回讲道，宣讲民族只有靠儿女自愿献出生命才能「死而复生」", en: "Preached in the parishes of the west-coast towns that the nation could 'die and rise again' only if its sons and daughters gave their lives of their own will"}
-      - {when: "2016", zh: "兄弟会以「一切为了祖国」党的名义参加联合共和国西海岸的地方选举，在三座城市的市议会赢得议席；选举后该党被内政部以「宗教煽动」取缔", en: "The Brotherhood stood in the United Republic's west-coast local elections as the 'Everything for the Country' Party and won seats on the councils of the three cities; after the vote the Interior Ministry banned the party for 'religious incitement'"}
-      - {when: "2016.09–2017.01", zh: "以「宗教煽动」罪被关进[[div_a1sa6r]]监狱四个月，出狱后把牢窗的铁栅画成三重十字，定为兄弟会的标志", en: "Held four months in the [[div_a1sa6r]] prison for 'religious incitement'; on release drew the bars of his cell window as the triple cross and made it the Brotherhood's sign"}
-      - {when: "2017.06–2017.11", zh: "[[cfl_j7k475]]中把兄弟会组织成武装，9 月夺取[[div_taqb88]]，11 月夺取[[div_69p834]]", en: "In the [[cfl_j7k475]] armed the Brotherhood; took [[div_taqb88]] in September and [[div_69p834]] in November"}
-      - {when: "2018.01", zh: "在[[div_a1sa6r]]港口的战斗中被打死；兄弟会在他的灵柩前宣布成立[[div_q7nhd9]]，他的葬礼被奉为建国大典", en: "Killed in the fighting at the port of [[div_a1sa6r]]; the Brotherhood proclaimed [[div_q7nhd9]] over his coffin, and his funeral is honoured as the founding of the state"}
-      - {when: "2018", zh: "被[[org_g06r36]]封为圣徒，遗体安放在[[bld_2h676g]]地宫正中，追称创团队长", en: "Declared a saint by the [[org_g06r36]]; his body was laid in the centre of the crypt of [[bld_2h676g]] and he was styled Founding Captain"}
+      - {when: "1990–2017", kind: post, line: academia, zh: "西海岸神学院教师，讲授教会史和拉诺瓦语文，学生里有后来的第一批兄弟会成员", en: "Teacher of church history and Ranovan at the West Coast Seminary; the first Brothers came from among his pupils"}
+      - {when: "2012.11", kind: event, zh: "在神学院的地下墓室与十二名学生和神父烛光宣誓，创立大天使兄弟会", en: "Founded the Brotherhood of the Archangel in the seminary's crypt, swearing the oath by candlelight with twelve students and priests"}
+      - {when: "2012.11–2018.01", kind: post, step: up, line: party, tier: centre, body: pty_pafnk1, zh: "大天使兄弟会队长，后来追称创团队长；成员编成三到十三人的巢，穿绿色衬衫", en: "Captain of the Brotherhood of the Archangel, later styled Founding Captain; its members were grouped in nests of three to thirteen and wore green shirts"}
+      - {when: "2013–2017", kind: side, line: party, zh: "在西海岸各城的堂区巡回讲道，宣讲民族只有靠儿女自愿献出生命才能「死而复生」", en: "Preached in the parishes of the west-coast towns that the nation could 'die and rise again' only if its sons and daughters gave their lives of their own will"}
+      - {when: "2016", kind: event, zh: "兄弟会以「一切为了祖国」党的名义参加西海岸的地方选举，在三座城市的市议会赢得议席；选举后该党被联合共和国内政部取缔", en: "The Brotherhood stood in the west coast's local elections as the 'Everything for the Country' Party and won seats on the councils of the three cities; after the vote the United Republic's Interior Ministry banned the party"}
+      - {when: "2016.09", kind: event, zh: "以「宗教煽动」罪被关进[[div_a1sa6r]]监狱，次年 1 月出狱；牢窗的铁栅后来成了兄弟会的三重十字", en: "Jailed in [[div_a1sa6r]] for 'religious incitement', and released the following January; the bars of his cell window became the Brotherhood's triple cross"}
+      - {when: "2017.09", kind: event, zh: "[[cfl_j7k475]]中把兄弟会组织成武装，夺取[[div_taqb88]]", en: "Having armed the Brotherhood in the [[cfl_j7k475]], took [[div_taqb88]]"}
+      - {when: "2017.11", kind: event, zh: "兄弟会的武装夺取[[div_69p834]]", en: "The Brotherhood's armed bands took [[div_69p834]]"}
+      - {when: "2018.01", kind: died, zh: "在[[div_a1sa6r]]港口的战斗中被打死；兄弟会在他的灵柩前宣布成立[[div_q7nhd9]]。同年被[[org_g06r36]]封为圣徒，葬在[[bld_2h676g]]地宫正中", en: "Killed in the battle for the port of [[div_a1sa6r]]; the Brotherhood proclaimed the [[div_q7nhd9]] over his coffin. The [[org_g06r36]] declared him a saint the same year, and he lies in the centre of the crypt of the [[bld_2h676g]]"}
     party: {zh: "大天使兄弟会创立者（2012 年），即后来的[[pty_pafnk1]]", en: "Founder of the Brotherhood of the Archangel (2012), later the [[pty_pafnk1]]"}
     member_of: [pty_pafnk1]
     notes:
@@ -129,13 +138,21 @@ cards:
       - {body: div_q7nhd9, zh: "队长", en: "Captain", since: "2018.01", until: "2040.10"}
     career:
       - {when: "1970.05", kind: born, zh: "生于[[div_69p834]]，父亲是采石场的工头", en: "Born in [[div_69p834]], the son of a quarry foreman"}
+      - {when: "1976–1982", kind: study, zh: "[[div_69p834]]的矿工子弟小学", en: "Quarrymen's primary school in [[div_69p834]]"}
+      - {when: "1982–1988", kind: study, zh: "[[div_69p834]]公立中学毕业", en: "Finished at the [[div_69p834]] state secondary school"}
       - {when: "1988–1990", kind: study, zh: "联合共和国国家宪兵学校毕业", en: "Graduated from the United Republic National Gendarmerie School"}
-      - {when: "1990–2013", zh: "联合共和国国家宪兵西海岸大队[[div_69p834]]中队宪兵、班长、准尉", en: "Gendarme, squad leader and warrant officer in the [[div_69p834]] company of the United Republic National Gendarmerie's West Coast Group"}
-      - {when: "2013.08", zh: "以准尉退役，在西海岸神学院的地下墓室宣誓加入大天使兄弟会", en: "Retired as a warrant officer and took the oath of the Brotherhood of the Archangel in the crypt of the West Coast Seminary"}
-      - {when: "2014–2018", zh: "兄弟会副队长，主管兄弟会的护卫和武装训练", en: "Deputy Captain of the Brotherhood, in charge of its guards and arms training"}
-      - {when: "2017.11", zh: "指挥兄弟会武装夺取[[div_69p834]]", en: "Commanded the Brotherhood's armed bands in taking [[div_69p834]]"}
-      - {when: "2018.01–2040.10", kind: post, body: div_q7nhd9, zh: "队长；2018 年组建铁卫团、民族军团军和军团荣誉法庭，2020 年设立荣誉劳动营和军团警察，2023 年起向[[cfl_tqpyhf]]派出志愿军团", en: "Captain; in 2018 formed the Iron Guard, the Legionary Army and the Legion Court of Honour, in 2020 set up the honour labour camps and the Legionary Police, and from 2023 sent volunteer legions to the [[cfl_tqpyhf]]"}
-      - {when: "2040.10", kind: died, zh: "在[[div_a1sa6r]]去世，葬入[[bld_2h676g]]地宫", en: "Died in [[div_a1sa6r]] and was buried in the crypt of [[bld_2h676g]]"}
+      - {when: "1990–1997", kind: post, line: guard, tier: local, zh: "联合共和国国家宪兵西海岸大队[[div_69p834]]中队宪兵，在石灰石公路上查车", en: "Gendarme in the [[div_69p834]] company of the United Republic National Gendarmerie's West Coast Group, stopping lorries on the limestone road"}
+      - {when: "1997–2006", kind: post, step: up, line: guard, tier: local, zh: "同一中队的班长，没有离开过[[div_69p834]]", en: "Squad leader in the same company, never posted away from [[div_69p834]]"}
+      - {when: "2006–2013", kind: post, step: up, line: guard, tier: local, zh: "升准尉，在中队管枪械和勤务表", en: "Promoted warrant officer, keeping the company's arms and duty roster"}
+      - {when: "2013.08", kind: event, zh: "以准尉退役，在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Retired as a warrant officer and took the oath of the Brotherhood of the Archangel in the crypt of the West Coast Seminary"}
+      - {when: "2014–2018", kind: post, step: up, line: party, tier: centre, body: pty_pafnk1, zh: "兄弟会副队长，兰杰瓦的副手，主管护卫和武装训练", en: "Deputy Captain of the Brotherhood and Ranjeva's second, in charge of its guards and arms training"}
+      - {when: "2017.11", kind: event, zh: "指挥兄弟会武装夺取[[div_69p834]]", en: "Commanded the Brotherhood's armed bands in taking [[div_69p834]]"}
+      - {when: "2018.01", kind: event, body: div_q7nhd9, zh: "兄弟会在创团队长的灵柩前推举他为队长", en: "Chosen Captain by the Brotherhood before the founding Captain's coffin"}
+      - {when: "2018.01–2040.10", kind: post, step: up, line: executive, tier: centre, body: div_q7nhd9, zh: "队长，终身任职；任内把国家带入祖源轴心，拒绝出席安巴罗和谈", en: "Captain, for life; took the state into the Origin Axis and kept it away from the Ambaro talks"}
+      - {when: "2018", kind: event, body: div_q7nhd9, zh: "组建铁卫团、民族军团军和军团荣誉法庭", en: "Formed the Iron Guard, the National Legionary Army and the Legion Court of Honour"}
+      - {when: "2020", kind: event, body: div_q7nhd9, zh: "设立荣誉劳动营和军团警察", en: "Set up the honour labour camps and the Legionary Police"}
+      - {when: "2023.03", kind: event, body: div_q7nhd9, zh: "向[[cfl_tqpyhf]]派出第一批志愿军团", en: "Sent the first Volunteer Legion to the [[cfl_tqpyhf]]"}
+      - {when: "2040.10", kind: died, zh: "在[[div_a1sa6r]]去世，葬入[[bld_2h676g]]地宫", en: "Died in [[div_a1sa6r]] and was buried in the crypt of the [[bld_2h676g]]"}
     party: {zh: "[[pty_pafnk1]]（2013 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2013)"}
     member_of: [pty_pafnk1]
     notes:
@@ -171,15 +188,20 @@ cards:
       - {body: pty_pafnk1, zh: "[[pty_pafnk1]]书记处首席书记", en: "First Secretary of the Secretariat of the [[pty_pafnk1]]", since: "2041.01"}
       - {body: div_q7nhd9, zh: "军团元老院元老（军团元老席）", en: "Senator of the Legionary Senate (Legion elders)", since: "2025"}
     career:
-      - {when: "1982.08", kind: born, zh: "生于[[div_taqb88]]，父亲是长湖稻田的佃农，母亲在教堂打扫", en: "Born in [[div_taqb88]]; his father was a tenant rice farmer on the long lake, his mother a church cleaner"}
+      - {when: "1982.08", kind: born, zh: "生于[[div_taqb88]]，父亲是长湖稻田的佃农，母亲在教堂打扫", en: "Born in [[div_taqb88]]; his father was a tenant rice farmer on Long Lake, his mother a church cleaner"}
+      - {when: "1988–1994", kind: study, zh: "[[div_taqb88]]长湖边的小学", en: "Primary school on Long Lake at [[div_taqb88]]"}
+      - {when: "1994–2000", kind: study, zh: "考进[[div_taqb88]]公立中学", en: "Won a place at the [[div_taqb88]] state secondary school"}
       - {when: "2000–2004", kind: study, zh: "联合共和国西海岸师范学院历史系毕业", en: "Graduated in history from the United Republic West Coast Teachers' College"}
-      - {when: "2004–2017", zh: "[[div_taqb88]]公立中学历史教师、教务主任", en: "History teacher and then director of studies at the [[div_taqb88]] state secondary school"}
-      - {when: "2014.04", zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会，组建[[div_taqb88]]的第一个巢", en: "Took the oath in the crypt of the West Coast Seminary, joined the Brotherhood of the Archangel and formed the first nest in [[div_taqb88]]"}
-      - {when: "2017.09", zh: "组织兄弟会成员接管[[div_taqb88]]市政厅和户籍档案", en: "Organised the Brotherhood's takeover of the [[div_taqb88]] town hall and civil registers"}
-      - {when: "2018–2025", zh: "[[div_taqb88]]军团驻防团团长", en: "Commandant of the [[div_taqb88]] Legionary Garrison"}
-      - {when: "2025–2032", zh: "[[pty_pafnk1]]誓约组织部部长，在[[bld_yqa000]]主管军团员的宣誓和忠诚记录", en: "Head of the Oath Organisation Department of the [[pty_pafnk1]], in charge of legionaries' oaths and loyalty records at [[bld_yqa000]]"}
-      - {when: "2032–2040", zh: "民族教育部长，推行公立中学只招收宣誓家庭子女的规定", en: "Minister of National Education, enforcing the rule that state secondary schools admit only the children of sworn families"}
-      - {when: "2041.01–今", zh: "首席执事兼书记处首席书记，在[[bld_0ez0fv]]主持每周的部长会议", en: "Chief Steward and First Secretary of the Secretariat, chairing the weekly ministers' meeting at [[bld_0ez0fv]]"}
+      - {when: "2004–2011", kind: post, line: school, zh: "回母校[[div_taqb88]]公立中学教历史", en: "Went back to the [[div_taqb88]] state secondary school to teach history"}
+      - {when: "2011–2017", kind: post, step: up, line: school, zh: "[[div_taqb88]]公立中学教务主任，仍兼两个班的历史课", en: "Director of studies at the [[div_taqb88]] state secondary school, still taking two history classes"}
+      - {when: "2014.04", kind: event, zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会，组建[[div_taqb88]]的第一个巢", en: "Took the oath in the crypt of the West Coast Seminary, joined the Brotherhood of the Archangel and formed the first nest in [[div_taqb88]]"}
+      - {when: "2017.09", kind: event, zh: "组织兄弟会成员接管[[div_taqb88]]市政厅和户籍档案", en: "Organised the Brotherhood's takeover of the [[div_taqb88]] town hall and civil registers"}
+      - {when: "2018–2025", kind: post, step: up, line: executive, tier: local, body: div_taqb88, zh: "[[div_taqb88]]军团驻防团团长，管这座城的驻防团和市政七年", en: "Commandant of the [[div_taqb88]] Legionary Garrison, running the garrison and the city for seven years"}
+      - {when: "2025–2032", kind: post, step: up, line: party, tier: centre, body: pty_pafnk1, zh: "调到首都的[[bld_yqa000]]，任[[pty_pafnk1]]誓约组织部部长，主管军团员的宣誓和忠诚记录", en: "Moved to [[bld_yqa000]] in the capital as Head of the Oath Organisation Department of the [[pty_pafnk1]], in charge of legionaries' oaths and loyalty records"}
+      - {when: "2025–今", kind: post, step: level, line: assembly, tier: centre, body: div_q7nhd9, zh: "军团元老院元老（军团元老席），离开[[div_taqb88]]那年入席", en: "Senator of the Legionary Senate (Legion elders), seated the year he left [[div_taqb88]]"}
+      - {when: "2032–2040", kind: post, step: up, line: social, tier: centre, body: div_q7nhd9, zh: "民族教育部长，推行公立中学只招收宣誓家庭子女的规定", en: "Minister of National Education, enforcing the rule that state secondary schools admit only the children of sworn families"}
+      - {when: "2041.01–今", kind: post, step: up, line: executive, tier: centre, body: div_q7nhd9, zh: "首席执事，在[[bld_0ez0fv]]主持每周的部长会议，各部报给队长的文件先经他的办公室", en: "Chief Steward, chairing the weekly ministers' meeting at the [[bld_0ez0fv]]; the ministries' papers for the Captain pass through his office first"}
+      - {when: "2041.01–今", kind: side, line: party, body: pty_pafnk1, zh: "[[pty_pafnk1]]书记处首席书记", en: "First Secretary of the Secretariat of the [[pty_pafnk1]]"}
     party: {zh: "[[pty_pafnk1]]（2014 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2014)"}
     member_of: [pty_pafnk1]
     faction: {zh: "卫队派", en: "Guard Wing"}
@@ -213,15 +235,19 @@ cards:
       - {body: div_q7nhd9, zh: "军团元老院元老（军团元老席）", en: "Senator of the Legionary Senate (Legion elders)", since: "2034"}
     career:
       - {when: "1987.03", kind: born, zh: "生于[[div_69p834]]，父亲是水泥厂的窑工", en: "Born in [[div_69p834]], the son of a kiln worker at the cement works"}
+      - {when: "1993–1999", kind: study, zh: "水泥厂旁边的一所小学", en: "Primary school beside the cement works"}
+      - {when: "1999–2005", kind: study, zh: "[[div_69p834]]公立中学", en: "The [[div_69p834]] state secondary school"}
       - {when: "2005–2009", kind: study, zh: "联合共和国陆军西部军官学校步兵科毕业，授少尉", en: "Graduated from the infantry course of the United Republic Army Western Officer School; commissioned second lieutenant"}
-      - {when: "2009–2017", zh: "联合共和国陆军第 9 步兵师第 27 步兵团第 1 营排长、连长（上尉），驻西海岸", en: "Platoon and then company commander (captain) in the 1st Battalion, 27th Infantry Regiment, 9th Infantry Division of the United Republic Army, stationed on the west coast"}
-      - {when: "2016.05", zh: "在西海岸神学院的地下墓室秘密宣誓，加入大天使兄弟会", en: "Took the oath secretly in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2017.07", zh: "率所部连队携武器投奔兄弟会，参加夺取[[div_69p834]]和[[div_a1sa6r]]港口的战斗", en: "Brought his company over to the Brotherhood with its weapons and fought in the taking of [[div_69p834]] and the port of [[div_a1sa6r]]"}
-      - {when: "2018–2023", zh: "民族军团军步兵第一大队营旗长", en: "Battalion banner leader of the 1st Infantry Battalion of the National Legionary Army"}
-      - {when: "2023–2026", zh: "第一批志愿军团营旗长，在[[cfl_tqpyhf]]中随齐马罗沃国防军作战", en: "Battalion banner leader of the first volunteer legion, fighting in the [[cfl_tqpyhf]] alongside Tsimarovo's Defence Forces"}
-      - {when: "2026–2034", zh: "民族军团军参谋长", en: "Chief of Staff of the National Legionary Army"}
-      - {when: "2034–2042", zh: "民族军团军总司令", en: "Commander-in-Chief of the National Legionary Army"}
-      - {when: "2042.03–今", kind: post, body: div_q7nhd9, zh: "军团国防部长", en: "Minister of Legion Defence"}
+      - {when: "2009–2013", kind: post, line: command, tier: local, zh: "联合共和国陆军第 9 步兵师第 27 步兵团第 1 营排长，驻西海岸", en: "Platoon commander in the 1st Battalion, 27th Infantry Regiment, 9th Infantry Division of the United Republic Army, on the west coast"}
+      - {when: "2013–2017", kind: post, step: up, line: command, tier: local, zh: "第 27 步兵团第 1 营连长，授上尉", en: "Company commander in the same battalion, as a captain"}
+      - {when: "2016.05", kind: event, zh: "在西海岸神学院的地下墓室秘密宣誓，加入大天使兄弟会", en: "Took the oath secretly in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2017.07", kind: event, zh: "率所部连队携武器投奔兄弟会，此后参加夺取[[div_69p834]]和[[div_a1sa6r]]港口的战斗", en: "Brought his company over to the Brotherhood with its weapons, and went on to fight in the taking of [[div_69p834]] and the battle for the port of [[div_a1sa6r]]"}
+      - {when: "2018–2023", kind: post, step: up, line: command, tier: local, body: mil_a8p4wa, rank: 营旗长, zh: "组建[[mil_a8p4wa]]，任营旗长，底子是他带来的那个连", en: "Raised the [[mil_a8p4wa]] round the company he had brought over, as its battalion banner leader"}
+      - {when: "2023–2026", kind: post, step: level, line: command, abroad: div_ht80hm, body: mil_qjq0k5, zh: "第一批志愿军团营旗长，在[[cfl_tqpyhf]]中随齐马罗沃国防军在阿拉齐纳牧区作战", en: "Battalion banner leader of the first Volunteer Legion, fighting in the [[cfl_tqpyhf]] in the Alatsina grazing lands alongside Tsimarovo's Defence Force"}
+      - {when: "2026–2034", kind: post, step: up, line: command, tier: centre, body: mil_7pyr3q, zh: "民族军团军参谋长", en: "Chief of Staff of the National Legionary Army"}
+      - {when: "2034–2042", kind: post, step: up, line: command, tier: centre, body: mil_7pyr3q, rank: 佳音司令, zh: "接掌全军，任民族军团军总司令，同年授佳音司令", en: "Commander-in-Chief of the National Legionary Army, made Commander of the Annunciation the same year"}
+      - {when: "2034–今", kind: post, step: level, line: assembly, tier: centre, body: div_q7nhd9, zh: "军团元老院元老（军团元老席），改任部长后保留", en: "Senator of the Legionary Senate (Legion elders), a seat he kept as minister"}
+      - {when: "2042.03–今", kind: post, step: up, line: executive, tier: centre, body: div_q7nhd9, zh: "军团国防部长，经梅纳瓦利走私进口的轻武器和燃料由他的部接收", en: "Minister of Legion Defence, whose ministry takes delivery of the small arms and fuel smuggled in through Menavaly"}
     party: {zh: "[[pty_pafnk1]]（2016 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2016)"}
     member_of: [pty_pafnk1]
     notes:
@@ -250,13 +276,16 @@ cards:
       - {body: div_q7nhd9, zh: "内务部长", en: "Minister of Internal Affairs", since: "2043.06"}
     career:
       - {when: "1996.11", kind: born, zh: "生于[[div_a1sa6r]]，父亲是邮局职员，母亲是小学教师", en: "Born in [[div_a1sa6r]]; her father was a post-office clerk, her mother a primary teacher"}
-      - {when: "2012.12", zh: "十六岁在西海岸神学院的地下墓室宣誓，是大天使兄弟会最早的女成员之一", en: "Took the oath at sixteen in the crypt of the West Coast Seminary, one of the first women in the Brotherhood of the Archangel"}
-      - {when: "2014–2017", zh: "就读联合共和国西海岸大学法律系，[[cfl_j7k475]]中辍学", en: "Studied law at the United Republic West Coast University; left in the [[cfl_j7k475]]"}
-      - {when: "2017–2018", zh: "兄弟会联络员，在港口战斗期间传递命令", en: "Courier of the Brotherhood, carrying orders during the fighting at the port"}
-      - {when: "2018–2026", zh: "铁卫团首都大队档案科科员、科长，整理军团员的誓词和忠诚记录", en: "Clerk and then head of the records section of the Iron Guard Capital Detachment, keeping legionaries' oaths and loyalty records"}
-      - {when: "2026–2034", zh: "内务部户籍与誓约证司副司长", en: "Deputy Director of the Department of Civil Registration and Oath Cards, Ministry of Internal Affairs"}
-      - {when: "2034–2043", zh: "内务部户籍与誓约证司司长，主管边境检查站的誓约证查验", en: "Director of the Department of Civil Registration and Oath Cards, Ministry of Internal Affairs, in charge of checking oath cards at the border posts"}
-      - {when: "2043.06–今", kind: post, body: div_q7nhd9, zh: "内务部长", en: "Minister of Internal Affairs"}
+      - {when: "2002–2008", kind: study, zh: "[[div_a1sa6r]]的小学", en: "Primary school in [[div_a1sa6r]]"}
+      - {when: "2008–2014", kind: study, zh: "[[div_a1sa6r]]公立中学", en: "The [[div_a1sa6r]] state secondary school"}
+      - {when: "2012.12", kind: event, zh: "十六岁在西海岸神学院的地下墓室宣誓，是大天使兄弟会最早的女成员之一", en: "Took the oath at sixteen in the crypt of the West Coast Seminary, one of the first women in the Brotherhood of the Archangel"}
+      - {when: "2014–2017", kind: study, zh: "就读联合共和国西海岸大学法律系，[[cfl_j7k475]]中辍学", en: "Studied law at the United Republic West Coast University; left in the [[cfl_j7k475]]"}
+      - {when: "2017–2018", kind: early, line: party, zh: "兄弟会联络员，在港口战斗期间传递命令", en: "Courier of the Brotherhood, carrying orders during the battle for the port"}
+      - {when: "2018–2022", kind: post, line: guard, tier: local, body: mil_3bm75r, zh: "[[mil_3bm75r]]档案科科员，把军团员的誓词抄成卡片", en: "Clerk in the records section of the [[mil_3bm75r]], copying legionaries' oaths on to cards"}
+      - {when: "2022–2026", kind: post, step: up, line: guard, tier: local, body: mil_3bm75r, zh: "[[mil_3bm75r]]档案科科长，忠诚记录也归她保管", en: "Head of the records section of the [[mil_3bm75r]], with the loyalty records in her keeping as well"}
+      - {when: "2026–2034", kind: post, step: up, line: interior, tier: centre, zh: "从铁卫团转到内务部，任户籍与誓约证司副司长", en: "Left the Iron Guard for the Ministry of Internal Affairs as Deputy Director of its Department of Civil Registration and Oath Cards"}
+      - {when: "2034–2043", kind: post, step: up, line: interior, tier: centre, zh: "内务部户籍与誓约证司司长，边境检查站查验誓约证照她的司编的底册", en: "Director of the Department of Civil Registration and Oath Cards, Ministry of Internal Affairs; the border posts check oath cards against its register"}
+      - {when: "2043.06–今", kind: post, step: up, line: interior, tier: centre, body: div_q7nhd9, zh: "由户籍与誓约证司司长升任内务部长", en: "Promoted from Director of Civil Registration and Oath Cards to Minister of Internal Affairs"}
     party: {zh: "[[pty_pafnk1]]（2012 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2012)"}
     member_of: [pty_pafnk1]
     faction: {zh: "卫队派", en: "Guard Wing"}
@@ -286,13 +315,20 @@ cards:
       - {body: div_q7nhd9, zh: "军团元老院元老（军团元老席）", en: "Senator of the Legionary Senate (Legion elders)", since: "2028"}
     career:
       - {when: "1979.01", kind: born, zh: "生于[[div_a1sa6r]]，父亲是天主教堂的司事", en: "Born in [[div_a1sa6r]], the son of a sacristan of the Catholic church"}
-      - {when: "1997–2004", kind: study, zh: "西海岸神学院毕业，师从坦特利·兰杰瓦学习教会史，2004 年领受天主教司铎圣职", en: "Studied at the West Coast Seminary under Tantely Ranjeva, reading church history; ordained a Catholic priest in 2004"}
-      - {when: "2004–2012", zh: "[[div_69p834]]堂区副本堂、本堂神父", en: "Curate and then parish priest at [[div_69p834]]"}
-      - {when: "2012.11", zh: "在神学院地下墓室与兰杰瓦一同宣誓，是大天使兄弟会的创始成员", en: "Swore the oath with Ranjeva in the seminary crypt, a founding member of the Brotherhood of the Archangel"}
-      - {when: "2018", zh: "主持兰杰瓦的葬礼弥撒；随兄弟会的神父脱离天主教会，参与创立[[org_g06r36]]", en: "Celebrated Ranjeva's funeral Mass; left the Catholic Church with the Brotherhood's priests and helped found the [[org_g06r36]]"}
-      - {when: "2018–2028", zh: "[[bld_q1n929]]主任司祭，主持殉道者的安魂弥撒", en: "Rector of [[bld_q1n929]], celebrating the requiem Masses of the martyrs"}
-      - {when: "2028–2036", zh: "信仰与殡仪部副部长，主管殉道者名册和国葬", en: "Deputy Minister of Faith and Funerals, in charge of the roll of martyrs and state funerals"}
-      - {when: "2036.05–今", kind: post, body: div_q7nhd9, zh: "信仰与殡仪部长", en: "Minister of Faith and Funerals"}
+      - {when: "1985–1991", kind: study, zh: "[[div_a1sa6r]]堂区小学，课前辅祭", en: "Parish primary school in [[div_a1sa6r]], serving at the altar before lessons"}
+      - {when: "1991–1997", kind: study, zh: "[[div_a1sa6r]]天主教会中学", en: "Catholic secondary school in [[div_a1sa6r]]"}
+      - {when: "1997–2004", kind: study, zh: "西海岸神学院，师从坦特利·兰杰瓦学习教会史", en: "The West Coast Seminary, reading church history under Tantely Ranjeva"}
+      - {when: "2004", kind: event, zh: "领受天主教司铎圣职", en: "Ordained a Catholic priest"}
+      - {when: "2004–2008", kind: post, line: clergy, zh: "[[div_69p834]]堂区副本堂神父", en: "Curate of the parish of [[div_69p834]]"}
+      - {when: "2008–2012", kind: post, step: up, line: clergy, zh: "[[div_69p834]]堂区本堂神父，采石场和水泥厂的工人多是他的教友", en: "Parish priest of [[div_69p834]], many of his flock from the quarry and the cement works"}
+      - {when: "2012.11", kind: event, zh: "在神学院地下墓室与兰杰瓦一同宣誓，是大天使兄弟会的创始成员", en: "Swore the oath with Ranjeva in the seminary crypt, a founding member of the Brotherhood of the Archangel"}
+      - {when: "2012–2018", kind: post, step: level, line: clergy, zh: "离开堂区，做大天使兄弟会的神父，在神学院墓室为入会者主持宣誓", en: "Left the parish to be a priest of the Brotherhood of the Archangel, officiating at new members' oaths in the seminary crypt"}
+      - {when: "2018.01", kind: event, zh: "主持兰杰瓦的葬礼弥撒", en: "Celebrated Ranjeva's funeral Mass"}
+      - {when: "2018", kind: event, body: org_g06r36, zh: "随兄弟会的神父脱离天主教会，参与创立[[org_g06r36]]", en: "Left the Catholic Church with the Brotherhood's priests and helped found the [[org_g06r36]]"}
+      - {when: "2018–2028", kind: post, step: up, line: clergy, body: bld_q1n929, zh: "[[bld_q1n929]]主任司祭；殉道者的安魂弥撒由他主持，国家电台直播", en: "Rector of the [[bld_q1n929]], celebrating the requiem Masses of the martyrs, which state radio carried live"}
+      - {when: "2028–2036", kind: post, step: up, line: social, tier: centre, zh: "信仰与殡仪部副部长，主管殉道者名册和国葬", en: "Deputy Minister of Faith and Funerals, in charge of the roll of martyrs and state funerals"}
+      - {when: "2028–今", kind: post, step: level, line: assembly, tier: centre, body: div_q7nhd9, zh: "军团元老院元老，坐军团元老席，不坐教会的六席", en: "Senator of the Legionary Senate, sitting with the Legion elders and not on the church's six seats"}
+      - {when: "2036.05–今", kind: post, step: up, line: social, tier: centre, body: div_q7nhd9, zh: "信仰与殡仪部长，全国的葬礼、殉道者名册和地宫守夜都归这个部", en: "Minister of Faith and Funerals, whose ministry runs the country's funerals, the roll of martyrs and the vigil in the crypt"}
     party: {zh: "[[pty_pafnk1]]（2012 年兄弟会创始成员）", en: "[[pty_pafnk1]] (founding member of the Brotherhood, 2012)"}
     member_of: [pty_pafnk1]
     faction: {zh: "圣职派", en: "Clerical Wing"}
@@ -301,7 +337,6 @@ cards:
       en: "Tsikivelo Pahonko is Minister of Faith and Funerals of [[div_q7nhd9]] and a priest of the [[org_g06r36]]; his ministry runs the country's funerals, the roll of martyrs and the vigil in the crypt, and its budget is second only to defence. The son of a Catholic sacristan, he studied under Ranjeva at the West Coast Seminary, was ordained a Catholic priest in 2004 and served eight years as a priest in [[div_69p834]]. In 2012 he was one of the founding members who swore the oath in the seminary crypt; in 2018 he celebrated Ranjeva's funeral Mass, then left the Catholic Church with the Brotherhood's priests and helped found the Church of the Vigil. For ten years he was rector of the Vigil cathedral, whose requiems for the martyrs are broadcast on state radio. He belongs to the Clerical Wing, which holds the church's teaching above the Legion's orders, but he has never openly opposed the Captain."
     honours:
       - {order: ord_7ctg0h, years: [2040]}
-      - {order: ord_epze0j, years: [2036]}
       - {order: ord_r6sd1f, grade: first_class, years: [2046]}
       - {order: ord_a5fh61, years: [2018, 2028]}
       - {order: ord_5b3yje, years: [2040]}
@@ -320,14 +355,16 @@ cards:
     posts:
       - {body: div_q7nhd9, zh: "民族教育部长", en: "Minister of National Education", since: "2045.03"}
     career:
-      - {when: "2003.06", kind: born, zh: "生于[[div_taqb88]]，父母都是长湖边的稻农", en: "Born in [[div_taqb88]] to rice-farming parents on the long lake"}
-      - {when: "2019.07", zh: "十六岁在[[bld_2h676g]]地宫手持蜡烛宣誓，加入[[pty_pafnk1]]", en: "Took the oath by candlelight at sixteen in the crypt of [[bld_2h676g]] and joined the [[pty_pafnk1]]"}
-      - {when: "2019–2022", zh: "十字兄弟会[[div_taqb88]]分会会长", en: "Leader of the [[div_taqb88]] Brotherhood of the Cross"}
-      - {when: "2022–2027", kind: study, zh: "[[bld_mmdh6r]]教义与师范科毕业，兼修神学院课程", en: "Graduated from the doctrine and teacher-training course of [[bld_mmdh6r]], also taking the seminary courses"}
-      - {when: "2027–2035", zh: "[[bld_mmdh6r]]教师，讲授军团史和「善终之道」", en: "Teacher at [[bld_mmdh6r]], teaching Legion history and 'the Way of a Good Death'"}
-      - {when: "2035–2040", zh: "[[bld_mmdh6r]]副院长", en: "Deputy Head of [[bld_mmdh6r]]"}
-      - {when: "2040–2045", zh: "民族教育部中学教育司司长，主持编写中学的教义课本", en: "Director of the Secondary Education Department of the Ministry of National Education, overseeing the secondary doctrine textbooks"}
-      - {when: "2045.03–今", kind: post, body: div_q7nhd9, zh: "民族教育部长", en: "Minister of National Education"}
+      - {when: "2003.06", kind: born, zh: "生于[[div_taqb88]]，父母都是长湖边的稻农", en: "Born in [[div_taqb88]] to rice-farming parents on Long Lake"}
+      - {when: "2009–2015", kind: study, zh: "长湖边的小学，六个年级两间教室", en: "Primary school on Long Lake, six classes in two rooms"}
+      - {when: "2015–2022", kind: study, zh: "[[div_taqb88]]公立中学，第三年换了军团的教义课本", en: "The [[div_taqb88]] state secondary school, which changed to the Legion's doctrine textbooks in his third year"}
+      - {when: "2019.07", kind: event, body: pty_pafnk1, zh: "十六岁在[[bld_2h676g]]地宫手持蜡烛宣誓，加入[[pty_pafnk1]]", en: "Took the oath by candlelight at sixteen in the crypt of the [[bld_2h676g]] and joined the [[pty_pafnk1]]"}
+      - {when: "2019–2022", kind: early, line: party, body: pty_pafnk1, zh: "还在上学就当十字兄弟会[[div_taqb88]]分会会长，周末带队", en: "Leader of the [[div_taqb88]] Brotherhood of the Cross while still at school, taking the boys out at weekends"}
+      - {when: "2022–2027", kind: study, body: bld_mmdh6r, zh: "[[bld_mmdh6r]]教义与师范科毕业，兼修神学院课程", en: "Graduated from the doctrine and teacher-training course of the [[bld_mmdh6r]], also taking the seminary courses"}
+      - {when: "2027–2035", kind: post, line: academia, body: bld_mmdh6r, zh: "留在[[bld_mmdh6r]]任教，讲授军团史和必修课「善终之道」", en: "Stayed on at the [[bld_mmdh6r]] to teach Legion history and the compulsory course 'the Way of a Good Death'"}
+      - {when: "2035–2040", kind: post, step: up, line: academia, body: bld_mmdh6r, zh: "[[bld_mmdh6r]]副院长，管课程和学员分配", en: "Deputy Head of the [[bld_mmdh6r]], in charge of courses and of where its graduates were sent"}
+      - {when: "2040–2045", kind: post, step: up, line: social, tier: centre, zh: "民族教育部中学教育司司长，主持编写中学的教义课本", en: "Director of the Secondary Education Department of the Ministry of National Education, overseeing the secondary doctrine textbooks"}
+      - {when: "2045.03–今", kind: post, step: up, line: social, tier: centre, body: div_q7nhd9, zh: "民族教育部长，公立中学的入学审查和每天的守夜祈祷由他的部执行", en: "Minister of National Education, whose ministry enforces admission to the state secondary schools and their daily vigil prayer"}
     party: {zh: "[[pty_pafnk1]]（2019 年宣誓）", en: "[[pty_pafnk1]] (sworn 2019)"}
     member_of: [pty_pafnk1]
     faction: {zh: "圣职派", en: "Clerical Wing"}
@@ -356,17 +393,23 @@ cards:
       - {body: div_q7nhd9, zh: "军团元老院元老（军团元老席）", en: "Senator of the Legionary Senate (Legion elders)", since: "2033"}
     career:
       - {when: "1981.10", kind: born, zh: "生于[[div_69p834]]，父亲是石灰窑主", en: "Born in [[div_69p834]], the son of a lime-kiln owner"}
+      - {when: "1988–1994", kind: study, zh: "[[div_69p834]]新教教会小学", en: "Protestant church primary school in [[div_69p834]]"}
+      - {when: "1994–1997", kind: study, zh: "[[div_69p834]]公立中学初中部", en: "Lower forms of the [[div_69p834]] state secondary school"}
+      - {when: "1997–2000", kind: study, zh: "到[[div_a1sa6r]]寄宿读高中，理科班", en: "Boarded in [[div_a1sa6r]] for the upper forms, on the science side"}
       - {when: "2000–2005", kind: study, zh: "联合共和国国立理工学院土木工程系毕业，工学学士", en: "Graduated in civil engineering from the United Republic National Polytechnic (bachelor of engineering)"}
-      - {when: "2005–2017", zh: "联合共和国公共工程部西海岸道路局工程师，2012 年起任[[div_69p834]]水泥厂技术科科长", en: "Engineer in the West Coast Roads Directorate of the United Republic Ministry of Public Works; from 2012 head of the technical section of the [[div_69p834]] cement works"}
-      - {when: "2015.02", zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2018–2024", zh: "[[bld_vrjxwq]]厂长", en: "Director of [[bld_vrjxwq]]"}
-      - {when: "2024–2033", zh: "[[pty_pafnk1]]荣誉劳动总署总监，安排每个成年人每年的无偿劳动名额", en: "Director of the Honour Labour Directorate of the [[pty_pafnk1]], allotting every adult's yearly quota of unpaid labour"}
-      - {when: "2033.07–今", kind: post, body: div_q7nhd9, zh: "荣誉劳动与公共工程部长，主持修建殡仪大道、白石墓园和各城的道路", en: "Minister of Honour Labour and Public Works, overseeing the building of the Avenue of Funerals, the White Stone Cemetery and the towns' roads"}
+      - {when: "2005–2012", kind: post, line: works, tier: local, zh: "联合共和国公共工程部西海岸道路局工程师，勘测沿海公路", en: "Engineer in the West Coast Roads Directorate of the United Republic Ministry of Public Works, surveying the coast road"}
+      - {when: "2012–2017", kind: post, step: level, line: state_enterprise, body: bld_vrjxwq, zh: "回乡到[[bld_vrjxwq]]任技术科科长", en: "Went home to head the technical section of the [[bld_vrjxwq]]"}
+      - {when: "2015.02", kind: event, zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2018–2024", kind: post, step: up, line: state_enterprise, body: bld_vrjxwq, zh: "[[bld_vrjxwq]]厂长，两座回转窑的水泥先供修路，[[poi_61xkg2]]也在内", en: "Director of the [[bld_vrjxwq]], the cement from its two kilns going first to roads, the [[poi_61xkg2]] among them"}
+      - {when: "2019", kind: event, body: bld_vrjxwq, zh: "水泥厂划归新成立的[[org_c8qeb6]]经营", en: "The cement works was placed under the new [[org_c8qeb6]]"}
+      - {when: "2024–2033", kind: post, step: up, line: party, tier: centre, body: pty_pafnk1, zh: "[[pty_pafnk1]]荣誉劳动总署总监，安排每个成年人每年的无偿劳动名额，修建[[poi_m6p48e]]的劳力也由总署派出", en: "Director of the Honour Labour Directorate of the [[pty_pafnk1]], allotting every adult's yearly quota of unpaid labour and sending the workers who built the [[poi_m6p48e]]"}
+      - {when: "2033–今", kind: side, line: assembly, body: div_q7nhd9, zh: "军团元老院元老（军团元老席）", en: "Senator of the Legionary Senate (Legion elders)"}
+      - {when: "2033.07–今", kind: post, step: up, line: works, tier: centre, body: div_q7nhd9, zh: "荣誉劳动与公共工程部长，主持修建各城之间的公路", en: "Minister of Honour Labour and Public Works, overseeing the building of the roads between the towns"}
     party: {zh: "[[pty_pafnk1]]（2015 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2015)"}
     member_of: [pty_pafnk1]
     notes:
       zh: "贝韦洛·翁贾贝是[[div_q7nhd9]]的荣誉劳动与公共工程部长，在任已十七年，是任期最长的部长。他是[[div_69p834]]石灰窑主的儿子，读土木工程，在联合共和国的西海岸道路局和水泥厂当了十二年工程师，2015 年加入兄弟会。建国后他任[[bld_vrjxwq]]厂长，又在军团的荣誉劳动总署当了九年总监，为每个成年人分派每年数周的无偿劳动。他主持修建了殡仪大道、白石墓园和各城之间的公路。人权组织把他的部列为荣誉劳动营强迫劳动的主要责任机构，记录了采石场的频繁事故，而死于事故的人不算作殉道者。他随身带着一把计算尺，开会时常拿出来核对数字。"
-      en: "Bevelo Onjabe is Minister of Honour Labour and Public Works of [[div_q7nhd9]], in office for seventeen years, the longest-serving minister. The son of a lime-kiln owner in [[div_69p834]], he studied civil engineering and spent twelve years as an engineer in the United Republic's West Coast Roads Directorate and at the cement works, joining the Brotherhood in 2015. After the founding of the state he ran [[bld_vrjxwq]], then spent nine years as director of the Legion's Honour Labour Directorate, allotting every adult's weeks of unpaid labour. He has overseen the building of the Avenue of Funerals, the White Stone Cemetery and the roads between the towns. Human rights groups name his ministry as the body chiefly responsible for forced labour in the honour labour camps and record frequent accidents in the quarries, whose dead are not counted as martyrs. He carries a slide rule and often takes it out at meetings to check the figures."
+      en: "Bevelo Onjabe is Minister of Honour Labour and Public Works of [[div_q7nhd9]], in office for seventeen years, the longest-serving minister. The son of a lime-kiln owner in [[div_69p834]], he studied civil engineering and spent twelve years as an engineer in the United Republic's West Coast Roads Directorate and at the cement works, joining the Brotherhood in 2015. After the founding of the state he ran [[bld_vrjxwq]], then spent nine years as director of the Legion's Honour Labour Directorate, allotting every adult's weeks of unpaid labour. He has overseen the building of the Funeral Avenue, the White Stone Cemetery and the roads between the towns. Human rights groups name his ministry as the body chiefly responsible for forced labour in the honour labour camps and record frequent accidents in the quarries, whose dead are not counted as martyrs. He carries a slide rule and often takes it out at meetings to check the figures."
     honours:
       - {order: ord_7ctg0h, years: [2038]}
       - {order: ord_r6sd1f, grade: first_class, years: [2044]}
@@ -388,17 +431,21 @@ cards:
       - {body: div_q7nhd9, zh: "财政与合作社部长", en: "Minister of Finance and Cooperatives", since: "2044.09"}
     career:
       - {when: "1999.04", kind: born, zh: "生于[[div_a1sa6r]]，父亲在港口做船货代理，母亲开一家杂货铺", en: "Born in [[div_a1sa6r]]; her father was a shipping agent at the port, her mother kept a grocery"}
+      - {when: "2005–2011", kind: study, zh: "[[div_a1sa6r]]港区小学", en: "Primary school in the port district of [[div_a1sa6r]]"}
+      - {when: "2011–2015", kind: study, zh: "[[div_a1sa6r]]公立中学初中毕业", en: "Finished the lower forms of the [[div_a1sa6r]] state secondary school"}
       - {when: "2015–2017", kind: study, zh: "联合共和国西海岸商业学校会计科毕业", en: "Graduated from the accounting course of the United Republic West Coast Commercial School"}
-      - {when: "2018.03", zh: "在[[bld_2h676g]]地宫宣誓，加入[[pty_pafnk1]]", en: "Took the oath in the crypt of [[bld_2h676g]] and joined the [[pty_pafnk1]]"}
-      - {when: "2019–2027", zh: "[[org_g06r36]]首都教区会计；2021 年起任[[bld_cmkwgs]]外汇处科员、科长", en: "Accountant to the capital deanery of the [[org_g06r36]]; from 2021 clerk and then section head in the foreign exchange division of [[bld_cmkwgs]]"}
-      - {when: "2027–2035", zh: "军团合作社总社财务处处长，负责渔获和罐头经梅纳瓦利转口的结算", en: "Head of the finance division of the Central Union of Legion Co-operatives, settling the fish and tinned goods re-exported through Menavaly"}
-      - {when: "2035–2044", zh: "财政与合作社部副部长，主管预算和外汇", en: "Deputy Minister of Finance and Cooperatives, in charge of the budget and foreign exchange"}
-      - {when: "2044.09–今", kind: post, body: div_q7nhd9, zh: "财政与合作社部长", en: "Minister of Finance and Cooperatives"}
+      - {when: "2018.03", kind: event, body: pty_pafnk1, zh: "在[[bld_2h676g]]地宫宣誓，加入[[pty_pafnk1]]", en: "Took the oath in the crypt of the [[bld_2h676g]] and joined the [[pty_pafnk1]]"}
+      - {when: "2019–2021", kind: post, line: clergy, body: org_g06r36, zh: "[[org_g06r36]]安博希马西教区会计，蜡烛、灯油和安魂弥撒的奉献分三本账", en: "Accountant to the Diocese of Ambohimasy of the [[org_g06r36]], with separate books for candles, lamp oil and requiem offerings"}
+      - {when: "2021–2024", kind: post, step: level, line: finance, tier: centre, body: org_a8tyad, zh: "进[[bld_cmkwgs]]外汇处当科员，核对梅纳瓦利各银行的来账", en: "Joined the foreign exchange division of the [[bld_cmkwgs]] as a clerk, checking payments in from the banks of Menavaly"}
+      - {when: "2024–2027", kind: post, step: up, line: finance, tier: centre, body: org_a8tyad, zh: "[[bld_cmkwgs]]外汇处科长", en: "Section head in the foreign exchange division of the [[bld_cmkwgs]]"}
+      - {when: "2027–2035", kind: post, step: up, line: cooperative, body: org_c8qeb6, zh: "[[org_c8qeb6]]财务处处长，负责渔获和罐头经梅纳瓦利转口的结算", en: "Head of the finance division of the [[org_c8qeb6]], settling the fish and tinned goods re-exported through Menavaly"}
+      - {when: "2035–2044", kind: post, step: up, line: finance, tier: centre, zh: "财政与合作社部副部长，主管预算和外汇", en: "Deputy Minister of Finance and Cooperatives, in charge of the budget and foreign exchange"}
+      - {when: "2044.09–今", kind: post, step: up, line: finance, tier: centre, body: div_q7nhd9, zh: "财政与合作社部长，国家收入主要是合作社的上缴", en: "Minister of Finance and Cooperatives; most of the state's revenue is what the co-operatives hand over"}
     party: {zh: "[[pty_pafnk1]]（2018 年宣誓）", en: "[[pty_pafnk1]] (sworn 2018)"}
     member_of: [pty_pafnk1]
     notes:
       zh: "阿福菲蒂亚·塞福尼是[[div_q7nhd9]]的财政与合作社部长，是内阁里少有的技术官僚，也是两位女部长之一。她生在[[div_a1sa6r]]港口一个船货代理家里，读商业学校会计科，建国后宣誓入团，从教区会计做起，进入军团国家银行的外汇处，又在合作社总社管了八年财务，负责渔获和罐头经梅纳瓦利转口的结算。2035 年起她任副部长九年，2044 年升任部长。武器禁运下，国家的外汇几乎都经梅纳瓦利周转，年通胀率约两成，财政靠合作社上缴和荣誉劳动维持。她不是兄弟会的老成员，在元老们面前很少发言，汇报时只念数字。"
-      en: "Afofitia Sefony is Minister of Finance and Cooperatives of [[div_q7nhd9]], one of the few technocrats in the cabinet and one of its two women. Born to a shipping agent's family at the port of [[div_a1sa6r]], she studied accounting at a commercial school and took the oath after the founding of the state; she began as a deanery accountant, moved to the foreign exchange division of the Legion State Bank and spent eight years running the finances of the Central Union of Cooperatives, settling the fish and tinned goods re-exported through Menavaly. She was deputy minister for nine years from 2035 and became minister in 2044. Under the arms embargo nearly all the country's foreign exchange passes through Menavaly, inflation runs at about a fifth a year, and the budget rests on the cooperatives' levies and honour labour. Not an old member of the Brotherhood, she seldom speaks in front of the elders and reads only figures when she reports."
+      en: "Afofitia Sefony is Minister of Finance and Cooperatives of [[div_q7nhd9]], one of the few technocrats in the cabinet and one of its two women. Born to a shipping agent's family at the port of [[div_a1sa6r]], she studied accounting at a commercial school and took the oath after the founding of the state; she began as accountant to the Diocese of Ambohimasy, moved to the foreign exchange division of the Legion State Bank and spent eight years running the finances of the Central Union of Cooperatives, settling the fish and tinned goods re-exported through Menavaly. She was deputy minister for nine years from 2035 and became minister in 2044. Under the arms embargo nearly all the country's foreign exchange passes through Menavaly, inflation runs at about a fifth a year, and the budget rests on the cooperatives' levies and honour labour. Not an old member of the Brotherhood, she seldom speaks in front of the elders and reads only figures when she reports."
     honours:
       - {order: ord_r6sd1f, grade: second_class, years: [2045]}
       - {order: ord_5b3yje, years: [2040]}
@@ -421,12 +468,19 @@ cards:
       - {body: div_q7nhd9, zh: "军团元老院元老（军团元老席）", en: "Senator of the Legionary Senate (Legion elders)", since: "2038"}
     career:
       - {when: "1986.12", kind: born, zh: "生于[[div_taqb88]]湖区的一个稻农家庭，家中八个孩子", en: "Born into a rice-farming family of eight children in the lake district of [[div_taqb88]]"}
-      - {when: "2004–2009", zh: "就读西海岸神学院，读完哲学和神学课程后没有领受神职", en: "Studied at the West Coast Seminary, completing the philosophy and theology courses without taking holy orders"}
-      - {when: "2009–2017", zh: "回乡种稻，任[[div_taqb88]]长湖灌渠用水户协会秘书", en: "Returned home to farm rice and was secretary of the water users' association of the [[div_taqb88]] long-lake canals"}
-      - {when: "2014.06", zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2018–2028", zh: "[[div_taqb88]]长湖稻田合作社主任，按军团规定把阵亡军团员家属列为分田的优先户", en: "Head of the [[div_taqb88]] Long Lake Rice Cooperative, putting the families of fallen legionaries first in the allotment of fields as the Legion required"}
-      - {when: "2028–2038", zh: "军团合作社总社副总管，主管稻米和渔获的收购定额", en: "Deputy Steward-General of the Central Union of Legion Co-operatives, in charge of the purchase quotas for rice and fish"}
-      - {when: "2038.08–今", kind: post, body: div_q7nhd9, zh: "农业与渔业部长", en: "Minister of Agriculture and Fisheries"}
+      - {when: "1993–1999", kind: study, zh: "[[div_taqb88]]湖区的村小", en: "Village primary school in the lake district of [[div_taqb88]]"}
+      - {when: "1999–2002", kind: study, zh: "[[div_taqb88]]公立中学初中部", en: "Lower forms of the [[div_taqb88]] state secondary school"}
+      - {when: "2002–2004", kind: study, zh: "得到堂区资助，进西海岸神学院预备学校", en: "On a parish bursary to the preparatory school of the West Coast Seminary"}
+      - {when: "2004–2007", kind: study, zh: "西海岸神学院哲学部", en: "Philosophy at the West Coast Seminary"}
+      - {when: "2007–2009", kind: study, zh: "西海岸神学院神学部，读完课程后没有领受神职", en: "Theology at the West Coast Seminary; completed the course without taking holy orders"}
+      - {when: "2009–2017", kind: early, line: manual, zh: "回乡种稻，耕家里的几亩水田", en: "Went home and grew rice on the family's few fields"}
+      - {when: "2009–2017", kind: side, line: association, zh: "[[div_taqb88]]长湖灌渠用水户协会秘书，替各户排放水的次序", en: "Secretary of the water users' association of the [[div_taqb88]] Long Lake canals, drawing up the order in which households took water"}
+      - {when: "2014.06", kind: event, zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2018–2028", kind: post, line: cooperative, body: poi_8cp5qz, zh: "[[div_taqb88]]长湖稻田合作社主任，按军团规定把阵亡军团员家属列为分田的优先户", en: "Head of the [[div_taqb88]] Long Lake Rice Cooperative, putting the families of fallen legionaries first in the allotment of fields as the Legion required"}
+      - {when: "2028–2038", kind: post, step: up, line: cooperative, body: org_c8qeb6, zh: "[[org_c8qeb6]]副总管，稻米和渔获的收购定额归他主管", en: "Deputy Steward-General of the [[org_c8qeb6]], in charge of the purchase quotas for rice and fish"}
+      - {when: "2038.08–今", kind: post, step: up, line: works, tier: centre, body: div_q7nhd9, zh: "农业与渔业部长，主管水田的分配、收购价和渔船的定额", en: "Minister of Agriculture and Fisheries, setting the allotment of paddies, the purchase prices and the boats' quotas"}
+      - {when: "2038–今", kind: side, line: assembly, body: div_q7nhd9, zh: "军团元老院元老（军团元老席）", en: "Senator of the Legionary Senate (Legion elders)"}
+      - {when: "2039", kind: event, zh: "任部长后的第一个插秧季，回湖区下田一天，国家电台到场报道；以后每年如此", en: "In his first planting season as minister went back to the lake to work a day in the paddies, covered by state radio; he has done so every year since"}
     party: {zh: "[[pty_pafnk1]]（2014 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2014)"}
     member_of: [pty_pafnk1]
     faction: {zh: "圣职派", en: "Clerical Wing"}
@@ -454,13 +508,19 @@ cards:
       - {body: div_q7nhd9, zh: "对外事务部长", en: "Minister of External Affairs", since: "2044.02"}
     career:
       - {when: "1990.02", kind: born, zh: "生于[[div_a1sa6r]]，父亲是港口海关的报关员", en: "Born in [[div_a1sa6r]], the son of a customs broker at the port"}
+      - {when: "1996–2002", kind: study, zh: "[[div_a1sa6r]]的小学", en: "Primary school in [[div_a1sa6r]]"}
+      - {when: "2002–2005", kind: study, zh: "[[div_a1sa6r]]公立中学初中部", en: "Lower forms of the [[div_a1sa6r]] state secondary school"}
+      - {when: "2005–2008", kind: study, zh: "同校高中部，选了英语班", en: "Upper forms of the same school, in the English stream"}
       - {when: "2008–2012", kind: study, zh: "联合共和国国立大学外国语学院英语系毕业", en: "Graduated in English from the Faculty of Foreign Languages of the United Republic National University"}
-      - {when: "2012–2017", zh: "联合共和国外交部礼宾司科员", en: "Officer in the Protocol Department of the United Republic Ministry of Foreign Affairs"}
-      - {when: "2015.11", zh: "回乡探亲时在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "On a visit home took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2018–2029", zh: "对外事务部（设在[[bld_0ez0fv]]）联络处科员、处长，负责与梅纳瓦利和齐马罗沃的往来", en: "Officer and then head of the Liaison Division of the Ministry of External Affairs at [[bld_0ez0fv]], handling relations with Menavaly and Tsimarovo"}
-      - {when: "2029–2039", zh: "驻梅纳瓦利代表，主管经梅纳瓦利的武器、燃料和外汇转运", en: "Representative in Menavaly, overseeing the arms, fuel and foreign exchange routed through Menavaly"}
-      - {when: "2039–2044", zh: "驻齐马罗沃代表兼祖源轴心联络员", en: "Representative in Tsimarovo and liaison to the Origin Axis"}
-      - {when: "2044.02–今", kind: post, body: div_q7nhd9, zh: "对外事务部长", en: "Minister of External Affairs"}
+      - {when: "2012–2017", kind: post, line: foreign, tier: centre, zh: "联合共和国外交部礼宾司科员，排座次、核国书副本", en: "Officer in the Protocol Department of the United Republic Ministry of Foreign Affairs, seating plans and copies of credentials"}
+      - {when: "2015.11", kind: event, zh: "回乡探亲时在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "On a visit home took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2017.11", kind: event, zh: "[[cfl_j7k475]]中外交部的一部分随政府撤往萨马伊，他没有同去，回到[[div_a1sa6r]]", en: "When part of the foreign ministry withdrew to Samay with the government in the [[cfl_j7k475]], he did not go with it and returned to [[div_a1sa6r]]"}
+      - {when: "2018–2023", kind: post, step: level, line: foreign, tier: centre, zh: "对外事务部联络处科员，办公室在[[bld_0ez0fv]]", en: "Officer in the Liaison Division of the Ministry of External Affairs at the [[bld_0ez0fv]]"}
+      - {when: "2023–2029", kind: post, step: up, line: foreign, tier: centre, zh: "对外事务部联络处处长，与梅纳瓦利和齐马罗沃的往来都经这个处", en: "Head of the Liaison Division of the Ministry of External Affairs, through which all dealings with Menavaly and Tsimarovo passed"}
+      - {when: "2029–2039", kind: post, step: up, line: foreign, abroad: div_dmf47n, zh: "驻[[div_dmf47n]]代表，主管经该国港口的武器、燃料和外汇转运", en: "Representative in the [[div_dmf47n]], overseeing the arms, fuel and foreign exchange routed through its ports"}
+      - {when: "2039–2044", kind: post, step: level, line: foreign, abroad: div_rbcxzz, zh: "驻[[div_rbcxzz]]代表，常驻该国首都，与外交部和国防军打交道", en: "Representative in the [[div_rbcxzz]], living in its capital and dealing with its foreign ministry and Defence Force"}
+      - {when: "2039–2044", kind: side, line: organisation, abroad: div_rbcxzz, body: "bloc:origin", zh: "在驻齐马罗沃任内兼祖源轴心联络员，出席轴心的会议", en: "Liaison to the Origin Axis while in Tsimarovo, attending its meetings"}
+      - {when: "2044.02–今", kind: post, step: up, line: foreign, tier: centre, body: div_q7nhd9, zh: "对外事务部长，部里只有十几名职员", en: "Minister of External Affairs, with a staff of little more than a dozen"}
     party: {zh: "[[pty_pafnk1]]（2015 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2015)"}
     member_of: [pty_pafnk1]
     notes:
@@ -489,11 +549,16 @@ cards:
       - {body: div_q7nhd9, zh: "军团荣誉法庭庭长", en: "President of the Legion Court of Honour", since: "2029.04"}
     career:
       - {when: "1980.07", kind: born, zh: "生于[[div_a1sa6r]]，父亲是公证人的书记员", en: "Born in [[div_a1sa6r]], the son of a notary's clerk"}
+      - {when: "1986–1992", kind: study, zh: "[[div_a1sa6r]]旧城的小学", en: "Primary school in the old town of [[div_a1sa6r]]"}
+      - {when: "1992–1995", kind: study, zh: "[[div_a1sa6r]]公立中学初中部", en: "Lower forms of the [[div_a1sa6r]] state secondary school"}
+      - {when: "1995–1999", kind: study, zh: "同校高中部，毕业后复读一年", en: "Upper forms of the same school, with an extra year for the university entrance"}
       - {when: "1999–2003", kind: study, zh: "联合共和国国立大学法律系毕业，法学学士", en: "Graduated in law from the United Republic National University (bachelor of laws)"}
-      - {when: "2004–2017", zh: "联合共和国[[div_a1sa6r]]地方法院书记官、刑事庭法官", en: "Clerk and then criminal judge of the United Republic's [[div_a1sa6r]] district court"}
-      - {when: "2013.10", zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2018–2029", zh: "[[bld_x74h1k]]法官，起草法庭的程序规则", en: "Judge of [[bld_x74h1k]], drafting its rules of procedure"}
-      - {when: "2029.04–今", kind: post, body: div_q7nhd9, zh: "[[bld_x74h1k]]庭长", en: "President of [[bld_x74h1k]]"}
+      - {when: "2004–2009", kind: post, line: bench, tier: local, zh: "联合共和国[[div_a1sa6r]]地方法院书记官，记庭审笔录", en: "Clerk of the United Republic's [[div_a1sa6r]] district court, taking down the hearings"}
+      - {when: "2009–2017", kind: post, step: up, line: bench, tier: local, zh: "[[div_a1sa6r]]地方法院刑事庭法官，审盗窃、走私和斗殴", en: "Judge in the criminal division of the [[div_a1sa6r]] district court, trying theft, smuggling and assault"}
+      - {when: "2013.10", kind: event, zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2018–2029", kind: post, step: up, line: bench, tier: centre, body: bld_x74h1k, zh: "[[bld_x74h1k]]法官，第一批五人之一", en: "Judge of the [[bld_x74h1k]], one of the first five"}
+      - {when: "2018", kind: event, body: bld_x74h1k, zh: "起草法庭的程序规则：审判不公开，被告不能自行选择辩护人", en: "Drafted the court's rules of procedure: trials closed, the accused with no counsel of their own choosing"}
+      - {when: "2029.04–今", kind: post, step: up, line: bench, tier: centre, body: div_q7nhd9, zh: "[[bld_x74h1k]]庭长，判决书只在国家电台宣读", en: "President of the [[bld_x74h1k]], whose judgments are read out only on state radio"}
     party: {zh: "[[pty_pafnk1]]（2013 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2013)"}
     member_of: [pty_pafnk1]
     faction: {zh: "卫队派", en: "Guard Wing"}
@@ -520,12 +585,17 @@ cards:
       - {body: div_q7nhd9, zh: "军团荣誉法庭法官", en: "Judge of the Legion Court of Honour", since: "2036.09"}
     career:
       - {when: "1988.09", kind: born, zh: "生于[[div_69p834]]，父亲是采石场的爆破工", en: "Born in [[div_69p834]], the son of a quarry blaster"}
+      - {when: "1994–2000", kind: study, zh: "[[div_69p834]]城西的小学，校舍窗户朝着采石场", en: "Primary school on the west side of [[div_69p834]], its windows facing the quarry"}
+      - {when: "2000–2004", kind: study, zh: "[[div_69p834]]公立中学初中部", en: "Lower forms of the [[div_69p834]] state secondary school"}
+      - {when: "2004–2007", kind: study, zh: "同校高中部毕业，报考警校", en: "Finished the upper forms of the same school and applied to the police"}
       - {when: "2007–2009", kind: study, zh: "联合共和国国家警察学校毕业", en: "Graduated from the United Republic National Police School"}
-      - {when: "2009–2017", zh: "联合共和国国家警察[[div_69p834]]警察局刑事科警员、探长", en: "Constable and then inspector in the criminal section of the United Republic National Police's [[div_69p834]] station"}
-      - {when: "2016.03", zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2018–2025", zh: "铁卫团[[div_69p834]]大队大队长，主管城内的拘押", en: "Leader of the Iron Guard's [[div_69p834]] Detachment, in charge of detention in the city"}
-      - {when: "2025–2036", zh: "誓约检察署检察官，在荣誉法庭提起「背誓罪」公诉", en: "Prosecutor at the Prosecutor's Office of the Oath, bringing 'oath-breaking' charges before the Court of Honour"}
-      - {when: "2036.09–今", kind: post, body: div_q7nhd9, zh: "[[bld_x74h1k]]法官", en: "Judge of [[bld_x74h1k]]"}
+      - {when: "2009–2013", kind: post, line: police, tier: local, zh: "联合共和国国家警察[[div_69p834]]警察局刑事科警员", en: "Constable in the criminal section of the United Republic National Police's [[div_69p834]] station"}
+      - {when: "2013–2017", kind: post, step: up, line: police, tier: local, zh: "[[div_69p834]]警察局刑事科探长，经手采石场的盗药案", en: "Inspector in the criminal section at [[div_69p834]], handling thefts of explosives from the quarry"}
+      - {when: "2016.03", kind: event, zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2017.11", kind: event, zh: "兄弟会攻占了他任职的[[div_69p834]]警察局", en: "The Brotherhood took the [[div_69p834]] police station where he served"}
+      - {when: "2018–2025", kind: post, step: up, line: guard, tier: local, body: mil_jhmg5z, zh: "铁卫团[[div_69p834]]大队大队长，主管城内的拘押", en: "Leader of the Iron Guard's [[div_69p834]] Detachment, in charge of detention in the city"}
+      - {when: "2025–2036", kind: post, step: level, line: prosecution, tier: centre, zh: "誓约检察署检察官，在[[bld_x74h1k]]提起「背誓罪」公诉", en: "Prosecutor at the Prosecutor's Office of the Oath, bringing 'oath-breaking' charges before the [[bld_x74h1k]]"}
+      - {when: "2036.09–今", kind: post, step: up, line: bench, tier: centre, body: div_q7nhd9, zh: "由队长任命为[[bld_x74h1k]]法官，所审案件多出自他待过的检察署", en: "Appointed by the Captain a judge of the [[bld_x74h1k]], where most cases come from his old office"}
     party: {zh: "[[pty_pafnk1]]（2016 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2016)"}
     member_of: [pty_pafnk1]
     faction: {zh: "卫队派", en: "Guard Wing"}
@@ -551,12 +621,16 @@ cards:
       - {body: div_q7nhd9, zh: "军团荣誉法庭法官", en: "Judge of the Legion Court of Honour", since: "2032.03"}
     career:
       - {when: "1984.02", kind: born, zh: "生于[[div_taqb88]]，父亲是小学校长", en: "Born in [[div_taqb88]], the son of a primary-school headmaster"}
-      - {when: "2002–2009", kind: study, zh: "西海岸神学院毕业，主修教会法，未领受神职", en: "Studied canon law at the West Coast Seminary; did not take holy orders"}
-      - {when: "2009–2017", zh: "西海岸神学院教会法讲师", en: "Lecturer in canon law at the West Coast Seminary"}
-      - {when: "2013.01", zh: "在神学院地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the seminary crypt and joined the Brotherhood of the Archangel"}
-      - {when: "2018–2024", zh: "参与起草《军团誓约》的释义和荣誉法庭的「灵魂鉴定」规程", en: "Helped draft the commentary on the Legion Oath and the rules for the Court of Honour's 'examination of the soul'"}
-      - {when: "2024–2032", zh: "[[bld_mmdh6r]]教义科主任，讲授《军团誓约》", en: "Head of the doctrine faculty at [[bld_mmdh6r]], teaching the Legion Oath"}
-      - {when: "2032.03–今", kind: post, body: div_q7nhd9, zh: "[[bld_x74h1k]]法官", en: "Judge of [[bld_x74h1k]]"}
+      - {when: "1990–1996", kind: study, zh: "在父亲主持的[[div_taqb88]]小学读书", en: "Primary school in [[div_taqb88]], under his father as headmaster"}
+      - {when: "1996–1999", kind: study, zh: "[[div_taqb88]]公立中学", en: "The [[div_taqb88]] state secondary school"}
+      - {when: "1999–2002", kind: study, zh: "转入西海岸神学院预备学校，学拉丁文", en: "Moved to the preparatory school of the West Coast Seminary and began Latin"}
+      - {when: "2002–2005", kind: study, zh: "西海岸神学院哲学部", en: "Philosophy at the West Coast Seminary"}
+      - {when: "2005–2009", kind: study, zh: "西海岸神学院主修教会法毕业，未领受神职", en: "Graduated in canon law from the West Coast Seminary; did not take holy orders"}
+      - {when: "2009–2017", kind: post, line: academia, zh: "留校任西海岸神学院教会法讲师，讲婚姻和誓愿", en: "Kept on by the West Coast Seminary as lecturer in canon law, on marriage and vows"}
+      - {when: "2013.01", kind: event, zh: "在神学院地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the seminary crypt and joined the Brotherhood of the Archangel"}
+      - {when: "2018–2024", kind: post, step: level, line: party, tier: centre, body: pty_pafnk1, zh: "在军团总部参与起草《军团誓约》的释义，以及荣誉法庭由司祭为被告作「灵魂鉴定」的规程", en: "At Legion headquarters, helped draft the commentary on the Legion Oath and the rules by which priests carry out the Court of Honour's 'examination of the soul'"}
+      - {when: "2024–2032", kind: post, step: up, line: academia, body: bld_mmdh6r, zh: "[[bld_mmdh6r]]教义科主任，讲授《军团誓约》", en: "Head of the doctrine faculty at the [[bld_mmdh6r]], teaching the Legion Oath"}
+      - {when: "2032.03–今", kind: post, step: up, line: bench, tier: centre, body: div_q7nhd9, zh: "[[bld_x74h1k]]法官，判决书里常引兰杰瓦的讲道", en: "Judge of the [[bld_x74h1k]], whose judgments often quote Ranjeva's sermons"}
     party: {zh: "[[pty_pafnk1]]（2013 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2013)"}
     member_of: [pty_pafnk1]
     faction: {zh: "圣职派", en: "Clerical Wing"}
@@ -581,12 +655,14 @@ cards:
       - {body: div_q7nhd9, zh: "军团荣誉法庭法官", en: "Judge of the Legion Court of Honour", since: "2040.12"}
     career:
       - {when: "1991.03", kind: born, zh: "生于[[div_taqb88]]北门外的衡人街，家里几代做盐和布的边境生意", en: "Born in the Heng quarter outside the north gate of [[div_taqb88]], into a family that had traded salt and cloth across the border for generations"}
+      - {when: "1997–2003", kind: study, zh: "衡人街的小学，上午汉语，下午拉诺瓦语", en: "Primary school in the Heng quarter, Chinese in the morning and Ranovan in the afternoon"}
+      - {when: "2003–2009", kind: study, zh: "进城读[[div_taqb88]]公立中学，每天过北门", en: "The [[div_taqb88]] state secondary school in town, passing through the north gate each day"}
       - {when: "2009–2013", kind: study, zh: "联合共和国国立大学法律系毕业，法学学士", en: "Graduated in law from the United Republic National University (bachelor of laws)"}
-      - {when: "2013–2018", zh: "在[[div_taqb88]]执业律师，代理边境商号的合同纠纷", en: "Practised as a lawyer in [[div_taqb88]], acting for border trading houses in contract disputes"}
-      - {when: "2017.04", zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2018–2034", zh: "[[div_taqb88]]地方法院民事庭法官，按旧共和国法典审理民事纠纷", en: "Civil judge of the [[div_taqb88]] local court, hearing civil disputes under the old republic's codes"}
-      - {when: "2034–2040", zh: "誓约检察署副检察长，主管北部边境的越境案件", en: "Deputy Prosecutor of the Oath, in charge of border-crossing cases on the northern frontier"}
-      - {when: "2040.12–今", kind: post, body: div_q7nhd9, zh: "[[bld_x74h1k]]法官", en: "Judge of [[bld_x74h1k]]"}
+      - {when: "2013–2018", kind: post, line: practice, zh: "在[[div_taqb88]]执业律师，代理边境商号的合同纠纷", en: "Practised as a lawyer in [[div_taqb88]], acting for border trading houses in contract disputes"}
+      - {when: "2017.04", kind: event, zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2018–2034", kind: post, step: level, line: bench, tier: local, zh: "[[div_taqb88]]地方法院民事庭法官，按旧共和国法典审理民事纠纷，十六年没有换过庭", en: "Civil judge of the [[div_taqb88]] local court, hearing disputes under the old republic's codes; sixteen years in the same division"}
+      - {when: "2034–2040", kind: post, step: up, line: prosecution, tier: centre, zh: "分管北部边境的誓约检察署副检察长，起诉在[[poi_3tvdfd]]被拦下的出逃者", en: "Deputy Prosecutor of the Oath for the northern frontier, prosecuting those stopped at the [[poi_3tvdfd]]"}
+      - {when: "2040.12–今", kind: post, step: level, line: bench, tier: centre, body: div_q7nhd9, zh: "[[bld_x74h1k]]法官，五名法官中唯一的衡人", en: "Judge of the [[bld_x74h1k]], the only Heng among the five"}
     party: {zh: "[[pty_pafnk1]]（2017 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2017)"}
     member_of: [pty_pafnk1]
     notes:
@@ -611,19 +687,22 @@ cards:
       - {body: div_q7nhd9, zh: "军团荣誉法庭法官", en: "Judge of the Legion Court of Honour", since: "2043.05"}
     career:
       - {when: "1993.05", kind: born, zh: "生于[[div_a1sa6r]]，父亲是渔船船主", en: "Born in [[div_a1sa6r]], the daughter of a fishing-boat owner"}
+      - {when: "1999–2005", kind: study, zh: "[[div_a1sa6r]]港区小学", en: "Primary school in the port district of [[div_a1sa6r]]"}
+      - {when: "2005–2011", kind: study, zh: "[[div_a1sa6r]]公立中学", en: "The [[div_a1sa6r]] state secondary school"}
       - {when: "2011–2015", kind: study, zh: "联合共和国西海岸师范学院拉诺瓦语文系毕业", en: "Graduated in Ranovan language and literature from the United Republic West Coast Teachers' College"}
-      - {when: "2015–2018", zh: "[[div_a1sa6r]]公立中学语文教师", en: "Teacher of Ranovan at the [[div_a1sa6r]] state secondary school"}
-      - {when: "2016.08", zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2018–2028", zh: "[[pty_pafnk1]]誓约组织部宣誓登记处干事，参与编写入团者的宣誓仪轨", en: "Officer in the oath registration office of the Oath Organisation Department of the [[pty_pafnk1]], helping compose the rite for new members' oaths"}
-      - {when: "2028–2043", zh: "军团元老院元老（殉道者家属代表）；2033 年起兼任军团堡垒妇女会会长", en: "Senator of the Legionary Senate (martyrs' families); from 2033 also president of the Legionary Citadels"}
-      - {when: "2043.05–今", kind: post, body: div_q7nhd9, zh: "[[bld_x74h1k]]法官", en: "Judge of [[bld_x74h1k]]"}
+      - {when: "2015–2018", kind: post, line: school, zh: "[[div_a1sa6r]]公立中学语文教师，教到建国那年", en: "Teacher of Ranovan at the [[div_a1sa6r]] state secondary school until the year the state was founded"}
+      - {when: "2016.08", kind: event, zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2018–2028", kind: post, step: level, line: party, tier: centre, body: pty_pafnk1, zh: "[[pty_pafnk1]]誓约组织部宣誓登记处干事，参与编写入团者的宣誓仪轨", en: "Officer in the oath registration office of the Oath Organisation Department of the [[pty_pafnk1]], helping compose the rite for new members' oaths"}
+      - {when: "2028–2043", kind: post, step: level, line: assembly, tier: centre, body: div_q7nhd9, zh: "军团元老院元老，以殉道者家属代表的身份在席十五年", en: "Senator of the Legionary Senate for fifteen years, among the representatives of martyrs' families"}
+      - {when: "2033–2043", kind: side, line: association, body: org_7b7866, zh: "[[org_7b7866]]会长，殉道者家属的名册由这个会保管；葬礼上由她领唱挽歌", en: "President of the [[org_7b7866]], which keeps the register of martyrs' families; she led the dirges at the funerals"}
+      - {when: "2043.05–今", kind: post, step: level, line: bench, tier: centre, body: div_q7nhd9, zh: "[[bld_x74h1k]]法官；没有学过法律，判决书由书记官起草，她宣读", en: "Judge of the [[bld_x74h1k]]; she never studied law, and reads out judgments the clerks have drafted"}
     party: {zh: "[[pty_pafnk1]]（2016 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2016)"}
     member_of: [pty_pafnk1]
     notes:
       zh: "卡洛索阿·扎菲博洛是[[div_q7nhd9]]军团荣誉法庭的法官，也是法庭里唯一的女性。她是[[div_a1sa6r]]渔船船主的女儿，读师范学院语文系，在首都的中学教语文，2016 年加入兄弟会。建国后她在誓约组织部的宣誓登记处工作十年，参与编写入团者在地宫宣誓的仪轨。2028 年起她以殉道者家属代表的身份在军团元老院任议员十五年，又任军团堡垒妇女会会长，在殉道者的葬礼上领唱挽歌。2043 年由队长任命为法官。她没有学过法律，法庭的判决书由书记官起草，她负责宣读。"
       en: "Kalosoa Zafibolo is a judge of the Legion Court of Honour of [[div_q7nhd9]] and its only woman. A fishing-boat owner's daughter from [[div_a1sa6r]], she studied Ranovan at a teachers' college and taught at a secondary school in the capital, joining the Brotherhood in 2016. After the founding of the state she spent ten years in the oath registration office of the Oath Organisation Department, helping compose the rite by which new members swear in the crypt. From 2028 she sat for fifteen years in the Legionary Senate as a representative of the martyrs' families and became president of the Legionary Citadels, leading the dirges at martyrs' funerals. In 2043 the Captain appointed her a judge. She has no legal training; the court's clerks draft the judgments, and she reads them out."
     honours:
-      - {order: ord_epze0j, years: [2028]}
+      - {order: ord_epze0j, years: [2028], manner: {zh: "家属章", en: "kin's badge"}}
       - {order: ord_a5fh61, years: [2043]}
       - {order: ord_6twr8y, grade: silver, years: [2042]}
       - {order: ord_afb5er, years: [2048]}
@@ -642,13 +721,16 @@ cards:
       - {body: mil_jhmg5z, zh: "铁卫团总指挥", en: "Commander of the Iron Guard", since: "2040.11"}
     career:
       - {when: "1998.09", kind: born, zh: "生于[[div_a1sa6r]]港区，父亲是渔民", en: "Born in the harbour district of [[div_a1sa6r]], the son of a fisherman"}
-      - {when: "2014.10", zh: "十六岁在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath at sixteen in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2017.06–2018.01", zh: "兄弟会港区护卫巢成员，参加[[div_a1sa6r]]港口的战斗", en: "Member of the Brotherhood's harbour guard nest; fought in the battle for the port of [[div_a1sa6r]]"}
-      - {when: "2018–2023", zh: "铁卫团首都大队卫士、护旗手", en: "Guardsman and then standard-bearer of the Iron Guard Capital Detachment"}
-      - {when: "2023–2027", zh: "随志愿军团参加[[cfl_tqpyhf]]，任铁卫团派驻志愿军团的督察组组长", en: "Served in the [[cfl_tqpyhf]] with the volunteer legion as head of the Iron Guard's inspection team attached to it"}
-      - {when: "2027–2034", zh: "铁卫团的队长府警卫队队长", en: "Leader of the Iron Guard's Captain's Residence Guard"}
-      - {when: "2034–2040", zh: "铁卫团副总指挥", en: "Deputy Commander of the Iron Guard"}
-      - {when: "2040.11–今", kind: post, body: mil_jhmg5z, zh: "铁卫团总指挥，掌管队长府、军团元老院和荣誉法庭的警卫及边境检查站的哨兵", en: "Commander of the Iron Guard, in charge of guarding the Captain's Residence, the Legionary Senate and the Court of Honour and of the sentries at the border checkpoints"}
+      - {when: "2004–2010", kind: study, zh: "[[div_a1sa6r]]港区小学", en: "Primary school in the harbour district of [[div_a1sa6r]]"}
+      - {when: "2010–2016", kind: study, zh: "[[div_a1sa6r]]公立中学，最后两年夜里去兄弟会的集会", en: "The [[div_a1sa6r]] state secondary school, going to the Brotherhood's night meetings in his last two years"}
+      - {when: "2014.10", kind: event, zh: "十六岁在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath at sixteen in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2017.06", kind: event, zh: "编入兄弟会港区护卫巢，半年后随这个巢参加[[div_a1sa6r]]港口的战斗", en: "Joined the Brotherhood's harbour guard nest, and half a year later fought with it in the battle for the port of [[div_a1sa6r]]"}
+      - {when: "2018–2020", kind: post, line: guard, tier: local, body: mil_3bm75r, rank: 卫士, zh: "[[mil_3bm75r]]卫士，在港区路口查誓约证", en: "Guardsman in the [[mil_3bm75r]], checking oath cards at the harbour crossings"}
+      - {when: "2020–2023", kind: post, step: up, line: guard, tier: local, body: mil_3bm75r, rank: 护旗手, zh: "[[mil_3bm75r]]护旗手，大殡日走在队列前面", en: "Standard-bearer of the [[mil_3bm75r]], marching at the head of its column on Great Funeral Day"}
+      - {when: "2023–2027", kind: post, step: leap, line: guard, abroad: div_ht80hm, body: mil_qjq0k5, zh: "由护旗手直接出任铁卫团派驻志愿军团的督察组组长，随军在[[cfl_tqpyhf]]的阿拉齐纳牧区", en: "Sent straight from standard-bearer to head the Iron Guard's inspection team with the Volunteer Legion, and was with it in the Alatsina grazing lands in the [[cfl_tqpyhf]]"}
+      - {when: "2027–2034", kind: post, step: up, line: guard, tier: local, body: mil_drpt5c, zh: "[[mil_drpt5c]]队长，掌管队长府、地宫和荣誉法庭的门岗", en: "Leader of the [[mil_drpt5c]], holding the gates of the residence, the crypt and the Court of Honour"}
+      - {when: "2034–2040", kind: post, step: up, line: guard, tier: centre, body: mil_jhmg5z, rank: 副总指挥, zh: "铁卫团副总指挥，在总指挥[[per_d9z780]]之下", en: "Deputy Commander of the Iron Guard, under its Commander, [[per_d9z780]]"}
+      - {when: "2040.11–今", kind: post, step: up, line: guard, tier: centre, body: mil_jhmg5z, rank: 总指挥, zh: "铁卫团总指挥，掌管队长府、军团元老院和荣誉法庭的警卫及边境检查站的哨兵", en: "Commander of the Iron Guard, in charge of guarding the Captain's Residence, the Legionary Senate and the Court of Honour and of the sentries at the border checkpoints"}
     party: {zh: "[[pty_pafnk1]]（2014 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2014)"}
     member_of: [pty_pafnk1]
     faction: {zh: "卫队派", en: "Guard Wing"}
@@ -678,18 +760,25 @@ cards:
       - {body: div_q7nhd9, zh: "殉道者地宫守墓长", en: "Keeper of the Crypt of the Martyrs", since: "2027.01"}
     career:
       - {when: "1976.03", kind: born, zh: "生于[[div_a1sa6r]]，父亲是石匠", en: "Born in [[div_a1sa6r]], the son of a stonemason"}
-      - {when: "1990–1996", zh: "随父亲学石匠手艺，在西海岸神学院做修缮", en: "Learned stonemasonry from his father, doing repairs at the West Coast Seminary"}
-      - {when: "1996–2017", zh: "西海岸神学院石匠兼圣器管理员，看管神学院的地下墓室", en: "Mason and sacristan of the West Coast Seminary, keeping its crypt"}
-      - {when: "2012.11", zh: "为兄弟会的第一次宣誓打开神学院墓室，随后宣誓入会，是创始成员", en: "Opened the seminary crypt for the Brotherhood's first oath, then swore it himself as a founding member"}
-      - {when: "2018–2027", zh: "信仰与殡仪部守墓人，参与在山脊下开凿地宫，凿出创团队长的石龛", en: "Crypt keeper of the Ministry of Faith and Funerals; helped cut the crypt into the ridge and carved the founding Captain's niche"}
-      - {when: "2027.01–今", kind: post, body: div_q7nhd9, zh: "[[bld_2h676g]]守墓长，带领守墓人昼夜看守壁龛前的油灯", en: "Keeper of the Crypt at [[bld_2h676g]], leading the keepers who tend the lamps before the niches day and night"}
+      - {when: "1982–1988", kind: study, zh: "[[div_a1sa6r]]旧城的堂区小学", en: "Parish primary school in the old town of [[div_a1sa6r]]"}
+      - {when: "1988–1990", kind: study, zh: "中学读了两年，十四岁离校", en: "Two years of secondary school; left at fourteen"}
+      - {when: "1990–1996", kind: early, line: manual, zh: "跟父亲学石匠手艺，给西海岸神学院修墙补瓦", en: "Learned stonemasonry from his father, patching walls and roofs at the West Coast Seminary"}
+      - {when: "1996–2017", kind: post, line: manual, zh: "受雇为西海岸神学院的石匠，回廊和院墙归他维修", en: "Taken on by the West Coast Seminary as its mason, keeping up the cloister and the walls"}
+      - {when: "1996–2017", kind: side, line: clergy, zh: "兼神学院的圣器管理员，掌着地下墓室的钥匙", en: "Also the seminary's sacristan, holding the key to its crypt"}
+      - {when: "2012.11", kind: event, zh: "为兄弟会的第一次宣誓打开神学院墓室，随后自己也宣誓，是创始成员", en: "Opened the seminary crypt for the Brotherhood's first oath, then swore it himself as a founding member"}
+      - {when: "2018.01", kind: event, body: bld_2h676g, zh: "在山顶的旧石灰窑里为创团队长凿出石龛", en: "Cut the founding Captain's niche in the old lime kiln on the ridge"}
+      - {when: "2018.01", kind: event, zh: "创团队长的灵柩停放七夜，他轮班持烛守灵", en: "Took his turns, candle in hand, in the seven nights' watch over the founding Captain's coffin"}
+      - {when: "2018–2027", kind: post, step: level, line: social, tier: centre, body: bld_2h676g, zh: "信仰与殡仪部守墓人，参与在山脊下开凿[[bld_2h676g]]的地宫", en: "Crypt keeper of the Ministry of Faith and Funerals, helping to cut the crypt of the [[bld_2h676g]] into the ridge"}
+      - {when: "2018.03", kind: event, body: bld_2h676g, zh: "地宫的第一段甬道开放，供青年宣誓", en: "The first gallery of the crypt was opened for the young to take the oath"}
+      - {when: "2027.01–今", kind: post, step: up, line: social, tier: centre, body: div_q7nhd9, zh: "[[bld_2h676g]]守墓长，带领守墓人昼夜看守壁龛前的油灯", en: "Keeper of the Crypt at the [[bld_2h676g]], leading the keepers who tend the lamps before the niches day and night"}
+      - {when: "2040.10", kind: event, body: bld_2h676g, zh: "第二任队长葬入他看守的地宫", en: "The second Captain was laid in the crypt he keeps"}
+      - {when: "2048", kind: event, body: bld_2h676g, zh: "大殡三十周年，在地宫门口接过游行队伍的第一支蜡烛", en: "At the thirtieth Great Funeral took the procession's first candle at the crypt door"}
     party: {zh: "[[pty_pafnk1]]（2012 年兄弟会创始成员）", en: "[[pty_pafnk1]] (founding member of the Brotherhood, 2012)"}
     member_of: [pty_pafnk1]
     notes:
       zh: "齐伦德里卡·贝拉凯塔是[[div_q7nhd9]]殉道者地宫的守墓长，七十四岁，是兄弟会创始成员中仍在任职的少数人之一。他是[[div_a1sa6r]]石匠的儿子，在西海岸神学院当了二十年石匠和圣器管理员，看管神学院的地下墓室。2012 年 11 月，是他为兄弟会的第一次宣誓打开了墓室。建国后他参与在山脊下开凿地宫，亲手凿出创团队长的石龛，2027 年起任守墓长，带领守墓人昼夜看守数千个壁龛前的油灯。每年殉道者大殡日，他在地宫门口接过游行队伍的第一支蜡烛。人权组织指出，被死亡小队杀害的人的家属不得在地宫点灯。他的双手因常年凿石而关节粗大。"
       en: "Tsirendrika Beraketa is Keeper of the Crypt of the Martyrs of [[div_q7nhd9]]; at seventy-four he is one of the few founding members of the Brotherhood still in office. A stonemason's son from [[div_a1sa6r]], he spent twenty years as mason and sacristan of the West Coast Seminary, keeping its crypt, and in November 2012 it was he who opened the crypt for the Brotherhood's first oath. After the founding of the state he helped cut the crypt into the ridge and carved the founding Captain's niche with his own hands; since 2027 he has been Keeper of the Crypt, leading the keepers who tend the lamps before its thousands of niches day and night. On the Great Funeral of the Martyrs each year he takes the first candle from the procession at the crypt door. Human rights groups note that the families of those killed by the death squads may not light lamps there. His hands are knotted from a lifetime of cutting stone."
     honours:
-      - {order: ord_epze0j, years: [2018]}
       - {order: ord_a5fh61, years: [2018, 2027, 2037]}
       - {order: ord_5b3yje, years: [2040]}
       - {order: ord_25kbm6, years: [2020]}
@@ -708,12 +797,17 @@ cards:
       - {body: org_c8qeb6, zh: "军团合作社总社总管", en: "Steward-General of the Central Union of Legion Co-operatives", since: "2042.06"}
     career:
       - {when: "1989.05", kind: born, zh: "生于[[div_a1sa6r]]，父母在鱼市做批发", en: "Born in [[div_a1sa6r]] to fish-market wholesalers"}
-      - {when: "2007–2017", zh: "接手家里的鱼货批发，向内陆城市贩运咸鱼", en: "Took over the family's fish wholesaling, carrying salt fish to the inland towns"}
-      - {when: "2016.01", zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2018–2026", zh: "[[div_a1sa6r]]渔业合作社主任，在[[bld_0mh5es]]推行渔获定额上交", en: "Head of the [[div_a1sa6r]] Fisheries Cooperative, introducing the catch quotas at [[bld_0mh5es]]"}
-      - {when: "2026–2038", zh: "[[bld_102a2r]]厂长，产品经梅纳瓦利转口", en: "Director of [[bld_102a2r]], whose products are re-exported through Menavaly"}
-      - {when: "2038–2042", zh: "军团合作社总社副总管", en: "Deputy Steward-General of the Central Union of Legion Co-operatives"}
-      - {when: "2042.06–今", kind: post, body: org_c8qeb6, zh: "军团合作社总社总管", en: "Steward-General of the Central Union of Legion Co-operatives"}
+      - {when: "1995–2001", kind: study, zh: "[[div_a1sa6r]]港区小学，天亮前在鱼市帮父母过秤", en: "Primary school in the port district of [[div_a1sa6r]], helping his parents at the market scales before dawn"}
+      - {when: "2001–2004", kind: study, zh: "[[div_a1sa6r]]公立中学初中部", en: "Lower forms of the [[div_a1sa6r]] state secondary school"}
+      - {when: "2004–2007", kind: study, zh: "同校高中部毕业，没有考大学", en: "Upper forms of the same school; did not sit for university"}
+      - {when: "2007–2017", kind: early, line: business, zh: "十八岁接手家里的鱼货批发，向内陆城市贩运咸鱼", en: "Took over the family's fish wholesaling at eighteen, carrying salt fish to the inland towns"}
+      - {when: "2016.01", kind: event, zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2018–2026", kind: post, line: cooperative, body: bld_0mh5es, zh: "[[div_a1sa6r]]渔业合作社主任，在[[bld_0mh5es]]推行渔获定额上交", en: "Head of the [[div_a1sa6r]] Fisheries Cooperative, introducing the catch quotas at the [[bld_0mh5es]]"}
+      - {when: "2019", kind: event, body: org_c8qeb6, zh: "渔业合作社并入新成立的[[org_c8qeb6]]", en: "The Fisheries Cooperative was merged into the new [[org_c8qeb6]]"}
+      - {when: "2026–2038", kind: post, step: level, line: state_enterprise, body: bld_102a2r, zh: "[[bld_102a2r]]厂长，十二年间罐头大部分经梅纳瓦利转口", en: "Director of the [[bld_102a2r]] for twelve years, most of its tins re-exported through Menavaly"}
+      - {when: "2038–2042", kind: post, step: up, line: cooperative, body: org_c8qeb6, zh: "调进[[org_c8qeb6]]机关，任副总管", en: "Moved to the head office of the [[org_c8qeb6]] as Deputy Steward-General"}
+      - {when: "2042.06–今", kind: post, step: up, line: cooperative, body: org_c8qeb6, zh: "[[org_c8qeb6]]总管，掌管全国的收购、渔获和买卖", en: "Steward-General of the [[org_c8qeb6]], running the country's purchasing, its catch and its trade"}
+      - {when: "2049", kind: event, body: org_c8qeb6, zh: "物价上涨而收购价不动，渔民把好鱼藏在船底", en: "Prices rose while the buying price stood still, and fishermen hid the good fish under the boards"}
     party: {zh: "[[pty_pafnk1]]（2016 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2016)"}
     member_of: [pty_pafnk1]
     notes:
@@ -739,12 +833,16 @@ cards:
       - {body: div_q7nhd9, zh: "军团警察总监", en: "Chief of the Legionary Police", since: "2041.02"}
     career:
       - {when: "1994.01", kind: born, zh: "生于[[div_69p834]]，父亲是邮电局的电报员", en: "Born in [[div_69p834]], the son of a telegraph operator at the post office"}
-      - {when: "2012.12", zh: "十八岁在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath at eighteen in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2012–2017", zh: "联合共和国西海岸邮电学校毕业后任[[div_69p834]]邮电局报务员，为兄弟会收集电报和信件", en: "After the United Republic West Coast Posts and Telegraphs School, operator at the [[div_69p834]] post office, gathering telegrams and letters for the Brotherhood"}
-      - {when: "2018–2028", zh: "铁卫团情报科科员、科长，编制「无誓者」和被驱逐神职人员的名单", en: "Officer and then head of the Iron Guard's intelligence section, compiling lists of the 'unsworn' and expelled clergy"}
-      - {when: "2028–2036", zh: "军团警察监听科科长，主管对外国电台和邮件的监控", en: "Head of the interception section of the Legionary Police, monitoring foreign broadcasts and mail"}
-      - {when: "2036–2041", zh: "军团警察副总监，主管对安博哈拉流亡社区的监视", en: "Deputy Chief of the Legionary Police, in charge of watching the exile community in Ambohara"}
-      - {when: "2041.02–今", kind: post, body: div_q7nhd9, zh: "军团警察总监", en: "Chief of the Legionary Police"}
+      - {when: "2000–2006", kind: study, zh: "在[[div_69p834]]读小学", en: "Primary school in [[div_69p834]]"}
+      - {when: "2006–2012", kind: study, zh: "[[div_69p834]]公立中学", en: "The [[div_69p834]] state secondary school"}
+      - {when: "2012.12", kind: event, zh: "十八岁在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath at eighteen in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2012–2014", kind: study, zh: "联合共和国西海岸邮电学校报务科", en: "Telegraphy course at the United Republic West Coast Posts and Telegraphs School"}
+      - {when: "2014–2017", kind: post, line: works, tier: local, zh: "[[div_69p834]]邮电局报务员，为兄弟会收集电报和信件", en: "Operator at the [[div_69p834]] post office, gathering telegrams and letters for the Brotherhood"}
+      - {when: "2018–2023", kind: post, step: level, line: secret, tier: centre, body: mil_jhmg5z, zh: "铁卫团情报科科员，编制「无誓者」和被驱逐神职人员的名单", en: "Officer in the Iron Guard's intelligence section, compiling lists of the 'unsworn' and of expelled clergy"}
+      - {when: "2023–2028", kind: post, step: up, line: secret, tier: centre, body: mil_jhmg5z, zh: "铁卫团情报科科长，许多人的拘押从他科里的名单开始", en: "Head of the Iron Guard's intelligence section, with whose lists many detentions began"}
+      - {when: "2028–2036", kind: post, step: level, line: police, tier: centre, zh: "转入军团警察，任监听科科长，主管对外国电台和邮件的监控", en: "Transferred to the Legionary Police as head of its interception section, monitoring foreign broadcasts and mail"}
+      - {when: "2036–2041", kind: post, step: up, line: police, tier: centre, zh: "军团警察副总监，主管对安博哈拉流亡社区的监视，[[pty_xv398q]]是重点", en: "Deputy Chief of the Legionary Police, in charge of watching the exile community in Ambohara, above all the [[pty_xv398q]]"}
+      - {when: "2041.02–今", kind: post, step: up, line: police, tier: centre, body: div_q7nhd9, zh: "军团警察总监，极少公开露面", en: "Chief of the Legionary Police; he is seldom seen in public"}
     party: {zh: "[[pty_pafnk1]]（2012 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2012)"}
     member_of: [pty_pafnk1]
     faction: {zh: "卫队派", en: "Guard Wing"}
@@ -771,12 +869,17 @@ cards:
       - {body: org_a8tyad, zh: "军团国家银行行长", en: "Governor of the Legion State Bank", since: "2042.10"}
     career:
       - {when: "1992.10", kind: born, zh: "生于[[div_taqb88]]，父亲是新教小学的校长", en: "Born in [[div_taqb88]], the son of the headmaster of a Protestant primary school"}
+      - {when: "1998–2004", kind: study, zh: "在[[div_taqb88]]读小学", en: "Primary school in [[div_taqb88]]"}
+      - {when: "2004–2010", kind: study, zh: "[[div_taqb88]]公立中学毕业", en: "Finished at the [[div_taqb88]] state secondary school"}
       - {when: "2010–2014", kind: study, zh: "联合共和国国立大学经济系毕业，经济学学士", en: "Graduated in economics from the United Republic National University (bachelor's)"}
-      - {when: "2014–2017", zh: "联合共和国中央银行西海岸分行信贷科科员", en: "Credit officer at the West Coast branch of the United Republic Central Bank"}
-      - {when: "2018.05", zh: "在[[bld_2h676g]]地宫宣誓，加入[[pty_pafnk1]]", en: "Took the oath in the crypt of [[bld_2h676g]] and joined the [[pty_pafnk1]]"}
-      - {when: "2019–2032", zh: "参与筹建[[bld_cmkwgs]]和发行军团拉罗，此后任发行处处长、外汇处处长", en: "Helped set up [[bld_cmkwgs]] and issue the Legion laro, then headed its issue and foreign exchange divisions"}
-      - {when: "2032–2042", zh: "[[bld_cmkwgs]]副行长", en: "Deputy Governor of [[bld_cmkwgs]]"}
-      - {when: "2042.10–今", kind: post, body: org_a8tyad, zh: "[[bld_cmkwgs]]行长", en: "Governor of [[bld_cmkwgs]]"}
+      - {when: "2014–2017", kind: post, line: finance, tier: local, zh: "联合共和国中央银行西海岸分行信贷科科员，查核沿海各银行的信贷报表", en: "Credit officer at the West Coast branch of the United Republic Central Bank, checking the credit returns of the coast's banks"}
+      - {when: "2017–2019", kind: idle, zh: "[[cfl_j7k475]]后央行分行关门，没有工作", en: "Out of work after the [[cfl_j7k475]], when the central bank's branch closed"}
+      - {when: "2018.05", kind: event, body: pty_pafnk1, zh: "公务员必须宣誓；在[[bld_2h676g]]地宫宣誓，加入[[pty_pafnk1]]", en: "With the oath now required for public service, swore it in the crypt of the [[bld_2h676g]] and joined the [[pty_pafnk1]]"}
+      - {when: "2019–2022", kind: post, step: level, line: finance, tier: centre, body: org_a8tyad, zh: "参与筹建[[bld_cmkwgs]]，清点从旧央行分得的黄金，发行军团拉罗", en: "Helped set up the [[bld_cmkwgs]], counting the gold received from the old central bank and issuing the Legion laro"}
+      - {when: "2022–2027", kind: post, step: up, line: finance, tier: centre, body: org_a8tyad, zh: "[[bld_cmkwgs]]发行处处长", en: "Head of the issue division of the [[bld_cmkwgs]], which prints and withdraws the laro"}
+      - {when: "2027–2032", kind: post, step: level, line: finance, tier: centre, body: org_a8tyad, zh: "[[bld_cmkwgs]]外汇处处长，款项几乎都经梅纳瓦利的银行", en: "Head of the foreign exchange division of the [[bld_cmkwgs]], nearly all of whose payments went through banks in Menavaly"}
+      - {when: "2032–2042", kind: post, step: up, line: finance, tier: centre, body: org_a8tyad, zh: "[[bld_cmkwgs]]副行长，在这个位置上十年", en: "Deputy Governor of the [[bld_cmkwgs]], a post he held for ten years"}
+      - {when: "2042.10–今", kind: post, step: up, line: finance, tier: centre, body: org_a8tyad, zh: "[[bld_cmkwgs]]行长；利率和汇率要报财政与合作社部和队长批准", en: "Governor of the [[bld_cmkwgs]]; its interest and exchange rates need the approval of the Ministry of Finance and Cooperatives and of the Captain"}
     party: {zh: "[[pty_pafnk1]]（2018 年宣誓）", en: "[[pty_pafnk1]] (sworn 2018)"}
     member_of: [pty_pafnk1]
     notes:
@@ -803,14 +906,19 @@ cards:
       - {body: mil_7pyr3q, zh: "民族军团军总司令", en: "Commander-in-Chief of the National Legionary Army", since: "2042.03"}
     career:
       - {when: "1995.06", kind: born, zh: "生于[[div_taqb88]]，父亲是瘤牛贩子", en: "Born in [[div_taqb88]], the son of a zebu dealer"}
-      - {when: "2013.07", zh: "十八岁在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath at eighteen in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2017.09–2018.01", zh: "参加兄弟会夺取[[div_taqb88]]和[[div_a1sa6r]]港口的战斗", en: "Fought in the Brotherhood's taking of [[div_taqb88]] and the port of [[div_a1sa6r]]"}
-      - {when: "2018–2023", zh: "民族军团军步兵第一大队兰杰瓦旗第三巢巢长、兰杰瓦旗旗长", en: "Nest leader of the 3rd Nest and then banner leader of the Ranjeva Banner, 1st Infantry Battalion, National Legionary Army"}
-      - {when: "2023–2025", zh: "随第一批志愿军团参加[[cfl_tqpyhf]]，任旗长，2025 年负伤", en: "Banner leader in the first volunteer legion in the [[cfl_tqpyhf]]; wounded in 2025"}
-      - {when: "2025–2032", zh: "民族军团军步兵第二大队营旗长，驻[[div_69p834]]兵营，负责南部边境防务", en: "Battalion banner leader of the 2nd Infantry Battalion of the Legionary Army, at the [[div_69p834]] barracks, responsible for the southern border"}
-      - {when: "2032–2037", zh: "志愿军团营旗长，轮换派往[[cfl_tqpyhf]]", en: "Battalion banner leader of the volunteer legion on rotation to the [[cfl_tqpyhf]]"}
-      - {when: "2037–2042", zh: "民族军团军参谋长，主持[[poi_e3bf99]]的预备役集训", en: "Chief of Staff of the Legionary Army, running reserve training at the [[poi_e3bf99]]"}
-      - {when: "2042.03–今", kind: post, body: mil_7pyr3q, zh: "民族军团军总司令", en: "Commander-in-Chief of the National Legionary Army"}
+      - {when: "2001–2007", kind: study, zh: "[[div_taqb88]]的小学", en: "Primary school in [[div_taqb88]]"}
+      - {when: "2007–2013", kind: study, zh: "[[div_taqb88]]公立中学", en: "The [[div_taqb88]] state secondary school"}
+      - {when: "2013.07", kind: event, zh: "十八岁在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath at eighteen in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2017.09", kind: event, zh: "参加兄弟会夺取[[div_taqb88]]的战斗", en: "Fought in the Brotherhood's taking of [[div_taqb88]]"}
+      - {when: "2018.01", kind: event, zh: "随兄弟会南下，参加[[div_a1sa6r]]港口的战斗", en: "Went down to the coast with the Brotherhood and fought in the battle for the port of [[div_a1sa6r]]"}
+      - {when: "2018–2020", kind: post, line: command, tier: local, body: mil_46e6bv, rank: 巢长, zh: "[[mil_46e6bv]]第三巢巢长", en: "Nest leader of the 3rd Nest, [[mil_46e6bv]]"}
+      - {when: "2020–2023", kind: post, step: up, line: command, tier: local, body: mil_46e6bv, rank: 旗长, zh: "接掌整个[[mil_46e6bv]]，任旗长", en: "Banner leader of the whole [[mil_46e6bv]]"}
+      - {when: "2023–2025", kind: post, step: level, line: command, abroad: div_ht80hm, body: mil_qjq0k5, zh: "随第一批志愿军团参加[[cfl_tqpyhf]]，在阿拉齐纳牧区任旗长", en: "Banner leader in the first Volunteer Legion in the [[cfl_tqpyhf]], in the Alatsina grazing lands"}
+      - {when: "2025", kind: sick, zh: "右腿在南方负伤，运回国内医治，此后略跛", en: "Wounded in the right leg in the south and shipped home for treatment; he has limped slightly since"}
+      - {when: "2025–2032", kind: post, step: leap, line: command, tier: local, body: mil_2aa0mb, rank: 营旗长, zh: "伤愈后任[[mil_2aa0mb]]营旗长，时年三十岁，负责南部边境防务", en: "On recovery took over the [[mil_2aa0mb]] as battalion banner leader at thirty, responsible for the southern border"}
+      - {when: "2032–2037", kind: post, step: level, line: command, tier: local, body: mil_qjq0k5, zh: "志愿军团营旗长，两次带队轮换去[[cfl_tqpyhf]]", en: "Battalion banner leader of the Volunteer Legion, twice taking it out on rotation to the [[cfl_tqpyhf]]"}
+      - {when: "2037–2042", kind: post, step: up, line: command, tier: centre, body: mil_7pyr3q, zh: "民族军团军参谋长，主持[[poi_e3bf99]]的预备役集训", en: "Chief of Staff of the National Legionary Army, running reserve training at the [[poi_e3bf99]]"}
+      - {when: "2042.03–今", kind: post, step: up, line: command, tier: centre, body: mil_7pyr3q, rank: 佳音司令, zh: "民族军团军总司令，统领现役各大队和全体宣誓军团员编成的预备役", en: "Commander-in-Chief of the National Legionary Army, over its active battalions and a reserve made up of every sworn legionary"}
     party: {zh: "[[pty_pafnk1]]（2013 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2013)"}
     member_of: [pty_pafnk1]
     notes:
@@ -840,12 +948,14 @@ cards:
       - {body: div_q7nhd9, zh: "誓约检察署誓约检察长", en: "Prosecutor of the Oath, Prosecutor's Office of the Oath", since: "2040.12"}
     career:
       - {when: "1993.02", kind: born, zh: "生于[[div_a1sa6r]]，父亲是旧共和国的税务官", en: "Born in [[div_a1sa6r]], the son of a tax officer of the old republic"}
+      - {when: "1999–2005", kind: study, zh: "[[div_a1sa6r]]的小学", en: "Primary school in [[div_a1sa6r]]"}
+      - {when: "2005–2011", kind: study, zh: "[[div_a1sa6r]]公立中学", en: "The [[div_a1sa6r]] state secondary school"}
       - {when: "2011–2015", kind: study, zh: "联合共和国国立大学法律系毕业，法学学士", en: "Graduated in law from the United Republic National University (bachelor of laws)"}
-      - {when: "2015–2017", zh: "联合共和国[[div_a1sa6r]]检察院助理检察官", en: "Assistant prosecutor at the United Republic's [[div_a1sa6r]] prosecutor's office"}
-      - {when: "2015.09", zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
-      - {when: "2018–2029", zh: "誓约检察署检察官，在荣誉法庭提起「背誓罪」公诉", en: "Prosecutor at the Prosecutor's Office of the Oath, bringing 'oath-breaking' charges before the Court of Honour"}
-      - {when: "2029–2040", zh: "誓约检察署副检察长，主管首都和南部的案件", en: "Deputy Prosecutor of the Oath, in charge of cases from the capital and the south"}
-      - {when: "2040.12–今", kind: post, body: div_q7nhd9, zh: "誓约检察长", en: "Prosecutor of the Oath"}
+      - {when: "2015–2017", kind: post, line: prosecution, tier: local, zh: "联合共和国[[div_a1sa6r]]检察院助理检察官，写起诉书初稿", en: "Assistant prosecutor at the United Republic's [[div_a1sa6r]] prosecutor's office, drafting indictments"}
+      - {when: "2015.09", kind: event, zh: "在西海岸神学院的地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the crypt of the West Coast Seminary and joined the Brotherhood of the Archangel"}
+      - {when: "2018–2029", kind: post, step: up, line: prosecution, tier: centre, zh: "誓约检察署第一批检察官之一，在[[bld_x74h1k]]提起「背誓罪」公诉", en: "One of the first prosecutors of the Prosecutor's Office of the Oath, bringing 'oath-breaking' charges before the [[bld_x74h1k]]"}
+      - {when: "2029–2040", kind: post, step: up, line: prosecution, tier: centre, zh: "分管首都和南部案件的誓约检察署副检察长", en: "Deputy Prosecutor of the Oath for cases from the capital and the south"}
+      - {when: "2040.12–今", kind: post, step: up, line: prosecution, tier: centre, body: div_q7nhd9, zh: "由新任队长任命为誓约检察长；[[pty_xv398q]]的成员由检察署缺席起诉", en: "Appointed Prosecutor of the Oath by the new Captain; his office prosecutes members of the [[pty_xv398q]] in their absence"}
     party: {zh: "[[pty_pafnk1]]（2015 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2015)"}
     member_of: [pty_pafnk1]
     faction: {zh: "卫队派", en: "Guard Wing"}
@@ -871,17 +981,21 @@ cards:
     posts:
       - {body: div_q7nhd9, zh: "誓约登记院掌誓官", en: "Keeper of Oaths, Registry of Oaths", since: "2042.04"}
     career:
-      - {when: "2001.12", kind: born, zh: "生于[[div_a1sa6r]]，父亲是兄弟会早期成员，在港口战斗中阵亡", en: "Born in [[div_a1sa6r]]; her father, an early member of the Brotherhood, was killed in the fighting at the port"}
-      - {when: "2018.05", zh: "十六岁在新落成的[[bld_2h676g]]地宫手持蜡烛宣誓，是第一批在地宫宣誓的青年", en: "Took the oath by candlelight at sixteen in the newly finished crypt of [[bld_2h676g]], among the first young people to swear there"}
-      - {when: "2019–2023", kind: study, zh: "[[bld_mmdh6r]]文书与档案科毕业", en: "Graduated from the records and archives course of [[bld_mmdh6r]]"}
-      - {when: "2023–2032", zh: "[[bld_yqa000]]宣誓登记处文书、科长，管理地下档案室的誓词和亡名登记", en: "Clerk and then section head in the oath registry at [[bld_yqa000]], keeping the oaths and death-name entries in the basement archive"}
-      - {when: "2032–2042", zh: "誓约登记院副掌誓官", en: "Deputy Keeper of Oaths at the Registry of Oaths"}
-      - {when: "2042.04–今", kind: post, body: div_q7nhd9, zh: "誓约登记院掌誓官", en: "Keeper of Oaths at the Registry of Oaths"}
+      - {when: "2001.12", kind: born, zh: "生于[[div_a1sa6r]]，父亲后来是兄弟会的早期成员", en: "Born in [[div_a1sa6r]]; her father was later an early member of the Brotherhood"}
+      - {when: "2007–2013", kind: study, zh: "在[[div_a1sa6r]]读小学，毕业后考进公立中学", en: "Primary school in [[div_a1sa6r]], and from there a place at the state secondary school"}
+      - {when: "2013–2019", kind: study, zh: "[[div_a1sa6r]]公立中学", en: "The [[div_a1sa6r]] state secondary school"}
+      - {when: "2018.01", kind: event, zh: "父亲在港口的战斗中阵亡，被列为殉道者", en: "Her father was killed in the battle for the port and listed as a martyr"}
+      - {when: "2018.05", kind: event, body: pty_pafnk1, zh: "十六岁在新开放的[[bld_2h676g]]地宫手持蜡烛宣誓，加入[[pty_pafnk1]]，是第一批在地宫宣誓的青年", en: "Took the oath by candlelight at sixteen in the newly opened crypt of the [[bld_2h676g]] and joined the [[pty_pafnk1]], among the first young people to swear there"}
+      - {when: "2019–2023", kind: study, body: bld_mmdh6r, zh: "[[bld_mmdh6r]]文书与档案科毕业", en: "Graduated from the records and archives course of the [[bld_mmdh6r]]"}
+      - {when: "2023–2028", kind: post, line: party, tier: centre, body: pty_pafnk1, zh: "[[bld_yqa000]]宣誓登记处文书，在地下档案室登记亡名", en: "Clerk in the oath registry at [[bld_yqa000]], entering death names in the basement archive"}
+      - {when: "2028–2032", kind: post, step: up, line: party, tier: centre, body: pty_pafnk1, zh: "[[bld_yqa000]]宣誓登记处科长，管理全部誓词原件", en: "Section head in the oath registry at [[bld_yqa000]], in charge of all the original oaths"}
+      - {when: "2032–2042", kind: post, step: up, line: interior, tier: centre, zh: "誓约登记院副掌誓官，向内务部提供签发誓约证的名册", en: "Deputy Keeper of Oaths at the Registry of Oaths, supplying the Ministry of Internal Affairs with the rolls from which oath cards are issued"}
+      - {when: "2042.04–今", kind: post, step: up, line: interior, tier: centre, body: div_q7nhd9, zh: "誓约登记院掌誓官，每年大殡日要宣读的亡名由她亲手抄写", en: "Keeper of Oaths at the Registry of Oaths; she copies out by hand the death names to be read on each Great Funeral Day"}
     party: {zh: "[[pty_pafnk1]]（2018 年宣誓）", en: "[[pty_pafnk1]] (sworn 2018)"}
     member_of: [pty_pafnk1]
     notes:
-      zh: "卡洛蒂亚娜·拉哈里沃拉齐奥里是[[div_q7nhd9]]誓约登记院的掌誓官，保管全国每一名军团员的誓词和亡名登记。她生在[[div_a1sa6r]]，父亲是兄弟会的早期成员，在港口的战斗中阵亡。2018 年 5 月她刚满十六岁，在新落成的地宫中宣誓，是第一批在地宫宣誓的青年。她读军团学院的文书与档案科，此后在绿屋的宣誓登记处工作九年，2032 年任副掌誓官，2042 年任掌誓官。登记院与守夜教会的司祭一同为十六岁的青年登记亡名，并向内务部提供签发誓约证的名册；名册上没有名字的人被视为「无誓者」。她亲手抄写每年殉道者大殡日要宣读的亡名名单。"
-      en: "Kalotiana Raharivolatsiory is Keeper of Oaths at the Registry of Oaths of [[div_q7nhd9]], custodian of the oath and death-name entry of every legionary in the country. She was born in [[div_a1sa6r]]; her father, an early member of the Brotherhood, was killed in the fighting at the port. In May 2018, just sixteen, she swore in the newly finished crypt, among the first young people to do so. She studied records and archives at the Legion Academy, worked nine years in the oath registry at the Green House, became deputy keeper in 2032 and keeper in 2042. With the priests of the Church of the Vigil, the Registry records the death names of sixteen-year-olds and supplies the Interior Ministry with the rolls from which oath cards are issued; anyone not on the rolls counts as 'unsworn'. She copies out by hand the list of death names read on the Great Funeral of the Martyrs each year."
+      zh: "卡洛蒂亚娜·拉哈里沃拉齐奥里是[[div_q7nhd9]]誓约登记院的掌誓官，保管全国每一名军团员的誓词和亡名登记。她生在[[div_a1sa6r]]，父亲是兄弟会的早期成员，在港口的战斗中阵亡。2018 年 5 月她刚满十六岁，在新开放的地宫中宣誓，是第一批在地宫宣誓的青年。她读军团学院的文书与档案科，此后在绿屋的宣誓登记处工作九年，2032 年任副掌誓官，2042 年任掌誓官。登记院与守夜教会的司祭一同为十六岁的青年登记亡名，并向内务部提供签发誓约证的名册；名册上没有名字的人被视为「无誓者」。她亲手抄写每年殉道者大殡日要宣读的亡名名单。"
+      en: "Kalotiana Raharivolatsiory is Keeper of Oaths at the Registry of Oaths of [[div_q7nhd9]], custodian of the oath and death-name entry of every legionary in the country. She was born in [[div_a1sa6r]]; her father, an early member of the Brotherhood, was killed in the fighting at the port. In May 2018, just sixteen, she swore in the newly opened crypt, among the first young people to do so. She studied records and archives at the Legion Academy, worked nine years in the oath registry at the Green House, became deputy keeper in 2032 and keeper in 2042. With the priests of the Church of the Vigil, the Registry records the death names of sixteen-year-olds and supplies the Interior Ministry with the rolls from which oath cards are issued; anyone not on the rolls counts as 'unsworn'. She copies out by hand the list of death names read on the Great Funeral of the Martyrs each year."
     honours:
       - {order: ord_r6sd1f, grade: third_class, years: [2045]}
       - {order: ord_a5fh61, years: [2042]}
@@ -901,13 +1015,19 @@ cards:
       - {body: pty_xv398q, zh: "[[pty_xv398q]]主席", en: "Chair of the [[pty_xv398q]]", since: "2042.05"}
     career:
       - {when: "1990.08", kind: born, zh: "生于[[div_taqb88]]一个天主教家庭，父亲是药剂师", en: "Born into a Catholic family in [[div_taqb88]]; her father was a pharmacist"}
+      - {when: "1996–2002", kind: study, zh: "[[div_taqb88]]天主教堂区小学", en: "Catholic parish primary school in [[div_taqb88]]"}
+      - {when: "2002–2008", kind: study, zh: "[[div_taqb88]]公立中学", en: "The [[div_taqb88]] state secondary school"}
       - {when: "2008–2012", kind: study, zh: "联合共和国国立大学法律系毕业，法学学士", en: "Graduated in law from the United Republic National University (bachelor of laws)"}
-      - {when: "2013–2018", zh: "在[[div_taqb88]]执业律师，代理土地和继承案件", en: "Practised as a lawyer in [[div_taqb88]], handling land and inheritance cases"}
-      - {when: "2018–2029", zh: "拒绝宣誓，仍在旧共和国时期的地方法院执业，并在[[bld_x74h1k]]为被告辩护，直到被吊销执照", en: "Refused the oath; went on practising before the local courts of the old republic and defended the accused before [[bld_x74h1k]] until her licence was revoked"}
-      - {when: "2029", zh: "被驱逐出境，流亡安博哈拉", en: "Expelled from the country; went into exile in Ambohara"}
-      - {when: "2029–2038", zh: "在安博哈拉的流亡者教会救济会主持法律援助，为出逃的「无誓者」办理难民登记", en: "Ran legal aid for the exiles' church relief society in Ambohara, registering the 'unsworn' who had fled as refugees"}
-      - {when: "2038–2042", zh: "救济会改组为[[pty_xv398q]]，任执行委员会委员、证词与人权部主任", en: "When the relief society became the [[pty_xv398q]], member of its Executive Board and director of its Testimony and Human Rights Department"}
-      - {when: "2042.05–今", kind: post, body: pty_xv398q, zh: "[[pty_xv398q]]主席", en: "Chair of the [[pty_xv398q]]"}
+      - {when: "2013–2018", kind: post, line: practice, zh: "在[[div_taqb88]]开业当律师，代理土地和继承案件", en: "Set up as a lawyer in [[div_taqb88]], handling land and inheritance cases"}
+      - {when: "2018", kind: event, zh: "拒绝宣誓，被登记为「无誓者」", en: "Refused the oath and was registered as one of the 'unsworn'"}
+      - {when: "2018–2029", kind: post, step: level, line: practice, zh: "仍在旧共和国时期的地方法院执业，并到[[bld_x74h1k]]为被告辩护", en: "Went on practising before the local courts of the old republic, and defended the accused before the [[bld_x74h1k]]"}
+      - {when: "2029", kind: removed, zh: "被吊销律师执照", en: "Her licence to practise was revoked"}
+      - {when: "2029–今", kind: exile, abroad: div_mj41d0, zh: "同年被驱逐出境，流亡[[div_mj41d0]]", en: "Expelled from the country the same year; in exile in the [[div_mj41d0]] since"}
+      - {when: "2029–2038", kind: post, step: level, line: association, abroad: div_mj41d0, zh: "在流亡者教会救济会主持法律援助", en: "Ran legal aid for the exiles' church relief society"}
+      - {when: "2038", kind: event, body: pty_xv398q, zh: "救济会改组为[[pty_xv398q]]，当选执行委员会委员", en: "The relief society became the [[pty_xv398q]], and she was elected to its Executive Board"}
+      - {when: "2038–2042", kind: post, step: up, line: party, abroad: div_mj41d0, body: pty_xv398q, zh: "[[pty_xv398q]]证词与人权部主任，收集死亡小队受害者家属的证词", en: "Director of the Testimony and Human Rights Department of the [[pty_xv398q]], taking statements from the families of the death squads' victims"}
+      - {when: "2042.05", kind: event, body: pty_xv398q, zh: "在代表大会上当选[[pty_xv398q]]主席", en: "Elected chair of the [[pty_xv398q]] by its congress"}
+      - {when: "2042.05–今", kind: post, step: up, line: party, abroad: div_mj41d0, body: pty_xv398q, zh: "[[pty_xv398q]]主席，坚持非暴力；誓约检察署在国内对她缺席起诉", en: "Chair of the [[pty_xv398q]], holding it to non-violence; at home the Prosecutor's Office of the Oath has charged her in her absence"}
     party: {zh: "[[pty_xv398q]]（2038 年创始成员）", en: "[[pty_xv398q]] (founding member, 2038)"}
     member_of: [pty_xv398q]
     notes:
@@ -929,13 +1049,16 @@ cards:
       - {body: div_q7nhd9, zh: "军团元老院元老（守夜教会司祭席）", en: "Senator of the Legionary Senate (priests of the Church of the Vigil)", since: "2039"}
     career:
       - {when: "1993.04", kind: born, zh: "生于[[div_69p834]]，父亲是水泥厂的会计，母亲在教堂唱诗班", en: "Born in [[div_69p834]]; his father was an accountant at the cement works, his mother sang in the church choir"}
-      - {when: "2011–2017", zh: "就读西海岸神学院，听坦特利·兰杰瓦的教会史课", en: "Studied at the West Coast Seminary, attending Tantely Ranjeva's lectures in church history"}
-      - {when: "2014.03", zh: "在神学院地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the seminary crypt and joined the Brotherhood of the Archangel"}
-      - {when: "2018", zh: "大分裂后随兄弟会的神父脱离天主教会，在[[org_g06r36]]领受司祭圣职", en: "After the Sundering left the Catholic Church with the Brotherhood's priests and was ordained a priest of the [[org_g06r36]]"}
-      - {when: "2018–2029", zh: "[[bld_q1n929]]司祭，主持殉道者的安魂弥撒和葬礼", en: "Priest at [[bld_q1n929]], celebrating requiem Masses and funerals for the martyrs"}
-      - {when: "2029–2039", zh: "白石墓园专职司祭，主持志愿军团在[[cfl_tqpyhf]]中阵亡者的葬礼，为志愿军团祝福出征", en: "Chaplain of the White Stone Cemetery, burying the volunteer legionaries killed in the [[cfl_tqpyhf]] and blessing the volunteer legions before they left"}
-      - {when: "2039–2044", zh: "[[bld_q1n929]]主任司祭，军团元老院元老（守夜教会司祭席）", en: "Rector of [[bld_q1n929]] and a senator of the Legionary Senate (priests of the Church of the Vigil)"}
-      - {when: "2044.04–今", kind: post, body: org_g06r36, zh: "[[org_g06r36]]大司祭", en: "Archpriest of the [[org_g06r36]]"}
+      - {when: "1999–2005", kind: study, zh: "[[div_69p834]]天主教堂区小学", en: "Catholic parish primary school in [[div_69p834]]"}
+      - {when: "2005–2011", kind: study, zh: "[[div_69p834]]公立中学毕业", en: "Finished at the [[div_69p834]] state secondary school"}
+      - {when: "2011–2017", kind: study, zh: "就读西海岸神学院，听坦特利·兰杰瓦的教会史课", en: "Studied at the West Coast Seminary, attending Tantely Ranjeva's lectures in church history"}
+      - {when: "2014.03", kind: event, zh: "在神学院地下墓室宣誓，加入大天使兄弟会", en: "Took the oath in the seminary crypt and joined the Brotherhood of the Archangel"}
+      - {when: "2018", kind: event, body: org_g06r36, zh: "随兄弟会的神父脱离天主教会，在[[org_g06r36]]领受司祭圣职", en: "Left the Catholic Church with the Brotherhood's priests and was ordained a priest of the [[org_g06r36]]"}
+      - {when: "2018–2029", kind: post, line: clergy, body: bld_q1n929, zh: "[[bld_q1n929]]司祭，主持殉道者的安魂弥撒和葬礼", en: "Priest at the [[bld_q1n929]], celebrating requiem Masses and funerals for the martyrs"}
+      - {when: "2029–2039", kind: post, step: level, line: clergy, body: poi_m6p48e, zh: "[[poi_m6p48e]]专职司祭，主持志愿军团在[[cfl_tqpyhf]]中阵亡者的葬礼，并为出征的营旗祝福", en: "Chaplain of the [[poi_m6p48e]], burying the volunteer legionaries killed in the [[cfl_tqpyhf]] and blessing the battalions before they left"}
+      - {when: "2039–今", kind: post, step: level, line: assembly, tier: centre, body: div_q7nhd9, zh: "军团元老院元老，占守夜教会六个司祭席之一", en: "Senator of the Legionary Senate, in one of the six seats kept for priests of the Church of the Vigil"}
+      - {when: "2039–2044", kind: post, step: up, line: clergy, body: bld_q1n929, zh: "回到[[bld_q1n929]]任主任司祭", en: "Returned to the [[bld_q1n929]] as its rector"}
+      - {when: "2044.04–今", kind: post, step: up, line: clergy, body: org_g06r36, zh: "[[org_g06r36]]大司祭；主张教会的教义高于军团的命令", en: "Archpriest of the [[org_g06r36]]; he holds that the church's teaching stands above the Legion's orders"}
     party: {zh: "[[pty_pafnk1]]（2014 年入兄弟会）", en: "[[pty_pafnk1]] (joined the Brotherhood in 2014)"}
     member_of: [pty_pafnk1]
     faction: {zh: "圣职派", en: "Clerical Wing"}
@@ -943,7 +1066,6 @@ cards:
       zh: "曼贾韦洛·瓦特拉尼是[[org_g06r36]]的大司祭，教会约有六成二的居民为信徒。他是[[div_69p834]]水泥厂会计的儿子，原是兰杰瓦神学院里的学生，2014 年在神学院墓室宣誓加入兄弟会；大分裂时他随兄弟会的神父一起脱离原来的教会，2018 年在守夜教会领受司祭圣职。此后他在守夜主教座堂主持殉道者的安魂弥撒十一年，又在[[div_69p834]]的白石墓园主持南线冲突阵亡者的葬礼十年，主持过的殉道者葬礼数以百计，并为志愿军团祝福出征。2044 年他任大司祭。圣约同盟各国的主流教会把守夜教会的教义谴责为异端，人权组织记录了教会司祭在荣誉审判中为被告作「灵魂鉴定」。他属于圣职派，主张教会的教义高于军团的命令。"
       en: "Manjavelo Vatrany is Archpriest of the [[org_g06r36]], to which some 62% of the people belong. The son of an accountant at the [[div_69p834]] cement works, he was a student at Ranjeva's seminary and swore the Brotherhood's oath in its crypt in 2014; at the Sundering he left his old church with the Brotherhood's priests and in 2018 was ordained a priest of the Church of the Vigil. He then spent eleven years celebrating the martyrs' requiems at the Vigil cathedral and ten as chaplain of the White Stone Cemetery at [[div_69p834]], burying the dead of the Southern Front conflict; he has led hundreds of martyrs' funerals and blessed the volunteer legions before they left. He became Archpriest in 2044. The mainline churches of the Covenant League condemn the church's teaching as heresy, and human rights groups record its priests conducting 'examinations of the soul' of the accused in honour trials. He belongs to the Clerical Wing, which holds the church's teaching above the Legion's orders."
     honours:
-      - {order: ord_epze0j, years: [2044]}
       - {order: ord_r6sd1f, grade: second_class, years: [2047]}
       - {order: ord_a5fh61, years: [2029, 2044]}
       - {order: ord_5b3yje, years: [2044]}

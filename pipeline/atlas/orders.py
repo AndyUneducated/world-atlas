@@ -282,7 +282,7 @@ def honour_errors(world, entities: dict) -> list[str]:
     - Each year is from the order's establishment on (known debt: award_before_established), one of the order's
       `award_years` where it is given only on set occasions (a bar's year too), not after the
       holder's death unless the record says `posthumous`, and not after the atlas's present; the years are in order and none twice (so ×N is the number
-      of years, by construction). An honour gives its year. Known debt: honour_without_year.
+      of years, by construction), and no two rows of one card give the same order in the same grade for the same year (M320). An honour gives its year. Known debt: honour_without_year.
     The order's own record: its grades have keys, each once; `abroad` holds the order's own name (the link stands
     where the name does); `award_years` are in order, from its establishment to the present."""
     from .people import NOW, _year  # noqa: PLC0415
@@ -313,8 +313,14 @@ def honour_errors(world, entities: dict) -> list[str]:
     for kind, rec in _holders(world):
         hid, state = rec.get("id"), rec.get("state")
         died = _year(rec["died"]["date"]) if isinstance((rec.get("died") or {}).get("date"), str) and re.match(r"\d{4}", rec["died"]["date"]) else None
+        given: dict[tuple, dict[int, int]] = {}  # (order, grade) → year → the row that gives it
         for i, h in enumerate(rec.get("honours") or []):
             at = f"{hid} honours[{i}]"
+            if isinstance(h, dict) and "order" in h:
+                for y in [y for y in h.get("years") or [] if type(y) is int]:
+                    first = given.setdefault((h["order"], h.get("grade")), {}).setdefault(y, i)
+                    if first != i:
+                        out.append(f"{at}: {h['order']} is given for {y} here and in honours[{first}]: one conferral is one year of one row")
             if not isinstance(h, dict) or ("order" in h) == ("name" in h):
                 out.append(f"{at}: an honour names its order (`order: ord_…`) or, where the honour has no card, gives its `name: {{zh, en}}`: one of the two")
                 continue

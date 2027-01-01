@@ -90,10 +90,16 @@ WHAT IS SETTLED and your career must agree with:
   member of parliament since 2039 who became minister in 2047 was a member first: that entry is a post). The rows
   decide, not you. These do not count toward your `side` number. In a force, a party
   or an organisation, no other full post starts after the one the card holds there now;
-- every honour year: at or after the first job, and never strictly inside a `detained` or `idle` entry: put breaks
-  elsewhere. A campaign medal (the pack shows `given_for`) needs an entry that links that war;
+- every honour year: at or after the first job (an honour the pack marks `before_work`, a youth badge or an order for a deed that needs
+  no office, is free of this), and never strictly inside a `detained` or `idle` entry: put breaks elsewhere. A campaign medal (the pack
+  shows `given_for`) needs an entry that links that war. Where a fixed honour cannot be met from the true career,
+  the honour is the wrong fact: invent no job, journey, event or side post to carry it and never cut a detention in
+  two round it; write the career as it was, let the self-check name the rule for that person, and list the id;
 - the last rank the career states is the person's `rank`; a rank from the third rung up was reached from a lower one
-  that the career also states. A rank is the person's and a step is the post's: a higher rank asks nothing of the
+  that the career also states (on the same ladder, or on that of another force of the state the person came over
+  from; not asked where the ladder marks the rung `appointed`: people are also put straight into it).
+  The lower rank stands on a TRUE earlier post, never on a post or side post invented to hold it; someone put
+  straight into a high rung the ladder does not mark is listed in the report, not given a made-up rank. A rank is the person's and a step is the post's: a higher rank asks nothing of the
   step (promoted and sent to a lesser post is `rank: 少将` with `step: aside`), a lower rank than the one before
   stands only on a post whose step is `down`, or after a `removed` or a `detained` between the two. That holds for
   generals too: one reduced in rank is written that way, and the card's rank is then the last one stated;
@@ -209,7 +215,7 @@ abroad: the id of the host, on anything served outside {STATE_ZH}: another state
         outside it. The pack lists them. A real country without a card stays in prose and carries no `abroad`.
 body:   the card of the unit, school, plant or body where it has one, on study, early, post, side and event (always
         on the entries that answer `posts`, and on an event that links one party and names no other body). An entry cannot start before its body was founded (the pack gives the years).
-rank:   on a post or a side post, in whatever line, where the person reached a rank while in it: the ladder's exact
+rank:   on a post or a side post, in whatever line, or on a call-up (early, line: service), where the person reached a rank while in it: the ladder's exact
         zh. {LADDERS}
 Ages: schooling from 5; early work and every dated turn but `born` from 14; a post or a side post from 18 (a job at
 fifteen is `early`).
@@ -258,6 +264,12 @@ Vary the sentence: reviewers counted seven to nine posts in ten as "title, comma
 title and its place alone; some say first what was done; some say what changed.
 An invented early job is not the parent's trade at the parent's workplace (two reviews found that in eight of ten):
 give each a job of the place and the years, different from the next person's. Not every year away is for a newborn.
+Reviews of seven states threw out, every time: a fall with no source laid inside one old entry; one cause for
+several falls ("the post was abolished", "it went to another man", "no finding"); an injury or a sick mother copied
+from a colleague; short courses "for some months while in post"; side posts made up to look busy; an early job that
+is the parent's trade or a foretaste of the later career; an event that only repeats a medal; a text that argues its
+own label. Check a claim of "first", "only", "youngest" against the state's other cards before you write it, and a
+unit's founding year and a war's dates before you place anyone in it.
 No two of your people share a plot: not every detention is an accident, a suspension of some months and a return at
 the same grade; some end a career, some end in a court, some are never explained. Not every `care` is a father's
 stroke. Use the unit's and the office's names exactly as their cards and the other careers of the state write them

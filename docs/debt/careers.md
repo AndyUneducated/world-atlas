@@ -2,7 +2,7 @@
 
 M318 把履历从「带年份的句子」改成「一条一条的记录」：每一条写明种类（`kind`），该写的还有上下任关系（`step`）、条线（`line`）、中央还是地方（`tier`）、在哪国或哪个机构任职（`abroad`）、所在机构的名片（`body`）、晋升到的军衔（`rank`）。规则见 [people-research.md](../people-research.md) 第六节，检查在 `pipeline/atlas/careers.py`。检查查出的旧内容分三类记在这里；新写的内容犯同样的错直接报错。
 
-## career_untyped：还没有逐条标明种类的履历（只计数，4,544 人；M319 卡斯特里亚、塞韦尔纳，M320 第 2 批瓦尼亚、特里瓦莱、塔拉什、卡尔米拉、米罗港，第 3 批伊尔马拉四国已改写）
+## career_untyped：还没有逐条标明种类的履历（只计数，3,345 人；M319 卡斯特里亚、塞韦尔纳，M320 第 2 批瓦尼亚、特里瓦莱、塔拉什、卡尔米拉、米罗港，第 3 批伊尔马拉四国，第 4 批阿瓦拉齐、马索沃利、齐马罗沃、梅纳瓦利、大天使国、安博维、卡波拉已改写）
 
 检查：「every typed career passes the rules of a career (M318)」（`careers.career_errors`）只管「每一条都有 `kind`」的履历；有一条没有 `kind` 的履历算**未标明**，不受那二十条规则约束，也不计入各国的比例。未标明的履历不另列名单：哪些人在内，数据本身就说明了（`careers.untyped()`），`world/registry/debt-ceiling.yaml` 只钉人数，和 `picture_before_recipes` 一样。
 
@@ -11,13 +11,9 @@ M318 把履历从「带年份的句子」改成「一条一条的记录」：每
 - M319–M321 按国家改写全部履历（写手用 `pipeline/tools/briefs/careers.md` 和 `people.py careers` 自查）；每合并一国，钉的数减去该国人数。
 - 有 20 人的名片不改写、也不读（DECISIONS.md M248 的规定），所以这一类最终停在 20，不会到 0；`kind` 在定义里因此一直是可选的。代码里没有任何一处点这些人的名：他们只是「未标明」。
 
-## post_before_founded：职务早于所在机构的成立年份（1 条）
+## post_before_founded：职务早于所在机构的成立年份（已清空）
 
-检查：「no post starts before its body was founded (M318)」（`careers.founding_errors`）。M318 给 49 个国家和地区、177 个政党都写了成立年份（`founded`），职务的起始年份不能早于所在机构的成立年份。案例键是 `人物编号 机构编号`。
-
-| 案例 | 情况 | 建议 |
-|:--|:--|:--|
-| `per_wqh5tr div_q7nhd9` | 军团国的创团队长，职务写的是 2012.11–2018.01，所在机构是军团国本身；国家名片写明国家在 2018 年 1 月他的葬礼之后才宣布成立 | 这一职务是兄弟会（后来的军团）的，不是国家的：把职务的 `body` 改成军团的名片，由国家名片的「前任」一栏另行说明；或把国家的成立年份定在 2012。用户定 |
+检查：「no post starts before its body was founded (M318)」（`careers.founding_errors`）。M318 给 49 个国家和地区、177 个政党都写了成立年份（`founded`），职务的起始年份不能早于所在机构的成立年份。唯一的一条（军团国的创团队长，职务写在 2018 年才成立的国家名下）在 M320 第 4 批改掉：职务的 `body` 是军团（兄弟会是它的前身）。新内容犯同样的错直接报错。
 
 ## succession_clash：前任和现任的任期相叠（0 条）
 

@@ -68,7 +68,7 @@ L3 是最低一级（M262 起任何部队都可以到 L3，不要求有防区）
   titles: [{zh, en}]          # 荣誉称号（「近卫」「红旗」「冰川谷旅」…）
   honours:                    # 集体勋章：每条是一条记录（M314，写法同人物名片，见 docs/people-research.md 第六节），句子由构建写出
     - {order: ord_…, grade: first_class, years: [2041], manner: {zh: 集体授予, en: unit award}, note: {zh: …, en: …}}
-  ranks: [{zh, en, grade}]    # 军衔序列，从低到高，只写在 L0 或 L1（海军等另有军衔时）；相当于将官的每一级写 grade，还可以写 personal、until、uniform（M324，见下「将官和兵力」）
+  ranks: [{zh, en, grade}]    # 军衔序列，从低到高，只写在 L0 或 L1（海军等另有军衔时）；相当于将官的每一级写 grade，还可以写 personal、until、uniform（M324，见下「将官和兵力」）和 appointed（M320：可以从外面直接任命到这一级；履历规则第 12 条对它不要求先写更低一级）
   ranks_ungraded: below_general   # 这张序列没有任何一级相当于将官时写（最高到校官，或整支部队不到一千人）
   regular: true               # 只有没有上级的部队写，必写：它的人算不算进国家的正规兵力（见下「将官和兵力」）
   uniform: {zh, en, prompt}   # 军服；prompt 是给头像画师的英文描述

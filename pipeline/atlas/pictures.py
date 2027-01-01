@@ -36,7 +36,7 @@ from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
 
-from . import debt, logodraw
+from . import debt, logodraw, ranks
 from . import people as P
 from .world import load_yaml
 
@@ -95,22 +95,25 @@ def uniform(roles: list[dict], ents: dict) -> str | None:
     return None
 
 
-_RUNGS: dict[int, dict[str, list[dict]]] = {}  # the cards being read → each state's rungs (one pass over the cards, not one a portrait)
+_RUNGS: dict[int, dict[str, dict[str, dict]]] = {}  # the cards being read → each state's rungs (one pass over the cards, not one a portrait)
 
 
 def rank_dress(card: dict, ents: dict) -> str | None:
     """M324: the dress of the card's rank alone, where its rung of a ladder of the card's state gives one (`uniform`
-    on the rung: a rank whose holder is dressed apart from the rest of the force). The rung is the longest the
-    rank's words contain; of two as long, the one they name first (as atlas/ranks.py matches a rank)."""
+    on the rung: a rank whose holder is dressed apart from the rest of the force). Which rung the
+    rank's words name is read in one place, ranks.rung_of."""
     if id(ents) not in _RUNGS:
         _RUNGS.clear()
         by_state = _RUNGS.setdefault(id(ents), {})
         for e in ents.values():
             if e.get("kind") == "force":
-                by_state.setdefault(e.get("state"), []).extend(r for r in e["force"].get("ranks") or [] if r.get("zh"))
+                mine = by_state.setdefault(e.get("state"), {})
+                for r in e["force"].get("ranks") or []:
+                    if r.get("zh"):
+                        mine.setdefault(r["zh"], r)
     rank = (card.get("rank") or {}).get("zh") or ""
-    found = [(-len(r["zh"]), rank.index(r["zh"]), r["zh"], r) for r in _RUNGS[id(ents)].get(card.get("state"), []) if r["zh"] in rank]
-    return ((min(found, key=lambda x: x[:3])[3].get("uniform") or {}).get("prompt") if found else None) or None
+    rung = ranks.rung_of(rank, _RUNGS[id(ents)].get(card.get("state"), {}))
+    return ((rung or {}).get("uniform") or {}).get("prompt") or None
 
 
 def portrait_inputs(card: dict, roles: list[dict], looks: dict, take: int, ents: dict) -> dict:

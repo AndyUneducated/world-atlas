@@ -491,7 +491,8 @@ def pack(args: list[str]) -> dict:
         out["people"].append({
             "id": pid, "file": file_of[pid], **{l: (card.get("names") or {}).get(l) for l in ("zh", "en")}, "age": C.age(c), "population": C.population(ents, pid),
             "fixed": {k: c[k] for k in ("sex", "born", "died", "ethnicity", "religion", "rank", "rank_standing", "posts", "party", "member_of", "faction", "titles", "clergy") if k in c},
-            "honours": [{**h, **({"given_for": orders[h["order"]]["conflict"]} if (orders.get(h.get("order")) or {}).get("conflict") else {})} for h in c.get("honours") or []],
+            "honours": [{**h, **({"given_for": orders[h["order"]]["conflict"]} if (orders.get(h.get("order")) or {}).get("conflict") else {}),
+                         **({"before_work": True} if (orders.get(h.get("order")) or {}).get("before_work") else {})} for h in c.get("honours") or []],
             "notes": c.get("notes"), "career": c.get("career"),
             "said_of_them": {"entries": said.get(pid, []), "commander_in": commands.get(pid, []),
                              "seated_by": [{"at": r["at"], "role": r["role"]} for r in card.get("roles") or []]}})

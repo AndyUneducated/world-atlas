@@ -884,6 +884,8 @@ export type ForceFacts = {
     grade?: GeneralGrade;
     /** A rank created by decree for one holder (M324): at most one person holds it, and it is not judged against the band's highest grade (it still counts as a general officer). */
     personal?: boolean;
+    /** That people are also put straight into this rung from outside the ladder (M320): a private guard's paymaster or a family's own man made captain on the day he joins. A career that reaches such a rung need not state a lower one first (atlas/careers.py, rule 12); someone who rose to it from below still states the lower rank. */
+    appointed?: boolean;
     /** The year a reform took the rung off the ladder (M324): nobody holds it now; a career entry before that year may still state it, and the check of careers knows its grade. */
     until?: number;
     /** The dress of this rank alone, where it differs from the force's (M324): a portrait of its holder is drawn in it (atlas/pictures.py), in place of the force's uniform. */
@@ -987,6 +989,8 @@ export type OrderFacts = {
   inscribed?: true;
   /** Its name on a foreigner's card (梅纳瓦利红星勋章 / Order of the Red Star of Menavaly); it holds the order's own name. Written once a foreigner holds it. */
   abroad?: Localized;
+  /** That it may be held before the holder has a job (M320): a youth organisation's badge, a school's prize, an order for a deed that needs no office (a rising's street fighters). Its years may fall before the holder's first job (atlas/careers.py, rule 17); every other honour is conferred on someone who has begun to work. */
+  before_work?: boolean;
   /** The war it is given for, where it is a campaign medal (M318): a holder's career has an entry that links the conflict, and no award is dated before the war began (atlas/careers.py). */
   conflict?: string;
   awarded_for: Localized;

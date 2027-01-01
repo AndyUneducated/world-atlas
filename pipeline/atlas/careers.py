@@ -918,7 +918,8 @@ ENDING = ("removed", "resigned", "defeated")                  # a turn that ends
 MAY_STAY_OPEN = ("retired", "exile", *BREAKS, "study")        # a state a person may be in now without its being a post of `posts`
 HAS_LINE = ("post", "side", "early")
 MAY_HAVE_BODY = ("study", "early", "post", "side", "event")   # an event's body is the party joined, the body founded or sworn into
-MAY_HAVE_RANK = ("post", "side")                             # a rank is the person's, whatever line the entry is in
+MAY_HAVE_RANK = ("post", "side")                             # a rank is the person's, whatever line the entry is in; early
+                                                            # work has one where it is military service (a conscript is a private)
 SERVED_ABROAD = ("mission",)                                  # a line that is by its nature served outside the person's state
 FALLS = ("removed", "detained")                               # between two ranks, what lets the later be the lower
 KEEPS_ITS_OWN = ("party", "organization")                    # a body that keeps its office-holder while the state detains them
@@ -1024,8 +1025,9 @@ def shape_errors(atlas: _Atlas, es: list[Entry], whole: bool = True) -> list[str
             say(f"{at}: a post in {_sector(line)} says whether it is at the centre or local (tier), unless it is served abroad")
         if e.get("tier") and not tiered:
             say(f"{at}: tier is on a post in the forces, security, government or justice that is not served abroad, and on nothing else")
-        if e.get("rank") and k not in MAY_HAVE_RANK:
-            say(f"{at}: rank is on a post or a side post (the rank the person reached while in it, whatever its line); a {k} has none")
+        if e.get("rank") and k not in MAY_HAVE_RANK and not (k == "early" and line == "service"):
+            say(f"{at}: rank is on a post or a side post (the rank the person reached while in it, whatever its line), or on a call-up "
+                f"(early, line: service); {'other early work' if k == 'early' else 'a ' + k} has none")
         if e.get("body") and k not in MAY_HAVE_BODY:
             say(f"{at}: body is a study's, early work's, a post's, a side post's or an event's (the party joined, the body founded); a {k} has none "
                 f"(an exile says where by `abroad`)")
@@ -1203,7 +1205,12 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
                 mine = [(lad, i) for lad, i in places if atlas.ladder_state.get(lad) == state]  # the rung on their own state's ladders: another state's may share its name
                 senior = mine and min(i for _, i in mine) >= SENIOR_RUNG and any(lad in atlas.graded for lad, _ in mine)
                 lower = any(la == lb and i < j for e in ranked[:-1] for la, i, _ in atlas.rungs.get(e.get("rank"), []) for lb, j in places)
-                if senior and not lower:
+                # a man who came over from another force of the same state (the army's nest leader put over a checkpoint
+                # of the guard) rose on that force's ladder: its rung counts as lower by its place from the bottom
+                crossed = bool(mine) and any(atlas.ladder_state.get(la) == state and i < max(j for _, j in mine)
+                                             for e in ranked[:-1] for la, i, _ in atlas.rungs.get(e.get("rank"), []))
+                direct = any(r.get("appointed") for lad, _, r in atlas.rungs.get(own["zh"], []) if atlas.ladder_state.get(lad) == state)
+                if senior and not lower and not crossed and not direct:  # a rung people are also put straight into (schema: ranks[].appointed)
                     say(f"the card's rank is {own['zh']}, the third rung of its ladder or higher, and no earlier entry states a lower rank: a rank is reached from one below")
 
     # 13–14. bodies and hosts
@@ -1235,6 +1242,8 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
         for target in sorted({t for lang in ("zh", "en") for t in link_any.findall(e.get(lang) or "")}):
             if target not in atlas.cards:
                 say(f"career[{e.i}] links [[{target}]], which is no card: name it in words")
+            elif target.startswith("ord_"):  # an order has a record and no page of its own on the site
+                say(f"career[{e.i}] links [[{target}]], an order, which no text can link: name it in words")
             elif not re.fullmatch(schema.ids()["loose"], target):
                 say(f"career[{e.i}] links [[{target}]], a card that text does not link: name it in words")
 
@@ -1277,8 +1286,9 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
         if not isinstance(h, dict):
             continue
         years = [y for y in [*(h.get("years") or []), *(h.get("grade_years") or [])] if isinstance(y, int)]
+        free = bool((atlas.orders.get(h.get("order")) or {}).get("before_work"))  # may be held before a first job (schema: order.before_work)
         for y in years:
-            if started is None or y < started:
+            if not free and (started is None or y < started):
                 say(f"honours[{j}] ({y}) is before the first job of the career" + (f" ({started})" if started is not None else ""))
             for e in es:
                 if e.kind in ("detained", "idle") and e.start < y < e.end:

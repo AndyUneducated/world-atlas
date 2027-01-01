@@ -160,9 +160,13 @@ def band(regime: str, strength: int) -> dict | None:
 
 
 def rung_of(rank: str, rungs: dict[str, dict]) -> dict | None:
-    """The rung a rank's words name: the longest it contains; of two as long, the one it names first."""
-    found = [(-len(z), rank.index(z), z) for z in rungs if z in rank]
-    return rungs[min(found)[2]] if found else None
+    """The rung a rank's words name: the longest it contains; of two as long, the one it names first. Words in
+    （） explain the rank ("教官（副总教官）" is an 教官), so a name that begins inside them is read only where
+    none begins outside; a rung whose own name has them (少将（赤卫队）) begins outside and is read whole."""
+    def explained(i: int) -> bool:
+        return rank.count("（", 0, i) > rank.count("）", 0, i)
+    found = [(explained(rank.index(z)), -len(z), rank.index(z), z) for z in rungs if z in rank]
+    return rungs[min(found)[3]] if found else None
 
 
 def state_rungs(world, sid: str, by_state: dict | None = None) -> dict[str, dict]:
