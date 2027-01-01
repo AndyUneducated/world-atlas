@@ -64,8 +64,11 @@ def load() -> list[dict]:
 def drawn_names() -> dict[str, dict]:
     with tempfile.TemporaryDirectory() as tmp:
         dump = Path(tmp) / "drawn.json"
-        subprocess.run([sys.executable, str(ROOT / "pipeline" / "build.py"), "--text"], check=True,
-                       env={**os.environ, "ATLAS_DUMP_NAMES": str(dump)}, stdout=subprocess.DEVNULL)
+        # the build may refuse the cards for the very name this tool is asked to register: what counts is that it drew the names
+        built = subprocess.run([sys.executable, str(ROOT / "pipeline" / "build.py"), "--text"],
+                               env={**os.environ, "ATLAS_DUMP_NAMES": str(dump)}, stdout=subprocess.DEVNULL)
+        if not dump.exists():
+            sys.exit(f"the build stopped before it drew the names (exit {built.returncode}): mend that first")
         return json.loads(dump.read_text(encoding="utf-8"))
 
 
@@ -382,7 +385,8 @@ def careers_check(args: list[str]) -> int:
             for m, per in q["measures"].items():  # the counts as they stand, for the writer's report
                 for pop, want in per.items():
                     k, n = C.counted(world, ents, [c for c in lane if C.typed(c)], m, pop)
-                    print(f"  {m}{'' if pop == 'all' else ' ' + pop}: {k} of {n} (wanted {want['from']}–{want['to']})")
+                    short = "; short: no fault, say so in the report and invent nothing" if k < want["from"] else ""
+                    print(f"  {m}{'' if pop == 'all' else ' ' + pop}: {k} of {n} (the state's share: {want['from']}–{want['to']}{short})")
     for m in found:
         print(m)
     print(f"{len(cards)} people, {len(found)} problems")

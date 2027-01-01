@@ -8,7 +8,7 @@
 # every government; New Islanders (party from 2027) its partner since 2028; Ocean Commons (2035) in opposition.
 # Chief Ministers: Maly Inarasoa since 2043.06. Great Mother Ina Renisoa since 2035. Common law and matrilineal
 # customary law: the High Court has an Original Chamber and a Customary Law Chamber; magistrates' courts in Inara and
-# Reny. Coastal Patrol ranks: 艇长, 副队长, 队长. Honours: pomp low.
+# Reny. Coastal Patrol ranks: the ladder on mil_krys2k. Honours: pomp low.
 cards:
   - id: per_zz0b0r  # 伊娜·雷尼索阿
     state: div_4nnakk
@@ -22,13 +22,19 @@ cards:
       - {body: div_4nnakk, zh: "伊纳拉群岛邦大母", en: "Great Mother of the Commonwealth of the Inara Isles", since: "2035.08"}
     career:
       - {when: "1978.10", kind: born, zh: "生于[[div_gh1s9q]]，母亲是雷尼索阿氏族的女家长，经营氏族的肉桂园", en: "Born in [[div_gh1s9q]]; her mother was woman head of the Renisoa clan and ran its cinnamon garden"}
+      - {when: "1984–1990", kind: study, zh: "在[[div_gh1s9q]]丘陵上的村小读书，剥桂皮的雨季随母亲住在肉桂园", en: "Village school in the hills of [[div_gh1s9q]]; in the rainy season, when the bark was stripped, she lived with her mother at the cinnamon garden"}
+      - {when: "1990–1996", kind: study, zh: "到[[div_gh1s9q]]城里读中学，寄住在姨母的长屋", en: "Secondary school in the town of [[div_gh1s9q]], boarding at an aunt's longhouse"}
       - {when: "1996–1999", kind: study, zh: "联合共和国伊纳拉师范学校毕业，获小学教师证书", en: "Graduated from the United Republic's Inara Teachers' School with a primary teaching certificate"}
-      - {when: "1999–2017", zh: "[[div_gh1s9q]]东岸渔村小学教师，课外教授氏族口述历史和航海歌谣", en: "Primary teacher in a fishing village on the east shore of [[div_gh1s9q]], teaching clan oral history and the sailing songs out of hours"}
-      - {when: "2010", zh: "母亲去世后继任雷尼索阿氏族女家长", en: "Became woman head of the Renisoa clan on her mother's death"}
-      - {when: "2017", zh: "群岛邦成立，作为雷尼索阿氏族的家长进入第一届母亲议会，参与起草氏族土地的习惯法条款", en: "On the founding of the Commonwealth entered the first Mothers' Council as head of the Renisoa clan; helped draft the customary-law clauses on clan land"}
-      - {when: "2017–2035", zh: "母亲议会代表，连续五次由氏族推举", en: "Delegate to the Mothers' Council, put forward by her clan five times running"}
-      - {when: "2025–2035", zh: "母亲议会土地委员会召集人，主持划定[[div_t4rn8w]]潟湖保护区", en: "Convenor of the Mothers' Council's Land Committee; oversaw the marking out of the Lagoon Reserve at [[div_t4rn8w]]"}
-      - {when: "2035.08–今", kind: post, body: div_4nnakk, zh: "第一任大母去世后，由母亲议会推选为第二任大母，终身任职，迁入[[div_t4rn8w]]的大母之家", en: "Chosen by the Mothers' Council as second Great Mother, for life, on the death of the first; moved into the House of the Great Mother in [[div_t4rn8w]]"}
+      - {when: "1999–2017", kind: post, line: school, zh: "[[div_gh1s9q]]东岸渔村小学教师，课外教授氏族口述历史和航海歌谣", en: "Primary teacher in a fishing village on the east shore of [[div_gh1s9q]], teaching clan oral history and the sailing songs out of hours"}
+      - {when: "2010", kind: event, zh: "母亲去世后继任雷尼索阿氏族女家长", en: "Became woman head of the Renisoa clan on her mother's death"}
+      - {when: "2010–2035", kind: side, line: cooperative, body: poi_emedb6, zh: "以女家长身份掌管雷尼索阿氏族在[[poi_emedb6]]的份额和账目", en: "As woman head, had charge of the Renisoa clan's share in the [[poi_emedb6]] and its accounts"}
+      - {when: "2017", kind: event, zh: "参与起草群岛邦氏族土地的习惯法条款", en: "Helped draft the Commonwealth's customary-law clauses on clan land"}
+      - {when: "2017–2025", kind: post, step: level, line: assembly, tier: centre, zh: "代表雷尼索阿氏族进入第一届母亲议会，此后每届都由氏族推举", en: "Delegate of the Renisoa clan in the first Mothers' Council, and put forward again by the clan for each one after it"}
+      - {when: "2025–2035", kind: post, step: up, line: assembly, tier: centre, zh: "母亲议会土地委员会召集人，主持划定首府外的[[poi_7rnn21]]", en: "Convenor of the Mothers' Council's Land Committee; oversaw the marking out of the [[poi_7rnn21]] off the capital"}
+      - {when: "2035.08–今", kind: post, step: up, line: executive, tier: centre, body: div_4nnakk, zh: "第一任大母去世后，由母亲议会推选为第二任大母，终身任职，迁入[[bld_wrqgsb]]", en: "Chosen by the Mothers' Council as second Great Mother, for life, on the death of the first; moved into the [[bld_wrqgsb]]"}
+      - {when: "2042.09", kind: event, zh: "经母亲议会同意，任命[[per_5s60pw]]为高等法院首席法官", en: "With the Mothers' Council's consent, appointed [[per_5s60pw]] Chief Justice of the High Court"}
+      - {when: "2044", kind: event, zh: "主持母亲议会议定三片潟湖轮流休养，每片三年", en: "Presided when the Mothers' Council settled that three lagoons should rest by turns, three years each"}
+      - {when: "2048", kind: event, zh: "[[org_rhpmbm]]请求在内厅旁听的请愿书在长屋宣读，未获通过", en: "In the chair when the [[org_rhpmbm]]'s petition for a listening seat in the inner hall was read in the longhouse; it did not pass"}
     party: {zh: "无党派（大母不入任何政党）", en: "Non-partisan (the Great Mother belongs to no party)"}
     notes:
       zh: "伊娜·雷尼索阿是伊纳拉群岛邦的第二任大母，由母亲议会推选，终身任职，负责土地和习惯法事务。她在雷尼东岸的渔村小学教了十八年书，三十二岁继任雷尼索阿氏族的女家长，群岛邦成立时进入第一届母亲议会，参与起草了氏族土地的习惯法条款，后来主持土地委员会十年，划定了首府的潟湖保护区。2035 年第一任大母去世后，母亲议会推选她继任。她住在[[div_t4rn8w]]城中心的大母之家，满月时为抱来的新生女孩祝福；凡涉及氏族土地的法案都要经她主持的母亲议会同意才能生效。她每年大母节亲自为独木舟赛的胜者分鱼汤。"
@@ -50,22 +56,24 @@ cards:
       - {body: intl:indigenous, zh: "众火议事会召集人（轮任）", en: "Convenor of the Council of Many Fires (rotating)", since: "2049.09"}
     career:
       - {when: "1995.04", kind: born, zh: "生于[[div_t4rn8w]]，伊纳拉索阿氏族女家长的长女，母亲经营氏族的潟湖珍珠养殖场", en: "Born in [[div_t4rn8w]], eldest daughter of the woman head of the Inarasoa clan; her mother ran the clan's lagoon pearl farm"}
+      - {when: "2007–2013", kind: study, body: bld_8tbdb7, zh: "在[[bld_8tbdb7]]读中学，假期在母亲的浮筏上记贝数", en: "Secondary school at [[bld_8tbdb7]]; in the holidays she kept the tally of oysters on her mother's rafts"}
       - {when: "2013–2017", kind: study, zh: "萨马伊大学历史与人类学系毕业，获文学学士学位，毕业论文研究伊纳拉的母系土地继承", en: "BA in history and anthropology from the University of Samay; her dissertation was on matrilineal land inheritance in Inara"}
-      - {when: "2017–2023", zh: "伊纳拉索阿氏族珍珠养殖场会计，2020 年起任场长", en: "Bookkeeper of the Inarasoa clan pearl farm, manager from 2020"}
-      - {when: "2018", zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
-      - {when: "2023–2028", zh: "[[div_t4rn8w]]市议会议员", en: "Member of the [[div_t4rn8w]] City Council"}
-      - {when: "2028.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
-      - {when: "2028–2033", zh: "[[pty_xd89bc]]女儿会负责人", en: "Head of the [[pty_xd89bc]] Daughters' Circle"}
-      - {when: "2033–2038", zh: "内政部长", en: "Minister of the Interior"}
-      - {when: "2038–2043", zh: "公共工程部长，主持第一期环岛海堤工程", en: "Minister of Public Works; oversaw the first phase of the island sea walls"}
-      - {when: "2041.03–今", kind: post, body: pty_xd89bc, zh: "由党的家长会议选为[[pty_xd89bc]]主席", en: "Chosen Chair of the [[pty_xd89bc]] by the party's Council of Heads"}
-      - {when: "2043.06–今", kind: post, body: div_4nnakk, zh: "与[[pty_mmqk4n]]组成联合政府，任首席部长；2048 年大选后连任，副首席部长为[[per_7a2xym]]", en: "Chief Minister at the head of a coalition with the [[pty_mmqk4n]]; reappointed after the 2048 election, with [[per_7a2xym]] as deputy"}
-      - {when: "2049.09–今", kind: post, body: intl:indigenous, zh: "由众火议事会正式成员轮流推举为召集人", en: "Chosen in rotation by the full members as convenor of the Council of Many Fires"}
+      - {when: "2017–2020", kind: post, line: cooperative, zh: "回家任伊纳拉索阿氏族珍珠养殖场会计，管工钱和贝苗账", en: "Went home to keep the books of the Inarasoa clan's pearl farm, its wages and its purchases of spat"}
+      - {when: "2018", kind: event, body: pty_xd89bc, zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
+      - {when: "2020–2023", kind: post, step: up, line: cooperative, zh: "升任养殖场场长，管浮筏、取珠和雇工", en: "Manager of the same farm, answering for the rafts, the harvest and the hired hands"}
+      - {when: "2023–2028", kind: post, step: level, line: assembly, tier: local, body: div_t4rn8w, zh: "[[div_t4rn8w]]市议会议员，养殖场交还给母亲打理", en: "Member of the [[div_t4rn8w]] Town Council; the pearl farm went back to her mother's care"}
+      - {when: "2028.05–今", kind: post, step: up, line: assembly, tier: centre, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
+      - {when: "2028–2033", kind: side, line: party, body: pty_xd89bc, zh: "[[pty_xd89bc]]女儿会负责人，办航海、编织和口述历史的课", en: "Head of the [[pty_xd89bc]] Daughters' Circle, with its classes in seamanship, weaving and oral history"}
+      - {when: "2033–2038", kind: post, step: up, line: interior, tier: centre, body: div_4nnakk, zh: "第一次入阁，任内政部长，主管氏族土地登记和入岛许可", en: "Entered the cabinet as Minister of the Interior, in charge of the clan land register and permits for outsiders"}
+      - {when: "2038–2043", kind: post, step: level, line: works, tier: centre, body: div_4nnakk, zh: "改任公共工程部长，主持第一期环岛海堤工程", en: "Moved to be Minister of Public Works; oversaw the first phase of the island sea walls"}
+      - {when: "2041.03–今", kind: post, step: up, line: party, tier: centre, body: pty_xd89bc, zh: "由党的家长会议选为[[pty_xd89bc]]主席，仍兼公共工程部长", en: "Chosen Chair of the [[pty_xd89bc]] by the party's Council of Heads, while still Minister of Public Works"}
+      - {when: "2043.06–今", kind: post, step: up, line: executive, tier: centre, body: div_4nnakk, zh: "与[[pty_mmqk4n]]组成联合政府，任首席部长；2048 年大选后连任，副首席部长为[[per_7a2xym]]", en: "Chief Minister at the head of a coalition with the [[pty_mmqk4n]]; reappointed after the 2048 election, with [[per_7a2xym]] as deputy"}
+      - {when: "2049.09–今", kind: side, line: organisation, body: "intl:indigenous", zh: "由众火议事会正式成员轮流推举为召集人", en: "Chosen in rotation by the full members as convenor of the Council of Many Fires"}
     party: {zh: "[[pty_xd89bc]]（2018 年入党）", en: "[[pty_xd89bc]] (joined 2018)"}
     member_of: [pty_xd89bc]
     notes:
-      zh: "马莉·伊纳拉索阿是伊纳拉群岛邦的首席部长、氏族传统党主席。她是伊纳拉岛最大氏族之一伊纳拉索阿氏族的长女，按照传统，母亲去世后她将成为氏族的女家长。她在萨马伊大学读历史与人类学，回岛后管了六年氏族的珍珠养殖场，从首府市议会起步，2028 年进入岛民议会，先后任内政部长和公共工程部长，主持了第一期环岛海堤。2041 年党的家长会议选她为主席，2043 年大选后与新岛民党组成联合政府，2048 年连任。两党在度假村问题上的分歧由她和副首席部长[[per_7a2xym]]每周一次在码头边的茶棚里谈。她还是原住民组织众火议事会的轮任召集人。每年满月成年礼，她回到氏族，把传家的宝贝贝壳交到侄女手中。"
-      en: "Maly Inarasoa is Chief Minister of the Commonwealth of the Inara Isles and Chair of the Clan Tradition Party. She is the eldest daughter of the Inarasoa clan, one of the largest on Inara, and by custom will become its woman head when her mother dies. She read history and anthropology at the University of Samay and on coming home ran the clan's pearl farm for six years; starting on the capital's City Council, she entered the Islanders' Assembly in 2028 and served as Minister of the Interior and then of Public Works, building the first phase of the island sea walls. The party's Council of Heads made her chair in 2041, and after the 2043 election she formed a coalition with the New Islanders, returned in 2048. The partners' quarrel over resorts is talked through by her and her deputy, [[per_7a2xym]], once a week in a tea shed by the quay. She is also the rotating convenor of the indigenous Council of Many Fires. At each full-moon coming of age she goes home to her clan and hands the family cowrie to a niece."
+      zh: "马莉·伊纳拉索阿是伊纳拉群岛邦的首席部长、氏族传统党主席。她是伊纳拉岛最大氏族之一伊纳拉索阿氏族的长女，按照传统，母亲去世后她将成为氏族的女家长。她在萨马伊大学读历史与人类学，回岛后管了六年氏族的珍珠养殖场，从首府市议会起步，2028 年进入岛民议会，先后任内政部长和公共工程部长，主持了第一期环岛海堤。2041 年党的家长会议没有选年长的[[per_dpwj5k]]，选了她做主席，2043 年大选后与新岛民党组成联合政府，2048 年连任。两党在度假村问题上的分歧由她和副首席部长[[per_7a2xym]]每周一次在码头边的茶棚里谈。她还是原住民组织众火议事会的轮任召集人。每年满月成年礼，她回到氏族，把传家的宝贝贝壳交到侄女手中。"
+      en: "Maly Inarasoa is Chief Minister of the Commonwealth of the Inara Isles and Chair of the Clan Tradition Party. She is the eldest daughter of the Inarasoa clan, one of the largest on Inara, and by custom will become its woman head when her mother dies. She read history and anthropology at the University of Samay and on coming home ran the clan's pearl farm for six years; starting on the capital's Town Council, she entered the Islanders' Assembly in 2028 and served as Minister of the Interior and then of Public Works, building the first phase of the island sea walls. The party's Council of Heads made her chair in 2041 over the older [[per_dpwj5k]], and after the 2043 election she formed a coalition with the New Islanders, returned in 2048. The partners' quarrel over resorts is talked through by her and her deputy, [[per_7a2xym]], once a week in a tea shed by the quay. She is also the rotating convenor of the indigenous Council of Many Fires. At each full-moon coming of age she goes home to her clan and hands the family cowrie to a niece."
     look: "long greying hair in a low bun, cowrie necklace, broad face, sturdy build"
 
   - id: per_7a2xym  # 萨博齐·帕洪科
@@ -81,14 +89,19 @@ cards:
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2028.05"}
     career:
       - {when: "1993.07", kind: born, zh: "生于[[div_t4rn8w]]码头街，母亲开一家鱼干铺", en: "Born on Quay Street in [[div_t4rn8w]]; his mother kept a dried-fish shop"}
+      - {when: "2005–2011", kind: study, zh: "[[div_t4rn8w]]新教会中学毕业", en: "Finished school at the Protestant Mission Secondary School in [[div_t4rn8w]]"}
       - {when: "2011–2015", kind: study, zh: "萨马伊大学商学院毕业，获工商管理学士学位", en: "BBA from the University of Samay Business School"}
-      - {when: "2015–2022", zh: "在马哈维洛的一家港口酒店工作，从前台做到客房部经理", en: "Worked at a harbour hotel in Mahavelo, from the front desk to rooms manager"}
-      - {when: "2022–2028", zh: "回岛任齐拉诺氏族家庭旅馆总管，兼任群岛旅游业协会主席", en: "Came home as general manager of the Tsirano clan's guesthouses; also Chair of the Isles Tourism Association"}
-      - {when: "2027", zh: "旅游业协会推动机场扩建后改组为[[pty_mmqk4n]]，他是创党人之一，任党主席至 2045 年", en: "One of the founders of the [[pty_mmqk4n]] when the tourism association, having won the airport's enlargement, became a party; its chair until 2045"}
-      - {when: "2028.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
-      - {when: "2028–2033", zh: "航运与岛际交通部长，主持伊纳拉机场跑道延长和航站楼改建", en: "Minister of Shipping and Inter-Island Transport; oversaw the lengthening of Inara Airport's runway and the rebuilding of its terminal"}
-      - {when: "2033–2043", zh: "教育部长，在两座大岛各建一所职业学校", en: "Minister of Education; built a vocational school on each of the two main islands"}
-      - {when: "2043.06–今", kind: post, body: div_4nnakk, zh: "副首席部长，主管海底光缆和旅游事务，2048 年连任", en: "Deputy Chief Minister, in charge of the submarine cable and tourism; reappointed in 2048"}
+      - {when: "2015–2019", kind: post, line: business, zh: "在马哈维洛一家港口酒店工作，先站前台，后管客房预订", en: "At a harbour hotel in Mahavelo, first on the front desk and then in charge of bookings"}
+      - {when: "2019–2022", kind: post, step: up, line: business, abroad: div_3w5wwh, zh: "升任同一家酒店的客房部经理，管几十名服务员", en: "Rooms manager at the same hotel, over several dozen staff"}
+      - {when: "2022–2028", kind: post, step: up, line: cooperative, zh: "回岛任齐拉诺氏族家庭旅馆总管，用酒店的办法管订房", en: "Came home as general manager of the Tsirano clan's guesthouses, and ran their bookings the hotel way"}
+      - {when: "2022–2027", kind: side, line: association, zh: "群岛旅游业协会主席，为扩建[[poi_w12df2]]游说岛民议会", en: "Chair of the Isles Tourism Association, which lobbied the Islanders' Assembly to enlarge [[poi_w12df2]]"}
+      - {when: "2027", kind: event, body: pty_mmqk4n, zh: "旅游业协会改组为[[pty_mmqk4n]]，他是创党人之一", en: "One of the founders when the tourism association became the [[pty_mmqk4n]]"}
+      - {when: "2027–2045", kind: side, line: party, body: pty_mmqk4n, zh: "[[pty_mmqk4n]]主席，从创党起连任", en: "Chair of the [[pty_mmqk4n]] from its founding"}
+      - {when: "2028.05–今", kind: post, step: level, line: assembly, tier: centre, body: div_4nnakk, zh: "党第一次参选便当选岛民议会议员，议席保留至今", en: "Elected to the Islanders' Assembly the first time his party stood, and has kept the seat"}
+      - {when: "2028–2033", kind: post, step: up, line: works, tier: centre, body: div_4nnakk, zh: "航运与岛际交通部长，延长机场跑道，改建航站楼", en: "Minister of Shipping and Inter-Island Transport; lengthened the airport's runway and rebuilt its terminal"}
+      - {when: "2033–2043", kind: post, step: level, line: social, tier: centre, body: div_4nnakk, zh: "教育部长，在两座大岛各建一所职业学校", en: "Minister of Education; built a vocational school on each of the two main islands"}
+      - {when: "2043.06–今", kind: post, step: up, line: executive, tier: centre, body: div_4nnakk, zh: "副首席部长，主管海底光缆和旅游事务，2048 年连任", en: "Deputy Chief Minister, in charge of the submarine cable and tourism; reappointed in 2048"}
+      - {when: "2045.04", kind: resigned, zh: "交出党主席之职，由[[per_1gweba]]接任", en: "Gave up the party chair, in which [[per_1gweba]] followed him"}
     party: {zh: "[[pty_mmqk4n]]（2027 年创党成员）", en: "[[pty_mmqk4n]] (founding member, 2027)"}
     member_of: [pty_mmqk4n]
     notes:
@@ -109,19 +122,24 @@ cards:
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2028.05"}
     career:
       - {when: "1982.02", kind: born, zh: "生于[[div_t4rn8w]]的渔民家庭，母系属拉诺塔氏族", en: "Born in [[div_t4rn8w]] to a fishing family of the Ranota clan"}
+      - {when: "1988–1994", kind: study, zh: "在[[div_t4rn8w]]读完小学", en: "Primary school in [[div_t4rn8w]]"}
+      - {when: "1994–2000", kind: study, body: bld_8tbdb7, zh: "[[bld_8tbdb7]]毕业", en: "Finished school at [[bld_8tbdb7]]"}
       - {when: "2001–2005", kind: study, zh: "萨马伊大学公共管理系毕业，获文学学士学位", en: "BA in public administration from the University of Samay"}
-      - {when: "2005–2017", zh: "联合共和国伊纳拉群岛专员公署渔业科科员，2012 年起任科长", en: "Officer in the Fisheries Section of the United Republic's Inara Isles Commissioner's Office, head of section from 2012"}
-      - {when: "2017–2023", zh: "群岛邦渔业局副局长", en: "Deputy Director of the Commonwealth Fisheries Office"}
-      - {when: "2023–2028", zh: "瓦洛纳氏族家庭旅馆和鱼类罐头厂股份的总管", en: "Steward of the Valona clan's guesthouses and its shares in the fish cannery"}
-      - {when: "2028.05–今", kind: post, body: div_4nnakk, zh: "以[[pty_xd89bc]]候选人当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly as a [[pty_xd89bc]] candidate, and re-elected at every election since"}
-      - {when: "2033–2038", zh: "劳动部长", en: "Minister of Labour"}
-      - {when: "2038–2043", zh: "[[pty_xd89bc]]议会党团主席", en: "Leader of the [[pty_xd89bc]] group in the Assembly"}
-      - {when: "2043.06–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议长，2048 年连任", en: "Elected Speaker of the Islanders' Assembly; re-elected in 2048"}
+      - {when: "2005–2012", kind: post, line: works, tier: local, zh: "联合共和国伊纳拉群岛专员公署渔业科科员，在码头登记渔获", en: "Officer in the Fisheries Section of the United Republic's Inara Isles Commissioner's Office, recording catches on the quay"}
+      - {when: "2012–2017", kind: post, step: up, line: works, tier: local, zh: "升任渔业科科长，全群岛的渔船执照由他签发", en: "Head of the Fisheries Section, signing the licences of every boat in the isles"}
+      - {when: "2017–2023", kind: post, step: up, line: works, tier: centre, zh: "群岛邦成立后任渔业局副局长", en: "Deputy Director of the Fisheries Office under the new Commonwealth"}
+      - {when: "2023–2028", kind: post, step: level, line: cooperative, zh: "离开政府，替瓦洛纳氏族掌管家庭旅馆和鱼类罐头厂的股份", en: "Left government to be steward of the Valona clan's guesthouses and its shares in the fish cannery"}
+      - {when: "2027", kind: event, body: pty_xd89bc, zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
+      - {when: "2028.05–今", kind: post, step: level, line: assembly, tier: centre, body: div_4nnakk, zh: "以[[pty_xd89bc]]候选人当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly as a [[pty_xd89bc]] candidate, and re-elected at every election since"}
+      - {when: "2033–2038", kind: post, step: up, line: social, tier: centre, body: div_4nnakk, zh: "第一次入阁，任劳动部长，主管雇工和工伤事务", en: "Entered the cabinet as Minister of Labour, answering for hired hands and injuries at work"}
+      - {when: "2038–2043", kind: post, step: level, line: assembly, tier: centre, body: div_4nnakk, zh: "[[pty_xd89bc]]议会党团主席，每次表决前清点票数", en: "Leader of the [[pty_xd89bc]] group in the Assembly, counting heads before each division"}
+      - {when: "2041.03", kind: defeated, zh: "在家长会议上竞选党主席，输给[[per_7arepq]]", en: "Stood for the party chair at the Council of Heads and lost to [[per_7arepq]]"}
+      - {when: "2043.06–今", kind: post, step: up, line: assembly, tier: centre, body: div_4nnakk, zh: "当选岛民议会议长，2048 年连任", en: "Elected Speaker of the Islanders' Assembly; re-elected in 2048"}
     party: {zh: "[[pty_xd89bc]]（2027 年入党）", en: "[[pty_xd89bc]] (joined 2027)"}
     member_of: [pty_xd89bc]
     notes:
-      zh: "瓦拉特拉·菲索是伊纳拉岛民议会议长，氏族传统党的资深议员。他出身首府的渔民家庭，在萨马伊读公共管理，回岛后在联合共和国的群岛专员公署管渔业十二年，群岛邦成立后任渔业局副局长。此后他做了五年瓦洛纳氏族家庭旅馆和罐头厂股份的总管，2028 年当选议员，当过五年劳动部长和五年党团主席，2043 年当选议长。他按老规矩用一只海螺号宣布开会，议事时窗户全部打开；遇到海鸟飞进会场，他会停下来等它飞出去。他说话慢，常引用渔业法的条文，被反对党称为最守程序的议长。"
-      en: "Varatra Fiso is Speaker of Inara's Islanders' Assembly and a senior Clan Tradition member. From a fishing family in the capital, he read public administration in Samay and spent twelve years in charge of fisheries at the United Republic's commissioner's office for the isles, becoming deputy director of the Fisheries Office when the Commonwealth was founded. He then spent five years as steward of the Valona clan's guesthouses and cannery shares, was elected to the Assembly in 2028, served five years as Minister of Labour and five as leader of the party group, and became Speaker in 2043. By old custom he opens each sitting with a blast on a conch, with every window open; when a seabird flies into the chamber he waits for it to leave. He speaks slowly and often quotes the fisheries acts, and the opposition calls him the most procedural Speaker the Assembly has had."
+      zh: "瓦拉特拉·菲索是伊纳拉岛民议会议长，氏族传统党的资深议员。他出身首府的渔民家庭，在萨马伊读公共管理，回岛后在联合共和国的群岛专员公署做了十二年渔业工作，群岛邦成立后任渔业局副局长。此后他做了五年瓦洛纳氏族家庭旅馆和罐头厂股份的总管，2028 年当选议员，当过五年劳动部长和五年党团主席，2043 年当选议长。他按老规矩用一只海螺号宣布开会，议事时窗户全部打开；遇到海鸟飞进会场，他会停下来等它飞出去。他说话慢，常引用渔业法的条文，被反对党称为最守程序的议长。"
+      en: "Varatra Fiso is Speaker of Inara's Islanders' Assembly and a senior Clan Tradition member. From a fishing family in the capital, he read public administration in Samay and spent twelve years in fisheries at the United Republic's commissioner's office for the isles, becoming deputy director of the Fisheries Office when the Commonwealth was founded. He then spent five years as steward of the Valona clan's guesthouses and cannery shares, was elected to the Assembly in 2028, served five years as Minister of Labour and five as leader of the party group, and became Speaker in 2043. By old custom he opens each sitting with a blast on a conch, with every window open; when a seabird flies into the chamber he waits for it to leave. He speaks slowly and often quotes the fisheries acts, and the opposition calls him the most procedural Speaker the Assembly has had."
     look: "close-cropped white hair, round wire glasses, heavy-set, floral shirt"
 
   - id: per_y9yvk9  # 诺罗·瓦希纳
@@ -138,14 +156,18 @@ cards:
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2038.05"}
     career:
       - {when: "2008.07", kind: born, zh: "生于[[div_gh1s9q]]，母亲在瓦希纳氏族的海藻田种海藻", en: "Born in [[div_gh1s9q]]; her mother farmed seaweed in the Vahina clan's beds"}
-      - {when: "2026–2030", kind: study, zh: "萨马伊大学海洋生物学系毕业，获理学学士学位", en: "BSc in marine biology from the University of Samay"}
-      - {when: "2030–2032", zh: "群岛海洋研究中心研究助理，记录珊瑚白化", en: "Research assistant at the Isles Ocean Research Centre, recording coral bleaching"}
-      - {when: "2032–2043", zh: "[[div_gh1s9q]]潜水教练", en: "Diving instructor in [[div_gh1s9q]]"}
-      - {when: "2034–今", zh: "组织珊瑚礁修复志愿者团队，在[[div_gh1s9q]]岛外种下几万株珊瑚", en: "Organises a team of reef-restoration volunteers that has planted tens of thousands of corals off [[div_gh1s9q]]"}
-      - {when: "2035", zh: "反对外国拖网渔船进入潟湖的抗议后，参与创建[[pty_jxm618]]", en: "A founder of the [[pty_jxm618]] after the protest against foreign trawlers in the lagoon"}
-      - {when: "2038.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，2043、2048 年连任", en: "Elected to the Islanders' Assembly; re-elected in 2043 and 2048"}
-      - {when: "2043.06–今", kind: post, body: div_4nnakk, zh: "[[pty_jxm618]]成为第二大党，由议会党团推举为反对党领袖", en: "Leader of the Opposition, put forward by the party group when the [[pty_jxm618]] became the second party"}
-      - {when: "2050.03–今", kind: post, body: pty_jxm618, zh: "抽签进入党的七人协调小组，任召集人，对外称联合主席", en: "Drawn by lot onto the party's coordinating group of seven and made its convenor, styled Co-Chair"}
+      - {when: "2020–2026", kind: study, zh: "在[[div_gh1s9q]]读中学，退潮时帮母亲收海藻", en: "Secondary school in [[div_gh1s9q]]; at low tide she helped her mother bring in the seaweed"}
+      - {when: "2026–2030", kind: study, abroad: div_gebca7, zh: "萨马伊大学海洋生物学系毕业，获理学学士学位", en: "BSc in marine biology from the University of Samay"}
+      - {when: "2030–2032", kind: post, line: academia, zh: "群岛海洋研究中心研究助理，记录珊瑚白化", en: "Research assistant at the Isles Ocean Research Centre, recording coral bleaching"}
+      - {when: "2032–2035", kind: post, step: level, line: business, zh: "[[div_gh1s9q]]一家潜水店的教练，带游客和本岛学员", en: "Instructor at a dive shop in [[div_gh1s9q]], with tourists and islanders for pupils"}
+      - {when: "2034–2035", kind: side, line: association, zh: "组织起珊瑚礁修复志愿者团队，在[[div_gh1s9q]]岛外种珊瑚", en: "Got together a team of reef-restoration volunteers to plant coral off [[div_gh1s9q]]"}
+      - {when: "2035", kind: detained, zh: "反对外国拖网渔船的抗议中割断一艘船的网绳，在[[div_gh1s9q]]关押两周，裁判法院判罚款后释放", en: "Held for two weeks in [[div_gh1s9q]] for cutting a trawler's net ropes in the protest against foreign boats; fined by the magistrates and let go"}
+      - {when: "2035–2043", kind: post, step: level, line: business, zh: "回潜水店带学员，当选议员后只在休会时上课", en: "Back at the dive shop with her pupils; once in the Assembly she taught only in the recess"}
+      - {when: "2035–今", kind: side, line: association, zh: "继续带志愿者种珊瑚，至今种下几万株", en: "Went on planting with the volunteers, who have put in tens of thousands of corals so far"}
+      - {when: "2035", kind: event, body: pty_jxm618, zh: "与年轻渔民和留学归来的学生一起创建[[pty_jxm618]]", en: "A founder of the [[pty_jxm618]], with young fishers and students home from abroad"}
+      - {when: "2038.05–今", kind: post, step: level, line: assembly, tier: centre, body: div_4nnakk, zh: "当选岛民议会议员，2043、2048 年连任", en: "Elected to the Islanders' Assembly; re-elected in 2043 and 2048"}
+      - {when: "2043.06–今", kind: post, step: up, line: assembly, tier: centre, body: div_4nnakk, zh: "[[pty_jxm618]]成为第二大党，由议会党团推举为反对党领袖", en: "Leader of the Opposition, put forward by the party group when the [[pty_jxm618]] became the second party"}
+      - {when: "2050.03–今", kind: side, line: party, body: pty_jxm618, zh: "抽签进入党的七人协调小组，任召集人，对外称联合主席", en: "Drawn by lot onto the party's coordinating group of seven and made its convenor, styled Co-Chair"}
     party: {zh: "[[pty_jxm618]]（2035 年创党成员）", en: "[[pty_jxm618]] (founding member, 2035)"}
     member_of: [pty_jxm618]
     notes:
@@ -165,18 +187,23 @@ cards:
       - {body: div_4nnakk, zh: "外交部长", en: "Minister of Foreign Affairs", since: "2048.06"}
     career:
       - {when: "1986.12", kind: born, zh: "生于[[div_t4rn8w]]，母亲在新教教会学校教英语", en: "Born in [[div_t4rn8w]]; his mother taught English at a Protestant mission school"}
+      - {when: "1993–1999", kind: study, zh: "在母亲任教的教会学校读小学，唱诗班里学会识谱", en: "Primary years at the mission school where his mother taught; learned to read music in its choir"}
+      - {when: "1999–2005", kind: study, body: bld_8tbdb7, zh: "[[bld_8tbdb7]]毕业", en: "Finished school at [[bld_8tbdb7]]"}
       - {when: "2005–2009", kind: study, zh: "联合共和国国立大学国际关系系毕业，获文学学士学位", en: "BA in international relations from the National University of the United Republic"}
-      - {when: "2010–2017", zh: "联合共和国外交部条约司海洋法处科员", en: "Desk officer in the Law of the Sea Division of the United Republic Foreign Ministry's Treaties Department"}
-      - {when: "2017", zh: "伊纳拉群岛分离条约谈判代表团成员，负责渔区和领海条款", en: "Member of the delegation that negotiated the Inara Isles separation treaty, responsible for the fishing-zone and territorial-sea clauses"}
-      - {when: "2017–2027", zh: "群岛邦外交部一等秘书，2022–2027 年任驻萨马伊代表处主任，兼管马希里氏族肉桂园的出口合同", en: "First Secretary in the Commonwealth's Ministry of Foreign Affairs; head of the representative office in Samay 2022–2027, also handling the export contracts of the Mahiry clan's cinnamon garden"}
-      - {when: "2027–2036", zh: "外交部多边与海洋事务司司长", en: "Director of the Multilateral and Maritime Affairs Department, Ministry of Foreign Affairs"}
-      - {when: "2036–2043", zh: "群岛邦常驻联合国代表", en: "Permanent Representative of the Commonwealth to the United Nations"}
-      - {when: "2043–2048", zh: "外交部常务秘书", en: "Permanent Secretary of the Ministry of Foreign Affairs"}
-      - {when: "2048.06–今", kind: post, body: div_4nnakk, zh: "以非党派专业人士身份出任外交部长", en: "Minister of Foreign Affairs as a non-party specialist"}
+      - {when: "2009–2010", kind: early, line: service, zh: "在联合共和国首都一家旅行社当柜员，等外交部录用考试", en: "Counter clerk at a travel agency in the United Republic's capital while he waited for the Foreign Ministry's examination"}
+      - {when: "2010–2017", kind: post, line: foreign, tier: centre, zh: "联合共和国外交部条约司海洋法处科员，专看渔区条款", en: "Desk officer in the Law of the Sea Division of the United Republic Foreign Ministry's Treaties Department, mostly on fishing zones"}
+      - {when: "2017", kind: event, zh: "参加伊纳拉群岛分离条约谈判，负责渔区和领海条款", en: "Member of the delegation that negotiated the Inara Isles separation treaty, responsible for the fishing-zone and territorial-sea clauses"}
+      - {when: "2017–2022", kind: post, step: up, line: foreign, tier: centre, zh: "群岛邦外交部一等秘书，部里当时只有几间借来的屋子", en: "First Secretary in the Commonwealth's Ministry of Foreign Affairs, then a few borrowed rooms"}
+      - {when: "2022–2027", kind: post, step: up, line: foreign, abroad: div_gebca7, zh: "群岛邦驻萨马伊代表处主任，照管岛上学生和客商", en: "Head of the Commonwealth's representative office in Samay, looking after the islands' students and traders"}
+      - {when: "2022–2027", kind: side, line: cooperative, abroad: div_gebca7, zh: "兼管马希里氏族肉桂园的出口合同", en: "Also handled the export contracts of the Mahiry clan's cinnamon garden"}
+      - {when: "2027–2036", kind: post, step: level, line: foreign, tier: centre, zh: "调回部里，任多边与海洋事务司司长", en: "Recalled to the ministry as Director of the Multilateral and Maritime Affairs Department"}
+      - {when: "2036–2043", kind: post, step: level, line: foreign, abroad: "country:US", zh: "群岛邦常驻联合国代表，多次为小岛国的海平面问题发言", en: "Permanent Representative of the Commonwealth to the United Nations, where he spoke for small islands on rising seas"}
+      - {when: "2043–2048", kind: post, step: up, line: foreign, tier: centre, zh: "从联合国回国，任外交部常务秘书", en: "Came home from the United Nations as Permanent Secretary of the Ministry of Foreign Affairs"}
+      - {when: "2048.06–今", kind: post, step: up, line: foreign, tier: centre, body: div_4nnakk, zh: "以非党派专业人士身份出任外交部长，坚持群岛邦中立", en: "Minister of Foreign Affairs as a non-party specialist; holds to the Commonwealth's neutrality"}
     party: {zh: "无党派（职业外交官，以专业人士身份入阁）", en: "Non-partisan (career diplomat, in the cabinet as a specialist)"}
     notes:
-      zh: "坎托里沃·卡内利马米是伊纳拉群岛邦外交部长，内阁中三名非党派部长之一。他在联合共和国外交部做了七年海洋法工作，2017 年参加群岛与中央政府的分离条约谈判，起草了渔区和领海条款。群岛邦成立后他一直在外交部，当过驻萨马伊代表处主任、多边与海洋事务司司长和七年常驻联合国代表，在联合国为小岛国的海平面问题发言。2043 年回国任常务秘书，2048 年大选后出任部长。他坚持群岛邦的中立，三十多年来群岛与萨马伊和安巴罗托管地保持密切往来。他是外交部里唯一会唱全部航海歌谣的人，接待外国使节时常唱一段。"
-      en: "Kantorivo Kanelymamy is Minister of Foreign Affairs of the Inara Isles, one of three non-party ministers in the cabinet. He spent seven years on law-of-the-sea work in the United Republic's Foreign Ministry and in 2017 joined the talks on the isles' separation treaty with the central government, drafting its fishing-zone and territorial-sea clauses. He has served the Commonwealth's foreign ministry ever since, as head of the office in Samay, director of multilateral and maritime affairs and for seven years Permanent Representative to the United Nations, where he spoke for small islands on rising seas. He came home as Permanent Secretary in 2043 and became minister after the 2048 election. He holds to the Commonwealth's neutrality, under which the isles have stayed close to Samay and the Ambaro Trust Territory for more than thirty years. He is the only man in the ministry who knows all the sailing songs, and often sings one for visiting envoys."
+      zh: "坎托里沃·卡内利马米是伊纳拉群岛邦外交部长，内阁中三名非党派部长之一。他在旅行社站了一年柜台，考进联合共和国外交部，做了七年海洋法工作，2017 年参加群岛与中央政府的分离条约谈判，起草了渔区和领海条款。群岛邦成立后他一直在外交部，当过驻萨马伊代表处主任、多边与海洋事务司司长和七年常驻联合国代表，在联合国为小岛国的海平面问题发言。2043 年回国任常务秘书，2048 年大选后出任部长。他坚持群岛邦的中立，三十多年来群岛与萨马伊和安巴罗托管地保持密切往来。他是外交部里唯一会唱全部航海歌谣的人，接待外国使节时常唱一段。"
+      en: "Kantorivo Kanelymamy is Minister of Foreign Affairs of the Inara Isles, one of three non-party ministers in the cabinet. After a year at a travel agency's counter he passed into the United Republic's Foreign Ministry, where he spent seven years on law-of-the-sea work, and in 2017 joined the talks on the isles' separation treaty with the central government, drafting its fishing-zone and territorial-sea clauses. He has served the Commonwealth's foreign ministry ever since, as head of the office in Samay, director of multilateral and maritime affairs and for seven years Permanent Representative to the United Nations, where he spoke for small islands on rising seas. He came home as Permanent Secretary in 2043 and became minister after the 2048 election. He holds to the Commonwealth's neutrality, under which the isles have stayed close to Samay and the Ambaro Trust Territory for more than thirty years. He is the only man in the ministry who knows all the sailing songs, and often sings one for visiting envoys."
     honours:
       - {order: ord_q8ebq5, years: [2043]}
       - {order: ord_p8bw3r, grade: officer, years: [2034]}
@@ -194,17 +221,24 @@ cards:
       - {body: div_4nnakk, zh: "财政部长", en: "Minister of Finance", since: "2043.06"}
     career:
       - {when: "1990.05", kind: born, zh: "生于[[div_gh1s9q]]，母亲在中央市场经营鱼干生意", en: "Born in [[div_gh1s9q]]; her mother traded dried fish at the Central Market"}
+      - {when: "1996–2002", kind: study, zh: "市场街上的天主教会小学，放学后在母亲的摊位上算零钱", en: "Catholic primary school on the market street; after lessons she counted the change at her mother's stall"}
+      - {when: "2002–2008", kind: study, zh: "[[div_gh1s9q]]圣玛利亚教会中学毕业", en: "Finished school at St Mary's Church Secondary School in [[div_gh1s9q]]"}
       - {when: "2008–2012", kind: study, zh: "萨马伊大学经济系毕业，获经济学学士学位", en: "BA in economics from the University of Samay"}
-      - {when: "2012–2014", zh: "联合共和国中央银行东南分行研究员", en: "Research officer at the South-Eastern Branch of the Central Bank of the United Republic"}
-      - {when: "2014–2016", zh: "马哈维洛商学院金融学硕士", en: "MSc in finance at the Mahavelo School of Commerce"}
-      - {when: "2017–2032", zh: "群岛邦货币局研究处经济师，2025 年起任处长", en: "Economist in the Research Division of the Commonwealth Currency Board, head of division from 2025"}
-      - {when: "2032–2040", zh: "群岛邦货币局副主席，主管外汇储备", en: "Deputy Chair of the Commonwealth Currency Board, in charge of the reserves"}
-      - {when: "2040–2043", zh: "财政部常务秘书", en: "Permanent Secretary of the Ministry of Finance"}
-      - {when: "2043.06–今", kind: post, body: div_4nnakk, zh: "以非党派专业人士身份出任财政部长，2048 年留任", en: "Minister of Finance as a non-party specialist; kept on in 2048"}
+      - {when: "2012–2014", kind: post, line: finance, tier: local, zh: "联合共和国中央银行东南分行研究员，写沿海物价报告", en: "Research officer at the South-Eastern Branch of the Central Bank of the United Republic, writing its reports on prices along the coast"}
+      - {when: "2014", kind: resigned, zh: "辞去分行职务，去马哈维洛读书", en: "Gave up her post at the branch to study in Mahavelo"}
+      - {when: "2014–2016", kind: study, zh: "马哈维洛商学院金融学硕士", en: "MSc in finance at the Mahavelo School of Commerce"}
+      - {when: "2016–2017", kind: idle, zh: "硕士毕业时联合共和国中央银行已经停止招人，在[[div_gh1s9q]]家中待业", en: "Finished her master's to find the United Republic's Central Bank no longer hiring, and was out of work at home in [[div_gh1s9q]]"}
+      - {when: "2017–2025", kind: post, step: level, line: finance, tier: centre, zh: "进入新设的群岛邦货币局，任研究处经济师", en: "Joined the new Commonwealth Currency Board as an economist in its Research Division"}
+      - {when: "2025–2032", kind: post, step: up, line: finance, tier: centre, zh: "升任货币局研究处处长，估算旅游和珍珠带来的外汇", en: "Head of the Board's Research Division, estimating what tourism and pearls brought in"}
+      - {when: "2032–2040", kind: post, step: up, line: finance, tier: centre, zh: "货币局副主席，管理支撑伊纳拉贝的外汇储备", en: "Deputy Chair of the Board, managing the reserves that back the Inara shell"}
+      - {when: "2040–2043", kind: post, step: level, line: finance, tier: centre, zh: "离开货币局，调任财政部常务秘书", en: "Left the Board on transfer to be Permanent Secretary of the Ministry of Finance"}
+      - {when: "2043.06–今", kind: post, step: up, line: finance, tier: centre, body: div_4nnakk, zh: "应[[per_7arepq]]之请，以非党派专业人士身份出任财政部长", en: "Minister of Finance as a non-party specialist, at the request of [[per_7arepq]]"}
+      - {when: "2044", kind: event, zh: "把家庭旅馆缴纳的旅游税在预算里单列一章，专款用于海堤", en: "Gave the tourist tax paid by the guesthouses a chapter of its own in the budget, earmarked for the sea walls"}
+      - {when: "2048.06", kind: event, zh: "大选后留任财政部长", en: "Kept on at the Finance Ministry after the election"}
     party: {zh: "无党派（货币局出身，以专业人士身份入阁）", en: "Non-partisan (from the Currency Board, in the cabinet as a specialist)"}
     notes:
-      zh: "莱诺梅娜·贝莱是伊纳拉群岛邦财政部长，非党派。她出身雷尼市场上的鱼干商人家庭，在萨马伊读经济、在马哈维洛读金融，群岛邦成立时进入新设的货币局，在那里做了二十三年，从研究处的经济师升到副主席，管理支撑伊纳拉贝汇率的外汇储备。2040 年她调任财政部常务秘书，2043 年首席部长[[per_7arepq]]组阁时请她出任部长，2048 年留任。她编的预算把氏族家庭旅馆缴纳的旅游税单列一章，专款用于海堤。她每年在议会念预算时只用一张纸，其余数字都印在附表里。"
-      en: "Lainomena Belay is Minister of Finance of the Inara Isles and belongs to no party. From a family of dried-fish traders in Reny's market, she read economics in Samay and finance in Mahavelo, and joined the new Currency Board when the Commonwealth was founded, spending twenty-three years there and rising from economist in the research division to deputy chair, managing the reserves that back the Inara shell. In 2040 she became Permanent Secretary of the Finance Ministry, and when [[per_7arepq]] formed her government in 2043 she asked her to be minister; she was kept on in 2048. Her budgets set out the tourist tax paid by the clans' guesthouses as a chapter of its own, earmarked for the sea walls. Each year she reads the budget to the Assembly from a single sheet, with all the figures in the annex."
+      zh: "莱诺梅娜·贝莱是伊纳拉群岛邦财政部长，非党派。她出身雷尼市场上的鱼干商人家庭，在萨马伊读经济、在马哈维洛读金融，毕业后在家闲了几个月，群岛邦成立时进入新设的货币局，在那里做了二十三年，从研究处的经济师升到副主席，管理支撑伊纳拉贝汇率的外汇储备。2040 年她调任财政部常务秘书，2043 年首席部长[[per_7arepq]]组阁时请她出任部长，2048 年留任。她编的预算把氏族家庭旅馆缴纳的旅游税单列一章，专款用于海堤。她每年在议会念预算时只用一张纸，其余数字都印在附表里。"
+      en: "Lainomena Belay is Minister of Finance of the Inara Isles and belongs to no party. From a family of dried-fish traders in Reny's market, she read economics in Samay and finance in Mahavelo, was some months without work, and joined the new Currency Board when the Commonwealth was founded, spending twenty-three years there and rising from economist in the research division to deputy chair, managing the reserves that back the Inara shell. In 2040 she became Permanent Secretary of the Finance Ministry, and when [[per_7arepq]] formed her government in 2043 she asked her to be minister; she was kept on in 2048. Her budgets set out the tourist tax paid by the clans' guesthouses as a chapter of its own, earmarked for the sea walls. Each year she reads the budget to the Assembly from a single sheet, with all the figures in the annex."
     look: "short cropped hair, reading glasses on a chain, plump, pearl earrings"
 
   - id: per_1gweba  # 拉娜·安齐
@@ -221,20 +255,22 @@ cards:
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2038.05"}
     career:
       - {when: "2000.09", kind: born, zh: "生于[[div_gh1s9q]]，母亲经营安齐氏族的一家海边家庭旅馆", en: "Born in [[div_gh1s9q]]; her mother kept a seaside guesthouse of the Antsy clan"}
-      - {when: "2018–2022", kind: study, zh: "马哈维洛大学法学院毕业，获法学学士学位", en: "LLB from the Mahavelo University School of Law"}
-      - {when: "2022–2027", zh: "[[div_t4rn8w]]一家律所的律师，办理氏族土地的租约", en: "Lawyer at a firm in [[div_t4rn8w]], drawing up leases of clan land"}
-      - {when: "2027–今", zh: "在[[div_gh1s9q]]开办潜水中心，后成为岛上最大的潜水中心", en: "Opened a dive centre in [[div_gh1s9q]], since grown into the largest on the island"}
-      - {when: "2027", zh: "加入[[pty_mmqk4n]]", en: "Joined the [[pty_mmqk4n]]"}
-      - {when: "2032–2038", zh: "潜水店主协会主席，协会是[[pty_mmqk4n]]的集体成员", en: "Chair of the Dive-Shop Owners' Association, a collective member of the [[pty_mmqk4n]]"}
-      - {when: "2038.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
-      - {when: "2043.06–2048.06", zh: "潟湖与环境部长", en: "Minister of the Lagoon and the Environment"}
-      - {when: "2045.04–今", kind: post, body: pty_mmqk4n, zh: "由全体党员直接选为[[pty_mmqk4n]]主席", en: "Elected Chair of the [[pty_mmqk4n]] by a vote of all members"}
-      - {when: "2048.06–今", kind: post, body: div_4nnakk, zh: "司法部长", en: "Minister of Justice"}
+      - {when: "2012–2018", kind: study, zh: "在[[div_gh1s9q]]读中学，在母亲旅馆门前的礁石上学会潜水", en: "Secondary school in [[div_gh1s9q]]; learned to dive off the reef in front of her mother's guesthouse"}
+      - {when: "2018–2022", kind: study, abroad: div_3w5wwh, zh: "马哈维洛大学法学院毕业，获法学学士学位", en: "LLB from the Mahavelo University School of Law"}
+      - {when: "2022–2027", kind: post, line: practice, zh: "[[div_t4rn8w]]一家律所的律师，办理氏族土地的租约", en: "Lawyer at a firm in [[div_t4rn8w]], drawing up leases of clan land"}
+      - {when: "2027", kind: event, body: pty_mmqk4n, zh: "加入[[pty_mmqk4n]]", en: "Joined the [[pty_mmqk4n]]"}
+      - {when: "2027–2038", kind: post, step: level, line: business, zh: "离开律所，在[[div_gh1s9q]]开办潜水中心，后成为岛上最大的一家", en: "Left the law for a dive centre of her own in [[div_gh1s9q]], which grew into the largest on the island"}
+      - {when: "2032–2038", kind: side, line: association, zh: "潜水店主协会主席，协会是[[pty_mmqk4n]]的集体成员", en: "Chair of the Dive-Shop Owners' Association, a collective member of the [[pty_mmqk4n]]"}
+      - {when: "2038.05–今", kind: post, step: level, line: assembly, tier: centre, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
+      - {when: "2038–今", kind: side, line: business, zh: "潜水中心交给店长打理，每周仍有一天带客人下水", en: "Leaves the dive centre to a manager but still takes divers out one day a week"}
+      - {when: "2043.06–2048.06", kind: post, step: up, line: works, tier: centre, body: div_4nnakk, zh: "潟湖与环境部长，主管保护区和沿岸的建设许可", en: "Minister of the Lagoon and the Environment, answering for the reserves and for permits to build along the shore"}
+      - {when: "2045.04–今", kind: post, step: up, line: party, tier: centre, body: pty_mmqk4n, zh: "由全体党员直接选为[[pty_mmqk4n]]主席，接替[[per_7a2xym]]", en: "Elected Chair of the [[pty_mmqk4n]] by a vote of all members, in succession to [[per_7a2xym]]"}
+      - {when: "2048.06–今", kind: post, step: level, line: interior, tier: centre, body: div_4nnakk, zh: "改任司法部长，主持把母亲议会认可的土地习惯整理成法条", en: "Moved to be Minister of Justice; overseeing the writing of the land customs recognised by the Mothers' Council into statute"}
     party: {zh: "[[pty_mmqk4n]]（2027 年入党）", en: "[[pty_mmqk4n]] (joined 2027)"}
     member_of: [pty_mmqk4n]
     notes:
-      zh: "拉娜·安齐是伊纳拉群岛邦司法部长、新岛民党主席。她在马哈维洛读法律，回岛后做了五年律师，专办氏族土地的租约，2027 年在雷尼开了一家潜水中心，后来成为岛上最大的一家。她同年加入新岛民党，当过潜水店主协会主席，2038 年当选议员，2043 年起任潟湖与环境部长，2045 年由全体党员选为党主席，2048 年改任司法部长。她说自己的任务是「让习惯法和成文法说同一种语言」，正在主持把母亲议会认可的土地习惯整理成法条。她每周仍有一天在潜水中心带客人下水，部里的公文常常要等她上岸再签。"
-      en: "Rana Antsy is Minister of Justice of the Inara Isles and Chair of the New Islanders' Party. She read law in Mahavelo and practised for five years at home, drawing up leases of clan land, before opening a dive centre in Reny in 2027 that has become the largest on the island. She joined the New Islanders the same year, chaired the Dive-Shop Owners' Association, entered the Assembly in 2038 and was Minister of the Lagoon and the Environment from 2043; the members elected her party chair in 2045, and in 2048 she moved to Justice. She says her task is 'to make customary law and written law speak the same language', and is overseeing the writing of the land customs recognised by the Mothers' Council into statute. One day a week she still takes divers out from her centre, and ministry papers often wait until she is back ashore to be signed."
+      zh: "拉娜·安齐是伊纳拉群岛邦司法部长、新岛民党主席。她在马哈维洛读法律，回岛后做了五年律师，专办氏族土地的租约，2027 年在雷尼开了一家潜水中心，后来成为岛上最大的一家。她同年加入新岛民党，当过潜水店主协会主席，2038 年当选议员，名单上排在她后面的[[per_pwj08r]]没有轮到席位，2043 年起任潟湖与环境部长，2045 年由全体党员选为党主席，2048 年改任司法部长。她说自己的任务是「让习惯法和成文法说同一种语言」，正在主持把母亲议会认可的土地习惯整理成法条。她每周仍有一天在潜水中心带客人下水，部里的公文常常要等她上岸再签。"
+      en: "Rana Antsy is Minister of Justice of the Inara Isles and Chair of the New Islanders' Party. She read law in Mahavelo and practised for five years at home, drawing up leases of clan land, before opening a dive centre in Reny in 2027 that has become the largest on the island. She joined the New Islanders the same year, chaired the Dive-Shop Owners' Association, entered the Assembly in 2038, when [[per_pwj08r]], lower on the same list, missed a seat, and was Minister of the Lagoon and the Environment from 2043; the members elected her party chair in 2045, and in 2048 she moved to Justice. She says her task is 'to make customary law and written law speak the same language', and is overseeing the writing of the land customs recognised by the Mothers' Council into statute. One day a week she still takes divers out from her centre, and ministry papers often wait until she is back ashore to be signed."
     look: "short sun-streaked curls, diver's watch, wiry tanned build, white linen shirt"
 
   - id: per_nq9v1h  # 金塔尼里娜·扎菲科特拉
@@ -250,19 +286,22 @@ cards:
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2038.05"}
     career:
       - {when: "1997.01", kind: born, zh: "生于[[div_gh1s9q]]，母亲是渔获贩子，舅舅是渔船船长", en: "Born in [[div_gh1s9q]]; her mother traded fish and her mother's brother was a fishing skipper"}
-      - {when: "2015–2017", kind: study, zh: "[[div_t4rn8w]]星象航海学校毕业，独自驾独木舟往返远方小岛", en: "Graduated from the School of Star Navigation in [[div_t4rn8w]], sailing a canoe alone to a distant islet and back"}
-      - {when: "2017–2019", zh: "[[div_gh1s9q]]渔船大副", en: "Mate on a fishing boat out of [[div_gh1s9q]]"}
-      - {when: "2019–2033", zh: "海岸巡逻队雷尼巡逻队巡逻艇「海芋」号水手、副艇长，2027–2033 年任艇长", en: "Seaman and second-in-command of the patrol boat Sea Lily of the Reny Patrol, Coastal Patrol; its skipper 2027–2033"}
-      - {when: "2033", zh: "退役编入预备队，加入[[pty_xd89bc]]", en: "Left for the reserve and joined the [[pty_xd89bc]]"}
-      - {when: "2033–2038", zh: "[[div_gh1s9q]]市议会议员", en: "Member of the [[div_gh1s9q]] City Council"}
-      - {when: "2038.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
-      - {when: "2038–2043", zh: "议会渔业与海洋委员会主席，推动通过禁止外国渔船进入潟湖的法案", en: "Chair of the Assembly's Fisheries and Ocean Committee; steered through the act closing the lagoons to foreign boats"}
-      - {when: "2043.06–今", kind: post, body: div_4nnakk, zh: "海岸巡逻部长", en: "Minister of Coastal Patrol"}
+      - {when: "2015–2017", kind: study, body: bld_xk691t, zh: "[[bld_xk691t]]毕业，独自驾独木舟往返远方小岛", en: "Graduated from the [[bld_xk691t]], sailing a canoe alone to a distant islet and back"}
+      - {when: "2017–2019", kind: post, line: manual, zh: "[[div_gh1s9q]]一条渔船的大副，跑外礁的渔场", en: "Mate on a fishing boat out of [[div_gh1s9q]], working the grounds beyond the reefs"}
+      - {when: "2019–2021", kind: post, step: level, line: command, tier: local, body: mil_srenzq, zh: "加入海岸巡逻队，任雷尼巡逻队巡逻艇「海芋」号水手", en: "Joined the Coastal Patrol; seaman on the patrol boat Sea Lily of the Reny Patrol"}
+      - {when: "2021–2027", kind: post, step: up, line: command, tier: local, body: mil_srenzq, zh: "升任「海芋」号副艇长，管航线、值班和新来的水手", en: "Second-in-command of the Sea Lily, in charge of courses, watches and new hands"}
+      - {when: "2027–2033", kind: post, step: up, line: command, tier: local, body: mil_srenzq, zh: "升任「海芋」号艇长，在东面外海巡逻和搜救", en: "Skipper of the Sea Lily, on patrol and rescue in the eastern waters"}
+      - {when: "2028", kind: event, zh: "风暴中把艇靠上一条翻船，救起十一名渔民", en: "Brought her boat alongside a capsized craft in a storm and took off eleven fishers"}
+      - {when: "2033", kind: event, body: pty_xd89bc, zh: "退役编入预备队，加入[[pty_xd89bc]]", en: "Left for the reserve and joined the [[pty_xd89bc]]"}
+      - {when: "2033–2038", kind: post, step: level, line: assembly, tier: local, body: div_gh1s9q, zh: "退役当年当选[[div_gh1s9q]]市议会议员，替渔民说码头上的事", en: "Elected to the [[div_gh1s9q]] Town Council in the year she left the service, and spoke there for the fishers on quay business"}
+      - {when: "2038.05–今", kind: post, step: up, line: assembly, tier: centre, body: div_4nnakk, zh: "从市议会进入岛民议会，后两次大选都连任", en: "Went up from the Town Council to the Islanders' Assembly; re-elected twice since"}
+      - {when: "2038–2043", kind: post, step: up, line: assembly, tier: centre, body: div_4nnakk, zh: "议会渔业与海洋委员会主席，与公地党议员一起推动通过禁止外国渔船进入潟湖的法案", en: "Chair of the Assembly's Fisheries and Ocean Committee; with the votes of Ocean Commons, carried the act closing the lagoons to foreign boats"}
+      - {when: "2043.06–今", kind: post, step: up, line: executive, tier: centre, body: div_4nnakk, zh: "海岸巡逻部长，把值班表贴在办公室门口，每月随一条艇出海一次", en: "Minister of Coastal Patrol; keeps the boats' duty roster on her office door and goes out with one of them once a month"}
     party: {zh: "[[pty_xd89bc]]（2033 年入党）", en: "[[pty_xd89bc]] (joined 2033)"}
     member_of: [pty_xd89bc]
     notes:
       zh: "金塔尼里娜·扎菲科特拉是伊纳拉群岛邦海岸巡逻部长，氏族传统党议员。她是星象航海学校毕业的水手，在渔船上当过两年大副，2019 年加入海岸巡逻队，在雷尼基地的巡逻艇「海芋」号上从水手做到艇长，2028 年风暴中带艇救起一条翻船上的十一名渔民。2033 年退役后她从雷尼市议会起步，2038 年进入岛民议会，主持渔业与海洋委员会时与海洋公地党一起通过了禁止外国渔船进入潟湖的法案。2043 年起任海岸巡逻部长，主管约八百人的巡逻队。她上任后把巡逻艇的值班表贴在部长办公室门口，每月随一条艇出海一次。"
-      en: "Kintanirina Zafikotra is Minister of Coastal Patrol of the Inara Isles and a Clan Tradition member of the Assembly. A seaman trained at the School of Star Navigation, she was mate on a fishing boat for two years and joined the Coastal Patrol in 2019, rising from seaman to skipper of the patrol boat Sea Lily at the Reny base; in a storm in 2028 she brought her boat alongside a capsized craft and took off eleven fishers. After leaving the service in 2033 she started on Reny's City Council and entered the Assembly in 2038, where as chair of the Fisheries and Ocean Committee she carried the act closing the lagoons to foreign boats with the votes of Ocean Commons. Since 2043 she has been the minister over the Patrol's 800 or so members. She pinned the boats' duty roster to her office door when she took over, and goes out on a patrol once a month."
+      en: "Kintanirina Zafikotra is Minister of Coastal Patrol of the Inara Isles and a Clan Tradition member of the Assembly. A seaman trained at the School of Star Navigation, she was mate on a fishing boat for two years and joined the Coastal Patrol in 2019, rising from seaman to skipper of the patrol boat Sea Lily at the Reny base; in a storm in 2028 she brought her boat alongside a capsized craft and took off eleven fishers. After leaving the service in 2033 she started on Reny's Town Council and entered the Assembly in 2038, where as chair of the Fisheries and Ocean Committee she carried the act closing the lagoons to foreign boats with the votes of Ocean Commons. Since 2043 she has been the minister over the Patrol's 800 or so members. She pinned the boats' duty roster to her office door when she took over, and goes out on a patrol once a month."
     honours:
       - {order: ord_m3h8j4, years: [2028], note: {zh: "海上救援", en: "rescue at sea"}}
     look: "short-cropped hair, weathered face, broad shoulders, faint scar on left chin"
@@ -280,19 +319,21 @@ cards:
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2043.05"}
     career:
       - {when: "2004.11", kind: born, zh: "生于[[div_t4rn8w]]，母亲是新教教会小学的校长", en: "Born in [[div_t4rn8w]]; her mother was head of a Protestant mission primary school"}
-      - {when: "2022–2026", kind: study, zh: "萨马伊大学教育学院毕业，获教育学学士学位", en: "BEd from the University of Samay School of Education"}
-      - {when: "2026–2038", zh: "[[div_t4rn8w]]新教会中学英语和数学教师，2034 年起任副校长", en: "Teacher of English and mathematics at the Protestant Mission Secondary School in [[div_t4rn8w]], deputy head from 2034"}
-      - {when: "2032–2034", zh: "在职攻读萨马伊大学教育学硕士", en: "Part-time MEd at the University of Samay"}
-      - {when: "2036", zh: "加入[[pty_mmqk4n]]", en: "Joined the [[pty_mmqk4n]]"}
-      - {when: "2038–2043", zh: "[[div_t4rn8w]]市议会议员，市议会教育委员会主席", en: "Member of the [[div_t4rn8w]] City Council, chair of its education committee"}
-      - {when: "2043.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，2048 年连任", en: "Elected to the Islanders' Assembly; re-elected in 2048"}
-      - {when: "2043–2048", zh: "议会教育与青年委员会副主席", en: "Vice-chair of the Assembly's Education and Youth Committee"}
-      - {when: "2048.06–今", kind: post, body: div_4nnakk, zh: "教育部长", en: "Minister of Education"}
+      - {when: "2016–2022", kind: study, zh: "[[div_t4rn8w]]新教会中学毕业", en: "Finished school at the Protestant Mission Secondary School in [[div_t4rn8w]]"}
+      - {when: "2022–2026", kind: study, abroad: div_gebca7, zh: "萨马伊大学教育学院毕业，获教育学学士学位", en: "BEd from the University of Samay School of Education"}
+      - {when: "2026–2034", kind: post, line: school, zh: "回母校新教会中学教英语和数学，一周二十多节课", en: "Went back to her old school, the Protestant Mission Secondary School, to teach English and mathematics, more than twenty lessons a week"}
+      - {when: "2032–2034", kind: study, zh: "在职攻读萨马伊大学教育学硕士", en: "Part-time MEd at the University of Samay"}
+      - {when: "2034–2038", kind: post, step: up, line: school, zh: "升任副校长，课时减半，照旧教数学", en: "Deputy head, still teaching mathematics on half a timetable"}
+      - {when: "2036", kind: event, body: pty_mmqk4n, zh: "加入[[pty_mmqk4n]]", en: "Joined the [[pty_mmqk4n]]"}
+      - {when: "2038–2043", kind: post, step: level, line: assembly, tier: local, body: div_t4rn8w, zh: "[[div_t4rn8w]]市议会议员，兼市议会教育委员会主席", en: "Member of the [[div_t4rn8w]] Town Council and chair of its education committee"}
+      - {when: "2043.05–今", kind: post, step: up, line: assembly, tier: centre, body: div_4nnakk, zh: "当选岛民议会议员，2048 年连任", en: "Elected to the Islanders' Assembly; re-elected in 2048"}
+      - {when: "2043–2048", kind: post, step: level, line: assembly, tier: centre, body: div_4nnakk, zh: "议会教育与青年委员会副主席，主要过问课本和师资", en: "Vice-chair of the Assembly's Education and Youth Committee, concerned mainly with textbooks and teachers"}
+      - {when: "2048.06–今", kind: post, step: up, line: social, tier: centre, body: div_4nnakk, zh: "教育部长，在三座小岛开办职业学校的分校，周五下午仍去小学代课", en: "Minister of Education; opening branches of the vocational schools on the three small islands, and still takes a primary class on Friday afternoons"}
     party: {zh: "[[pty_mmqk4n]]（2036 年入党）", en: "[[pty_mmqk4n]] (joined 2036)"}
     member_of: [pty_mmqk4n]
     notes:
       zh: "拉坎德拉瓦卡·雷尼帕察是伊纳拉群岛邦教育部长，新岛民党议员，内阁中最年轻的成员之一。她在教会学校长大，在萨马伊读教育学，回首府的新教会中学教了十二年英语和数学，当到副校长。2036 年她加入新岛民党，从市议会教育委员会主席做起，2043 年当选岛民议会议员，2048 年出任教育部长。她推动在三座小岛也各建一所职业学校的分校，培训导游、厨师和潜水教练，同时保留氏族传统党坚持的方言母系历史课；两党在课时上讨价还价，最后各让了一节。她每周五下午仍去一所小学代课，说这样才知道课本哪里写错了。"
-      en: "Lakandravaka Renipatsa is Minister of Education of the Inara Isles, a New Islanders member of the Assembly and one of the youngest in the cabinet. Raised in a mission school, she read education in Samay and taught English and mathematics for twelve years at the Protestant Mission Secondary School in the capital, becoming deputy head. She joined the New Islanders in 2036, began as chair of the City Council's education committee, entered the Assembly in 2043 and became minister in 2048. She is opening branches of the vocational schools on the three small islands to train guides, cooks and diving instructors, while keeping the matrilineal history lessons in the island dialect that Clan Tradition insists on; the partners haggled over the timetable and each gave up one lesson. Every Friday afternoon she still takes a class at a primary school, saying it is the only way to find out where the textbooks are wrong."
+      en: "Lakandravaka Renipatsa is Minister of Education of the Inara Isles, a New Islanders member of the Assembly and one of the youngest in the cabinet. Raised in a mission school, she read education in Samay and taught English and mathematics for twelve years at the Protestant Mission Secondary School in the capital, becoming deputy head. She joined the New Islanders in 2036, began as chair of the Town Council's education committee, entered the Assembly in 2043 and became minister in 2048. She is opening branches of the vocational schools on the three small islands to train guides, cooks and diving instructors, while keeping the matrilineal history lessons in the island dialect that Clan Tradition insists on; the partners haggled over the timetable and each gave up one lesson. Every Friday afternoon she still takes a class at a primary school, saying it is the only way to find out where the textbooks are wrong."
     look: "shoulder-length braids, round glasses, slim, frangipani tucked behind one ear"
 
   - id: per_wvjfch  # 扎卡·基尼马罗
@@ -306,18 +347,23 @@ cards:
     posts:
       - {body: div_4nnakk, zh: "航运与岛际交通部长", en: "Minister of Shipping and Inter-Island Transport", since: "2048.06"}
     career:
-      - {when: "1988.03", kind: born, zh: "生于[[div_t4rn8w]]的渔民家庭，从小随舅舅出海", en: "Born in [[div_t4rn8w]] to a fishing family; went to sea with his mother's brother as a boy"}
+      - {when: "1988.03", kind: born, zh: "生于[[div_t4rn8w]]的渔民家庭", en: "Born in [[div_t4rn8w]] to a fishing family"}
+      - {when: "1994–2000", kind: study, zh: "码头边的村小，假日随舅舅出海", en: "Village school by the quay; went to sea with his mother's brother on free days"}
+      - {when: "2000–2006", kind: study, zh: "在[[div_t4rn8w]]读中学，攒钱买下第一本潮汐表", en: "Secondary school in [[div_t4rn8w]], where he saved up for his first tide tables"}
       - {when: "2006–2009", kind: study, zh: "联合共和国商船学院航海专业毕业，获三副证书", en: "Graduated in navigation from the United Republic Merchant Marine College with a third mate's certificate"}
-      - {when: "2009–2017", zh: "联合共和国沿海航运公司货轮三副、二副，2014 年起任大副", en: "Third and second mate on cargo ships of the United Republic Coastal Shipping Line, chief mate from 2014"}
-      - {when: "2017–2030", zh: "群岛邦岛际渡轮公司渡轮船长，往返[[div_t4rn8w]]与[[div_gh1s9q]]", en: "Master of ferries of the Commonwealth Inter-Island Ferry Company on the run between [[div_t4rn8w]] and [[div_gh1s9q]]"}
-      - {when: "2029–2039", zh: "兼任豪拉氏族渔船队管事", en: "Also steward of the Haola clan's fishing fleet"}
-      - {when: "2030–2043", zh: "群岛邦岛际渡轮公司总经理，更新四艘渡轮", en: "General Manager of the Commonwealth Inter-Island Ferry Company; renewed four of its ferries"}
-      - {when: "2043–2048", zh: "[[div_t4rn8w]]港务长", en: "Harbour Master of [[div_t4rn8w]]"}
-      - {when: "2048.06–今", kind: post, body: div_4nnakk, zh: "以非党派专业人士身份出任航运与岛际交通部长", en: "Minister of Shipping and Inter-Island Transport as a non-party specialist"}
+      - {when: "2009–2011", kind: post, line: state_enterprise, zh: "联合共和国沿海航运公司货轮三副，值夜里的班", en: "Third mate on cargo ships of the United Republic Coastal Shipping Line, standing the night watches"}
+      - {when: "2011–2014", kind: post, step: up, line: state_enterprise, zh: "同公司货轮二副，管海图和航线", en: "Second mate with the same line, in charge of charts and courses"}
+      - {when: "2014–2017", kind: post, step: up, line: state_enterprise, zh: "升任大副，在东南沿海跑散货", en: "Chief mate, carrying bulk cargo along the south-east coast"}
+      - {when: "2017–2030", kind: post, step: up, line: state_enterprise, zh: "回岛任群岛邦岛际渡轮公司渡轮船长，往返[[div_t4rn8w]]与[[div_gh1s9q]]", en: "Came home as a ferry master of the Commonwealth Inter-Island Ferry Company, on the run between [[div_t4rn8w]] and [[div_gh1s9q]]"}
+      - {when: "2029–2039", kind: side, line: cooperative, zh: "兼任豪拉氏族渔船队管事", en: "Also steward of the Haola clan's fishing fleet"}
+      - {when: "2030–2043", kind: post, step: up, line: state_enterprise, zh: "岛际渡轮公司总经理，上任后仍在风暴季替船长顶班", en: "General Manager of the Inter-Island Ferry Company, still standing in for its masters in the storm season"}
+      - {when: "2040", kind: event, zh: "任内更新的第四艘渡轮投入航线", en: "The fourth of the ferries renewed in his time went into service"}
+      - {when: "2043–2048", kind: post, step: aside, line: works, tier: local, body: div_t4rn8w, zh: "不肯停开三座小岛的亏本航线，同航运部谈不拢，改任[[div_t4rn8w]]港务长", en: "Would not cut the loss-making runs to the three small islands, fell out with the shipping ministry over it, and became Harbour Master of [[div_t4rn8w]]"}
+      - {when: "2048.06–今", kind: post, step: up, line: works, tier: centre, body: div_4nnakk, zh: "两党都不肯把航运部让给对方，由他以非党派专业人士身份出任航运与岛际交通部长", en: "Minister of Shipping and Inter-Island Transport as a non-party specialist, neither coalition partner being willing to yield the ministry to the other"}
     party: {zh: "无党派（航运业出身，以专业人士身份入阁）", en: "Non-partisan (from shipping, in the cabinet as a specialist)"}
     notes:
-      zh: "扎卡·基尼马罗是伊纳拉群岛邦航运与岛际交通部长，非党派。他小时候跟着舅舅出海，在联合共和国的商船学院学航海，在沿海货轮上做到大副。群岛邦成立后他回岛开渡轮，在首府和雷尼之间跑了十三年，后来当了十三年岛际渡轮公司总经理，任内更新了四艘渡轮，又兼管豪拉氏族的渔船队十年。2043 年起任首府港务长，2048 年两党组阁时都不愿把航运部让给对方，于是请他这位无党派的老船长出任部长。他的办公室挂着一幅手绘的群岛海图，标着每一处暗礁的名字，风暴季他常在港务塔台过夜。"
-      en: "Zaka Kinimaro is Minister of Shipping and Inter-Island Transport of the Inara Isles and belongs to no party. He went to sea with his uncle as a boy, studied navigation at the United Republic's Merchant Marine College and rose to chief mate on coastal freighters. When the Commonwealth was founded he came home to master ferries, running between the capital and Reny for thirteen years, then managed the Inter-Island Ferry Company for thirteen more, renewing four of its ships, while also stewarding the Haola clan's fishing fleet for ten years. He became the capital's harbour master in 2043, and in 2048, when neither coalition partner would yield the shipping ministry to the other, the non-party old captain was asked to take it. His office has a hand-drawn chart of the isles naming every reef, and in the storm season he often spends the night in the harbour control tower."
+      zh: "扎卡·基尼马罗是伊纳拉群岛邦航运与岛际交通部长，非党派。他小时候跟着舅舅出海，在联合共和国的商船学院学航海，在沿海货轮上做到大副。群岛邦成立后他回岛开渡轮，在首府和雷尼之间跑了十三年，后来当了十三年岛际渡轮公司总经理，任内更新了四艘渡轮，又兼管豪拉氏族的渔船队十年。2043 年因为不肯停开三座小岛的亏本航线，改任首府港务长，2048 年两党组阁时都不愿把航运部让给对方，于是请他这位无党派的老船长出任部长。他的办公室挂着一幅手绘的群岛海图，标着每一处暗礁的名字，风暴季他常在港务塔台过夜。"
+      en: "Zaka Kinimaro is Minister of Shipping and Inter-Island Transport of the Inara Isles and belongs to no party. He went to sea with his uncle as a boy, studied navigation at the United Republic's Merchant Marine College and rose to chief mate on coastal freighters. When the Commonwealth was founded he came home to master ferries, running between the capital and Reny for thirteen years, then managed the Inter-Island Ferry Company for thirteen more, renewing four of its ships, while also stewarding the Haola clan's fishing fleet for ten years. He became the capital's harbour master in 2043 after refusing to drop the loss-making runs to the three small islands, and in 2048, when neither coalition partner would yield the shipping ministry to the other, the non-party old captain was asked to take it. His office has a hand-drawn chart of the isles naming every reef, and in the storm season he often spends the night in the harbour control tower."
     look: "grey crew cut, deep-set eyes, barrel-chested, sun-darkened skin"
 
   - id: per_agkaga  # 贝扎拉·拉洪科
@@ -333,14 +379,15 @@ cards:
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2033.05"}
     career:
       - {when: "1992.06", kind: born, zh: "生于[[div_gh1s9q]]，母亲在肉桂园管账", en: "Born in [[div_gh1s9q]]; her mother kept the books of a cinnamon garden"}
+      - {when: "2004–2010", kind: study, zh: "[[div_gh1s9q]]圣玛利亚教会中学毕业", en: "Finished school at St Mary's Church Secondary School in [[div_gh1s9q]]"}
       - {when: "2010–2015", kind: study, zh: "联合共和国国立大学土木工程系毕业，获工学学士学位", en: "BEng in civil engineering from the National University of the United Republic"}
-      - {when: "2015–2017", zh: "联合共和国伊纳拉群岛专员公署工务科助理工程师", en: "Assistant engineer in the Works Section of the United Republic's Inara Isles Commissioner's Office"}
-      - {when: "2017–2023", zh: "群岛邦公共工程部海岸工程司工程师，参与修建[[div_gh1s9q]]码头", en: "Engineer in the Coastal Works Department of the Commonwealth Ministry of Public Works; worked on the [[div_gh1s9q]] quay"}
-      - {when: "2023–2033", zh: "[[div_gh1s9q]]市工务局局长", en: "Director of Works of [[div_gh1s9q]]"}
-      - {when: "2032", zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
-      - {when: "2033.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
-      - {when: "2038–2043", zh: "议会公共账目委员会主席", en: "Chair of the Assembly's Public Accounts Committee"}
-      - {when: "2043.06–今", kind: post, body: div_4nnakk, zh: "公共工程部长，主持第二期环岛海堤和低洼村落的迁建", en: "Minister of Public Works; oversees the second phase of the sea walls and the moving of low-lying villages"}
+      - {when: "2015–2017", kind: post, line: works, tier: local, zh: "联合共和国伊纳拉群岛专员公署工务科助理工程师", en: "Assistant engineer in the Works Section of the United Republic's Inara Isles Commissioner's Office"}
+      - {when: "2017–2023", kind: post, step: up, line: works, tier: centre, zh: "群岛邦公共工程部海岸工程司工程师，参与修建[[div_gh1s9q]]码头", en: "Engineer in the Coastal Works Department of the Commonwealth Ministry of Public Works; worked on the [[div_gh1s9q]] quay"}
+      - {when: "2023–2033", kind: post, step: up, line: works, tier: local, body: div_gh1s9q, zh: "[[div_gh1s9q]]市工务局局长，管道路、护岸和排水", en: "Director of Works of [[div_gh1s9q]], answering for its roads, sea defences and drains"}
+      - {when: "2032", kind: event, body: pty_xd89bc, zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
+      - {when: "2033.05–今", kind: post, step: level, line: assembly, tier: centre, body: div_4nnakk, zh: "交出工务局，当选岛民议会议员，历次大选都连任", en: "Gave up the works office on election to the Islanders' Assembly; returned at each election since"}
+      - {when: "2038–2043", kind: post, step: up, line: assembly, tier: centre, body: div_4nnakk, zh: "议会公共账目委员会主席", en: "Chair of the Assembly's Public Accounts Committee"}
+      - {when: "2043.06–今", kind: post, step: up, line: works, tier: centre, body: div_4nnakk, zh: "接替[[per_7arepq]]任公共工程部长，主持第二期环岛海堤和三个低洼渔村的迁建", en: "Succeeded [[per_7arepq]] as Minister of Public Works; oversees the second phase of the sea walls and the moving of three low-lying fishing villages"}
     party: {zh: "[[pty_xd89bc]]（2032 年入党）", en: "[[pty_xd89bc]] (joined 2032)"}
     member_of: [pty_xd89bc]
     notes:
@@ -361,20 +408,25 @@ cards:
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2033.05"}
     career:
       - {when: "1987.08", kind: born, zh: "生于[[div_t4rn8w]]城边的长屋村，菲希纳氏族女家长的长女", en: "Born in the longhouse village on the edge of [[div_t4rn8w]], eldest daughter of the woman head of the Fihina clan"}
+      - {when: "1993–1999", kind: study, zh: "在长屋村的小学读书", en: "At the longhouse village's primary school"}
+      - {when: "1999–2005", kind: study, body: bld_8tbdb7, zh: "[[bld_8tbdb7]]毕业，每天从长屋村步行往返", en: "Finished school at [[bld_8tbdb7]], walking in from the longhouse village each day"}
       - {when: "2005–2008", kind: study, zh: "联合共和国伊纳拉师范学校毕业，获小学教师证书", en: "Graduated from the United Republic's Inara Teachers' School with a primary teaching certificate"}
-      - {when: "2008–2023", zh: "[[div_t4rn8w]]长屋村小学教师，2018 年起任校长", en: "Teacher at the longhouse village primary school in [[div_t4rn8w]], head teacher from 2018"}
-      - {when: "2018", zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
-      - {when: "2023–2033", zh: "[[div_t4rn8w]]市议会议员，2028–2033 年任副市长", en: "Member of the [[div_t4rn8w]] City Council, deputy mayor 2028–2033"}
-      - {when: "2033.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
-      - {when: "2035–2038", zh: "内政部政务次官", en: "Parliamentary Under-Secretary at the Ministry of the Interior"}
-      - {when: "2038–2043", zh: "卫生部长", en: "Minister of Health"}
-      - {when: "2040", zh: "母亲去世后继任菲希纳氏族女家长", en: "Became woman head of the Fihina clan on her mother's death"}
-      - {when: "2043.06–今", kind: post, body: div_4nnakk, zh: "内政部长，主管氏族土地登记和外来者入岛许可", en: "Minister of the Interior, in charge of the clan land register and permits for outsiders"}
+      - {when: "2008–2018", kind: post, line: school, zh: "回长屋村，在[[div_t4rn8w]]城边这所小学任教，孩子多是邻家的", en: "Went back to the longhouse village on the edge of [[div_t4rn8w]] to teach at its primary school, where most of the pupils were neighbours' children"}
+      - {when: "2018", kind: event, body: pty_xd89bc, zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
+      - {when: "2018–2023", kind: post, step: up, line: school, zh: "升任长屋村小学校长，仍带一个毕业班", en: "Head teacher of the village school, still taking a leaving class herself"}
+      - {when: "2023–2028", kind: post, step: level, line: assembly, tier: local, body: div_t4rn8w, zh: "离开学校，当选[[div_t4rn8w]]市议会议员，管学校和街灯", en: "Left the school on being elected to the [[div_t4rn8w]] Town Council, where she dealt with schools and street lamps"}
+      - {when: "2028.06", kind: defeated, zh: "市议会推选市长时得票第二，改任副市长", en: "Came second when the council chose its mayor, and was made deputy instead"}
+      - {when: "2028–2033", kind: post, step: up, line: executive, tier: local, body: div_t4rn8w, zh: "[[div_t4rn8w]]副市长，市议会议席保留到卸任", en: "Deputy Mayor of [[div_t4rn8w]], keeping her council seat to the end"}
+      - {when: "2033.05–今", kind: post, step: level, line: assembly, tier: centre, body: div_4nnakk, zh: "当选岛民议会议员，议席保留至今", en: "Won a seat in the Islanders' Assembly, which she has held since"}
+      - {when: "2035–2038", kind: post, step: up, line: interior, tier: centre, body: div_4nnakk, zh: "内政部政务次官，在议会替部里答问，部长是[[per_7arepq]]", en: "Parliamentary Under-Secretary at the Ministry of the Interior, answering for it in the Assembly, under [[per_7arepq]]"}
+      - {when: "2038–2043", kind: post, step: up, line: social, tier: centre, body: div_4nnakk, zh: "首次入阁，任卫生部长，主管各医院和村里的诊所", en: "Entered the cabinet as Minister of Health, over the hospitals and the village clinics"}
+      - {when: "2040", kind: event, zh: "母亲去世后继任菲希纳氏族女家长", en: "Became woman head of the Fihina clan on her mother's death"}
+      - {when: "2043.06–今", kind: post, step: level, line: interior, tier: centre, body: div_4nnakk, zh: "回内政部任部长，把各氏族口传的地界画进统一的土地图册", en: "Back at the Ministry of the Interior as its minister; has had the boundaries each clan keeps by word of mouth drawn into a single land atlas"}
     party: {zh: "[[pty_xd89bc]]（2018 年入党）", en: "[[pty_xd89bc]] (joined 2018)"}
     member_of: [pty_xd89bc]
     notes:
       zh: "托乔拉瓦卡·乔诺马罗是伊纳拉群岛邦内政部长，氏族传统党资深议员，也是菲希纳氏族的女家长。她在首府城边的长屋村出生，师范学校毕业后在村里的小学教了十五年书，当到校长；随后当了十年市议员，其中五年任副市长。2033 年进入岛民议会，先后任内政部政务次官和卫生部长，2043 年任内政部长，主管氏族土地登记和外来者踏上氏族土地的许可。她推动把各氏族口传的地界画进统一的土地图册，每一页都由相邻两个氏族的女家长签字。她说话不多，在内阁会议上常常最后一个开口。"
-      en: "Tojoravaka Jonomaro is Minister of the Interior of the Inara Isles, a senior Clan Tradition member and woman head of the Fihina clan. Born in the longhouse village on the edge of the capital, she taught for fifteen years at the village school after training college, becoming head teacher, and then sat on the City Council for ten years, five of them as deputy mayor. She entered the Islanders' Assembly in 2033, serving as under-secretary at the Interior Ministry and then Minister of Health, and became Minister of the Interior in 2043, responsible for the clan land register and for the permits outsiders need to set foot on clan land. She has had the boundaries each clan keeps by word of mouth drawn into a single land atlas, each page signed by the women heads of the two neighbouring clans. She says little, and in cabinet is often the last to speak."
+      en: "Tojoravaka Jonomaro is Minister of the Interior of the Inara Isles, a senior Clan Tradition member and woman head of the Fihina clan. Born in the longhouse village on the edge of the capital, she taught for fifteen years at the village school after training college, becoming head teacher, and then sat on the Town Council for ten years, five of them as deputy mayor. She entered the Islanders' Assembly in 2033, serving as under-secretary at the Interior Ministry and then Minister of Health, and became Minister of the Interior in 2043, responsible for the clan land register and for the permits outsiders need to set foot on clan land. She has had the boundaries each clan keeps by word of mouth drawn into a single land atlas, each page signed by the women heads of the two neighbouring clans. She says little, and in cabinet is often the last to speak."
     look: "white hair in a coiled bun, heavy-lidded eyes, stout, printed long dress"
 
   - id: per_mphzz0  # 申佳琪
@@ -389,20 +441,22 @@ cards:
       - {body: div_4nnakk, zh: "劳动部长", en: "Minister of Labour", since: "2048.06"}
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2038.05"}
     career:
-      - {when: "1999.02", kind: born, zh: "生于[[div_t4rn8w]]，十九世纪来岛的华人商户林家之后，林家早年被齐拉诺氏族收为一户，姓氏按母系相传", en: "Born in [[div_t4rn8w]] into the Lin household, descended from Chinese traders who came to the isles in the nineteenth century and long ago adopted into the Tsirano clan, the name passing down the female line"}
-      - {when: "2017–2021", kind: study, zh: "萨马伊大学社会学系毕业，获文学学士学位", en: "BA in sociology from the University of Samay"}
-      - {when: "2021–2027", zh: "[[div_t4rn8w]]鱼类罐头厂班组长、车间主任", en: "Shift leader and then floor manager at the fish cannery in [[div_t4rn8w]]"}
-      - {when: "2027–2033", zh: "当选罐头厂工人委员会主席，谈下旺季三班倒的轮休和加班工资", en: "Elected chair of the cannery's workers' committee; negotiated rest days and overtime pay for the three-shift season"}
-      - {when: "2033", zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
-      - {when: "2033–2038", zh: "[[div_t4rn8w]]市议会议员", en: "Member of the [[div_t4rn8w]] City Council"}
-      - {when: "2038.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
-      - {when: "2043–2048", zh: "议会劳动与社会委员会主席", en: "Chair of the Assembly's Labour and Social Affairs Committee"}
-      - {when: "2048.06–今", kind: post, body: div_4nnakk, zh: "劳动部长", en: "Minister of Labour"}
+      - {when: "1999.02", kind: born, zh: "生于[[div_t4rn8w]]，十九世纪来岛的华人商户申家之后，申家早年被齐拉诺氏族收为一户，姓氏按母系相传", en: "Born in [[div_t4rn8w]] into the Shen household, descended from Chinese traders who came to the isles in the nineteenth century and long ago adopted into the Tsirano clan, the name passing down the female line"}
+      - {when: "2011–2017", kind: study, body: bld_8tbdb7, zh: "[[bld_8tbdb7]]毕业", en: "Finished school at [[bld_8tbdb7]]"}
+      - {when: "2017–2021", kind: study, abroad: div_gebca7, zh: "萨马伊大学社会学系毕业，获文学学士学位", en: "BA in sociology from the University of Samay"}
+      - {when: "2021–2024", kind: post, line: business, body: bld_kk1997, zh: "大学毕业后进[[bld_kk1997]]，任包装车间班组长", en: "Went from university to the [[bld_kk1997]] as a shift leader in the packing hall"}
+      - {when: "2024–2027", kind: post, step: up, line: business, body: bld_kk1997, zh: "升任车间主任，旺季排三班倒的班表", en: "Floor manager at the cannery, drawing up the three-shift rota in the season"}
+      - {when: "2027–2033", kind: post, step: level, line: union, body: bld_kk1997, zh: "由工人选为罐头厂工人委员会主席，谈下轮休和加班工资", en: "Elected by the workers to chair the cannery's workers' committee; negotiated rest days and overtime pay"}
+      - {when: "2033", kind: event, body: pty_xd89bc, zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
+      - {when: "2033–2038", kind: post, step: level, line: assembly, tier: local, body: div_t4rn8w, zh: "离开罐头厂，当选[[div_t4rn8w]]市议会议员", en: "Left the cannery on being elected to the [[div_t4rn8w]] Town Council"}
+      - {when: "2038.05–今", kind: post, step: up, line: assembly, tier: centre, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
+      - {when: "2043–2048", kind: post, step: up, line: assembly, tier: centre, body: div_4nnakk, zh: "议会劳动与社会委员会主席，到各家家庭旅馆问过工钱", en: "Chair of the Assembly's Labour and Social Affairs Committee; went round the guesthouses asking what they paid"}
+      - {when: "2048.06–今", kind: post, step: up, line: social, tier: centre, body: div_4nnakk, zh: "劳动部长，正在起草家庭旅馆雇员的最低工资标准", en: "Minister of Labour; drafting a minimum wage for guesthouse staff"}
     party: {zh: "[[pty_xd89bc]]（2033 年入党）", en: "[[pty_xd89bc]] (joined 2033)"}
     member_of: [pty_xd89bc]
     notes:
-      zh: "申佳琪是伊纳拉群岛邦劳动部长，氏族传统党议员。她出身首府的华人商户林家，林家十九世纪来岛经商，早年被齐拉诺氏族收为一户，从此姓氏也按母系相传。她在萨马伊读社会学，回岛后在鱼类罐头厂从班组长做到车间主任，2027 年被工人选为工人委员会主席，为旺季三班倒的工人谈下轮休和加班工资。2033 年她加入氏族传统党，从市议会进入岛民议会，主持劳动与社会委员会五年，2048 年出任劳动部长。她正在起草家庭旅馆雇员的最低工资标准。她家里过春节也过大母节，年夜饭桌上一定有一碗潟湖鱼汤。"
-      en: "Shen Jiaqi is Minister of Labour of the Inara Isles and a Clan Tradition member of the Assembly. She comes from the Lin household, Chinese traders who came to the isles in the nineteenth century and were long ago adopted into the Tsirano clan, after which their name too passed down the female line. She read sociology in Samay and went to work at the fish cannery, rising from shift leader to floor manager; in 2027 the workers elected her chair of their committee, and she won rest days and overtime pay for the three-shift season. She joined Clan Tradition in 2033, went from the City Council to the Assembly, chaired the Labour and Social Affairs Committee for five years and became minister in 2048. She is drafting a minimum wage for guesthouse staff. Her family keeps both the Spring Festival and Great Mother's Day, and the New Year's Eve table always has a bowl of lagoon fish soup."
+      zh: "申佳琪是伊纳拉群岛邦劳动部长，氏族传统党议员。她出身首府的华人商户申家，申家十九世纪来岛经商，早年被齐拉诺氏族收为一户，从此姓氏也按母系相传。她在萨马伊读社会学，回岛后在鱼类罐头厂从班组长做到车间主任，2027 年被工人选为工人委员会主席，为旺季三班倒的工人谈下轮休和加班工资。2033 年她加入氏族传统党，从市议会进入岛民议会，主持劳动与社会委员会五年，2048 年出任劳动部长。她正在起草家庭旅馆雇员的最低工资标准。她家里过春节也过大母节，年夜饭桌上一定有一碗潟湖鱼汤。"
+      en: "Shen Jiaqi is Minister of Labour of the Inara Isles and a Clan Tradition member of the Assembly. She comes from the Shen household, Chinese traders who came to the isles in the nineteenth century and were long ago adopted into the Tsirano clan, after which their name too passed down the female line. She read sociology in Samay and went to work at the fish cannery, rising from shift leader to floor manager; in 2027 the workers elected her chair of their committee, and she won rest days and overtime pay for the three-shift season. She joined Clan Tradition in 2033, went from the Town Council to the Assembly, chaired the Labour and Social Affairs Committee for five years and became minister in 2048. She is drafting a minimum wage for guesthouse staff. Her family keeps both the Spring Festival and Great Mother's Day, and the New Year's Eve table always has a bowl of lagoon fish soup."
     look: "straight black bob, thin eyebrows, slender, small jade bracelet"
 
   - id: per_s3z0d0  # 拉坎加雷纳·贝齐科
@@ -418,14 +472,19 @@ cards:
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2033.05"}
     career:
       - {when: "1985.10", kind: born, zh: "生于[[div_gh1s9q]]，母亲是教会诊所的护士", en: "Born in [[div_gh1s9q]]; his mother was a nurse at a mission clinic"}
+      - {when: "1991–1997", kind: study, zh: "[[div_gh1s9q]]新教教会小学，放学后在诊所的候诊长凳上写作业", en: "Protestant mission primary school in [[div_gh1s9q]]; did his homework on the waiting bench of the clinic"}
+      - {when: "1997–2003", kind: study, zh: "到首府寄宿，读完中学", en: "Boarded in the capital to finish secondary school"}
       - {when: "2003–2010", kind: study, zh: "联合共和国国立大学医学院毕业，获医学博士学位", en: "MD from the Medical School of the National University of the United Republic"}
-      - {when: "2010–2017", zh: "联合共和国伊纳拉群岛医院内科医生", en: "Physician in internal medicine at the United Republic's Inara Isles Hospital"}
-      - {when: "2017–2033", zh: "[[div_gh1s9q]]医院内科医生，2022 年起任内科主任，2026–2033 年任院长", en: "Physician at [[div_gh1s9q]] Hospital, head of internal medicine from 2022 and director 2026–2033"}
-      - {when: "2027–2038", zh: "兼任马罗菲氏族草药园和氏族诊所的管事", en: "Also steward of the Marofy clan's herb garden and clinic"}
-      - {when: "2032", zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
-      - {when: "2033.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，此后连选连任", en: "Elected to the Islanders' Assembly, and re-elected at every election since"}
-      - {when: "2038–2043", zh: "议会卫生委员会主席", en: "Chair of the Assembly's Health Committee"}
-      - {when: "2043.06–今", kind: post, body: div_4nnakk, zh: "卫生部长", en: "Minister of Health"}
+      - {when: "2010–2017", kind: post, line: social, tier: local, zh: "联合共和国伊纳拉群岛医院内科医生", en: "Physician in internal medicine at the United Republic's Inara Isles Hospital"}
+      - {when: "2017–2022", kind: post, step: level, line: social, tier: local, zh: "回家乡，任[[div_gh1s9q]]医院内科医生，渡轮停航时搭快艇去小岛出诊", en: "Went home to be a physician at [[div_gh1s9q]] Hospital; when the ferries stopped he went out to the small islands by launch"}
+      - {when: "2022–2026", kind: post, step: up, line: social, tier: local, zh: "升任[[div_gh1s9q]]医院内科主任，雨季主管登革热病房", en: "Head of internal medicine at [[div_gh1s9q]] Hospital, running the dengue ward in the rains"}
+      - {when: "2026–2033", kind: post, step: up, line: social, tier: local, zh: "升任[[div_gh1s9q]]医院院长，仍每周坐诊", en: "Director of [[div_gh1s9q]] Hospital, still seeing patients every week"}
+      - {when: "2027–2038", kind: side, line: cooperative, zh: "兼任马罗菲氏族草药园和氏族诊所的管事", en: "Also steward of the Marofy clan's herb garden and clinic"}
+      - {when: "2032", kind: event, body: pty_xd89bc, zh: "加入[[pty_xd89bc]]", en: "Joined the [[pty_xd89bc]]"}
+      - {when: "2033.05–今", kind: post, step: level, line: assembly, tier: centre, body: div_4nnakk, zh: "离开医院，当选岛民议会议员，此后每届连任", en: "Left the hospital for a seat in the Islanders' Assembly, renewed at every election since"}
+      - {when: "2038–2043", kind: post, step: up, line: assembly, tier: centre, body: div_4nnakk, zh: "议会卫生委员会主席，常到各岛的诊所听意见", en: "Chair of the Assembly's Health Committee, often out hearing what the islands' clinics had to say"}
+      - {when: "2043.06–今", kind: post, step: up, line: social, tier: centre, body: div_4nnakk, zh: "接替[[per_30ccn4]]任卫生部长，给每个长屋村派一名社区护士", en: "Succeeded [[per_30ccn4]] as Minister of Health; has put a community nurse in every longhouse village"}
+      - {when: "2046", kind: event, zh: "安排医院与氏族的草药师一起记录传统药方", en: "Set the hospitals to work with the clans' herbalists on a record of the old remedies"}
     party: {zh: "[[pty_xd89bc]]（2032 年入党）", en: "[[pty_xd89bc]] (joined 2032)"}
     member_of: [pty_xd89bc]
     notes:
@@ -445,14 +504,16 @@ cards:
       - {body: div_4nnakk, zh: "潟湖与环境部长", en: "Minister of the Lagoon and the Environment", since: "2048.06"}
       - {body: div_4nnakk, zh: "岛民议会议员", en: "Member of the Islanders' Assembly", since: "2043.05"}
     career:
-      - {when: "2003.05", kind: born, zh: "生于[[div_t4rn8w]]，母亲在潟湖的海藻养殖合作社种海藻", en: "Born in [[div_t4rn8w]]; her mother worked in the lagoon seaweed cooperative"}
-      - {when: "2021–2025", kind: study, zh: "萨马伊大学海洋科学系毕业，获理学学士学位", en: "BSc in marine science from the University of Samay"}
-      - {when: "2025–2030", zh: "在海外一所大学攻读海洋生态学博士，论文研究珠母贝的病害", en: "PhD in marine ecology at a university abroad, with a thesis on diseases of the pearl oyster"}
-      - {when: "2030–2040", zh: "[[div_t4rn8w]]海洋养殖研究站研究员，培育抗病珠母贝苗，2036 年起任站长", en: "Researcher at the Marine Aquaculture Station in [[div_t4rn8w]], breeding disease-resistant oyster spat; head of the station from 2036"}
-      - {when: "2040", zh: "加入[[pty_mmqk4n]]", en: "Joined the [[pty_mmqk4n]]"}
-      - {when: "2040–2043", zh: "[[pty_mmqk4n]]环境政策组负责人", en: "Head of the environmental policy group of the [[pty_mmqk4n]]"}
-      - {when: "2043.05–今", kind: post, body: div_4nnakk, zh: "当选岛民议会议员，2048 年连任", en: "Elected to the Islanders' Assembly; re-elected in 2048"}
-      - {when: "2048.06–今", kind: post, body: div_4nnakk, zh: "潟湖与环境部长", en: "Minister of the Lagoon and the Environment"}
+      - {when: "2003.05", kind: born, zh: "生于[[div_t4rn8w]]，母亲在潟湖的海藻养殖合作社种海藻", en: "Born in [[div_t4rn8w]]; her mother worked in the lagoon seaweed co-operative"}
+      - {when: "2015–2021", kind: study, body: bld_8tbdb7, zh: "[[bld_8tbdb7]]毕业", en: "Finished school at [[bld_8tbdb7]]"}
+      - {when: "2021–2025", kind: study, abroad: div_gebca7, zh: "萨马伊大学海洋科学系毕业，获理学学士学位", en: "BSc in marine science from the University of Samay"}
+      - {when: "2025–2030", kind: study, zh: "在海外一所大学攻读海洋生态学博士，论文研究珠母贝的病害", en: "PhD in marine ecology at a university abroad, with a thesis on diseases of the pearl oyster"}
+      - {when: "2030–2036", kind: post, line: academia, body: bld_5050b2, zh: "[[bld_5050b2]]研究员，培育免费发给各氏族的抗病珠母贝苗", en: "Researcher at the [[bld_5050b2]], breeding the disease-resistant oyster spat given free to the clans"}
+      - {when: "2036–2040", kind: post, step: up, line: academia, body: bld_5050b2, zh: "升任研究站站长，抗病贝苗改为按季发给各氏族", en: "Head of the station; the resistant spat now went out to the clans season by season"}
+      - {when: "2040", kind: event, body: pty_mmqk4n, zh: "加入[[pty_mmqk4n]]", en: "Joined the [[pty_mmqk4n]]"}
+      - {when: "2040–2043", kind: post, step: level, line: party, tier: centre, body: pty_mmqk4n, zh: "离开研究站，任[[pty_mmqk4n]]环境政策组负责人", en: "Left the station to head the environmental policy group of the [[pty_mmqk4n]]"}
+      - {when: "2043.05–今", kind: post, step: level, line: assembly, tier: centre, body: div_4nnakk, zh: "当选岛民议会议员，2048 年连任", en: "Elected to the Islanders' Assembly; re-elected in 2048"}
+      - {when: "2048.06–今", kind: post, step: up, line: works, tier: centre, body: div_4nnakk, zh: "接替[[per_1gweba]]任潟湖与环境部长，主张保护区和养殖场按季节轮换水域", en: "Succeeded [[per_1gweba]] as Minister of the Lagoon and the Environment; wants the reserve and the pearl farms to rotate waters by season"}
     party: {zh: "[[pty_mmqk4n]]（2040 年入党）", en: "[[pty_mmqk4n]] (joined 2040)"}
     member_of: [pty_mmqk4n]
     notes:
@@ -471,14 +532,20 @@ cards:
     posts:
       - {body: div_4nnakk, zh: "群岛邦高等法院首席法官", en: "Chief Justice of the High Court of the Commonwealth", since: "2042.09"}
     career:
-      - {when: "1983.03", kind: born, zh: "生于[[div_t4rn8w]]，母亲是天主教会学校的修女教师的助手，后开裁缝铺", en: "Born in [[div_t4rn8w]]; her mother assisted at a Catholic convent school and later kept a tailor's shop"}
+      - {when: "1983.03", kind: born, zh: "生于[[div_t4rn8w]]，母亲先在天主教会学校给修女教师当助手，后开裁缝铺", en: "Born in [[div_t4rn8w]]; her mother assisted the sisters at a Catholic convent school and later kept a tailor's shop"}
+      - {when: "1989–1995", kind: study, zh: "母亲做助手的修女学校，读完小学", en: "Primary years at the convent school where her mother helped"}
+      - {when: "1995–2001", kind: study, zh: "留在修女学校读中学，辩论会上总被派作反方", en: "Stayed with the sisters for secondary school, where debates always found her on the opposing side"}
       - {when: "2001–2005", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "LLB from the Law School of the National University of the United Republic"}
-      - {when: "2005–2007", zh: "在联合共和国港口特区（今马哈维洛）的律师事务所见习，取得出庭律师资格", en: "Pupillage at a chambers in the United Republic's Port Special Zone (now Mahavelo); called to the bar"}
-      - {when: "2007–2017", zh: "[[div_t4rn8w]]执业律师，代理氏族土地和渔场纠纷", en: "Practised in [[div_t4rn8w]], acting in clan land and fishing-ground disputes"}
-      - {when: "2017–2028", zh: "群岛邦执业大律师，2023 年任资深大律师", en: "Barrister in the Commonwealth, senior counsel from 2023"}
-      - {when: "2028–2036", zh: "群岛邦高等法院法官，审理习惯法庭案件", en: "Judge of the High Court of the Commonwealth, sitting in the Customary Law Chamber"}
-      - {when: "2036–2042", zh: "群岛邦高等法院习惯法庭庭长", en: "Presiding Judge of the Customary Law Chamber of the High Court"}
-      - {when: "2042.09–今", kind: post, body: div_4nnakk, zh: "经母亲议会同意，由首席部长提名、大母任命为首席法官", en: "Chief Justice, nominated by the Chief Minister and appointed by the Great Mother with the consent of the Mothers' Council"}
+      - {when: "2005–2007", kind: post, line: practice, zh: "在联合共和国港口特区（今马哈维洛）的律师事务所见习", en: "Pupil at a chambers in the United Republic's Port Special Zone (now Mahavelo)"}
+      - {when: "2007", kind: event, zh: "取得出庭律师资格", en: "Called to the bar"}
+      - {when: "2007–2017", kind: post, step: up, line: practice, zh: "回[[div_t4rn8w]]执业，代理氏族土地和渔场纠纷", en: "Practised at home in [[div_t4rn8w]], acting in clan land and fishing-ground disputes"}
+      - {when: "2017–2023", kind: post, step: level, line: practice, zh: "群岛邦成立后转为大律师，当事人仍多是各氏族的女家长", en: "Barrister under the new Commonwealth; most of her clients were still the clans' women heads"}
+      - {when: "2023–2028", kind: post, step: up, line: practice, zh: "成为资深大律师，仍以氏族土地案件为主，兼带见习律师", en: "Took silk as senior counsel, with clan land still the greater part of her work, and took pupils of her own"}
+      - {when: "2028–2036", kind: post, step: up, line: bench, tier: centre, zh: "群岛邦高等法院法官，审理习惯法庭案件", en: "Judge of the High Court of the Commonwealth, sitting in the Customary Law Chamber"}
+      - {when: "2036–2042", kind: post, step: up, line: bench, tier: centre, zh: "升任习惯法庭庭长，判决常先引氏族长老的证言，再引判例", en: "Presiding Judge of the Customary Law Chamber; her judgments often cite the clan elders' testimony before the precedents"}
+      - {when: "2039", kind: event, zh: "撰写关于男子入赘后土地使用权的判决，后来多次被引用", en: "Wrote the ruling on the land rights of men who marry into a clan, much cited since"}
+      - {when: "2042.09–今", kind: post, step: up, line: bench, tier: centre, body: div_4nnakk, zh: "经母亲议会同意，由首席部长提名、大母任命为首席法官", en: "Chief Justice, nominated by the Chief Minister and appointed by the Great Mother with the consent of the Mothers' Council"}
+      - {when: "2043", kind: event, zh: "定下满月成年礼前后不排庭期，让法官回各自的氏族", en: "Ruled that no hearings be listed around the full-moon coming of age, so that the judges could go home to their clans"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
       zh: "法诺瓦维·齐马沃拉是伊纳拉群岛邦高等法院首席法官。她在联合共和国国立大学读法律，在港口特区取得出庭律师资格，回首府执业二十年，代理氏族土地和渔场纠纷，2023 年成为资深大律师。2028 年她进入高等法院，在习惯法庭审案，后任庭长六年，2042 年出任首席法官。高等法院同时适用普通法和母系习惯法，她主持的判决常常先引氏族长老的证言，再引普通法的判例；她撰写的关于男子入赘后土地使用权的判决被多次引用。她每年满月成年礼前后不排庭期，让法官们回各自的氏族。"
@@ -499,12 +566,16 @@ cards:
       - {body: div_4nnakk, zh: "群岛邦高等法院法官、原讼庭庭长", en: "Judge of the High Court of the Commonwealth, Presiding Judge of the Original Chamber", since: "2028.03"}
     career:
       - {when: "1980.06", kind: born, zh: "生于[[div_t4rn8w]]，母亲经营一家杂货店", en: "Born in [[div_t4rn8w]]; his mother kept a general store"}
+      - {when: "1986–1992", kind: study, zh: "天主教会小学，晚上在店里替不识字的顾客念信", en: "Catholic primary school; in the evenings he read letters aloud in the shop for customers who could not"}
+      - {when: "1992–1998", kind: study, body: bld_8tbdb7, zh: "[[bld_8tbdb7]]毕业", en: "Finished school at [[bld_8tbdb7]]"}
       - {when: "1998–2002", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "LLB from the Law School of the National University of the United Republic"}
-      - {when: "2002–2010", zh: "联合共和国伊纳拉群岛专员公署法律科检控官", en: "Prosecutor in the Legal Section of the United Republic's Inara Isles Commissioner's Office"}
-      - {when: "2010–2017", zh: "联合共和国伊纳拉裁判法院裁判官", en: "Magistrate of the United Republic's Inara Magistrates' Court"}
-      - {when: "2017–2028", zh: "群岛邦[[div_t4rn8w]]裁判法院首席裁判官", en: "Chief Magistrate of the [[div_t4rn8w]] Magistrates' Court of the Commonwealth"}
-      - {when: "2021–2028", zh: "兼管瓦洛纳氏族珍珠筏的租约登记", en: "Also kept the register of leases for the Valona clan's pearl rafts"}
-      - {when: "2028.03–今", kind: post, body: div_4nnakk, zh: "群岛邦高等法院法官，2036 年起任原讼庭庭长", en: "Judge of the High Court of the Commonwealth, Presiding Judge of the Original Chamber from 2036"}
+      - {when: "2002–2010", kind: post, line: prosecution, tier: local, zh: "联合共和国伊纳拉群岛专员公署法律科检控官", en: "Prosecutor in the Legal Section of the United Republic's Inara Isles Commissioner's Office"}
+      - {when: "2010–2017", kind: post, step: level, line: bench, tier: local, zh: "从控方转到审判席，任联合共和国伊纳拉裁判法院裁判官", en: "Crossed from prosecuting to the bench as magistrate of the United Republic's Inara Magistrates' Court"}
+      - {when: "2017–2028", kind: post, step: up, line: bench, tier: local, zh: "群岛邦[[div_t4rn8w]]裁判法院首席裁判官", en: "Chief Magistrate of the [[div_t4rn8w]] Magistrates' Court of the Commonwealth"}
+      - {when: "2021–2028", kind: side, line: cooperative, zh: "兼管瓦洛纳氏族珍珠筏的租约登记", en: "Also kept the register of leases for the Valona clan's pearl rafts"}
+      - {when: "2027", kind: event, zh: "审理外国拖网渔船走私案，判没收渔船，渔船后来改成海岸巡逻队的训练艇", en: "Tried the smuggling case against a foreign trawler and ordered the boat forfeit; it became the Coastal Patrol's training vessel"}
+      - {when: "2028.03–今", kind: post, step: up, line: bench, tier: centre, body: div_4nnakk, zh: "群岛邦高等法院法官，审理原讼庭的刑事、商事和海事案件", en: "Judge of the High Court of the Commonwealth, hearing criminal, commercial and admiralty cases in the Original Chamber"}
+      - {when: "2036", kind: event, zh: "起任原讼庭庭长", en: "Became Presiding Judge of the Original Chamber"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
       zh: "塞福佐·扎菲扎拉是伊纳拉群岛邦高等法院年资最长的法官、原讼庭庭长。他在联合共和国国立大学读法律，回岛后在专员公署当了八年检控官、七年裁判官，群岛邦成立后任首府裁判法院首席裁判官十一年，其间兼管瓦洛纳氏族珍珠筏的租约登记。2028 年他与[[per_5s60pw]]同年进入高等法院，2036 年起主持原讼庭，审理刑事、商事和海事案件。他审过群岛邦成立以来唯一一宗外国拖网渔船的走私案，判没收渔船，渔船后来改装成了海岸巡逻队的训练艇。他在庭上从不提高声音，退庭后去码头钓鱼。"
@@ -525,16 +596,21 @@ cards:
       - {body: div_4nnakk, zh: "群岛邦高等法院法官（原讼庭）", en: "Judge of the High Court of the Commonwealth (Original Chamber)", since: "2038.02"}
     career:
       - {when: "1988.09", kind: born, zh: "生于[[div_gh1s9q]]，母亲在中央市场卖香料", en: "Born in [[div_gh1s9q]]; his mother sold spices at the Central Market"}
+      - {when: "1994–2000", kind: study, zh: "在[[div_gh1s9q]]城里上小学", en: "Primary school in the town of [[div_gh1s9q]]"}
+      - {when: "2000–2006", kind: study, zh: "在[[div_gh1s9q]]读中学，变声以后进了教堂合唱团的低音部", en: "Secondary school in [[div_gh1s9q]]; once his voice broke he went into the basses of the church choir"}
       - {when: "2006–2010", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "LLB from the Law School of the National University of the United Republic"}
-      - {when: "2011", zh: "在港口特区取得出庭律师资格", en: "Called to the bar in the Port Special Zone"}
-      - {when: "2011–2017", zh: "[[div_gh1s9q]]执业律师", en: "Practised as a lawyer in [[div_gh1s9q]]"}
-      - {when: "2017–2025", zh: "群岛邦检察官办公室检察官", en: "Prosecutor in the Commonwealth's Office of the Public Prosecutor"}
-      - {when: "2025–2038", zh: "[[div_gh1s9q]]执业大律师，以刑事辩护为主，兼任马希里氏族的土地租约顾问", en: "Barrister in [[div_gh1s9q]], mainly in criminal defence; also adviser on land leases to the Mahiry clan"}
-      - {when: "2038.02–今", kind: post, body: div_4nnakk, zh: "群岛邦高等法院法官，审理原讼庭案件", en: "Judge of the High Court of the Commonwealth, sitting in the Original Chamber"}
+      - {when: "2010–2011", kind: post, line: practice, zh: "毕业后在港口特区的律师事务所见习一年", en: "A year as a pupil at a chambers in the Port Special Zone after graduating"}
+      - {when: "2011", kind: event, zh: "在港口特区取得出庭律师资格", en: "Called to the bar in the Port Special Zone"}
+      - {when: "2011–2017", kind: post, step: up, line: practice, zh: "回[[div_gh1s9q]]执业，什么案子都接", en: "Practised at home in [[div_gh1s9q]], taking whatever cases came"}
+      - {when: "2017–2025", kind: post, step: level, line: prosecution, tier: centre, zh: "进入新成立的群岛邦检察官办公室任检察官，常驻[[div_t4rn8w]]", en: "Joined the Commonwealth's new Office of the Public Prosecutor, living in [[div_t4rn8w]]"}
+      - {when: "2025", kind: care, zh: "回[[div_gh1s9q]]照料病中的母亲", en: "Went back to [[div_gh1s9q]] to nurse his mother"}
+      - {when: "2025–2038", kind: post, step: level, line: practice, zh: "留在[[div_gh1s9q]]做大律师，从控方改当辩方，以刑事案件为主", en: "Stayed on in [[div_gh1s9q]] as a barrister, now for the defence, mainly in criminal cases"}
+      - {when: "2025–2038", kind: side, line: practice, zh: "兼任马希里氏族的土地租约顾问", en: "Also adviser on land leases to the Mahiry clan"}
+      - {when: "2038.02–今", kind: post, step: up, line: bench, tier: centre, body: div_4nnakk, zh: "群岛邦高等法院法官，审理原讼庭案件，常以赔偿和和解代替监禁", en: "Judge of the High Court of the Commonwealth, sitting in the Original Chamber; often orders compensation and reconciliation in place of prison"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
-      zh: "桑博马米·博齐索阿是伊纳拉群岛邦高等法院法官，在原讼庭审案。他出身雷尼的香料摊贩家庭，在联合共和国国立大学读法律，在港口特区取得出庭律师资格，在雷尼执业几年后进入群岛邦检察官办公室，当了八年检察官，又回雷尼做了十三年刑事辩护律师，兼任马希里氏族的土地租约顾问。2038 年他被任命为高等法院法官。他做过控方也做过辩方，判刑时常以赔偿和和解代替监禁，这与群岛的习惯相合，群岛邦全国的在押人数常年不到三十人。他是雷尼教堂合唱团的男低音。"
-      en: "Sambomamy Bozisoa is a judge of the High Court of the Inara Isles, sitting in the Original Chamber. From a family of spice sellers in Reny, he read law at the National University of the United Republic and was called to the bar in the Port Special Zone; after a few years in practice in Reny he joined the Commonwealth's prosecution service for eight years, then went back to Reny for thirteen years of criminal defence, also advising the Mahiry clan on land leases. He was appointed to the High Court in 2038. Having worked for both prosecution and defence, he often sentences to compensation and reconciliation rather than prison, in keeping with island custom; the Commonwealth seldom holds more than thirty prisoners. He sings bass in the Reny church choir."
+      zh: "桑博马米·博齐索阿是伊纳拉群岛邦高等法院法官，在原讼庭审案。他出身雷尼的香料摊贩家庭，在联合共和国国立大学读法律，在港口特区取得出庭律师资格，在雷尼执业几年后进入群岛邦检察官办公室，当了八年检察官，又回雷尼照料生病的母亲，留下来做了十三年刑事辩护律师，兼任马希里氏族的土地租约顾问。2038 年他被任命为高等法院法官。他做过控方也做过辩方，判刑时常以赔偿和和解代替监禁，这与群岛的习惯相合，群岛邦全国的在押人数常年不到三十人。他是雷尼教堂合唱团的男低音。"
+      en: "Sambomamy Bozisoa is a judge of the High Court of the Inara Isles, sitting in the Original Chamber. From a family of spice sellers in Reny, he read law at the National University of the United Republic and was called to the bar in the Port Special Zone; after a few years in practice in Reny he joined the Commonwealth's prosecution service for eight years, then went back to Reny to nurse his mother and stayed for thirteen years of criminal defence, also advising the Mahiry clan on land leases. He was appointed to the High Court in 2038. Having worked for both prosecution and defence, he often sentences to compensation and reconciliation rather than prison, in keeping with island custom; the Commonwealth seldom holds more than thirty prisoners. He sings bass in the Reny church choir."
     look: "grey close-cropped hair, grey goatee, broad build, black robe"
 
   - id: per_pw2x3v  # 莱菲蒂亚·哈西
@@ -549,11 +625,13 @@ cards:
       - {body: div_4nnakk, zh: "群岛邦高等法院法官（习惯法庭）", en: "Judge of the High Court of the Commonwealth (Customary Law Chamber)", since: "2040.04"}
     career:
       - {when: "1991.01", kind: born, zh: "生于[[div_t4rn8w]]，母亲是瓦洛纳氏族的口述史讲述人", en: "Born in [[div_t4rn8w]]; her mother was a keeper of the Valona clan's oral history"}
+      - {when: "1997–2003", kind: study, zh: "首府[[div_t4rn8w]]的小学", en: "Primary school in the capital, [[div_t4rn8w]]"}
+      - {when: "2003–2009", kind: study, zh: "在[[div_t4rn8w]]读中学，跟母亲背下第一份氏族谱系", en: "Secondary school in [[div_t4rn8w]]; learned her first clan genealogy by heart from her mother"}
       - {when: "2009–2013", kind: study, zh: "萨马伊大学法学院毕业，获法学学士学位", en: "LLB from the University of Samay Law School"}
-      - {when: "2013–2017", zh: "[[div_t4rn8w]]一家律所的律师", en: "Lawyer at a firm in [[div_t4rn8w]]"}
-      - {when: "2017–2032", zh: "母亲议会秘书处法律顾问，整理各氏族的土地习惯和继承规则", en: "Legal Adviser to the Secretariat of the Mothers' Council, recording each clan's land customs and rules of inheritance"}
-      - {when: "2032–2040", zh: "[[div_t4rn8w]]裁判法院裁判官", en: "Magistrate of the [[div_t4rn8w]] Magistrates' Court"}
-      - {when: "2040.04–今", kind: post, body: div_4nnakk, zh: "群岛邦高等法院法官，审理习惯法庭案件", en: "Judge of the High Court of the Commonwealth, sitting in the Customary Law Chamber"}
+      - {when: "2013–2017", kind: post, line: practice, zh: "[[div_t4rn8w]]一家律所的律师", en: "Lawyer at a firm in [[div_t4rn8w]]"}
+      - {when: "2017–2032", kind: post, step: level, line: executive, tier: centre, zh: "母亲议会秘书处法律顾问，走遍五座岛，记下各氏族的土地习惯和继承规则", en: "Legal Adviser to the Secretariat of the Mothers' Council, travelling all five islands to take down each clan's land customs and rules of inheritance"}
+      - {when: "2032–2040", kind: post, step: level, line: bench, tier: local, zh: "[[div_t4rn8w]]裁判法院裁判官", en: "Magistrate of the [[div_t4rn8w]] Magistrates' Court"}
+      - {when: "2040.04–今", kind: post, step: up, line: bench, tier: centre, body: div_4nnakk, zh: "群岛邦高等法院法官，审理习惯法庭案件，当年的笔记成了庭上常引的资料", en: "Judge of the High Court of the Commonwealth, sitting in the Customary Law Chamber, where her old notebooks are often cited"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
       zh: "莱菲蒂亚·哈西是伊纳拉群岛邦高等法院法官，在习惯法庭审案，是法院里最熟悉氏族习惯的人。她母亲是瓦洛纳氏族的口述史讲述人，她在萨马伊读法律，做了几年律师后进入母亲议会秘书处任法律顾问十五年，走遍五座岛屿记录各氏族的土地习惯和继承规则，这些笔记后来成为习惯法庭常引的资料。此后她在首府裁判法院当了八年裁判官，2040 年进入高等法院。她审理氏族之间的地界纠纷时，常常先到现场，请双方的女家长一起沿地界走一遍。她会背诵三十多个氏族的谱系。"
@@ -572,10 +650,13 @@ cards:
       - {body: div_4nnakk, zh: "群岛邦高等法院法官（原讼庭）", en: "Judge of the High Court of the Commonwealth (Original Chamber)", since: "2043.10"}
     career:
       - {when: "1996.12", kind: born, zh: "生于[[div_gh1s9q]]，母亲经营一家珍珠收购行", en: "Born in [[div_gh1s9q]]; her mother ran a pearl-buying house"}
+      - {when: "2002–2008", kind: study, zh: "在[[div_gh1s9q]]读小学，常在母亲的柜台边看人称珍珠", en: "Primary school in [[div_gh1s9q]]; often at her mother's counter, watching pearls weighed"}
+      - {when: "2008–2014", kind: study, zh: "[[div_gh1s9q]]圣玛利亚教会中学毕业", en: "Finished school at St Mary's Church Secondary School in [[div_gh1s9q]]"}
       - {when: "2014–2018", kind: study, zh: "马哈维洛大学法学院毕业，获法学学士学位", en: "LLB from the Mahavelo University School of Law"}
-      - {when: "2019–2027", zh: "马哈维洛一家商事律所的律师，办理航运和保险合同", en: "Lawyer at a commercial firm in Mahavelo, handling shipping and insurance contracts"}
-      - {when: "2027–2043", zh: "回[[div_t4rn8w]]执业大律师，代理珍珠出口和航运案件，2034 年任资深大律师", en: "Barrister in [[div_t4rn8w]], acting in pearl export and shipping cases; senior counsel from 2034"}
-      - {when: "2043.10–今", kind: post, body: div_4nnakk, zh: "群岛邦高等法院法官，审理原讼庭商事和海事案件", en: "Judge of the High Court of the Commonwealth, hearing commercial and admiralty cases in the Original Chamber"}
+      - {when: "2019–2027", kind: post, line: practice, abroad: div_3w5wwh, zh: "马哈维洛一家商事律所的律师，办理航运和保险合同", en: "Lawyer at a commercial firm in Mahavelo, handling shipping and insurance contracts"}
+      - {when: "2027–2034", kind: post, step: level, line: practice, zh: "回[[div_t4rn8w]]做大律师，代理黑珍珠出口合同和船舶碰撞案件", en: "Came home to the bar in [[div_t4rn8w]], acting in black-pearl export contracts and collision cases"}
+      - {when: "2034–2043", kind: post, step: up, line: practice, zh: "升为资深大律师，多办船舶碰撞和货损案件", en: "Took silk as senior counsel, mostly in collisions and damaged cargo"}
+      - {when: "2043.10–今", kind: post, step: up, line: bench, tier: centre, body: div_4nnakk, zh: "群岛邦高等法院法官，审理原讼庭商事和海事案件", en: "Judge of the High Court of the Commonwealth, hearing commercial and admiralty cases in the Original Chamber"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
       zh: "沃罗尼里娜·诺西迈措是伊纳拉群岛邦高等法院法官，在原讼庭审理商事和海事案件。她母亲在雷尼开珍珠收购行，她从小在柜台边看人称珍珠。她在马哈维洛读法律，在那里的商事律所做了八年航运和保险合同，2027 年回首府执业，代理黑珍珠出口合同和船舶碰撞案件，2034 年成为资深大律师。2043 年她被任命为高等法院法官，是法院里唯一精通海事法的人。她写的判决短而清楚，常附一张表列明各方的赔偿金额。她的办公室里放着一杆母亲留下的珍珠秤。"
@@ -594,15 +675,17 @@ cards:
       - {body: div_4nnakk, zh: "群岛邦高等法院法官（习惯法庭）", en: "Judge of the High Court of the Commonwealth (Customary Law Chamber)", since: "2045.05"}
     career:
       - {when: "1994.04", kind: born, zh: "生于[[div_gh1s9q]]的渔民家庭，舅舅是氏族的仲裁长老", en: "Born in [[div_gh1s9q]] to a fishing family; his mother's brother was a clan arbitrator"}
+      - {when: "2006–2012", kind: study, zh: "在[[div_gh1s9q]]读中学，晚上坐在长屋角落听舅舅调解", en: "Secondary school in [[div_gh1s9q]]; in the evenings he sat in a corner of the longhouse while his uncle settled disputes"}
       - {when: "2012–2016", kind: study, zh: "萨马伊大学法学院毕业，获法学学士学位", en: "LLB from the University of Samay Law School"}
-      - {when: "2017–2027", zh: "群岛邦检察官办公室检察官，主办渔业违法案件", en: "Prosecutor in the Commonwealth's Office of the Public Prosecutor, mainly in fisheries offences"}
-      - {when: "2027–2041", zh: "[[div_gh1s9q]]执业律师，代理渔场和氏族土地纠纷，兼管拉诺塔氏族的渔场许可登记", en: "Lawyer in [[div_gh1s9q]], acting in fishing-ground and clan land disputes; also kept the register of fishing permits for the Ranota clan"}
-      - {when: "2041–2045", zh: "[[div_gh1s9q]]裁判法院裁判官", en: "Magistrate of the [[div_gh1s9q]] Magistrates' Court"}
-      - {when: "2045.05–今", kind: post, body: div_4nnakk, zh: "群岛邦高等法院法官，审理习惯法庭案件", en: "Judge of the High Court of the Commonwealth, sitting in the Customary Law Chamber"}
+      - {when: "2017–2027", kind: post, line: prosecution, tier: centre, zh: "群岛邦检察官办公室检察官，主办渔业违法案件", en: "Prosecutor in the Commonwealth's Office of the Public Prosecutor, mainly in fisheries offences"}
+      - {when: "2027–2041", kind: post, step: level, line: practice, zh: "离开检察官办公室，在[[div_gh1s9q]]执业，代理渔场和氏族土地纠纷；2035 年替割断拖网网绳的[[per_y9yvk9]]出庭", en: "Left the prosecution service to practise in [[div_gh1s9q]], acting in fishing-ground and clan land disputes; in 2035 appeared for [[per_y9yvk9]], who had cut a trawler's net ropes"}
+      - {when: "2027–2041", kind: side, line: cooperative, zh: "兼管拉诺塔氏族的渔场许可登记", en: "Also kept the Ranota clan's register of fishing permits"}
+      - {when: "2041–2045", kind: post, step: level, line: bench, tier: local, zh: "关掉律所，任[[div_gh1s9q]]裁判法院裁判官", en: "Closed his practice to become a magistrate of the [[div_gh1s9q]] Magistrates' Court"}
+      - {when: "2045.05–今", kind: post, step: up, line: bench, tier: centre, body: div_4nnakk, zh: "群岛邦高等法院法官，在习惯法庭审理男子入赘后的土地纠纷时，常请双方的舅舅到庭", en: "Judge of the High Court of the Commonwealth, sitting in the Customary Law Chamber; in disputes over the land rights of men who have married into a clan he often calls the mothers' brothers of both sides"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
-      zh: "法农德拉诺·里亚卡贝是伊纳拉群岛邦高等法院最年轻的法官，在习惯法庭审案。他出身雷尼的渔民家庭，舅舅是氏族的仲裁长老，他小时候常坐在长屋角落听舅舅调解。他在萨马伊读法律，回岛后当了十年检察官，主办渔业违法案件，又在雷尼执业十四年，代理渔场和氏族土地纠纷，并兼管拉诺塔氏族的渔场许可登记。2041 年任雷尼裁判法院裁判官，2045 年进入高等法院。他是习惯法庭里唯一的男法官，审理男子入赘后的土地使用纠纷时，常请双方的舅舅到庭陈述。他每年参加舷外浮杆独木舟赛，划雷尼一条船的尾桨。"
-      en: "Fanondrano Riakabe is the youngest judge of the High Court of the Inara Isles, sitting in the Customary Law Chamber. From a Reny fishing family, he grew up sitting in the corner of the longhouse while his uncle, a clan arbitrator, settled disputes. He read law in Samay and came home to ten years as a prosecutor of fisheries offences, then fourteen in practice in Reny, acting in fishing-ground and clan land disputes while keeping the Ranota clan's register of fishing permits. He became a magistrate in Reny in 2041 and joined the High Court in 2045. He is the only man in the Customary Law Chamber, and in disputes over the land rights of men who have married into a clan he often calls the mothers' brothers of both sides to speak. Every year he races in the outrigger canoe regatta, steering one of Reny's boats."
+      zh: "法农德拉诺·里亚卡贝是伊纳拉群岛邦高等法院最晚上任的法官，在习惯法庭审案。他出身雷尼的渔民家庭，舅舅是氏族的仲裁长老，他小时候常坐在长屋角落听舅舅调解。他在萨马伊读法律，回岛后当了十年检察官，主办渔业违法案件，又在雷尼执业十四年，代理渔场和氏族土地纠纷，并兼管拉诺塔氏族的渔场许可登记。2041 年任雷尼裁判法院裁判官，2045 年进入高等法院。他是习惯法庭里唯一的男法官，审理男子入赘后的土地使用纠纷时，常请双方的舅舅到庭陈述。他每年参加舷外浮杆独木舟赛，划雷尼一条船的尾桨。"
+      en: "Fanondrano Riakabe is the most recently appointed judge of the High Court of the Inara Isles, sitting in the Customary Law Chamber. From a Reny fishing family, he grew up sitting in the corner of the longhouse while his uncle, a clan arbitrator, settled disputes. He read law in Samay and came home to ten years as a prosecutor of fisheries offences, then fourteen in practice in Reny, acting in fishing-ground and clan land disputes while keeping the Ranota clan's register of fishing permits. He became a magistrate in Reny in 2041 and joined the High Court in 2045. He is the only man in the Customary Law Chamber, and in disputes over the land rights of men who have married into a clan he often calls the mothers' brothers of both sides to speak. Every year he races in the outrigger canoe regatta, steering one of Reny's boats."
     look: "short black curls, clean-shaven, lean muscular build, strong jaw"
 
   - id: per_z450vj  # 阿科拉马米·扎菲洪科
@@ -617,11 +700,16 @@ cards:
       - {body: div_4nnakk, zh: "母亲议会秘书处秘书长", en: "Secretary-General of the Secretariat of the Mothers' Council", since: "2039.03"}
     career:
       - {when: "1989.11", kind: born, zh: "生于[[div_t4rn8w]]，母亲在长屋村织露兜树叶席", en: "Born in [[div_t4rn8w]]; her mother wove pandanus mats in the longhouse village"}
+      - {when: "1995–2001", kind: study, zh: "长屋村小学，傍晚听外婆们一边织席一边数祖先", en: "The longhouse village primary school; towards evening she listened to the grandmothers count their ancestors over the weaving"}
+      - {when: "2001–2007", kind: study, body: bld_8tbdb7, zh: "[[bld_8tbdb7]]毕业", en: "Finished school at [[bld_8tbdb7]]"}
       - {when: "2007–2011", kind: study, zh: "萨马伊大学历史系毕业，获文学学士学位，专攻口述史", en: "BA in history from the University of Samay, specialising in oral history"}
-      - {when: "2011–2017", zh: "联合共和国伊纳拉群岛专员公署文化科档案员", en: "Archivist in the Culture Section of the United Republic's Inara Isles Commissioner's Office"}
-      - {when: "2017–2029", zh: "母亲议会秘书处记录员，2022 年起任档案处处长，录下各氏族女家长口述的谱系和地界", en: "Recorder at the Secretariat of the Mothers' Council, head of its archives from 2022; recorded the genealogies and boundaries recited by the clans' women heads"}
-      - {when: "2029–2039", zh: "母亲议会秘书处副秘书长", en: "Deputy Secretary-General of the Secretariat of the Mothers' Council"}
-      - {when: "2039.03–今", kind: post, body: div_4nnakk, zh: "母亲议会秘书处秘书长", en: "Secretary-General of the Secretariat of the Mothers' Council"}
+      - {when: "2011–2017", kind: post, line: social, tier: local, zh: "联合共和国伊纳拉群岛专员公署文化科档案员", en: "Archivist in the Culture Section of the United Republic's Inara Isles Commissioner's Office"}
+      - {when: "2017–2022", kind: post, step: level, line: executive, tier: centre, zh: "母亲议会秘书处的第一名记录员，带录音机走访各氏族", en: "First recorder of the Secretariat of the Mothers' Council, going round the clans with a tape recorder"}
+      - {when: "2022–2029", kind: post, step: up, line: executive, tier: centre, zh: "秘书处档案处处长，给女家长们口述的谱系和地界编号入库", en: "Head of the Secretariat's archives, where the genealogies and boundaries recited by the women heads were numbered and shelved"}
+      - {when: "2029–2039", kind: post, step: up, line: executive, tier: centre, zh: "母亲议会秘书处副秘书长", en: "Deputy Secretary-General of the Secretariat of the Mothers' Council"}
+      - {when: "2039.03–今", kind: post, step: up, line: executive, tier: centre, body: div_4nnakk, zh: "母亲议会秘书处秘书长，安排长屋里的会议并记录表决", en: "Secretary-General of the Secretariat of the Mothers' Council; arranges the sittings in the longhouse and records the votes"}
+      - {when: "2045", kind: event, zh: "早年的录音调出来，作内政部土地图册的底本", en: "Her early recordings were brought out to serve as the basis of the Interior Ministry's land atlas"}
+      - {when: "2048", kind: event, zh: "会长的妹妹代[[org_rhpmbm]]递请愿书，念完说「我本人不同意」，秘书处把这句话记进会议记录", en: "When the president's sister read out the [[org_rhpmbm]]'s petition and added 'I don't agree', the Secretariat entered the remark in the minutes"}
     party: {zh: "无党派（母亲议会的常任职员不入政党）", en: "Non-partisan (the permanent staff of the Mothers' Council belong to no party)"}
     notes:
       zh: "阿科拉马米·扎菲洪科是伊纳拉群岛邦母亲议会秘书处秘书长。她在萨马伊读历史，专攻口述史，回岛后在联合共和国的专员公署当档案员。群岛邦成立后，她成为母亲议会的第一名记录员，带着录音机走访各氏族，录下女家长们口述的谱系和地界，这些录音后来成为土地图册的底本。她在秘书处干了三十多年，2039 年任秘书长，负责安排母亲议会在港湾长屋的会议、把岛民议会送来的涉及氏族土地的法案分发给代表，并记录表决。长屋里没有座位表，代表们按氏族围坐，她能叫出每一位代表的名字和她母亲的名字。"
@@ -640,13 +728,14 @@ cards:
       - {body: div_4nnakk, zh: "潟湖与渔业管理局局长", en: "Director of the Lagoon and Fisheries Authority", since: "2045.01"}
     career:
       - {when: "1994.08", kind: born, zh: "生于[[div_gh1s9q]]的渔民家庭", en: "Born in [[div_gh1s9q]] to a fishing family"}
+      - {when: "2006–2012", kind: study, zh: "在[[div_gh1s9q]]读中学，周末替家里补网", en: "Secondary school in [[div_gh1s9q]]; mended the family's nets at weekends"}
       - {when: "2012–2016", kind: study, zh: "萨马伊大学水产学系毕业，获理学学士学位", en: "BSc in fisheries science from the University of Samay"}
-      - {when: "2016–2020", zh: "联合共和国伊纳拉群岛专员公署渔业科（2017 年起为群岛邦渔业局）渔业检查员", en: "Fisheries inspector in the Fisheries Section of the United Republic's Inara Isles Commissioner's Office (from 2017 the Commonwealth Fisheries Office)"}
-      - {when: "2020–2032", zh: "群岛邦渔业局[[div_gh1s9q]]站站长", en: "Head of the [[div_gh1s9q]] station of the Commonwealth Fisheries Office"}
-      - {when: "2027–2032", zh: "兼任马罗菲氏族珍珠筏的管事", en: "Also steward of the Marofy clan's pearl rafts"}
-      - {when: "2032–2041", zh: "渔业局改组为潟湖与渔业管理局，任渔场规划处处长，划定各氏族渔场的季节和配额", en: "Head of the Fishing Grounds Planning Division when the Fisheries Office became the Lagoon and Fisheries Authority; set the seasons and quotas of each clan's fishing grounds"}
-      - {when: "2041–2045", zh: "潟湖与渔业管理局副局长", en: "Deputy Director of the Lagoon and Fisheries Authority"}
-      - {when: "2045.01–今", kind: post, body: div_4nnakk, zh: "潟湖与渔业管理局局长", en: "Director of the Lagoon and Fisheries Authority"}
+      - {when: "2016–2020", kind: post, line: works, tier: local, zh: "联合共和国伊纳拉群岛专员公署渔业科渔业检查员，2017 年起随科转入群岛邦渔业局", en: "Fisheries inspector in the Fisheries Section of the United Republic's Inara Isles Commissioner's Office, which from 2017 was the Commonwealth Fisheries Office"}
+      - {when: "2020–2032", kind: post, step: up, line: works, tier: local, zh: "渔业局[[div_gh1s9q]]站站长", en: "Head of the Fisheries Office's [[div_gh1s9q]] station"}
+      - {when: "2027–2032", kind: side, line: cooperative, zh: "兼任马罗菲氏族珍珠筏的管事", en: "Also steward of the Marofy clan's pearl rafts"}
+      - {when: "2032–2041", kind: post, step: up, line: works, tier: centre, zh: "渔业局改组为潟湖与渔业管理局，任渔场规划处处长，与各氏族逐一商定季节和配额", en: "Head of the Fishing Grounds Planning Division when the office became the Lagoon and Fisheries Authority; settled seasons and quotas with the clans one by one"}
+      - {when: "2041–2045", kind: post, step: up, line: works, tier: centre, zh: "潟湖与渔业管理局副局长", en: "Deputy Director of the Lagoon and Fisheries Authority"}
+      - {when: "2045.01–今", kind: post, step: up, line: works, tier: centre, body: div_4nnakk, zh: "潟湖与渔业管理局局长，采用[[org_5gjmgv]]观测点的数据，也同他们争吵最多", en: "Director of the Lagoon and Fisheries Authority; uses the readings of the [[org_5gjmgv]] and quarrels with them more than with anyone"}
     party: {zh: "无党派（常任公务员）", en: "Non-partisan (permanent civil servant)"}
     notes:
       zh: "齐雷西·多卡马罗是伊纳拉群岛邦潟湖与渔业管理局局长，在渔业部门干了三十多年。他出身雷尼的渔民家庭，在萨马伊读水产学，从联合共和国时期的渔业检查员做起，群岛邦成立后任渔业局雷尼站站长十二年，其间兼管马罗菲氏族的珍珠筏。2032 年渔业局改组为潟湖与渔业管理局，他主持渔场规划处九年，与各氏族逐一商定渔场的季节和配额，2045 年任局长。管理局采用潟湖与珊瑚礁守护会四十多个观测点的数据，他与守护会争吵最多，也合作最多。他办公桌上摆着一只渔民送的玳瑁标本，提醒自己禁捕玳瑁的规定是怎么来的。"
@@ -665,11 +754,17 @@ cards:
       - {body: div_4nnakk, zh: "审计署审计长", en: "Auditor-General, Audit Office", since: "2041.07"}
     career:
       - {when: "1986.07", kind: born, zh: "生于[[div_t4rn8w]]，母亲是新教教会的司库", en: "Born in [[div_t4rn8w]]; her mother was treasurer of a Protestant congregation"}
+      - {when: "1992–1998", kind: study, zh: "在首府[[div_t4rn8w]]读完小学", en: "Finished primary school in the capital, [[div_t4rn8w]]"}
+      - {when: "1998–2004", kind: study, zh: "[[div_t4rn8w]]新教会中学毕业，替母亲复核过主日的捐款", en: "Finished school at the Protestant Mission Secondary School in [[div_t4rn8w]]; on Sundays she checked her mother's count of the collection"}
       - {when: "2004–2008", kind: study, zh: "联合共和国国立大学会计系毕业，获商学学士学位", en: "BCom in accounting from the National University of the United Republic"}
-      - {when: "2008–2017", zh: "联合共和国审计署东南审计处审计员", en: "Auditor in the South-Eastern Audit Division of the United Republic Audit Office"}
-      - {when: "2017–2027", zh: "群岛邦审计署审计员，2022 年起任公共账目处处长", en: "Auditor in the Commonwealth Audit Office, head of its Public Accounts Division from 2022"}
-      - {when: "2027–2041", zh: "在[[div_t4rn8w]]开办会计师事务所，为各氏族的家庭旅馆和珍珠合作社做账和审计", en: "Ran her own accountancy practice in [[div_t4rn8w]], keeping and auditing the books of clan guesthouses and pearl cooperatives"}
-      - {when: "2041.07–今", kind: post, body: div_4nnakk, zh: "由岛民议会选任为审计长，任期十年", en: "Elected Auditor-General by the Islanders' Assembly for a ten-year term"}
+      - {when: "2008–2017", kind: post, line: finance, tier: local, zh: "联合共和国审计署东南审计处审计员，巡查沿海各地的账目", en: "Auditor in the South-Eastern Audit Division of the United Republic Audit Office, travelling the coast from one set of books to the next"}
+      - {when: "2017–2022", kind: post, step: level, line: finance, tier: centre, zh: "转入群岛邦新设的审计署任审计员，接手各部的第一批旧账", en: "Auditor in the Commonwealth's new Audit Office, taking over the ministries' first old accounts"}
+      - {when: "2022–2027", kind: post, step: up, line: finance, tier: centre, zh: "审计署公共账目处处长，逐年核对各部决算", en: "Head of the Audit Office's Public Accounts Division, going through the ministries' accounts year by year"}
+      - {when: "2027", kind: resigned, zh: "辞去审计署职务，自己开业", en: "Left the Audit Office to set up on her own"}
+      - {when: "2027–2041", kind: post, step: level, line: practice, zh: "在[[div_t4rn8w]]开办会计师事务所，给几十个氏族的家庭旅馆和珍珠合作社做账", en: "Ran her own accountancy practice in [[div_t4rn8w]], keeping the books of dozens of clan guesthouses and pearl co-operatives"}
+      - {when: "2041.07–今", kind: post, step: up, line: finance, tier: centre, body: div_4nnakk, zh: "由岛民议会选任为审计长，任期十年，报告都附一页方言摘要", en: "Elected Auditor-General by the Islanders' Assembly for a ten-year term; every report carries a page of summary in the island dialect"}
+      - {when: "2043", kind: event, zh: "第一份报告查出海堤工程的两笔重复付款", en: "Her first report found two double payments on the sea walls"}
+      - {when: "2046", kind: event, zh: "第二份报告核查各政党是否把氏族公共收入用于选举", en: "Her second report checked whether the parties had spent clan common income on elections"}
     party: {zh: "无党派（审计长不得加入政党）", en: "Non-partisan (the Auditor-General may not belong to a party)"}
     notes:
       zh: "沃龙皮蒂亚·福扎凯利是伊纳拉群岛邦审计长。她母亲是教会的司库，她在联合共和国国立大学读会计，在联合共和国审计署做了九年审计员，群岛邦成立后进入新设的审计署，任公共账目处处长。2027 年她离开政府开办会计师事务所，十四年里为几十个氏族的家庭旅馆和珍珠合作社做账，熟悉氏族公共收入的每一种分法。2041 年岛民议会选她为审计长，任期十年。她的第一份报告查出海堤工程的两笔重复付款，第二份报告核查了各政党是否把氏族公共收入用于选举。她的报告一律附有一页用方言写的摘要，贴在各村的公告板上。"
@@ -684,17 +779,21 @@ cards:
     ethnicity: {zh: "拉诺瓦人（伊纳拉岛民）", en: "Ranovan (Inara islander)"}
     language: {zh: "拉诺瓦语（伊纳拉方言）", en: "Ranovan (Inara dialect)"}
     religion: {zh: "天主教", en: "Catholic"}
-    rank: {zh: "队长（海岸巡逻队职级：艇长、副队长、队长）", en: "Commander (Coastal Patrol grades: skipper, deputy commander, commander)"}
+    rank: {zh: "队长（海岸巡逻队最高一级）", en: "Commander (the highest Coastal Patrol grade)"}
     posts:
       - {body: mil_krys2k, zh: "伊纳拉海岸巡逻队队长", en: "Commander of the Inara Coastal Patrol", since: "2045.07"}
     career:
       - {when: "1998.04", kind: born, zh: "生于[[div_gh1s9q]]，母亲经营氏族的家庭旅馆，舅舅是渔船船长", en: "Born in [[div_gh1s9q]]; her mother ran a clan guesthouse and her mother's brother skippered a fishing boat"}
-      - {when: "2016–2018", kind: study, zh: "[[div_t4rn8w]]星象航海学校毕业", en: "Graduated from the School of Star Navigation in [[div_t4rn8w]]"}
-      - {when: "2018–2024", zh: "作为第一批志愿队员加入伊纳拉海岸巡逻队，任海岸巡逻队雷尼巡逻队巡逻艇「儒艮」号水手、舵手", en: "Joined the Inara Coastal Patrol in its first intake of volunteers; seaman and helmsman of the patrol boat Dugong of the Reny Patrol, Coastal Patrol"}
-      - {when: "2024–2032", zh: "海岸巡逻队雷尼巡逻队巡逻艇「鸡蛋花」号艇长", en: "Skipper of the patrol boat Frangipani of the Reny Patrol, Coastal Patrol"}
-      - {when: "2032–2039", zh: "海岸巡逻队雷尼巡逻队基地主任，2036 年升副队长", en: "Base Commander of the Reny Patrol, Coastal Patrol; deputy commander from 2036"}
-      - {when: "2039–2045", zh: "伊纳拉海岸巡逻队副队长，主管搜救和渔业执法", en: "Deputy Commander of the Inara Coastal Patrol, responsible for search and rescue and fisheries enforcement"}
-      - {when: "2045.07–今", kind: post, body: mil_krys2k, zh: "伊纳拉海岸巡逻队队长", en: "Commander of the Inara Coastal Patrol"}
+      - {when: "2010–2016", kind: study, zh: "[[div_gh1s9q]]圣玛利亚教会中学毕业", en: "Finished school at St Mary's Church Secondary School in [[div_gh1s9q]]"}
+      - {when: "2016–2018", kind: study, body: bld_xk691t, zh: "[[bld_xk691t]]毕业", en: "Graduated from the [[bld_xk691t]]"}
+      - {when: "2018–2021", kind: post, line: command, tier: local, body: mil_srenzq, rank: 队员, zh: "作为第一批志愿队员入队，在海岸巡逻队雷尼巡逻队巡逻艇「儒艮」号当水手", en: "Joined in the first intake of volunteers; seaman on the patrol boat Dugong of the Reny Patrol, Coastal Patrol"}
+      - {when: "2021–2024", kind: post, step: up, line: command, tier: local, body: mil_srenzq, rank: 舵手, zh: "升任「儒艮」号舵手，在东面渔场巡逻", en: "Helmsman of the Dugong, on patrol over the eastern fishing grounds"}
+      - {when: "2024–2032", kind: post, step: up, line: command, tier: local, body: mil_srenzq, rank: 艇长, zh: "海岸巡逻队雷尼巡逻队巡逻艇「鸡蛋花」号艇长", en: "Skipper of the patrol boat Frangipani of the Reny Patrol, Coastal Patrol"}
+      - {when: "2030", kind: event, zh: "台风中带「鸡蛋花」号出海，搜寻失联的独木舟船队", en: "Took the Frangipani out in a typhoon to search for a missing canoe flotilla"}
+      - {when: "2032–2039", kind: post, step: up, line: command, tier: local, body: mil_srenzq, rank: 副队长, zh: "海岸巡逻队雷尼巡逻队基地主任，先为高级艇长，2036 年升副队长", en: "Base Commander of the Reny Patrol, Coastal Patrol, as a senior skipper and from 2036 as deputy commander"}
+      - {when: "2039–2045", kind: post, step: up, line: command, tier: centre, body: mil_krys2k, zh: "伊纳拉海岸巡逻队副队长，主管搜救和渔业执法", en: "Deputy Commander of the Inara Coastal Patrol, responsible for search and rescue and fisheries enforcement"}
+      - {when: "2045.07–今", kind: post, step: up, line: command, tier: centre, body: mil_krys2k, rank: 队长, zh: "伊纳拉海岸巡逻队队长，每季度仍亲自驾艇值一次夜班", en: "Commander of the Inara Coastal Patrol; still takes the helm for a night watch once a quarter"}
+      - {when: "2046", kind: event, zh: "把风暴前出海通知渔船回港写进值班条例", en: "Wrote into the standing orders that the boats go out before a storm to call the fishing fleet home"}
     party: {zh: "无党派（海岸巡逻队员不得加入政党）", en: "Non-partisan (members of the Coastal Patrol may not belong to a party)"}
     notes:
       zh: "法西基菲蒂亚·蒂马是伊纳拉海岸巡逻队队长，统领约 {{mil_krys2k.force.strength}} 名志愿队员和他们的快艇。她是星象航海学校毕业生，2018 年作为巡逻队的第一批志愿队员入队，在雷尼基地的「儒艮」号上当水手和舵手，二十六岁起任「鸡蛋花」号艇长八年，2030 年在台风中搜救了一支失联的独木舟船队。此后她任雷尼基地主任和巡逻队副队长，主管搜救和渔业执法，2045 年升任队长。群岛邦没有军队，巡逻队只负责缉私、渔业执法和海上搜救；她坚持每条巡逻艇在风暴前出海通知渔船回港，自己仍保留艇长资格，每季度亲自驾艇值一次夜班。"
@@ -716,13 +815,19 @@ cards:
       - {body: div_4nnakk, zh: "检察官办公室检察官（总检察官）", en: "Public Prosecutor, head of the Office of the Public Prosecutor", since: "2042.04"}
     career:
       - {when: "1990.02", kind: born, zh: "生于[[div_t4rn8w]]，母亲是码头街一家面包房的店主", en: "Born in [[div_t4rn8w]]; his mother owned a bakery on Quay Street"}
+      - {when: "1996–2002", kind: study, zh: "天主教会小学，上学路上顺便送面包", en: "Catholic primary school, delivering bread on the way"}
+      - {when: "2002–2008", kind: study, body: bld_8tbdb7, zh: "[[bld_8tbdb7]]毕业", en: "Finished school at [[bld_8tbdb7]]"}
       - {when: "2008–2012", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "LLB from the Law School of the National University of the United Republic"}
-      - {when: "2013", zh: "在港口特区取得出庭律师资格", en: "Called to the bar in the Port Special Zone"}
-      - {when: "2013–2017", zh: "[[div_t4rn8w]]一家律所的律师", en: "Lawyer at a firm in [[div_t4rn8w]]"}
-      - {when: "2017–2034", zh: "群岛邦检察官办公室检察官，2029 年起任高级检察官，主办走私和贪污案件", en: "Prosecutor in the Commonwealth's Office of the Public Prosecutor, senior prosecutor from 2029, mainly in smuggling and corruption cases"}
-      - {when: "2028–2036", zh: "兼任豪拉氏族家庭旅馆合作社的法律顾问", en: "Also legal adviser to the Haola clan's guesthouse cooperative"}
-      - {when: "2034–2042", zh: "检察官办公室副检察官", en: "Deputy Public Prosecutor"}
-      - {when: "2042.04–今", kind: post, body: div_4nnakk, zh: "由首席部长提名、大母任命为检察官，主管检察官办公室", en: "Public Prosecutor, nominated by the Chief Minister and appointed by the Great Mother, heading the Office of the Public Prosecutor"}
+      - {when: "2012–2013", kind: post, line: practice, zh: "港口特区一家律师事务所的见习律师", en: "Pupil barrister in chambers in the Port Special Zone"}
+      - {when: "2013", kind: event, zh: "在港口特区取得出庭律师资格", en: "Called to the bar in the Port Special Zone"}
+      - {when: "2013–2017", kind: post, step: up, line: practice, zh: "回家乡执业，在[[div_t4rn8w]]一家律所当律师", en: "Came home to practise at a firm in [[div_t4rn8w]]"}
+      - {when: "2017–2029", kind: post, step: level, line: prosecution, tier: centre, zh: "群岛邦检察官办公室成立时的检察官，办公室只有十几个人", en: "Prosecutor in the Commonwealth's Office of the Public Prosecutor from its first year, one of a dozen or so"}
+      - {when: "2027", kind: event, zh: "出庭起诉外国拖网渔船走私案", en: "Prosecuted the smuggling case against a foreign trawler"}
+      - {when: "2028–2036", kind: side, line: cooperative, zh: "兼任豪拉氏族家庭旅馆合作社的法律顾问", en: "Also legal adviser to the Haola clan's guesthouse co-operative"}
+      - {when: "2029–2034", kind: post, step: up, line: prosecution, tier: centre, zh: "高级检察官，主办走私和贪污案件，包括一宗公共工程回扣案", en: "Senior prosecutor in smuggling and corruption cases, among them one of kickbacks on public works"}
+      - {when: "2034–2042", kind: post, step: up, line: prosecution, tier: centre, zh: "检察官办公室副检察官，[[div_t4rn8w]]和[[div_gh1s9q]]两地的起诉都由他过目", en: "Deputy Public Prosecutor; every prosecution in [[div_t4rn8w]] and [[div_gh1s9q]] passed over his desk"}
+      - {when: "2042.04–今", kind: post, step: up, line: prosecution, tier: centre, body: div_4nnakk, zh: "由首席部长提名、大母任命为检察官，主管检察官办公室", en: "Public Prosecutor, nominated by the Chief Minister and appointed by the Great Mother, heading the Office of the Public Prosecutor"}
+      - {when: "2044", kind: event, zh: "让氏族成员的轻罪先交长老调解，调解不成再起诉", en: "Had petty offences by clan members sent first to the elders for mediation, and prosecuted only if that failed"}
     party: {zh: "无党派（检察官不得加入政党）", en: "Non-partisan (prosecutors may not belong to a party)"}
     notes:
       zh: "法西基马赫里·雷尼法西卡是伊纳拉群岛邦检察官，主管检察官办公室。他在联合共和国国立大学读法律，在港口特区取得出庭律师资格，回首府做了几年律师。群岛邦成立后他进入检察官办公室，一干三十多年，主办过外国拖网渔船走私案和一宗公共工程回扣案，2034 年任副检察官，2042 年任检察官，并兼管过豪拉氏族家庭旅馆合作社的法律事务。群岛邦犯罪率很低，办公室只有十几名检察官；凡涉及氏族成员的轻罪，他常先把案件交给氏族长老调解，调解不成再起诉。他每天早上骑自行车上班，路过母亲的面包房时买一个椰子面包。"
@@ -741,15 +846,20 @@ cards:
       - {body: div_4nnakk, zh: "群岛邦货币局主席", en: "Chair of the Commonwealth Currency Board", since: "2040.09"}
     career:
       - {when: "1984.05", kind: born, zh: "生于[[div_gh1s9q]]，母亲经营肉桂园的收购站", en: "Born in [[div_gh1s9q]]; his mother ran a cinnamon buying station"}
+      - {when: "1990–1996", kind: study, zh: "丘陵上的村小，书桌是装肉桂的旧木箱", en: "Village school in the hills, where the desks were old cinnamon crates"}
+      - {when: "1996–2002", kind: study, zh: "在[[div_gh1s9q]]城里读中学，开始收集硬币", en: "Secondary school in the town of [[div_gh1s9q]], where he began to collect coins"}
       - {when: "2002–2006", kind: study, zh: "萨马伊大学经济系毕业，获经济学学士学位", en: "BA in economics from the University of Samay"}
-      - {when: "2006–2017", zh: "联合共和国中央银行东南分行外汇科科员、副科长", en: "Officer and deputy head of the foreign exchange section at the South-Eastern Branch of the Central Bank of the United Republic"}
-      - {when: "2017–2028", zh: "群岛邦货币局创建时的职员，任储备管理处处长，设计伊纳拉贝的发行和储备规则", en: "One of the founding staff of the Commonwealth Currency Board, head of its Reserve Management Division; designed the issue and reserve rules of the Inara shell"}
-      - {when: "2028–2040", zh: "萨马伊一家商业银行[[div_t4rn8w]]分行行长，兼任雷尼法拉氏族珍珠合作社的财务顾问", en: "Manager of a Samay commercial bank's branch in [[div_t4rn8w]]; also financial adviser to the Renifara clan's pearl cooperative"}
-      - {when: "2040.09–今", kind: post, body: div_4nnakk, zh: "群岛邦货币局主席", en: "Chair of the Commonwealth Currency Board"}
+      - {when: "2006–2012", kind: post, line: finance, tier: local, zh: "联合共和国中央银行东南分行外汇科科员，经手出口商的结汇", en: "Officer in the foreign exchange section of the South-Eastern Branch of the Central Bank of the United Republic, changing the exporters' takings"}
+      - {when: "2012–2017", kind: post, step: up, line: finance, tier: local, zh: "升任东南分行外汇科副科长，直到联合共和国解体", en: "Deputy head of the branch's foreign exchange section until the United Republic broke up"}
+      - {when: "2017–2028", kind: post, step: up, line: finance, tier: centre, zh: "群岛邦货币局创建时的职员，任储备管理处处长，设计伊纳拉贝的发行和储备规则", en: "One of the founding staff of the Commonwealth Currency Board, as head of its Reserve Management Division; designed the issue and reserve rules of the Inara shell"}
+      - {when: "2028", kind: idle, zh: "离开货币局，照规矩等满半年才可进商业银行", en: "Left the Board and sat out the half-year its staff must wait before joining a commercial bank"}
+      - {when: "2028–2040", kind: post, step: level, line: banking, zh: "萨马伊一家商业银行[[div_t4rn8w]]分行行长，客户多是家庭旅馆和珍珠商", en: "Manager of a Samay commercial bank's branch in [[div_t4rn8w]], with guesthouses and pearl dealers for customers"}
+      - {when: "2028–2040", kind: side, line: cooperative, zh: "兼任雷尼法拉氏族珍珠合作社的财务顾问", en: "Also financial adviser to the Renifara clan's pearl co-operative"}
+      - {when: "2040.09–今", kind: post, step: up, line: finance, tier: centre, body: div_4nnakk, zh: "回群岛邦货币局任主席，不肯让伊纳拉贝搞信用扩张", en: "Returned to the Commonwealth Currency Board as its chair; refuses any credit expansion of the Inara shell"}
     party: {zh: "无党派（货币局成员不得加入政党）", en: "Non-partisan (members of the Currency Board may not belong to a party)"}
     notes:
-      zh: "法诺·托迪卡是伊纳拉群岛邦货币局主席。他在萨马伊读经济，在联合共和国中央银行的东南分行管外汇十一年，群岛邦成立时是货币局的创建职员之一，设计了伊纳拉贝的发行和储备规则：每发行一贝，都要有足额的外汇储备。他在货币局干了十一年后转到萨马伊一家商业银行任首府分行行长，并兼任雷尼法拉氏族珍珠合作社的财务顾问。2040 年[[per_k890mb]]从货币局副主席调任财政部常务秘书，同年他回货币局任主席。他坚持伊纳拉贝不搞信用扩张，被称为「贝壳的看门人」。他收藏了一抽屉联合共和国时期的旧硬币。"
-      en: "Fano Todyka is Chair of the Commonwealth Currency Board of the Inara Isles. He read economics in Samay and handled foreign exchange for eleven years at the United Republic Central Bank's South-Eastern Branch; when the Commonwealth was founded he was among the Currency Board's first staff and designed the rules for issuing the Inara shell, under which every shell issued must be fully backed by foreign reserves. After eleven years at the Board he moved to manage a Samay commercial bank's branch in the capital, while advising the Renifara clan's pearl cooperative on its finances. In 2040, when [[per_k890mb]] left the Board's deputy chair for the Finance Ministry, he returned to the Board as chair. He refuses any credit expansion of the shell and is called 'the keeper of the cowrie'. He keeps a drawer full of old United Republic coins."
+      zh: "法诺·托迪卡是伊纳拉群岛邦货币局主席。他在萨马伊读经济，在联合共和国中央银行的东南分行管外汇十一年，群岛邦成立时是货币局的创建职员之一，设计了伊纳拉贝的发行和储备规则：每发行一贝，都要有足额的外汇储备。他在货币局干了十一年，按规矩闲了半年，才到萨马伊一家商业银行任首府分行行长，并兼任雷尼法拉氏族珍珠合作社的财务顾问。2040 年[[per_k890mb]]从货币局副主席调任财政部常务秘书，同年他回货币局任主席。他坚持伊纳拉贝不搞信用扩张，被称为「贝壳的看门人」。他收藏了一抽屉联合共和国时期的旧硬币。"
+      en: "Fano Todyka is Chair of the Commonwealth Currency Board of the Inara Isles. He read economics in Samay and handled foreign exchange for eleven years at the United Republic Central Bank's South-Eastern Branch; when the Commonwealth was founded he was among the Currency Board's first staff and designed the rules for issuing the Inara shell, under which every shell issued must be fully backed by foreign reserves. After eleven years at the Board, and the half-year its rules keep former staff out of banking, he went to manage a Samay commercial bank's branch in the capital, while advising the Renifara clan's pearl cooperative on its finances. In 2040, when [[per_k890mb]] left the Board's deputy chair for the Finance Ministry, he returned to the Board as chair. He refuses any credit expansion of the shell and is called 'the keeper of the cowrie'. He keeps a drawer full of old United Republic coins."
     look: "neatly parted grey hair, thin gold-rimmed glasses, slight build, dark suit"
 
   - id: per_tg2y35  # 里沃措阿·洛洛瓦维
@@ -763,16 +873,22 @@ cards:
     posts:
       - {body: div_4nnakk, zh: "选举委员会主席", en: "Chair of the Electoral Commission", since: "2043.01"}
     career:
-      - {when: "1982.12", kind: born, zh: "生于[[div_t4rn8w]]，母亲是教会学校的修女的厨师，后经营一家小饭馆", en: "Born in [[div_t4rn8w]]; her mother cooked for a convent school and later ran a small eating house"}
+      - {when: "1982.12", kind: born, zh: "生于[[div_t4rn8w]]，母亲在修女学校当厨师，后经营一家小饭馆", en: "Born in [[div_t4rn8w]]; her mother cooked for a convent school and later ran a small eating house"}
+      - {when: "1988–1994", kind: study, zh: "[[div_t4rn8w]]的一所小学", en: "At a primary school in [[div_t4rn8w]]"}
+      - {when: "1994–2000", kind: study, zh: "在[[div_t4rn8w]]的修女学校读完中学", en: "Finished her schooling at the convent school in [[div_t4rn8w]]"}
+      - {when: "2000–2001", kind: early, line: service, body: bld_mbfw18, zh: "[[bld_mbfw18]]一家布摊的售货员", en: "Assistant on a cloth stall in the [[bld_mbfw18]]"}
       - {when: "2001–2005", kind: study, zh: "萨马伊大学法学院毕业，获法学学士学位", en: "LLB from the University of Samay Law School"}
-      - {when: "2005–2017", zh: "[[div_t4rn8w]]执业律师，代理家事和继承案件", en: "Practised as a lawyer in [[div_t4rn8w]] in family and inheritance cases"}
-      - {when: "2017–2036", zh: "群岛邦[[div_t4rn8w]]裁判法院裁判官", en: "Magistrate of the Commonwealth's [[div_t4rn8w]] Magistrates' Court"}
-      - {when: "2036–2042", zh: "[[div_gh1s9q]]裁判法院首席裁判官", en: "Chief Magistrate of the [[div_gh1s9q]] Magistrates' Court"}
-      - {when: "2043.01–今", kind: post, body: div_4nnakk, zh: "退休后由岛民议会全体一致选任为选举委员会主席，主持 2043、2048 年大选", en: "After retiring from the bench, chosen unanimously by the Islanders' Assembly as Chair of the Electoral Commission; ran the 2043 and 2048 elections"}
+      - {when: "2005–2017", kind: post, line: practice, zh: "[[div_t4rn8w]]执业律师，代理家事和继承案件，常在母亲的饭馆里见当事人", en: "Practised as a lawyer in [[div_t4rn8w]] in family and inheritance cases, often meeting clients in her mother's eating house"}
+      - {when: "2017–2036", kind: post, step: level, line: bench, tier: local, zh: "群岛邦[[div_t4rn8w]]裁判法院裁判官，多审家事案件", en: "Magistrate of the Commonwealth's [[div_t4rn8w]] Magistrates' Court, mostly hearing family cases"}
+      - {when: "2036–2042", kind: post, step: up, line: bench, tier: local, zh: "调到东岛，任[[div_gh1s9q]]裁判法院首席裁判官，直到退休", en: "Moved to the east island as Chief Magistrate of the [[div_gh1s9q]] Magistrates' Court, her last post on the bench"}
+      - {when: "2042", kind: retired, zh: "从裁判法院退休，回[[div_t4rn8w]]居住", en: "Retired from the bench and went back to live in [[div_t4rn8w]]"}
+      - {when: "2043.01–今", kind: post, step: up, line: executive, tier: centre, body: div_4nnakk, zh: "由岛民议会三党一致选任为选举委员会主席", en: "Chosen unanimously by the three parties in the Islanders' Assembly as Chair of the Electoral Commission"}
+      - {when: "2043.05", kind: event, zh: "主持第一次大选，当晚把各投票站的票数逐一贴在[[bld_yqt2zm]]外", en: "Ran her first general election, and had each polling station's count posted that night outside the [[bld_yqt2zm]]"}
+      - {when: "2048.05", kind: event, zh: "主持 2048 年大选，用海岸巡逻队的快艇运回外岛票箱", en: "Ran the 2048 election, with the outer islands' ballot boxes brought in by Coastal Patrol launches"}
     party: {zh: "无党派（选举委员会成员不得加入政党）", en: "Non-partisan (members of the Electoral Commission may not belong to a party)"}
     notes:
-      zh: "里沃措阿·洛洛瓦维是伊纳拉群岛邦选举委员会主席，退休的裁判官。她在萨马伊读法律，在首府执业十二年，群岛邦成立后当了十九年首府裁判官、六年雷尼首席裁判官，以审理家事案件耐心著称。2042 年退休后，岛民议会三党一致选她为选举委员会主席。她主持了 2043 年和 2048 年两次大选，2048 年投票率达到 83.1%；全国是一个选区，按最大余额法分配 41 席，她坚持在大选当晚把每个投票站的票数逐一贴在岛民议会大楼外的公告板上。为让外岛渔民投票，她安排海岸巡逻队的快艇运送票箱。"
-      en: "Rivotsoa Lolovavy is Chair of the Electoral Commission of the Inara Isles and a retired magistrate. She read law in Samay and practised in the capital for twelve years; under the Commonwealth she was a magistrate in the capital for nineteen years and Chief Magistrate of Reny for six, known for her patience in family cases. When she retired in 2042 the three parties in the Islanders' Assembly chose her unanimously to chair the Electoral Commission. She has run two elections, in 2043 and 2048, when turnout reached 83.1%; the country is a single constituency whose 41 seats are shared by largest remainder, and on election night she has every polling station's count posted one by one on the board outside the Assembly House. So that fishers on the outer islands can vote, she has the ballot boxes carried by Coastal Patrol launches."
+      zh: "里沃措阿·洛洛瓦维是伊纳拉群岛邦选举委员会主席，退休的裁判官。她在中央市场的布摊站了一年柜台，才去萨马伊读法律，回首府执业十二年，群岛邦成立后当了十九年首府裁判官、六年雷尼首席裁判官，以审理家事案件耐心著称。2042 年退休后，岛民议会三党一致选她为选举委员会主席。她主持了 2043 年和 2048 年两次大选，2048 年投票率达到 83.1%；全国是一个选区，按最大余额法分配 41 席，她坚持在大选当晚把每个投票站的票数逐一贴在岛民议会大楼外的公告板上。为让外岛渔民投票，她安排海岸巡逻队的快艇运送票箱。"
+      en: "Rivotsoa Lolovavy is Chair of the Electoral Commission of the Inara Isles and a retired magistrate. She sold cloth in the Central Market for a year before reading law in Samay, then practised in the capital for twelve years; under the Commonwealth she was a magistrate in the capital for nineteen years and Chief Magistrate of Reny for six, known for her patience in family cases. When she retired in 2042 the three parties in the Islanders' Assembly chose her unanimously to chair the Electoral Commission. She has run two elections, in 2043 and 2048, when turnout reached 83.1%; the country is a single constituency whose 41 seats are shared by largest remainder, and on election night she has every polling station's count posted one by one on the board outside the Assembly House. So that fishers on the outer islands can vote, she has the ballot boxes carried by Coastal Patrol launches."
     look: "white hair in a short bob, gentle lined face, plump, rosary-bead bracelet"
 
   - id: per_ps8s7c  # 蒂娜·雷尼法拉
@@ -787,11 +903,14 @@ cards:
       - {body: org_5gjmgv, zh: "[[org_5gjmgv]]召集人", en: "Convenor of the [[org_5gjmgv]]", since: "2044.04"}
     career:
       - {when: "2006.02", kind: born, zh: "生于[[div_gh1s9q]]，雷尼法拉氏族女家长的长女，母亲是母亲议会的成员", en: "Born in [[div_gh1s9q]], eldest daughter of the woman head of the Renifara clan, who sits in the Mothers' Council"}
-      - {when: "2020", zh: "上中学时随老师加入[[org_5gjmgv]]的观测小组，记录珊瑚的颜色", en: "Joined an observation group of the [[org_5gjmgv]] with her teachers at secondary school, recording the colour of the coral"}
-      - {when: "2024–2028", kind: study, zh: "萨马伊大学生物学系毕业，获理学学士学位", en: "BSc in biology from the University of Samay"}
-      - {when: "2028–2038", zh: "[[div_gh1s9q]]潜水教练", en: "Diving instructor in [[div_gh1s9q]]"}
-      - {when: "2038–2044", zh: "[[org_5gjmgv]]观测协调员，管理四十多个观测点的月度记录", en: "Observation Coordinator of the [[org_5gjmgv]], managing the monthly records of its forty-odd observation points"}
-      - {when: "2044.04–今", kind: post, body: org_5gjmgv, zh: "[[org_5gjmgv]]召集人", en: "Convenor of the [[org_5gjmgv]]"}
+      - {when: "2012–2018", kind: study, zh: "[[div_gh1s9q]]东岸渔村的小学", en: "Primary school in a fishing village on the east shore of [[div_gh1s9q]]"}
+      - {when: "2018–2024", kind: study, zh: "在[[div_gh1s9q]]城里读中学", en: "Secondary school in the town of [[div_gh1s9q]]"}
+      - {when: "2020", kind: event, body: org_5gjmgv, zh: "随中学老师加入[[org_5gjmgv]]的观测小组，记录珊瑚的颜色", en: "Joined an observation group of the [[org_5gjmgv]] with her teachers, recording the colour of the coral"}
+      - {when: "2024–2028", kind: study, abroad: div_gebca7, zh: "萨马伊大学生物学系毕业，获理学学士学位", en: "BSc in biology from the University of Samay"}
+      - {when: "2028–2038", kind: post, line: business, zh: "[[div_gh1s9q]]潜水教练，淡季教岛上的孩子", en: "Diving instructor in [[div_gh1s9q]], teaching the island's children out of season"}
+      - {when: "2038–2044", kind: post, step: up, line: association, body: org_5gjmgv, zh: "[[org_5gjmgv]]观测协调员，管理四十多个观测点的月度记录", en: "Observation Coordinator of the [[org_5gjmgv]], managing the monthly records of its forty-odd observation points"}
+      - {when: "2044.04–今", kind: post, step: up, line: association, body: org_5gjmgv, zh: "当选[[org_5gjmgv]]召集人，满月后仍亲自出海放刻着日期的白瓷砖", en: "Chosen as Convenor of the [[org_5gjmgv]]; after each full moon she still goes out to lay a dated white tile"}
+      - {when: "2044", kind: event, body: org_5gjmgv, zh: "把珊瑚白化的记录带到母亲议会，议会定下三片潟湖轮流休养", en: "Took the records of bleached coral to the Mothers' Council, which settled that three lagoons should rest by turns"}
     party: {zh: "无党派（守护会不与政党结盟）", en: "Non-partisan (the Keepers ally with no party)"}
     notes:
       zh: "蒂娜·雷尼法拉是潟湖与珊瑚礁守护会的召集人，雷尼岛一位女家长的长女，她母亲是母亲议会的成员。她十四岁随中学老师加入守护会的观测小组，在萨马伊读生物学，回雷尼当了十年潜水教练，2038 年起任守护会的观测协调员，管理五座岛屿周围四十多个观测点的月度记录，2044 年当选召集人。守护会约有五千八百名会员，把数据交给群岛海洋研究中心，也是珍珠养殖场最头疼的对手。她坚持每月满月后的第一个早晨亲自划独木舟出海，在观测点放下刻着日期的白色瓷砖。按照传统，她将在母亲去世后成为氏族的女家长。"

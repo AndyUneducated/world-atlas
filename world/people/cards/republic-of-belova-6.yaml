@@ -1,7 +1,7 @@
 # Person cards (M248): Republic of Belova (div_4f0pgt), the key posts of its armed forces below each force's
 # commander (the commanders' cards are in republic-of-belova-5.yaml; the Commander of the Defence Force's and the
 # Commandant of the Coast Guard's in republic-of-belova-7.yaml). Ranks from the ladders in
-# world/military/republic-of-belova-3.yaml: the Defence Force's major general is the Commander alone; the Coast Guard
+# world/military/republic-of-belova-3.yaml: the Defence Force's lieutenant general is the Commander alone; the Coast Guard
 # uses its own American-style ranks; the Command Sergeant Major carries his own grade. Posts are a small volunteer
 # force's: a deputy, a chief of staff and the headquarters branches, and the posts each force's own work needs (the
 # radar station, selection for the Special Operations Group, the Southern Patrol Squadron, the Vanilla Road
@@ -22,20 +22,22 @@ cards:
       - {body: mil_b3ajzn, zh: "贝洛瓦国防军副司令", en: "Deputy Commander of the Belova Defence Force", since: "2044.03"}
     career:
       - {when: "1991.05", kind: born, zh: "生于[[div_6tgf2e]]，父亲是联合共和国西部军区的军需上士，母亲在宪章区的邮局卖邮票", en: "Born in [[div_6tgf2e]]; his father was a quartermaster sergeant in the United Republic's Western Military District and his mother sold stamps at the Charter District post office"}
-      - {when: "2009–2013", kind: study, zh: "联合共和国陆军西部军官学校炮兵专业毕业，授少尉", en: "Graduated in artillery from the United Republic Army's Western Officers' School; commissioned second lieutenant"}
-      - {when: "2013–2017", zh: "联合共和国陆军西部军区迫击炮连排长、副连长", en: "Platoon leader, then deputy commander, of a mortar company in the United Republic Army's Western Military District"}
-      - {when: "2018–2024", zh: "大分裂后留在贝洛瓦，参与组建贝洛瓦国防军第 1 步兵旅自行迫击炮营，任连长", en: "Stayed in Belova after the Sundering and helped raise the self-propelled mortar battalion of the Belova Defence Force's 1st Infantry Brigade, commanding one of its companies"}
-      - {when: "2024–2026", zh: "赴中国进修指挥参谋课程", en: "Command and staff course in China"}
-      - {when: "2026–2032", zh: "贝洛瓦国防军第 1 步兵旅自行迫击炮营营长（中校）", en: "Commander of the self-propelled mortar battalion, 1st Infantry Brigade, Belova Defence Force (lieutenant colonel)"}
-      - {when: "2032–2036", zh: "贝洛瓦国防军司令部计划与预算处处长（上校），每年向国会国防与情报委员会说明国防预算", en: "Head of Plans and Budget at Belova Defence Force headquarters (colonel), presenting the defence budget to Congress's Defence and Intelligence Committee each year"}
-      - {when: "2036–2040", zh: "贝洛瓦国防军第 1 步兵旅副旅长，缉毒行动期间负责瓦瓦拉拉纳出发阵地的炮兵和补给", en: "Deputy Commander of the 1st Infantry Brigade, Belova Defence Force, in charge of the artillery and supply of the jumping-off positions at Vavalalana during the anti-narcotics operations"}
-      - {when: "2040–2044", zh: "贝洛瓦国防军司令部训练与条令部主任，2041 年晋升准将，主持编写停火后的边境警戒条令", en: "Director of Training and Doctrine at Belova Defence Force headquarters, brigadier general from 2041; oversaw the border-watch doctrine written after the ceasefire"}
-      - {when: "2044.03–今", kind: post, body: mil_b3ajzn, zh: "贝洛瓦国防军副司令；2046 年司令出缺时曾是两名候选人之一，国会听证后总统选择了[[per_1jgtem]]", en: "Deputy Commander of the Belova Defence Force; when the command fell vacant in 2046 he was one of the two candidates, and after the congressional hearing the President chose [[per_1jgtem]]"}
-      - {when: "2049.04", zh: "晋升少将", en: "Promoted Major General"}
+      - {when: "2009–2013", kind: study, zh: "联合共和国陆军西部军官学校炮兵专业，毕业授少尉", en: "Artillery course at the United Republic Army's Western Officers' School; commissioned second lieutenant"}
+      - {when: "2013–2015", kind: post, line: command, tier: local, rank: 少尉, zh: "联合共和国陆军西部军区某迫击炮连排长", en: "Platoon leader in a mortar company of the United Republic Army's Western Military District"}
+      - {when: "2015–2017", kind: post, step: up, line: command, tier: local, rank: 中尉, zh: "升任同一迫击炮连副连长", en: "Made deputy commander of the same mortar company"}
+      - {when: "2017.11", kind: event, zh: "[[cfl_j7k475]]后和当军需上士的父亲一起留在贝洛瓦", en: "Stayed in Belova after the [[cfl_j7k475]], along with his father, the quartermaster sergeant"}
+      - {when: "2018–2024", kind: post, step: up, line: command, tier: local, body: mil_wr4yda, rank: 上尉, zh: "参与组建贝洛瓦国防军第 1 步兵旅自行迫击炮营，任连长", en: "Helped raise the Self-Propelled Mortar Battalion, 1st Infantry Brigade, Belova Defence Force, and commanded one of its companies"}
+      - {when: "2024–2026", kind: study, abroad: "country:CN", zh: "赴中国进修指挥参谋课程", en: "Command and staff course in China"}
+      - {when: "2026–2032", kind: post, step: up, line: command, tier: local, body: mil_wr4yda, rank: 中校, zh: "回到贝洛瓦国防军第 1 步兵旅自行迫击炮营，任营长", en: "Back to the Self-Propelled Mortar Battalion, 1st Infantry Brigade, Belova Defence Force, as its commander"}
+      - {when: "2032–2036", kind: post, step: up, line: support, tier: centre, body: mil_b3ajzn, rank: 上校, zh: "贝洛瓦国防军司令部计划与预算处处长，每年到国会国防与情报委员会说明国防预算", en: "Head of Plans and Budget at Belova Defence Force headquarters; took the defence budget before Congress's Defence and Intelligence Committee each year"}
+      - {when: "2036–2040", kind: post, step: level, line: command, tier: local, body: mil_958tbm, zh: "贝洛瓦国防军第 1 步兵旅副旅长，[[cfl_9xna5y]]期间在瓦瓦拉拉纳的出发阵地管炮兵和补给", en: "Deputy Commander of the 1st Infantry Brigade, Belova Defence Force; in the [[cfl_9xna5y]] ran the artillery and supply of the jumping-off positions at Vavalalana"}
+      - {when: "2040–2044", kind: post, step: up, line: training, tier: centre, body: mil_b3ajzn, rank: 准将, zh: "贝洛瓦国防军司令部训练与条令部主任，2041 年晋升准将；停火后的边境警戒条令由他主持编写", en: "Director of Training and Doctrine at Belova Defence Force headquarters, brigadier general from 2041; the border-watch doctrine used since the ceasefire was written under him"}
+      - {when: "2044.03–今", kind: post, step: up, line: command, tier: centre, body: mil_b3ajzn, rank: 少将, zh: "贝洛瓦国防军副司令，主管预算、采购和与外国承包商的合同；2049 年 4 月晋升少将", en: "Deputy Commander of the Belova Defence Force, in charge of the budget, procurement and the contracts with foreign firms; major general from April 2049"}
+      - {when: "2046", kind: event, zh: "司令出缺，作为两名候选人之一出席国会听证，总统选了[[per_1jgtem]]", en: "The command fell vacant and he went before the congressional hearing as one of two candidates; the President chose [[per_1jgtem]]"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
-      zh: "齐雷西·莱萨是军需上士的儿子，联合共和国陆军的炮兵军官，大分裂时他二十七岁，和父亲一起留在了贝洛瓦。他在国防军里带过迫击炮营，管过四年预算，在国会委员会上答询的次数比任何现役军官都多，议员们说他是「唯一能把直升机维修合同讲清楚的人」。2046 年司令出缺，他和比他年轻三岁的[[per_1jgtem]]一起参加听证，最后落选，但他留任副司令，主管预算、采购和与外国承包商的合同。他是宪章区路德会教堂唱诗班的男低音，每年圣诞节前排练从不缺席。"
-      en: "Tsiresy Laisa, a quartermaster sergeant's son, was an artillery officer of the United Republic Army and twenty-seven when the Sundering came; he stayed in Belova along with his father. In the Defence Force he has commanded the mortar battalion and spent four years on the budget, and he has answered questions in congressional committee more often than any other serving officer; members call him 'the only man who can explain the helicopter maintenance contract'. When the command fell vacant in 2046 he went before the hearing with [[per_1jgtem]], three years his junior, and lost, but he stayed on as Deputy Commander in charge of the budget, procurement and the contracts with foreign firms. He sings bass in the choir of a Lutheran church in Charter District and has never missed a rehearsal before Christmas."
+      zh: "齐雷西·莱萨是军需上士的儿子，联合共和国陆军的炮兵军官，大分裂时他二十六岁，和父亲一起留在了贝洛瓦。他在国防军里带过迫击炮营，管过四年预算，在国会委员会上答询的次数比任何现役军官都多，议员们说他是「唯一能把直升机维修合同讲清楚的人」。2046 年司令出缺，他和比他年轻三岁的[[per_1jgtem]]一起参加听证，最后落选，但他留任副司令，主管预算、采购和与外国承包商的合同。他是宪章区路德会教堂唱诗班的男低音，每年圣诞节前排练从不缺席。"
+      en: "Tsiresy Laisa, a quartermaster sergeant's son, was an artillery officer of the United Republic Army and twenty-six when the Sundering came; he stayed in Belova along with his father. In the Defence Force he has commanded the mortar battalion and spent four years on the budget, and he has answered questions in congressional committee more often than any other serving officer; members call him 'the only man who can explain the helicopter maintenance contract'. When the command fell vacant in 2046 he went before the hearing with [[per_1jgtem]], three years his junior, and lost, but he stayed on as Deputy Commander in charge of the budget, procurement and the contracts with foreign firms. He sings bass in the choir of a Lutheran church in Charter District and has never missed a rehearsal before Christmas."
     honours:
       - {order: ord_8bxgcc, grade: officer, years: [2040]}
       - {order: ord_g9n0hm, years: [2021], note: {zh: "五枚银扣", en: "with five silver clasps"}}
@@ -54,16 +56,17 @@ cards:
       - {body: mil_b3ajzn, zh: "贝洛瓦国防军参谋长", en: "Chief of Staff of the Belova Defence Force", since: "2046.09"}
     career:
       - {when: "1997.10", kind: born, zh: "生于[[div_t89203]]，父亲是安博塔糖厂的会计，母亲在教会小学教书", en: "Born in [[div_t89203]]; his father was an accountant at the Ambota sugar mill and his mother taught at a church primary school"}
-      - {when: "2015–2019", kind: study, zh: "贝洛瓦大学历史系毕业", en: "Graduated in history from the University of Belova"}
-      - {when: "2019–2021", kind: study, zh: "贝洛瓦国防军军官学校毕业，授少尉", en: "Graduated from the Belova Defence Force Officers' School; commissioned second lieutenant"}
-      - {when: "2021–2027", zh: "贝洛瓦国防军第 1 步兵旅第 3 摩托化步兵营排长、连长", en: "Platoon leader, then company commander, 3rd Motorised Infantry Battalion, 1st Infantry Brigade, Belova Defence Force"}
-      - {when: "2027–2030", zh: "贝洛瓦国防军第 1 步兵旅作战科参谋（少校）", en: "Staff officer in the operations section, 1st Infantry Brigade, Belova Defence Force (major)"}
-      - {when: "2030–2032", zh: "在塞韦尔纳国防学院参谋班学习", en: "Staff course at the Severna Defence Academy"}
-      - {when: "2032–2036", zh: "贝洛瓦国防军第 1 步兵旅第 3 摩托化步兵营营长（中校）", en: "Commander of the 3rd Motorised Infantry Battalion, 1st Infantry Brigade, Belova Defence Force (lieutenant colonel)"}
-      - {when: "2036–2040", zh: "接替[[per_1jgtem]]任贝洛瓦国防军司令部作战处处长（上校），和缉毒行动协调处处长[[per_dwbz0b]]一起拟定历次越境行动的计划", en: "Head of Operations at Belova Defence Force headquarters (colonel), succeeding [[per_1jgtem]]; drew up the plans for each cross-border operation with the head of the anti-narcotics coordination branch, [[per_dwbz0b]]"}
-      - {when: "2040–2046", zh: "贝洛瓦国防军副参谋长，2044 年起参谋长是[[per_1jgtem]]", en: "Deputy Chief of Staff of the Belova Defence Force; from 2044 his chief was [[per_1jgtem]]"}
-      - {when: "2046.09–今", kind: post, body: mil_b3ajzn, zh: "贝洛瓦国防军参谋长，2047 年晋升准将", en: "Chief of Staff of the Belova Defence Force; brigadier general from 2047"}
-      - {when: "2049.04", zh: "晋升少将", en: "Promoted Major General"}
+      - {when: "2015–2019", kind: study, body: bld_2ys1c9, zh: "贝洛瓦大学历史系毕业", en: "Read history at the University of Belova"}
+      - {when: "2019–2021", kind: study, zh: "贝洛瓦国防军军官学校，毕业授少尉，同学多比他小三四岁", en: "Belova Defence Force Officers' School, most of his class three or four years younger; commissioned second lieutenant"}
+      - {when: "2021–2024", kind: post, line: command, tier: local, body: mil_c9rghn, rank: 中尉, zh: "贝洛瓦国防军第 3 摩托化步兵营排长，驻首都外围", en: "Platoon leader, 3rd Motorised Infantry Battalion, Belova Defence Force, on the outskirts of the capital"}
+      - {when: "2024–2027", kind: post, step: up, line: command, tier: local, body: mil_c9rghn, rank: 上尉, zh: "贝洛瓦国防军第 3 摩托化步兵营连长", en: "Company commander, 3rd Motorised Infantry Battalion, Belova Defence Force"}
+      - {when: "2027–2030", kind: post, step: level, line: command, tier: local, body: mil_958tbm, rank: 少校, zh: "调到旅部，任贝洛瓦国防军第 1 步兵旅作战科参谋", en: "Moved to brigade headquarters as a staff officer in the operations section, 1st Infantry Brigade, Belova Defence Force"}
+      - {when: "2030–2032", kind: study, abroad: div_a78y7e, zh: "塞韦尔纳国防学院参谋班", en: "Staff course at the Severna Defence Academy"}
+      - {when: "2032–2036", kind: post, step: up, line: command, tier: local, body: mil_c9rghn, rank: 中校, zh: "贝洛瓦国防军第 3 摩托化步兵营营长", en: "Commander of the 3rd Motorised Infantry Battalion, Belova Defence Force"}
+      - {when: "2036–2040", kind: post, step: up, line: command, tier: centre, body: mil_b3ajzn, rank: 上校, zh: "接替[[per_1jgtem]]任贝洛瓦国防军司令部作战处处长；[[cfl_9xna5y]]中每一次越境行动的计划，由他和缉毒行动协调处处长[[per_dwbz0b]]两人签字", en: "Succeeded [[per_1jgtem]] as Head of Operations at Belova Defence Force headquarters; each cross-border plan of the [[cfl_9xna5y]] carried his signature and that of the head of the anti-narcotics coordination branch, [[per_dwbz0b]]"}
+      - {when: "2038", kind: event, zh: "河口夜袭失利后，坚持把行动报告原样送交国会", en: "After the river-mouth night raid went wrong, insisted that the operation report go to Congress as written"}
+      - {when: "2040–2046", kind: post, step: up, line: command, tier: centre, body: mil_b3ajzn, zh: "贝洛瓦国防军副参谋长；2044 年起参谋长是[[per_1jgtem]]", en: "Deputy Chief of Staff of the Belova Defence Force; from 2044 his chief was [[per_1jgtem]]"}
+      - {when: "2046.09–今", kind: post, step: up, line: command, tier: centre, body: mil_b3ajzn, rank: 少将, zh: "贝洛瓦国防军参谋长，2047 年起为准将，2049 年 4 月起为少将", en: "Chief of Staff of the Belova Defence Force; brigadier general from 2047, major general from April 2049"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "南措伊纳·拉科托阿拉是安博塔糖厂会计的儿子，大学读历史，毕业后才进军官学校，同学都比他小三四岁。缉毒行动的四年里他是司令部作战处处长，每一次越境行动的计划都要经他和[[per_dwbz0b]]两个人签字，2038 年河口夜袭出事后，他坚持把行动报告原样送交国会，没有删一个字。2046 年[[per_1jgtem]]升任司令，把参谋长的位子交给了做了他两年副手的他。他在司令部的书架上放着一整排关于小国军队的历史书，每个新来的参谋都要借一本读完写一页心得。"
@@ -86,15 +89,16 @@ cards:
       - {body: mil_b3ajzn, zh: "贝洛瓦国防军司令部情报处处长", en: "Head of Intelligence at Belova Defence Force Headquarters", since: "2045.04"}
     career:
       - {when: "2003.02", kind: born, zh: "生于[[div_88qt9g]]与萨希利亚交界的村子，父亲赶骆驼和卡车跑边境生意，母亲在清真寺的女校教《古兰经》", en: "Born in a village on the Sahiliyan border in [[div_88qt9g]]; her father ran camels and lorries in the cross-border trade and her mother taught the Qur'an at the mosque's girls' school"}
-      - {when: "2021–2025", kind: study, zh: "贝洛瓦大学阿拉伯语和国际关系专业毕业", en: "Graduated in Arabic and international relations from the University of Belova"}
+      - {when: "2021–2025", kind: study, body: bld_2ys1c9, zh: "贝洛瓦大学阿拉伯语和国际关系专业毕业", en: "Took a degree in Arabic and international relations at the University of Belova"}
       - {when: "2025–2026", kind: study, zh: "贝洛瓦国防军军官学校大学毕业生军官班，授少尉", en: "Graduate officers' course at the Belova Defence Force Officers' School; commissioned second lieutenant"}
-      - {when: "2026–2030", zh: "贝洛瓦国防军司令部情报处分析员，[[cfl_5mtv3j]]期间负责萨希利亚方向的通报", en: "Analyst in the intelligence branch at Belova Defence Force headquarters, writing the Sahiliyan briefs in the [[cfl_5mtv3j]]"}
-      - {when: "2030–2033", zh: "驻萨希利亚联络组情报官（上尉），在前线指挥所和萨希利亚军官一起看无人机画面", en: "Intelligence officer with the liaison team in Sahiliya (captain), watching the drone feeds with Sahiliyan officers in their forward command post"}
-      - {when: "2033–2036", zh: "贝洛瓦国防军第 1 步兵旅情报科科长（少校）", en: "Head of the intelligence section, 1st Infantry Brigade, Belova Defence Force (major)"}
-      - {when: "2036–2040", zh: "贝洛瓦国防军特种作战大队情报官（中校），在大队长[[per_1jgtem]]和作战参谋[[per_rv9gdp]]手下为历次缉毒行动选定目标", en: "Intelligence officer of the Special Operations Group, Belova Defence Force (lieutenant colonel), choosing the targets for the anti-narcotics operations under the group commander [[per_1jgtem]] and the operations officer [[per_rv9gdp]]"}
-      - {when: "2040–2042", zh: "在中国进修军事情报课程", en: "Military intelligence course in China"}
-      - {when: "2042–2045", zh: "贝洛瓦国防军司令部情报处副处长，负责与国家情报局的情报交换", en: "Deputy Head of Intelligence at Belova Defence Force headquarters, in charge of exchanges with the National Intelligence Service"}
-      - {when: "2045.04–今", kind: post, body: mil_b3ajzn, zh: "贝洛瓦国防军司令部情报处处长，2046 年晋升上校", en: "Head of Intelligence at Belova Defence Force headquarters; colonel from 2046"}
+      - {when: "2026–2030", kind: post, line: intelligence, tier: centre, body: mil_b3ajzn, rank: 中尉, zh: "贝洛瓦国防军司令部情报处分析员，负责萨希利亚方向；[[cfl_5mtv3j]]爆发时，每天的通报由她执笔", en: "Analyst on the Sahiliyan desk of the intelligence branch at Belova Defence Force headquarters; wrote the daily brief when the [[cfl_5mtv3j]] broke out"}
+      - {when: "2030–2033", kind: post, step: level, line: intelligence, abroad: div_t5zph6, body: mil_b3ajzn, rank: 上尉, zh: "派驻[[div_t5zph6]]的联络组情报官，在前线指挥所和萨希利亚军官一起看无人机画面", en: "Intelligence officer of the liaison team in the [[div_t5zph6]], watching the drone feeds with Sahiliyan officers in a forward command post"}
+      - {when: "2033–2036", kind: post, step: up, line: intelligence, tier: local, body: mil_958tbm, rank: 少校, zh: "贝洛瓦国防军第 1 步兵旅情报科科长", en: "Head of the intelligence section, 1st Infantry Brigade, Belova Defence Force"}
+      - {when: "2036–2040", kind: post, step: level, line: intelligence, tier: local, body: mil_13zteh, rank: 中校, zh: "贝洛瓦国防军特种作战大队情报官，[[cfl_9xna5y]]中历次夜袭的目标由她挑选，报大队长[[per_1jgtem]]和作战参谋[[per_rv9gdp]]", en: "Intelligence officer of the Special Operations Group, Belova Defence Force; picked the targets for the night raids of the [[cfl_9xna5y]] for the group commander, [[per_1jgtem]], and the operations officer, [[per_rv9gdp]]"}
+      - {when: "2038", kind: event, zh: "河口夜袭前书面提醒藏货点可能有埋伏；这份报告后来在国会的调查中多次被引用", en: "Warned in writing before the river-mouth night raid that the stash site might be an ambush; the congressional inquiry later quoted the paper many times"}
+      - {when: "2040–2042", kind: study, abroad: "country:CN", zh: "在中国进修军事情报课程", en: "Military intelligence course in China"}
+      - {when: "2042–2045", kind: post, step: up, line: intelligence, tier: centre, body: mil_b3ajzn, zh: "回到贝洛瓦国防军司令部任情报处副处长，是两名副处长之一，分管和国家情报局的情报交换", en: "Returned to Belova Defence Force headquarters as one of two Deputy Heads of Intelligence, for the exchange of intelligence with the National Intelligence Service"}
+      - {when: "2045.04–今", kind: post, step: up, line: intelligence, tier: centre, body: mil_b3ajzn, rank: 上校, zh: "贝洛瓦国防军司令部情报处处长，2046 年晋升上校", en: "Head of Intelligence at Belova Defence Force headquarters; colonel from 2046"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "阿齐扎·西迈生在法西迈恩蒂县的边境村子，父亲跑骆驼和卡车生意，她从小就能分清萨希利亚口音里的几个部落。她是国防军里阿拉伯语最好的军官，西岸战争期间在萨希利亚的前线指挥所里坐了三年，贝洛瓦给萨希利亚的情报支援有一半是经她的手。缉毒行动中她为特种作战大队挑选目标，2038 年河口夜袭前她曾书面提醒那个藏货点可能有埋伏，这份报告后来在国会的调查里被反复引用。她戴深色头巾，每天下午在司令部楼顶的祈祷室做礼拜，情报处的人知道那十分钟不要找她。"
@@ -117,14 +121,19 @@ cards:
       - {body: mil_b3ajzn, zh: "贝洛瓦国防军司令部后勤与合同处处长", en: "Head of Logistics and Contracts at Belova Defence Force Headquarters", since: "2040.07"}
     career:
       - {when: "1986.12", kind: born, zh: "生于[[div_nwxjgh]]的稻田村，父亲种稻、养牛，母亲在集市上卖腌菜", en: "Born in a rice village in [[div_nwxjgh]]; his father grew rice and kept zebu and his mother sold pickles at the market"}
-      - {when: "2004–2008", kind: study, zh: "联合共和国陆军后勤学院毕业，授少尉", en: "Graduated from the United Republic Army Logistics College; commissioned second lieutenant"}
-      - {when: "2008–2017", zh: "联合共和国陆军西部军区安博塔军需仓库保管官、副主任", en: "Storekeeper, then deputy head, of the Ambota supply depot of the United Republic Army's Western Military District"}
-      - {when: "2018–2022", zh: "大分裂后把安博塔仓库的物资清点移交给新组建的国防军，任贝洛瓦国防军中央仓库主任（少校）", en: "After the Sundering inventoried the Ambota depot and handed it over to the new Defence Force; head of the Belova Defence Force Central Depot (major)"}
-      - {when: "2022–2028", zh: "贝洛瓦国防军司令部后勤处副处长，负责燃料、弹药和车辆配件", en: "Deputy Head of Logistics at Belova Defence Force headquarters, in charge of fuel, ammunition and vehicle spares"}
-      - {when: "2028–2034", zh: "贝洛瓦国防军空中警备队技术保障处处长（中校），监督外国承包商对直升机发动机的维修", en: "Head of Technical Support, Belova Defence Force Air Guard (lieutenant colonel), overseeing the foreign contractor's maintenance of the helicopter engines"}
-      - {when: "2034–2036", zh: "贝洛瓦国防军司令部后勤处处长", en: "Head of Logistics at Belova Defence Force headquarters"}
-      - {when: "2036–2040", zh: "缉毒行动期间兼任前方补给组组长，在安博塔组织燃料和弹药前送（上校）", en: "Also head of the forward supply cell during the anti-narcotics operations, running fuel and ammunition forward from Ambota (colonel)"}
-      - {when: "2040.07–今", kind: post, body: mil_b3ajzn, zh: "贝洛瓦国防军司令部后勤与合同处处长，处由后勤处和采购科合并而成", en: "Head of Logistics and Contracts at Belova Defence Force headquarters, a branch formed by merging the logistics branch with the procurement section"}
+      - {when: "1993–1999", kind: study, zh: "在[[div_nwxjgh]]的村小学读书，农忙时下田插秧", en: "Village primary school in [[div_nwxjgh]], with days out to help plant the family's rice"}
+      - {when: "1999–2004", kind: study, zh: "在县城寄宿读中学", en: "Boarded in the county town for secondary school"}
+      - {when: "2004–2008", kind: study, zh: "联合共和国陆军后勤学院毕业，授少尉", en: "United Republic Army Logistics College; commissioned second lieutenant"}
+      - {when: "2008–2013", kind: post, line: support, tier: local, rank: 少尉, zh: "联合共和国陆军西部军区安博塔军需仓库保管官", en: "Storekeeper at the Ambota supply depot of the United Republic Army's Western Military District"}
+      - {when: "2013–2017", kind: post, step: up, line: support, tier: local, rank: 上尉, zh: "安博塔军需仓库副主任", en: "Deputy head of the Ambota supply depot"}
+      - {when: "2017.11", kind: event, zh: "[[cfl_j7k475]]后留在安博塔看守仓库", en: "Stayed at Ambota to look after the depot after the [[cfl_j7k475]]"}
+      - {when: "2018", kind: event, body: mil_b3ajzn, zh: "把仓库里的物资一箱一箱点清，移交新组建的国防军", en: "Counted the depot's stock crate by crate and handed it over to the new Defence Force"}
+      - {when: "2018–2022", kind: post, step: up, line: support, tier: local, body: mil_b3ajzn, rank: 少校, zh: "贝洛瓦国防军中央仓库主任，安博塔的账本随他搬了进去", en: "Head of the Belova Defence Force Central Depot, where the Ambota ledgers went with him"}
+      - {when: "2022–2028", kind: post, step: up, line: support, tier: centre, body: mil_b3ajzn, zh: "贝洛瓦国防军司令部后勤处副处长，分管燃料、弹药和车辆配件", en: "Deputy Head of Logistics at Belova Defence Force headquarters, for fuel, ammunition and vehicle spares"}
+      - {when: "2028–2034", kind: post, step: up, line: support, tier: centre, body: mil_pr78zn, rank: 中校, zh: "贝洛瓦国防军空中警备队技术保障处处长，监督外国承包商修直升机发动机，要求每修一台就带一名本国技师", en: "Head of Technical Support, Belova Defence Force Air Guard; watched over the foreign contractor's work on the helicopter engines and had it take a Belovan mechanic through every one"}
+      - {when: "2034–2040", kind: post, step: level, line: support, tier: centre, body: mil_b3ajzn, zh: "贝洛瓦国防军司令部后勤处处长", en: "Head of Logistics at Belova Defence Force headquarters"}
+      - {when: "2036–2040", kind: side, line: support, body: mil_b3ajzn, rank: 上校, zh: "[[cfl_9xna5y]]期间兼任前方补给组组长，从安博塔向边境前送燃料和弹药", en: "Also head of the forward supply cell in the [[cfl_9xna5y]], running fuel and ammunition from Ambota up to the border"}
+      - {when: "2040.07–今", kind: post, step: level, line: support, tier: centre, body: mil_b3ajzn, zh: "后勤处和采购科合并，任贝洛瓦国防军司令部后勤与合同处处长；国会审议维修合同时，由他带着发票去作证", en: "The logistics branch and the procurement section were merged, and he became Head of Logistics and Contracts at Belova Defence Force headquarters; takes the invoices to Congress when it goes through the maintenance contract"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "扎卡·拉科托兰贾是兰迪哈佐县稻农的儿子，联合共和国陆军的后勤军官，大分裂那年是他把安博塔军需仓库一箱一箱点清交给国防军的，账本至今锁在中央仓库。他在空中警备队管了六年外国承包商，坚持要承包商每修一台发动机就带一名贝洛瓦技师，如今直升机中队的十一名本国技师都是这样学出来的。他是全军年纪最大的现役上校之一，不再指望晋升，每年国会争论维修合同时都由他带着发票去作证。他吃午饭只吃米饭和腌菜，说这是唯一不用招标的东西。"
@@ -147,18 +156,21 @@ cards:
       - {body: mil_b3ajzn, zh: "贝洛瓦国防军总军士长", en: "Command Sergeant Major of the Belova Defence Force", since: "2047.01"}
     career:
       - {when: "1999.06", kind: born, zh: "生于[[div_fd0s14]]的填海地，父亲在港口当搬运工，母亲在难民营外摆摊卖烤玉米", en: "Born on the reclaimed land of [[div_fd0s14]]; his father was a port docker and his mother sold roast maize from a stall outside the refugee camps"}
-      - {when: "2018", zh: "十九岁作为第一批志愿兵加入国防军，分到贝洛瓦国防军第 1 步兵旅第 1 步兵营", en: "Joined the Belova Defence Force at nineteen in its first intake of volunteers and was posted to the 1st Infantry Battalion, 1st Infantry Brigade"}
-      - {when: "2021–2027", zh: "贝洛瓦国防军第 1 快速反应营下士、班长，西岸战争爆发前的动荡中在萨希利亚边境警戒，营长是[[per_1jgtem]]", en: "Corporal and section leader in the 1st Rapid Reaction Battalion, Belova Defence Force, guarding the Sahiliyan border in the unrest before the West Coast War under the battalion commander [[per_1jgtem]]"}
-      - {when: "2027–2031", zh: "贝洛瓦国防军第 1 快速反应营排军士（中士）", en: "Platoon sergeant, 1st Rapid Reaction Battalion, Belova Defence Force (sergeant)"}
-      - {when: "2031–2036", zh: "通过选拔进入贝洛瓦国防军特种作战大队，任第 2 特种作战连小队军士，连长是[[per_rv9gdp]]", en: "Passed selection into the Special Operations Group, Belova Defence Force; team sergeant in the 2nd Special Operations Company under [[per_rv9gdp]]"}
-      - {when: "2036–2040", zh: "贝洛瓦国防军特种作战大队上士，参加对安博维卡特尔的历次夜袭", en: "Staff sergeant in the Special Operations Group, Belova Defence Force, on every night raid against the Ambovy cartels"}
-      - {when: "2040–2044", zh: "贝洛瓦国防军特种作战大队军士长", en: "Sergeant Major of the Special Operations Group, Belova Defence Force"}
-      - {when: "2044–2047", zh: "贝洛瓦国防军第 1 步兵旅军士长，2046 年 10 月起旅长是同年入伍的[[per_dwbz0b]]", en: "Sergeant Major of the 1st Infantry Brigade, Belova Defence Force; from October 2046 under [[per_dwbz0b]], who had enlisted in the same year"}
-      - {when: "2047.01–今", kind: post, body: mil_b3ajzn, zh: "贝洛瓦国防军总军士长", en: "Command Sergeant Major of the Belova Defence Force"}
+      - {when: "2015–2018", kind: early, line: manual, zh: "中学没有读完，在[[div_fd0s14]]的制冰厂扛冰，供渔船和市场", en: "Left school early and hauled blocks at an ice works in [[div_fd0s14]] that supplied the fishing boats and the market"}
+      - {when: "2018–2021", kind: post, line: command, tier: local, body: mil_958tbm, zh: "报名参加国防军第一批志愿兵，分到贝洛瓦国防军第 1 步兵旅第 1 步兵营当步兵", en: "Signed on in the Defence Force's first intake of volunteers; rifleman in the 1st Infantry Battalion, 1st Infantry Brigade, Belova Defence Force"}
+      - {when: "2021–2024", kind: post, step: up, line: command, tier: local, body: mil_jebqy4, zh: "续约后调入贝洛瓦国防军第 1 快速反应营，任下士", en: "Re-enlisted and moved to the 1st Rapid Reaction Battalion, Belova Defence Force, as a corporal"}
+      - {when: "2024–2027", kind: post, step: up, line: command, tier: local, body: mil_jebqy4, zh: "贝洛瓦国防军第 1 快速反应营班长；2025 年起在萨希利亚边境警戒，营长是[[per_1jgtem]]", en: "Section leader, 1st Rapid Reaction Battalion, Belova Defence Force; from 2025 on the Sahiliyan border under the battalion commander, [[per_1jgtem]]"}
+      - {when: "2027–2031", kind: post, step: up, line: command, tier: local, body: mil_jebqy4, zh: "贝洛瓦国防军第 1 快速反应营排军士，中士；[[cfl_5mtv3j]]打响后，营里的哨所又守了一年", en: "Platoon sergeant, 1st Rapid Reaction Battalion, Belova Defence Force; the battalion held its border posts for a further year after the [[cfl_5mtv3j]] began"}
+      - {when: "2031–2036", kind: post, step: level, line: command, tier: local, body: mil_13zteh, zh: "通过选拔，任贝洛瓦国防军特种作战大队第 2 特种作战连小队军士，连长是[[per_rv9gdp]]", en: "Passed selection; team sergeant in the 2nd Special Operations Company, Special Operations Group, Belova Defence Force, under [[per_rv9gdp]]"}
+      - {when: "2036–2040", kind: post, step: up, line: command, tier: local, body: mil_13zteh, zh: "贝洛瓦国防军特种作战大队上士，[[cfl_9xna5y]]中每次夜袭都坐第一条快艇", en: "Staff sergeant, Special Operations Group, Belova Defence Force; rode in the first fast boat on every night raid of the [[cfl_9xna5y]]"}
+      - {when: "2038", kind: event, zh: "河口夜袭中被枪托砸掉门牙一角", en: "Had a corner of a front tooth knocked off by a rifle butt in the river-mouth night raid"}
+      - {when: "2040–2044", kind: post, step: up, line: command, tier: local, body: mil_13zteh, rank: 军士长, zh: "贝洛瓦国防军特种作战大队军士长", en: "Sergeant Major of the Special Operations Group, Belova Defence Force"}
+      - {when: "2044–2047", kind: post, step: up, line: command, tier: local, body: mil_958tbm, zh: "贝洛瓦国防军第 1 步兵旅军士长；2046 年 10 月来了新旅长，是和他同一批入伍的[[per_dwbz0b]]", en: "Sergeant Major of the 1st Infantry Brigade, Belova Defence Force; the brigade commander who arrived in October 2046, [[per_dwbz0b]], had enlisted in the same intake"}
+      - {when: "2047.01–今", kind: post, step: up, line: command, tier: centre, body: mil_b3ajzn, zh: "贝洛瓦国防军总军士长；上任先把新兵的伙食费提高了一成", en: "Command Sergeant Major of the Belova Defence Force; began by having the recruits' food allowance raised by a tenth"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
-      zh: "马哈翁吉·安德里安塔内蒂是塔尼姆巴奥码头搬运工的儿子，十九岁那年和[[per_dwbz0b]]同一批报名当兵，二十九年里续约了九次，服役奖章的绶带上挂满了银扣。他从快速反应营的下士做到特种作战大队的军士长，缉毒行动的每一次夜袭他都在第一条快艇上。2047 年司令[[per_1jgtem]]把他调到身边任总军士长，他的第一件事是把新兵的伙食费提高了一成。他门牙缺了一角，那是 2038 年河口夜袭时被枪托砸的，他一直没去补。"
-      en: "Mahavonjy Andriantanety, a Tanimbao docker's son, signed on at nineteen in the same intake as [[per_dwbz0b]] and has re-enlisted nine times in twenty-nine years, his service medal ribbon crowded with silver clasps. He rose from corporal in the rapid reaction battalion to sergeant major of the Special Operations Group, and on every night raid of the anti-narcotics operations he was in the first fast boat. In 2047 the Commander, [[per_1jgtem]], brought him to headquarters as Command Sergeant Major, and his first act was to raise the recruits' food allowance by a tenth. A corner of his front tooth is missing, knocked off by a rifle butt in the river-mouth night raid of 2038, and he has never had it fixed."
+      zh: "马哈翁吉·安德里安塔内蒂是塔尼姆巴奥码头搬运工的儿子，在制冰厂扛过三年冰，十九岁那年和[[per_dwbz0b]]同一批报名当兵，二十九年里续约了九次，服役奖章的绶带上挂满了银扣。他从快速反应营的下士做到特种作战大队的军士长，缉毒行动的每一次夜袭他都在第一条快艇上。2047 年司令[[per_1jgtem]]把他调到身边任总军士长，他的第一件事是把新兵的伙食费提高了一成。他门牙缺了一角，那是 2038 年河口夜袭时被枪托砸的，他一直没去补。"
+      en: "Mahavonjy Andriantanety, a Tanimbao docker's son, hauled ice for three years, signed on at nineteen in the same intake as [[per_dwbz0b]] and has re-enlisted nine times in twenty-nine years, his service medal ribbon crowded with silver clasps. He rose from corporal in the rapid reaction battalion to sergeant major of the Special Operations Group, and on every night raid of the anti-narcotics operations he was in the first fast boat. In 2047 the Commander, [[per_1jgtem]], brought him to headquarters as Command Sergeant Major, and his first act was to raise the recruits' food allowance by a tenth. A corner of his front tooth is missing, knocked off by a rifle butt in the river-mouth night raid of 2038, and he has never had it fixed."
     honours:
       - {order: ord_8bxgcc, grade: knight, years: [2039]}
       - {order: ord_g9n0hm, years: [2021], note: {zh: "九枚银扣", en: "with nine silver clasps"}}
@@ -177,17 +189,20 @@ cards:
       - {body: mil_958tbm, zh: "贝洛瓦国防军第 1 步兵旅副旅长", en: "Deputy Commander of the 1st Infantry Brigade, Belova Defence Force", since: "2044.08"}
     career:
       - {when: "2006.03", kind: born, zh: "生于[[div_mwqdx2]]，父亲开出租车，母亲是自由区诊所的护士", en: "Born in [[div_mwqdx2]]; her father drove a taxi and her mother was a nurse at the Liberty District clinic"}
-      - {when: "2024–2026", kind: study, zh: "贝洛瓦国防军军官学校毕业，授少尉", en: "Graduated from the Belova Defence Force Officers' School; commissioned second lieutenant"}
-      - {when: "2026–2032", zh: "贝洛瓦国防军第 2 摩托化步兵营排长、副连长，驻安博塔；2030 年起营长是[[per_dwbz0b]]", en: "Platoon leader, then deputy company commander, 2nd Motorised Infantry Battalion, Belova Defence Force, at Ambota; from 2030 her battalion commander was [[per_dwbz0b]]"}
-      - {when: "2032–2034", zh: "在塞韦尔纳国防学院步兵连长班学习", en: "Infantry company commanders' course at the Severna Defence Academy"}
-      - {when: "2034–2040", zh: "贝洛瓦国防军第 2 摩托化步兵营连长（上尉、少校），缉毒行动期间守瓦瓦拉拉纳的出发阵地，2038 年在迫击炮袭击中左耳失聪", en: "Company commander, 2nd Motorised Infantry Battalion, Belova Defence Force (captain, then major), holding the jumping-off positions at Vavalalana during the anti-narcotics operations; deafened in the left ear by a mortar attack in 2038"}
-      - {when: "2040–2042", zh: "贝洛瓦国防军第 2 摩托化步兵营副营长", en: "Deputy commander, 2nd Motorised Infantry Battalion, Belova Defence Force"}
-      - {when: "2042–2044", zh: "贝洛瓦国防军第 1 步兵旅训练科科长（中校），把「二十分钟到安博塔」的演练推广到全旅", en: "Head of training, 1st Infantry Brigade, Belova Defence Force (lieutenant colonel), extending the twenty-minutes-to-Ambota drill to the whole brigade"}
-      - {when: "2044.08–今", kind: post, body: mil_958tbm, zh: "贝洛瓦国防军第 1 步兵旅副旅长，2046 年晋升上校；2046 年 10 月起旅长是[[per_dwbz0b]]", en: "Deputy Commander of the 1st Infantry Brigade, Belova Defence Force; colonel from 2046; from October 2046 her brigade commander is [[per_dwbz0b]]"}
+      - {when: "2024–2026", kind: study, zh: "贝洛瓦国防军军官学校，毕业授少尉", en: "Belova Defence Force Officers' School; commissioned second lieutenant"}
+      - {when: "2026–2029", kind: post, line: command, tier: local, body: mil_tbbctx, rank: 少尉, zh: "贝洛瓦国防军第 2 摩托化步兵营排长，驻安博塔", en: "Platoon leader, 2nd Motorised Infantry Battalion, Belova Defence Force, at Ambota"}
+      - {when: "2029–2032", kind: post, step: up, line: command, tier: local, body: mil_tbbctx, rank: 中尉, zh: "贝洛瓦国防军第 2 摩托化步兵营副连长；2030 年起营长是[[per_dwbz0b]]", en: "Deputy company commander, 2nd Motorised Infantry Battalion, Belova Defence Force; her battalion commander from 2030 was [[per_dwbz0b]]"}
+      - {when: "2032–2034", kind: study, abroad: div_a78y7e, zh: "塞韦尔纳国防学院步兵连长班", en: "Infantry company commanders' course at the Severna Defence Academy"}
+      - {when: "2034–2040", kind: post, step: up, line: command, tier: local, body: mil_tbbctx, rank: 少校, zh: "贝洛瓦国防军第 2 摩托化步兵营连长，到任授上尉，后晋升少校；[[cfl_9xna5y]]中全连守瓦瓦拉拉纳的出发阵地", en: "Company commander, 2nd Motorised Infantry Battalion, Belova Defence Force, a captain on arrival and later major; in the [[cfl_9xna5y]] her company held the jumping-off positions at Vavalalana"}
+      - {when: "2038", kind: event, zh: "一发迫击炮弹落在连部旁边，左耳失聪", en: "Deafened in the left ear when a mortar bomb landed beside her command post"}
+      - {when: "2040", kind: sick, zh: "停火后离开前沿，在首都治疗左耳，听力没有恢复", en: "Left the line after the ceasefire for treatment of the left ear in the capital; the hearing did not come back"}
+      - {when: "2040–2042", kind: post, step: up, line: command, tier: local, body: mil_tbbctx, zh: "回到安博塔，任贝洛瓦国防军第 2 摩托化步兵营两名副营长之一，分管训练", en: "Returned to Ambota as one of two deputy commanders of the 2nd Motorised Infantry Battalion, Belova Defence Force, for training"}
+      - {when: "2042–2044", kind: post, step: level, line: training, tier: local, body: mil_958tbm, rank: 中校, zh: "贝洛瓦国防军第 1 步兵旅训练科科长，把「二十分钟到安博塔」的演练推广到全旅", en: "Head of training, 1st Infantry Brigade, Belova Defence Force; extended the twenty-minutes-to-Ambota drill to the whole brigade"}
+      - {when: "2044.08–今", kind: post, step: up, line: command, tier: local, body: mil_958tbm, rank: 上校, zh: "贝洛瓦国防军第 1 步兵旅副旅长，主管训练，2046 年晋升上校；同年 10 月起旅长是老营长[[per_dwbz0b]]", en: "Deputy Commander of the 1st Infantry Brigade, Belova Defence Force, in charge of training; colonel from 2046, and since that October under her old battalion commander, [[per_dwbz0b]]"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
-      zh: "法尼隆措阿·拉科托马里纳是出租车司机和护士的女儿，从排长起就在安博塔的第 2 摩托化步兵营，[[per_dwbz0b]]当营长时她是他手下的副连长。缉毒行动期间她的连守瓦瓦拉拉纳的出发阵地，2038 年一发迫击炮弹落在连部旁边，她的左耳从此听不见，开会时总坐在桌子左头。2044 年她出任副旅长，主管全旅的训练和每季度的早班车演练。她的副官说她听不见的时候比听得见的时候更让人紧张，因为她会盯着你的嘴看。"
-      en: "Fanilontsoa Rakotomarina, the daughter of a taxi driver and a nurse, has been with the 2nd Motorised Infantry Battalion at Ambota since she was a platoon leader, and was a deputy company commander under [[per_dwbz0b]] when he led it. During the anti-narcotics operations her company held the jumping-off positions at Vavalalana, and in 2038 a mortar bomb landed beside her command post and left her deaf in the left ear; at meetings she always sits at the left end of the table. Since 2044 she has been Deputy Commander of the brigade, running its training and the quarterly early-train drill. Her aide says she is more unnerving when she cannot hear you than when she can, because she watches your lips."
+      zh: "法尼隆措阿·拉科托马里纳是出租车司机和护士的女儿，从排长起就在安博塔的第 2 摩托化步兵营，[[per_dwbz0b]]当营长时她是他手下的副连长。缉毒行动期间她的连守瓦瓦拉拉纳的出发阵地，2038 年一发迫击炮弹落在连部旁边，她的左耳从此听不见，停火后治了几个月也没有好，开会时总坐在桌子左头。2044 年她出任副旅长，主管全旅的训练和每季度的早班车演练。她的副官说她听不见的时候比听得见的时候更让人紧张，因为她会盯着你的嘴看。"
+      en: "Fanilontsoa Rakotomarina, the daughter of a taxi driver and a nurse, has been with the 2nd Motorised Infantry Battalion at Ambota since she was a platoon leader, and was a deputy company commander under [[per_dwbz0b]] when he led it. During the anti-narcotics operations her company held the jumping-off positions at Vavalalana, and in 2038 a mortar bomb landed beside her command post and left her deaf in the left ear, which months of treatment after the ceasefire did not mend; at meetings she always sits at the left end of the table. Since 2044 she has been Deputy Commander of the brigade, running its training and the quarterly early-train drill. Her aide says she is more unnerving when she cannot hear you than when she can, because she watches your lips."
     honours:
       - {order: ord_8bxgcc, grade: knight, years: [2039]}
       - {order: ord_g9n0hm, years: [2029], note: {zh: "三枚银扣", en: "with three silver clasps"}}
@@ -206,13 +221,15 @@ cards:
       - {body: mil_958tbm, zh: "贝洛瓦国防军第 1 步兵旅参谋长", en: "Chief of Staff of the 1st Infantry Brigade, Belova Defence Force", since: "2045.05"}
     career:
       - {when: "2008.09", kind: born, zh: "生于[[div_gw5ast]]，父亲经营一家电子元件批发店，母亲在华文学校教数学", en: "Born in [[div_gw5ast]]; his father ran an electronic components wholesaler and his mother taught maths at the Chinese school"}
-      - {when: "2026–2030", kind: study, zh: "贝洛瓦大学计算机专业毕业", en: "Graduated in computer science from the University of Belova"}
+      - {when: "2020–2026", kind: study, zh: "在[[div_gw5ast]]读中学，周末在店里跟父亲学修收音机", en: "Secondary school in [[div_gw5ast]]; learnt to mend radios from his father in the shop at weekends"}
+      - {when: "2026–2030", kind: study, body: bld_2ys1c9, zh: "贝洛瓦大学计算机专业毕业", en: "Degree in computer science, University of Belova"}
       - {when: "2030–2031", kind: study, zh: "贝洛瓦国防军军官学校大学毕业生军官班，授少尉", en: "Graduate officers' course at the Belova Defence Force Officers' School; commissioned second lieutenant"}
-      - {when: "2031–2034", zh: "贝洛瓦国防军第 1 步兵旅通信连排长", en: "Platoon leader, signals company, 1st Infantry Brigade, Belova Defence Force"}
-      - {when: "2034–2040", zh: "贝洛瓦国防军第 1 快速反应营营属无人机班班长、侦察连副连长（上尉），缉毒行动期间为越境部队引导迫击炮火力", en: "Leader of the drone section, 1st Rapid Reaction Battalion, Belova Defence Force, then deputy commander of its reconnaissance company (captain), directing mortar fire for the troops across the border in the anti-narcotics operations"}
-      - {when: "2040–2042", zh: "在中国人民解放军陆军指挥学院进修", en: "Studied at the PLA Army Command College in China"}
-      - {when: "2042–2045", zh: "贝洛瓦国防军第 1 步兵旅作战科科长（少校、中校）", en: "Head of the operations section, 1st Infantry Brigade, Belova Defence Force (major, then lieutenant colonel)"}
-      - {when: "2045.05–今", kind: post, body: mil_958tbm, zh: "贝洛瓦国防军第 1 步兵旅参谋长，副旅长是[[per_7491nj]]", en: "Chief of Staff of the 1st Infantry Brigade, Belova Defence Force, alongside the Deputy Commander, [[per_7491nj]]"}
+      - {when: "2031–2034", kind: post, line: support, tier: local, body: mil_958tbm, rank: 中尉, zh: "贝洛瓦国防军第 1 步兵旅通信连排长", en: "Platoon leader in the signals company, 1st Infantry Brigade, Belova Defence Force"}
+      - {when: "2034–2037", kind: post, step: level, line: command, tier: local, body: mil_jebqy4, zh: "贝洛瓦国防军第 1 快速反应营无人机班班长；[[cfl_9xna5y]]开始后，在瓦瓦拉拉纳的掩体里用改装的侦察无人机校正迫击炮落点", en: "Leader of the drone section, 1st Rapid Reaction Battalion, Belova Defence Force; once the [[cfl_9xna5y]] began he corrected mortar fire with a modified reconnaissance drone from a dugout at Vavalalana"}
+      - {when: "2037–2040", kind: post, step: up, line: command, tier: local, body: mil_jebqy4, rank: 上尉, zh: "贝洛瓦国防军第 1 快速反应营侦察连副连长，他写的迫击炮校射程序后来全旅都用", en: "Deputy commander of the reconnaissance company, 1st Rapid Reaction Battalion, Belova Defence Force; the fire-adjustment program he wrote was later used by the whole brigade"}
+      - {when: "2040–2042", kind: study, abroad: "country:CN", zh: "在中国人民解放军陆军指挥学院进修", en: "PLA Army Command College, China"}
+      - {when: "2042–2045", kind: post, step: leap, line: command, tier: local, body: mil_958tbm, rank: 中校, zh: "没有当过连长，就任贝洛瓦国防军第 1 步兵旅作战科科长；先授少校，后晋中校", en: "Head of the operations section, 1st Infantry Brigade, Belova Defence Force, without having commanded a company; major, then lieutenant colonel"}
+      - {when: "2045.05–今", kind: post, step: up, line: command, tier: local, body: mil_958tbm, zh: "三十六岁任贝洛瓦国防军第 1 步兵旅参谋长，副旅长是[[per_7491nj]]", en: "Chief of Staff of the 1st Infantry Brigade, Belova Defence Force, at thirty-six, alongside the Deputy Commander, [[per_7491nj]]"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "陆子轩是菲安措纳纳区电子元件批发商的儿子，大学学计算机，毕业后才穿上军装，在旅里被叫作「无人机班长」。缉毒行动期间他坐在瓦瓦拉拉纳的掩体里，用一架改装的侦察无人机给越境的连队校正迫击炮弹落点，他写的那套校射程序后来被全旅采用。2045 年他出任旅参谋长，三十六岁，是旅里最年轻的中校。他每周五晚上回菲安措纳纳的父母家吃饭，周末常在店里帮父亲修收音机。"
@@ -234,21 +251,24 @@ cards:
       - {body: mil_pr78zn, zh: "贝洛瓦国防军空中警备队副司令", en: "Deputy Commander of the Belova Defence Force Air Guard", since: "2047.02"}
     career:
       - {when: "1998.01", kind: born, zh: "生于[[div_wt68dz]]，父亲是机场的行李搬运工，母亲在机场餐厅做厨师", en: "Born in [[div_wt68dz]]; his father was a baggage handler at the airport and his mother a cook in its restaurant"}
-      - {when: "2018–2020", zh: "贝洛瓦国防军军官学校第一期学员，授少尉", en: "In the first class of the Belova Defence Force Officers' School; commissioned second lieutenant"}
-      - {when: "2020–2022", zh: "在中国接受直升机飞行训练", en: "Helicopter flying training in China"}
-      - {when: "2022–2030", zh: "贝洛瓦国防军空中警备队第 1 直升机中队飞行员、机长，和[[per_4x46zf]]同在一个中队", en: "Pilot, then aircraft commander, 1st Helicopter Squadron, Belova Defence Force Air Guard, in the same squadron as [[per_4x46zf]]"}
-      - {when: "2030–2036", zh: "贝洛瓦国防军空中警备队武装直升机中队中队长（少校、中校）", en: "Commander of the attack helicopter squadron, Belova Defence Force Air Guard (major, then lieutenant colonel)"}
-      - {when: "2036–2040", zh: "缉毒行动期间驾驶特种作战大队的专用直升机执行夜间投送，2038 年河口夜袭时在火力下接回伤员", en: "Flew the Special Operations Group's dedicated helicopters on night insertions in the anti-narcotics operations; in the river-mouth night raid of 2038 picked up the wounded under fire"}
-      - {when: "2040–2044", zh: "接替[[per_4x46zf]]任贝洛瓦国防军空中警备队作战处处长（上校）", en: "Head of Operations at Belova Defence Force Air Guard headquarters (colonel), succeeding [[per_4x46zf]]"}
-      - {when: "2044–2047", zh: "贝洛瓦国防军空中警备队技术保障处处长，主管外国承包商的维修合同", en: "Head of Technical Support, Belova Defence Force Air Guard, in charge of the foreign contractor's maintenance contract"}
-      - {when: "2047.02–今", kind: post, body: mil_pr78zn, zh: "贝洛瓦国防军空中警备队副司令，司令是[[per_4x46zf]]", en: "Deputy Commander of the Belova Defence Force Air Guard under [[per_4x46zf]]"}
+      - {when: "2016–2018", kind: early, line: service, zh: "中学毕业，在首都一家洗衣房开送货车，给饭店送床单", en: "Left school and drove the van of a laundry in the capital, delivering linen to hotels"}
+      - {when: "2018–2020", kind: study, zh: "贝洛瓦国防军军官学校第一期学员，毕业授少尉", en: "In the first class of the Belova Defence Force Officers' School; commissioned second lieutenant"}
+      - {when: "2020–2022", kind: study, abroad: "country:CN", zh: "在中国接受直升机飞行训练", en: "Learnt to fly helicopters in China"}
+      - {when: "2022–2026", kind: post, line: command, tier: local, body: mil_pr78zn, rank: 中尉, zh: "贝洛瓦国防军空中警备队第 1 直升机中队飞行员，和[[per_4x46zf]]同在一个中队", en: "Pilot in the 1st Helicopter Squadron, Belova Defence Force Air Guard, the same squadron as [[per_4x46zf]]"}
+      - {when: "2026–2030", kind: post, step: up, line: command, tier: local, body: mil_pr78zn, rank: 上尉, zh: "贝洛瓦国防军空中警备队第 1 直升机中队机长", en: "Aircraft commander, 1st Helicopter Squadron, Belova Defence Force Air Guard"}
+      - {when: "2030–2036", kind: post, step: up, line: command, tier: local, body: mil_pr78zn, rank: 中校, zh: "贝洛瓦国防军空中警备队武装直升机中队中队长，先为少校，后晋中校", en: "Commander of the Attack Helicopter Squadron, Belova Defence Force Air Guard; major, then lieutenant colonel"}
+      - {when: "2036–2040", kind: post, step: level, line: command, tier: local, body: mil_pr78zn, zh: "[[cfl_9xna5y]]期间驾驶配给特种作战大队的直升机，夜间把突击队送过边境", en: "Flew the helicopters set aside for the Special Operations Group, putting its raiders across the border by night in the [[cfl_9xna5y]]"}
+      - {when: "2038", kind: event, zh: "河口夜袭中把直升机降在交火的河滩上，接回四名伤员，其中有[[per_rv9gdp]]", en: "Set his helicopter down on a beach under fire in the river-mouth night raid and brought back four wounded, [[per_rv9gdp]] among them"}
+      - {when: "2040–2044", kind: post, step: up, line: command, tier: centre, body: mil_pr78zn, rank: 上校, zh: "接替[[per_4x46zf]]任贝洛瓦国防军空中警备队作战处处长", en: "Head of Operations at Belova Defence Force Air Guard headquarters, in succession to [[per_4x46zf]]"}
+      - {when: "2044–2047", kind: post, step: level, line: support, tier: centre, body: mil_pr78zn, zh: "贝洛瓦国防军空中警备队技术保障处处长，主管外国承包商的维修合同；本国机械师开始接手发动机大修", en: "Head of Technical Support, Belova Defence Force Air Guard, with charge of the foreign contractor's maintenance contract; Belovan mechanics began to take over the engine overhauls"}
+      - {when: "2047.02–今", kind: post, step: up, line: command, tier: centre, body: mil_pr78zn, zh: "贝洛瓦国防军空中警备队副司令，在司令[[per_4x46zf]]手下分管直升机", en: "Deputy Commander of the Belova Defence Force Air Guard under [[per_4x46zf]], with the helicopters as his charge"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
-      zh: "埃里韦洛·拉科托兰贾是机场行李搬运工的儿子，小时候在跑道边的铁丝网外看飞机长大，是军官学校第一期的学员。他飞了十八年直升机，2038 年河口夜袭出事那晚，是他把直升机降在交火的河滩上接回了包括[[per_rv9gdp]]在内的四名伤员。他和司令[[per_4x46zf]]是同一个中队出来的老搭档，她管无人机，他管直升机，在司令部里两人为预算该给哪边争了不止一次。他四十岁时头发就全白了，飞行员们说那是那一夜吓白的，他自己说是遗传。"
-      en: "Herivelo Rakotoranja, a baggage handler's son, grew up watching aircraft from outside the fence by the runway and was in the first class of the Officers' School. He has flown helicopters for eighteen years, and on the night the river-mouth raid went wrong in 2038 it was he who set down on a beach under fire and brought back four wounded men, [[per_rv9gdp]] among them. He and the Commander, [[per_4x46zf]], are old comrades from the same squadron; she minds the drones and he the helicopters, and at headquarters they have argued more than once over which should get the money. His hair was white by forty; the pilots say that night turned it, and he says it runs in the family."
+      zh: "埃里韦洛·拉科托兰贾是机场行李搬运工的儿子，小时候在跑道边的铁丝网外看飞机长大，中学毕业后给洗衣房开过两年送货车，是军官学校第一期的学员。他飞了十八年直升机，2038 年河口夜袭出事那晚，是他把直升机降在交火的河滩上接回了包括[[per_rv9gdp]]在内的四名伤员。他和司令[[per_4x46zf]]是同一个中队出来的老搭档，她管无人机，他管直升机，在司令部里两人为预算该给哪边争了不止一次。他四十岁时头发就全白了，飞行员们说那是那一夜吓白的，他自己说是遗传。"
+      en: "Herivelo Rakotoranja, a baggage handler's son, grew up watching aircraft from outside the fence by the runway, drove a laundry van for two years after school and was in the first class of the Officers' School. He has flown helicopters for eighteen years, and on the night the river-mouth raid went wrong in 2038 it was he who set down on a beach under fire and brought back four wounded men, [[per_rv9gdp]] among them. He and the Commander, [[per_4x46zf]], are old comrades from the same squadron; she minds the drones and he the helicopters, and at headquarters they have argued more than once over which should get the money. His hair was white by forty; the pilots say that night turned it, and he says it runs in the family."
     honours:
       - {order: ord_8bxgcc, grade: knight, years: [2039]}
-      - {order: ord_g9n0hm, years: [2021], note: {zh: "四枚银扣", en: "with four silver clasps"}}
+      - {order: ord_g9n0hm, years: [2023], note: {zh: "四枚银扣", en: "with four silver clasps"}}
     look: "tall and gangly, prematurely white hair cropped short, deep-set eyes, a long jaw, medium brown skin with faint pockmarks, sun-creased skin at the eyes from flying"
 
   - id: per_dfq2je  # 费萨尔·特瓦哈
@@ -264,20 +284,22 @@ cards:
       - {body: mil_pr78zn, zh: "贝洛瓦国防军空中警备队贝洛瓦雷达站站长兼防空导弹营营长", en: "Commander of the Belova Radar Station and the Air-Defence Missile Battalion, Belova Defence Force Air Guard", since: "2044.03"}
     career:
       - {when: "2004.07", kind: born, zh: "生于[[div_7kzzpg]]，父亲是修收音机和电视的师傅，母亲在家里做刺绣", en: "Born in [[div_7kzzpg]]; his father repaired radios and televisions and his mother did embroidery at home"}
-      - {when: "2022–2024", kind: study, zh: "安博塔技术学院电子专业毕业", en: "Graduated in electronics from the Ambota Technical College"}
-      - {when: "2024–2026", kind: study, zh: "贝洛瓦国防军军官学校毕业，授少尉", en: "Graduated from the Belova Defence Force Officers' School; commissioned second lieutenant"}
-      - {when: "2026–2027", zh: "在中国接受雷达操作和维护训练", en: "Radar operation and maintenance training in China"}
-      - {when: "2027–2033", zh: "贝洛瓦国防军空中警备队贝洛瓦雷达站值班军官、雷达技术主任", en: "Watch officer, then radar engineering officer, Belova radar station, Belova Defence Force Air Guard"}
-      - {when: "2033–2038", zh: "贝洛瓦国防军空中警备队第 2 中程防空导弹连连长（上尉、少校）", en: "Commander of the 2nd Medium-Range Air-Defence Missile Battery, Belova Defence Force Air Guard (captain, then major)"}
-      - {when: "2038–2040", zh: "贝洛瓦国防军空中警备队防空导弹营副营长", en: "Deputy commander, air-defence missile battalion, Belova Defence Force Air Guard"}
-      - {when: "2040–2044", zh: "贝洛瓦国防军空中警备队贝洛瓦雷达站副站长，站长是[[per_4x46zf]]", en: "Deputy commander of the Belova radar station, Belova Defence Force Air Guard, under [[per_4x46zf]]"}
-      - {when: "2044.03–今", kind: post, body: mil_pr78zn, zh: "贝洛瓦国防军空中警备队贝洛瓦雷达站站长兼防空导弹营营长，2045 年晋升中校", en: "Commander of the Belova radar station, Belova Defence Force Air Guard, and the air-defence missile battalion; lieutenant colonel from 2045"}
+      - {when: "2022–2024", kind: study, zh: "安博塔技术学院电子专业毕业", en: "Electronics diploma at the Ambota Technical College"}
+      - {when: "2024–2026", kind: study, zh: "贝洛瓦国防军军官学校毕业，授少尉", en: "Belova Defence Force Officers' School; commissioned second lieutenant"}
+      - {when: "2026–2027", kind: study, abroad: "country:CN", zh: "在中国学习雷达操作和维护", en: "Learnt to operate and maintain radars in China"}
+      - {when: "2027–2030", kind: post, line: command, tier: local, body: mil_pr78zn, rank: 中尉, zh: "贝洛瓦国防军空中警备队贝洛瓦雷达站值班军官", en: "Watch officer at the Belova Radar Station, Belova Defence Force Air Guard"}
+      - {when: "2030–2033", kind: post, step: level, line: support, tier: local, body: mil_pr78zn, zh: "贝洛瓦雷达站雷达技术主任", en: "Radar engineering officer at the Belova Radar Station"}
+      - {when: "2033–2038", kind: post, step: up, line: command, tier: local, body: mil_pr78zn, rank: 少校, zh: "下山带兵，任贝洛瓦国防军空中警备队第 2 中程防空导弹连连长；到任授上尉，后晋少校", en: "Came down from the hill to command the 2nd Medium-Range Air-Defence Missile Battery, Belova Defence Force Air Guard; a captain on arrival, later major"}
+      - {when: "2038–2040", kind: post, step: up, line: command, tier: local, body: mil_pr78zn, zh: "贝洛瓦国防军空中警备队防空导弹营副营长", en: "Deputy commander of the Air-Defence Missile Battalion, Belova Defence Force Air Guard"}
+      - {when: "2040–2044", kind: post, step: level, line: command, tier: local, body: mil_pr78zn, zh: "回到贝洛瓦雷达站任副站长，站长是[[per_4x46zf]]", en: "Back at the Belova Radar Station as deputy commander under [[per_4x46zf]]"}
+      - {when: "2044.03–今", kind: post, step: up, line: command, tier: local, body: mil_pr78zn, rank: 中校, zh: "贝洛瓦国防军空中警备队贝洛瓦雷达站站长兼防空导弹营营长，2045 年晋升中校", en: "Commander of the Belova Radar Station and the Air-Defence Missile Battalion, Belova Defence Force Air Guard; lieutenant colonel from 2045"}
+      - {when: "2047", kind: event, zh: "梅纳瓦利军政府的一架直升机越界追人，雷达站先发现，他打电话叫醒第 1 快速反应营", en: "A helicopter of the Menavalian junta crossed the line in pursuit; the station saw it first and he telephoned to wake the 1st Rapid Reaction Battalion"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
-      zh: "费萨尔·特瓦哈是安博塔拉兰比区修收音机师傅的儿子，从小在父亲的铺子里拆电路板，进国防军后就再没离开过雷达。他在贝洛瓦雷达站前后待了十几年，从值班军官做到站长，梅纳瓦利军政府的直升机哪天贴着边界飞、飞多低，他的值班日志里都有记录。2047 年那次军政府直升机越界追人，是他的雷达先发现、他打电话叫醒了快速反应营。他斋月里照常值夜班，开斋的枣子和茶由站里的士兵轮流准备。"
-      en: "Faisal Twaha, the son of a radio repairman in Ambota's Lalamby District, took circuit boards apart in his father's shop as a boy and has never left radar since joining the Defence Force. He has spent more than a decade at the Belova radar station, rising from watch officer to commander, and his watch logs record every day the Menavalian junta's helicopters hugged the border and how low they flew. When a junta helicopter crossed the line in pursuit in 2047, it was his radar that saw it first and his call that woke the rapid reaction battalion. In Ramadan he keeps his night watches as usual, and the station's soldiers take turns preparing the dates and tea to break the fast."
+      zh: "费萨尔·特瓦哈是安博塔拉兰比区修收音机师傅的儿子，从小在父亲的铺子里拆电路板，进国防军后一直同雷达和防空导弹打交道。他在贝洛瓦雷达站前后待了十几年，从值班军官做到站长，梅纳瓦利军政府的直升机哪天贴着边界飞、飞多低，他的值班日志里都有记录。2047 年那次军政府直升机越界追人，是他的雷达先发现、他打电话叫醒了快速反应营。他斋月里照常值夜班，开斋的枣子和茶由站里的士兵轮流准备。"
+      en: "Faisal Twaha, the son of a radio repairman in Ambota's Lalamby District, took circuit boards apart in his father's shop as a boy and has worked in radar and air defence ever since joining the Defence Force. He has spent more than a decade at the Belova radar station, rising from watch officer to commander, and his watch logs record every day the Menavalian junta's helicopters hugged the border and how low they flew. When a junta helicopter crossed the line in pursuit in 2047, it was his radar that saw it first and his call that woke the rapid reaction battalion. In Ramadan he keeps his night watches as usual, and the station's soldiers take turns preparing the dates and tea to break the fast."
     honours:
-      - {order: ord_g9n0hm, years: [2027], note: {zh: "两枚银扣", en: "with two silver clasps"}}
+      - {order: ord_g9n0hm, years: [2029], note: {zh: "两枚银扣", en: "with two silver clasps"}}
     look: "a round heavyset face, a full black beard trimmed short, thick joined eyebrows, a mole beside the nose, dark brown skin, a calm sleepy look"
 
   - id: per_7j0yk4  # 塔法尼艾纳·索利贝
@@ -292,14 +314,15 @@ cards:
     posts:
       - {body: mil_13zteh, zh: "贝洛瓦国防军特种作战大队副大队长", en: "Deputy Group Commander, Special Operations Group, Belova Defence Force", since: "2045.03"}
     career:
-      - {when: "2007.11", kind: born, zh: "生于[[div_jrg7ee]]香草公路边的村子，父亲种香草，哥哥后来给安博维的卡特尔开过车", en: "Born in a village on the Vanilla Road in [[div_jrg7ee]]; his father grew vanilla, and his elder brother later drove for the Ambovy cartels"}
-      - {when: "2025–2028", zh: "志愿兵，贝洛瓦国防军第 2 摩托化步兵营步兵、下士", en: "Volunteer rifleman, then corporal, 2nd Motorised Infantry Battalion, Belova Defence Force"}
-      - {when: "2028–2031", zh: "通过选拔进入贝洛瓦国防军特种作战大队，任中士", en: "Passed selection into the Special Operations Group, Belova Defence Force, as a sergeant"}
-      - {when: "2031–2033", zh: "被保送贝洛瓦国防军军官学校，毕业授少尉", en: "Sent to the Belova Defence Force Officers' School; commissioned second lieutenant"}
-      - {when: "2033–2036", zh: "贝洛瓦国防军特种作战大队第 2 特种作战连排长，连长是[[per_rv9gdp]]", en: "Platoon leader, 2nd Special Operations Company, Special Operations Group, Belova Defence Force, under [[per_rv9gdp]]"}
-      - {when: "2036–2040", zh: "贝洛瓦国防军特种作战大队第 2 特种作战连副连长（上尉），在大队长[[per_1jgtem]]手下参加历次越境夜袭，因熟悉香草公路沿线担任向导", en: "Deputy commander, 2nd Special Operations Company, Special Operations Group, Belova Defence Force (captain), on every cross-border night raid under the group commander [[per_1jgtem]], serving as guide for his knowledge of the Vanilla Road"}
-      - {when: "2040–2045", zh: "贝洛瓦国防军特种作战大队第 1 特种作战连连长（少校），转向人质营救和海上拦截", en: "Commander of the 1st Special Operations Company, Special Operations Group, Belova Defence Force (major), turning to hostage rescue and interdiction at sea"}
-      - {when: "2045.03–今", kind: post, body: mil_13zteh, zh: "贝洛瓦国防军特种作战大队副大队长，晋升中校", en: "Deputy Group Commander of the Special Operations Group, Belova Defence Force; promoted lieutenant colonel"}
+      - {when: "2007.11", kind: born, zh: "生于[[div_jrg7ee]]香草公路边的村子，父亲种香草", en: "Born in a village on the Vanilla Road in [[div_jrg7ee]], where his father grew vanilla"}
+      - {when: "2025–2028", kind: post, line: command, tier: local, body: mil_tbbctx, zh: "十八岁当志愿兵，在贝洛瓦国防军第 2 摩托化步兵营当步兵，后升下士", en: "Volunteered at eighteen; rifleman, then corporal, in the 2nd Motorised Infantry Battalion, Belova Defence Force"}
+      - {when: "2028–2031", kind: post, step: up, line: command, tier: local, body: mil_13zteh, zh: "续约并通过选拔，任贝洛瓦国防军特种作战大队中士", en: "Re-enlisted and passed selection; sergeant in the Special Operations Group, Belova Defence Force"}
+      - {when: "2031–2033", kind: study, zh: "由大队保送贝洛瓦国防军军官学校，毕业授少尉", en: "Put forward by the Group for the Belova Defence Force Officers' School; commissioned second lieutenant"}
+      - {when: "2033–2036", kind: post, step: up, line: command, tier: local, body: mil_13zteh, rank: 少尉, zh: "回到贝洛瓦国防军特种作战大队，任第 2 特种作战连排长，连长是[[per_rv9gdp]]", en: "Back in the Special Operations Group, Belova Defence Force, as a platoon leader in the 2nd Special Operations Company under [[per_rv9gdp]]"}
+      - {when: "2036–2040", kind: post, step: up, line: command, tier: local, body: mil_13zteh, rank: 上尉, zh: "贝洛瓦国防军特种作战大队第 2 特种作战连副连长，[[cfl_9xna5y]]中为夜袭带路，走的是小时候赶牛的小道；在一处检查站认出替卡特尔开车的哥哥，哥哥后来被移交检察署", en: "Deputy commander, 2nd Special Operations Company, Special Operations Group, Belova Defence Force; guided the night raids of the [[cfl_9xna5y]] along paths where he had herded cattle; at one checkpoint recognised his brother, a driver for the cartels, who was later handed to the prosecutors"}
+      - {when: "2039", kind: event, zh: "翻越铁丝网时划伤头部左侧", en: "Cut the left side of his head open going over a wire fence"}
+      - {when: "2040–2045", kind: post, step: up, line: command, tier: local, body: mil_13zteh, rank: 少校, zh: "贝洛瓦国防军特种作战大队第 1 特种作战连连长，训练转向人质营救和海上拦截", en: "Commander of the 1st Special Operations Company, Special Operations Group, Belova Defence Force, as its training turned to hostage rescue and interdiction at sea"}
+      - {when: "2045.03–今", kind: post, step: up, line: command, tier: local, body: mil_13zteh, rank: 中校, zh: "贝洛瓦国防军特种作战大队副大队长，晋升中校", en: "Deputy Group Commander of the Special Operations Group, Belova Defence Force; promoted lieutenant colonel"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "塔法尼艾纳·索利贝生在瓦瓦拉拉纳香草公路边的村子，十八岁当兵那年，他哥哥正在给安博维的卡特尔开运货车。缉毒行动期间他是特种作战大队的向导，带着连队走过小时候赶牛的小路，有一次在藏货点外的检查站里认出了哥哥，他没有说话，行动结束后哥哥被移交给了检察署。他从士兵、中士一路被保送进军官学校，是大队里唯一从普通士兵做到副大队长的人。他左耳上方有一道长疤，是 2039 年翻越铁丝网时留下的。"
@@ -322,15 +345,16 @@ cards:
       - {body: mil_13zteh, zh: "贝洛瓦国防军特种作战大队选拔与训练主任", en: "Head of Selection and Training, Special Operations Group, Belova Defence Force", since: "2046.04"}
     career:
       - {when: "2010.05", kind: born, zh: "生于[[div_f9v8v5]]，父亲是游泳教练，母亲在团结区的市场卖布", en: "Born in [[div_f9v8v5]]; her father was a swimming coach and her mother sold cloth in the Solidarity District market"}
-      - {when: "2026–2028", zh: "贝洛瓦国家游泳队队员，海湾节公开水域赛冠军", en: "Swimmer in the Belova national team; won the Bay Festival open-water race"}
-      - {when: "2028–2032", kind: study, zh: "贝洛瓦大学体育科学专业毕业", en: "Graduated in sports science from the University of Belova"}
+      - {when: "2026–2028", kind: study, zh: "读中学，十六岁进贝洛瓦国家游泳队，赢过海湾节公开水域赛", en: "Secondary school; joined the Belova national swimming team at sixteen and won the Bay Festival open-water race"}
+      - {when: "2028–2032", kind: study, body: bld_2ys1c9, zh: "贝洛瓦大学体育科学专业毕业", en: "Sports science at the University of Belova"}
       - {when: "2032–2033", kind: study, zh: "贝洛瓦国防军军官学校大学毕业生军官班，授少尉", en: "Graduate officers' course at the Belova Defence Force Officers' School; commissioned second lieutenant"}
-      - {when: "2033–2034", zh: "贝洛瓦国防军第 1 步兵旅侦察连排长", en: "Platoon leader, reconnaissance company, 1st Infantry Brigade, Belova Defence Force"}
-      - {when: "2034", zh: "第一位通过特种作战大队选拔的女性", en: "The first woman to pass selection for the Special Operations Group"}
-      - {when: "2034–2040", zh: "贝洛瓦国防军特种作战大队无人机侦察排排长（中尉、上尉），缉毒行动期间为夜袭提供空中侦察", en: "Leader of the drone reconnaissance platoon, Special Operations Group, Belova Defence Force (lieutenant, then captain), flying reconnaissance for the night raids in the anti-narcotics operations"}
-      - {when: "2040–2042", zh: "在塞韦尔纳受海上反恐和潜水训练", en: "Maritime counter-terrorism and diving training in Severna"}
-      - {when: "2042–2046", zh: "贝洛瓦国防军特种作战大队海上突击排排长、作战参谋（少校）", en: "Leader of the maritime assault platoon, then operations officer, Special Operations Group, Belova Defence Force (major)"}
-      - {when: "2046.04–今", kind: post, body: mil_13zteh, zh: "贝洛瓦国防军特种作战大队选拔与训练主任，和大队长[[per_rv9gdp]]一起主持每年的选拔", en: "Head of Selection and Training of the Special Operations Group, Belova Defence Force, running each year's selection with the group commander, [[per_rv9gdp]]"}
+      - {when: "2033–2034", kind: post, line: command, tier: local, body: mil_958tbm, rank: 少尉, zh: "贝洛瓦国防军第 1 步兵旅侦察连排长", en: "Platoon leader in the reconnaissance company, 1st Infantry Brigade, Belova Defence Force"}
+      - {when: "2034", kind: event, zh: "第一位通过特种作战大队选拔的女性，同一届一百二十人报名，留下十九人", en: "The first woman to pass selection for the Special Operations Group, one of nineteen left of the hundred and twenty who tried that year"}
+      - {when: "2034–2040", kind: post, step: level, line: command, tier: local, body: mil_13zteh, rank: 上尉, zh: "贝洛瓦国防军特种作战大队无人机侦察排排长；[[cfl_9xna5y]]中，她的无人机每晚先于快艇飞过河口，2038 年夜袭前报告过藏货点人数异常", en: "Leader of the drone reconnaissance platoon, Special Operations Group, Belova Defence Force; in the [[cfl_9xna5y]] her drones crossed the river mouths ahead of the boats each night, and before the raid of 2038 she reported unusual numbers at the stash site"}
+      - {when: "2040–2042", kind: study, abroad: div_a78y7e, zh: "在塞韦尔纳受海上反恐和潜水训练", en: "Trained in maritime counter-terrorism and diving in Severna"}
+      - {when: "2042–2044", kind: post, step: level, line: command, tier: local, body: mil_13zteh, zh: "贝洛瓦国防军特种作战大队海上突击排排长，常和海岸警卫队南部巡逻支队一起训练", en: "Leader of the maritime assault platoon, Special Operations Group, Belova Defence Force, often training with the Coast Guard's Southern Patrol Squadron"}
+      - {when: "2044–2046", kind: post, step: up, line: command, tier: local, body: mil_13zteh, rank: 少校, zh: "贝洛瓦国防军特种作战大队作战参谋", en: "Operations officer, Special Operations Group, Belova Defence Force"}
+      - {when: "2046.04–今", kind: post, step: up, line: training, tier: local, body: mil_13zteh, zh: "贝洛瓦国防军特种作战大队选拔与训练主任，给选拔加了十公里海上游泳；最后一夜由大队长[[per_rv9gdp]]主持", en: "Head of Selection and Training of the Special Operations Group, Belova Defence Force; added a ten-kilometre sea swim to the tests, whose last night is run by the group commander, [[per_rv9gdp]]"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "齐基扎拉·洪科迈措是游泳教练的女儿，十六岁进国家游泳队，赢过海湾节的公开水域赛。2034 年她成为第一个通过特种作战大队选拔的女性，那一届一百二十人报名，最后留下十九个。缉毒行动期间她的无人机侦察排每晚先于快艇飞过河口，2038 年夜袭前她报告过藏货点周围的人数异常。如今她主管大队的选拔和训练，把十公里海上游泳加进了选拔科目，大队长[[per_rv9gdp]]主持最后一夜，前面五天都由她负责。"
@@ -352,14 +376,19 @@ cards:
       - {body: mil_kvg3k9, zh: "贝洛瓦海岸警卫队副司令", en: "Deputy Commandant of the Belova Coast Guard", since: "2045.06"}
     career:
       - {when: "1989.09", kind: born, zh: "生于[[div_gw5ast]]的码头街，父亲是渡轮的轮机长", en: "Born on the dock street of [[div_gw5ast]]; his father was chief engineer of a ferry"}
-      - {when: "2007–2011", kind: study, zh: "联合共和国海军学院航海专业毕业，授海军少尉", en: "Graduated in navigation from the United Republic Naval Academy; commissioned ensign"}
-      - {when: "2011–2017", zh: "联合共和国海军西部巡逻队巡逻艇航海官、副艇长", en: "Navigating officer, then first officer, of patrol boats in the United Republic Navy's western patrol force"}
-      - {when: "2018–2027", zh: "大分裂后参与组建贝洛瓦海岸警卫队，先后任海湾巡逻支队巡逻艇艇长和训练官", en: "Helped found the Belova Coast Guard after the Sundering; captain of a patrol boat in the Bay Patrol Squadron, then training officer"}
-      - {when: "2027–2033", zh: "近海巡逻舰「安布希特拉」号舰长（海岸警卫队少校、中校）", en: "Captain of the offshore patrol vessel Ambohitra (lieutenant commander, then commander, Coast Guard)"}
-      - {when: "2033–2036", zh: "贝洛瓦海岸警卫队司令部训练处处长", en: "Head of Training at Belova Coast Guard headquarters"}
-      - {when: "2036–2040", zh: "贝洛瓦海岸警卫队司令部作战处处长，与南部巡逻支队支队长[[per_ysj232]]一起指挥对走私快艇的拦截", en: "Head of Operations at Belova Coast Guard headquarters, directing the interception of smuggling speedboats with the commander of the Southern Patrol Squadron, [[per_ysj232]]"}
-      - {when: "2040–2045", zh: "接替[[per_ysj232]]任贝洛瓦海岸警卫队南部巡逻支队支队长（海岸警卫队上校）", en: "Commander of the Southern Patrol Squadron, Belova Coast Guard, succeeding [[per_ysj232]] (captain, Coast Guard)"}
-      - {when: "2045.06–今", kind: post, body: mil_kvg3k9, zh: "贝洛瓦海岸警卫队副司令，司令是[[per_ysj232]]", en: "Deputy Commandant of the Belova Coast Guard under [[per_ysj232]]"}
+      - {when: "1995–2001", kind: study, zh: "在[[div_gw5ast]]码头街旁的小学读书", en: "Primary school off the dock street in [[div_gw5ast]]"}
+      - {when: "2001–2007", kind: study, zh: "首都的公立中学，法语是在这里学的", en: "State secondary school in the capital, where he learnt his French"}
+      - {when: "2007–2011", kind: study, zh: "联合共和国海军学院航海专业毕业，授海军少尉", en: "Navigation at the United Republic Naval Academy; commissioned ensign"}
+      - {when: "2011–2014", kind: post, line: command, tier: local, zh: "联合共和国海军西部巡逻队巡逻艇航海官", en: "Navigating officer of a patrol boat in the United Republic Navy's western patrol force"}
+      - {when: "2014–2017", kind: post, step: up, line: command, tier: local, zh: "联合共和国海军西部巡逻队巡逻艇副艇长", en: "First officer of a patrol boat in the United Republic Navy's western patrol force"}
+      - {when: "2017.11", kind: event, zh: "[[cfl_j7k475]]后离开联合共和国海军，留在首都", en: "Left the United Republic Navy after the [[cfl_j7k475]] and stayed in the capital"}
+      - {when: "2018–2023", kind: post, step: up, line: guard, tier: local, body: mil_sca3gv, zh: "参与组建贝洛瓦海岸警卫队，在海湾巡逻支队任巡逻艇艇长，是第一批上艇的军官之一", en: "Helped found the Belova Coast Guard and was among the first officers to take a boat out, as a captain in its Bay Patrol Squadron"}
+      - {when: "2023–2027", kind: post, step: level, line: guard, tier: local, body: mil_sca3gv, zh: "贝洛瓦海岸警卫队海湾巡逻支队训练官", en: "Training officer, Bay Patrol Squadron, Belova Coast Guard"}
+      - {when: "2027–2033", kind: post, step: up, line: guard, tier: local, body: mil_kvg3k9, rank: 海岸警卫队中校, zh: "贝洛瓦海岸警卫队近海巡逻舰「安布希特拉」号舰长，先为海岸警卫队少校，后晋中校", en: "Captain of the offshore patrol vessel Ambohitra, Belova Coast Guard; lieutenant commander, then commander"}
+      - {when: "2033–2036", kind: post, step: level, line: guard, tier: centre, body: mil_kvg3k9, zh: "上岸，任贝洛瓦海岸警卫队司令部训练处处长，航海教范有一半出自他手", en: "Came ashore as Head of Training at Belova Coast Guard headquarters; half the service's seamanship manual is his"}
+      - {when: "2036–2040", kind: post, step: level, line: guard, tier: centre, body: mil_kvg3k9, zh: "贝洛瓦海岸警卫队司令部作战处处长；[[cfl_9xna5y]]中在岸上指挥拦截走私快艇，海上由南部巡逻支队支队长[[per_ysj232]]带队", en: "Head of Operations at Belova Coast Guard headquarters; in the [[cfl_9xna5y]] directed the interception of smuggling speedboats from ashore, while [[per_ysj232]] led the Southern Patrol Squadron at sea"}
+      - {when: "2040–2045", kind: post, step: up, line: guard, tier: local, body: mil_xsjd0c, rank: 海岸警卫队上校, zh: "接替[[per_ysj232]]任贝洛瓦海岸警卫队南部巡逻支队支队长", en: "Took over the Southern Patrol Squadron, Belova Coast Guard, from [[per_ysj232]]"}
+      - {when: "2045.06–今", kind: post, step: up, line: guard, tier: centre, body: mil_kvg3k9, zh: "调回司令部，任贝洛瓦海岸警卫队副司令，司令是[[per_ysj232]]", en: "Brought back to headquarters as Deputy Commandant of the Belova Coast Guard under [[per_ysj232]]"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "洛瓦·扎菲迈因蒂是渡轮轮机长的儿子，联合共和国海军出身，海岸警卫队 2018 年成立时第一批上艇的军官里就有他，比司令[[per_ysj232]]早入行，却一直在她身后半步。缉毒行动期间他在司令部指挥拦截，她在海上带支队，停火后他接过了她的南部巡逻支队，她升任司令后又把他调回来当副司令。他是警卫队里年纪最大的现役军官，海岸警卫队的航海教范一半是他写的。每年共和国日检阅，他站在指挥艇的舰桥上报口令，嗓门是全海湾最大的。"
@@ -382,13 +411,14 @@ cards:
       - {body: mil_xsjd0c, zh: "贝洛瓦海岸警卫队南部巡逻支队支队长", en: "Commander of the Southern Patrol Squadron, Belova Coast Guard", since: "2045.07"}
     career:
       - {when: "2005.12", kind: born, zh: "生于[[div_4x37qy]]的红树林海边，父亲驾独木舟捕虾，母亲晒鱼干", en: "Born on the mangrove shore of [[div_4x37qy]]; her father fished for prawns from a dugout canoe and her mother dried fish"}
-      - {when: "2023–2027", kind: study, zh: "贝洛瓦海事学院航海专业毕业", en: "Graduated in navigation from the Belova Maritime College"}
-      - {when: "2027–2031", zh: "加入贝洛瓦海岸警卫队，授海岸警卫队少尉，任南部巡逻支队巡逻艇航海官", en: "Joined the Belova Coast Guard; commissioned ensign and served as navigating officer of a Southern Patrol Squadron patrol boat"}
-      - {when: "2031–2036", zh: "贝洛瓦海岸警卫队南部巡逻支队巡逻艇副艇长、艇长（海岸警卫队中尉、上尉）", en: "First officer, then captain, of a Southern Patrol Squadron, Belova Coast Guard, patrol boat (lieutenant junior grade, then lieutenant, Coast Guard)"}
-      - {when: "2036–2040", zh: "贝洛瓦海岸警卫队南部巡逻支队拦截快艇分队副队长，队长是[[per_1qj5ef]]，支队长是[[per_ysj232]]；在河口拦截走私快艇", en: "Deputy leader of the Southern Patrol Squadron, Belova Coast Guard's fast interceptor flight under [[per_1qj5ef]], with [[per_ysj232]] commanding the squadron; intercepting smuggling speedboats at the river mouths"}
-      - {when: "2040–2045", zh: "贝洛瓦海岸警卫队南部巡逻支队拦截快艇分队队长（海岸警卫队少校），支队长是[[per_ekffvw]]", en: "Leader of the fast interceptor flight, Southern Patrol Squadron, Belova Coast Guard (lieutenant commander, Coast Guard) under the squadron commander [[per_ekffvw]]"}
-      - {when: "2045.07–今", kind: post, body: mil_xsjd0c, zh: "贝洛瓦海岸警卫队南部巡逻支队支队长，晋升海岸警卫队中校", en: "Commander of the Southern Patrol Squadron, Belova Coast Guard; promoted commander, Coast Guard"}
-      - {when: "2047", zh: "支队在南部海岸外救起一艘从梅纳瓦利逃来的翻覆小船上的十四人，此后每艘巡逻艇常备饮用水和毯子", en: "Her squadron pulled fourteen people from a capsized boat fleeing Menavaly off the southern coast; since then every patrol boat carries drinking water and blankets"}
+      - {when: "2023–2027", kind: study, zh: "贝洛瓦海事学院航海专业毕业", en: "Navigation at the Belova Maritime College"}
+      - {when: "2027–2031", kind: post, line: guard, tier: local, body: mil_xsjd0c, rank: 海岸警卫队少尉, zh: "加入贝洛瓦海岸警卫队，任南部巡逻支队巡逻艇航海官，熟悉河口的水道", en: "Joined the Belova Coast Guard; navigating officer of a Southern Patrol Squadron boat, working the channels of the river mouths"}
+      - {when: "2031–2033", kind: post, step: up, line: guard, tier: local, body: mil_xsjd0c, rank: 海岸警卫队中尉, zh: "贝洛瓦海岸警卫队南部巡逻支队巡逻艇副艇长", en: "First officer of a patrol boat, Southern Patrol Squadron, Belova Coast Guard"}
+      - {when: "2033–2036", kind: post, step: up, line: guard, tier: local, body: mil_xsjd0c, rank: 海岸警卫队上尉, zh: "贝洛瓦海岸警卫队南部巡逻支队巡逻艇艇长", en: "Captain of a patrol boat, Southern Patrol Squadron, Belova Coast Guard"}
+      - {when: "2036–2040", kind: post, step: up, line: guard, tier: local, body: mil_xsjd0c, zh: "南部巡逻支队拦截快艇分队副队长，队长是[[per_1qj5ef]]，支队长是[[per_ysj232]]；[[cfl_9xna5y]]中亲自追上七艘走私船", en: "Deputy Leader of the Fast Interceptor Flight, Southern Patrol Squadron, under [[per_1qj5ef]], with [[per_ysj232]] commanding the squadron; ran down seven smuggling boats herself in the [[cfl_9xna5y]]"}
+      - {when: "2040–2045", kind: post, step: up, line: guard, tier: local, body: mil_xsjd0c, rank: 海岸警卫队少校, zh: "南部巡逻支队拦截快艇分队队长，支队长是[[per_ekffvw]]", en: "Leader of the Fast Interceptor Flight, Southern Patrol Squadron, under the squadron commander [[per_ekffvw]]"}
+      - {when: "2045.07–今", kind: post, step: up, line: guard, tier: local, body: mil_xsjd0c, rank: 海岸警卫队中校, zh: "贝洛瓦海岸警卫队南部巡逻支队支队长，晋升海岸警卫队中校", en: "Commander of the Southern Patrol Squadron, Belova Coast Guard; promoted to the rank of commander, Coast Guard"}
+      - {when: "2047", kind: event, zh: "支队在南部海岸外从一艘翻覆的小船救起十四名梅纳瓦利逃难者；此后每艘巡逻艇常备饮用水和毯子", en: "Her squadron took fourteen people fleeing Menavaly out of the water when their boat capsized off the southern coast; every patrol boat has carried drinking water and blankets since"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "法伊扎·里亚米生在安察哈梅纳红树林边的渔民家，五岁就会撑独木舟，河口哪条水道涨潮时能过快艇，她比海图还清楚。缉毒行动的四年里她在[[per_1qj5ef]]手下当拦截快艇的副队长，一个人追上过七艘走私船。2045 年她接过南部巡逻支队，如今支队的任务除了堵走私，还有接从梅纳瓦利坐小船逃来的人，她要求艇上常备饮用水和毯子。她不戴头巾，头发编成贴头皮的细辫子，左边鼻翼上戴一颗金色鼻钉，那是她母亲给她的。"
@@ -411,17 +441,18 @@ cards:
       - {body: mil_sca3gv, zh: "贝洛瓦海岸警卫队海湾巡逻支队副支队长", en: "Deputy Squadron Commander, Bay Patrol Squadron, Belova Coast Guard", since: "2046.02"}
     career:
       - {when: "2009.04", kind: born, zh: "生于[[div_6tgf2e]]，父亲是海湾渡船的船夫，母亲在港务局当打字员", en: "Born in [[div_6tgf2e]]; his father was a bay ferryman and his mother a typist at the port authority"}
-      - {when: "2027–2031", kind: study, zh: "贝洛瓦海事学院航海专业毕业", en: "Graduated in navigation from the Belova Maritime College"}
-      - {when: "2031–2034", zh: "加入贝洛瓦海岸警卫队，授海岸警卫队少尉，任海湾巡逻支队巡逻艇航海官", en: "Joined the Belova Coast Guard; commissioned ensign and served as navigating officer of a Bay Patrol Squadron patrol boat"}
-      - {when: "2034–2036", zh: "贝洛瓦海岸警卫队海湾巡逻支队「鲣鸟」号副艇长，艇长是[[per_1qj5ef]]", en: "First officer of the patrol boat Booby, Bay Patrol Squadron, Belova Coast Guard, under [[per_1qj5ef]]"}
-      - {when: "2036–2040", zh: "贝洛瓦海岸警卫队海湾巡逻支队巡逻艇艇长（海岸警卫队上尉），缉毒行动期间守首都港口的集装箱航道", en: "Captain of a Bay Patrol Squadron, Belova Coast Guard, patrol boat (lieutenant, Coast Guard), guarding the capital port's container channel during the anti-narcotics operations"}
-      - {when: "2040–2046", zh: "贝洛瓦海岸警卫队海湾巡逻支队「海豚」号艇长（海岸警卫队少校），负责海湾节帆船赛海面的安全", en: "Captain of the patrol boat Dolphin, Bay Patrol Squadron, Belova Coast Guard (lieutenant commander, Coast Guard), in charge of safety on the Bay Festival race course"}
-      - {when: "2043.12", zh: "海湾节烟花之夜一艘观众游船翻覆，率「海豚」号救起十一人", en: "On a Bay Festival fireworks night a spectators' pleasure boat capsized, and he brought the Dolphin in to pull eleven people from the water"}
-      - {when: "2046.02–今", kind: post, body: mil_sca3gv, zh: "贝洛瓦海岸警卫队海湾巡逻支队副支队长，晋升海岸警卫队中校，支队长是[[per_1qj5ef]]", en: "Deputy Squadron Commander of the Bay Patrol Squadron, Belova Coast Guard, under [[per_1qj5ef]]; promoted commander, Coast Guard"}
+      - {when: "2015–2027", kind: study, zh: "从小学到中学，每天坐父亲的渡船过海湾上学", en: "Crossed the bay to school each day on his father's ferry, from the first form to the last"}
+      - {when: "2027–2031", kind: study, zh: "贝洛瓦海事学院航海专业毕业", en: "Diploma in navigation from the Belova Maritime College"}
+      - {when: "2031–2034", kind: post, line: guard, tier: local, body: mil_sca3gv, rank: 海岸警卫队少尉, zh: "加入贝洛瓦海岸警卫队，任海湾巡逻支队巡逻艇航海官", en: "Joined the Belova Coast Guard as navigating officer of a Bay Patrol Squadron boat"}
+      - {when: "2034–2036", kind: post, step: up, line: guard, tier: local, body: mil_sca3gv, zh: "贝洛瓦海岸警卫队海湾巡逻支队「鲣鸟」号副艇长，艇长是[[per_1qj5ef]]", en: "First officer of the Booby, Bay Patrol Squadron, Belova Coast Guard, whose captain was [[per_1qj5ef]]"}
+      - {when: "2036–2040", kind: post, step: up, line: guard, tier: local, body: mil_sca3gv, rank: 海岸警卫队上尉, zh: "贝洛瓦海岸警卫队海湾巡逻支队巡逻艇艇长，[[cfl_9xna5y]]期间守首都港口的集装箱航道", en: "Captain of a patrol boat, Bay Patrol Squadron, Belova Coast Guard; watched the capital port's container channel during the [[cfl_9xna5y]]"}
+      - {when: "2040–2046", kind: post, step: level, line: guard, tier: local, body: mil_sca3gv, rank: 海岸警卫队少校, zh: "贝洛瓦海岸警卫队海湾巡逻支队「海豚」号艇长，海湾节帆船赛的海面由他警戒", en: "Captain of the Dolphin, Bay Patrol Squadron, Belova Coast Guard; kept the race course safe at the Bay Festival"}
+      - {when: "2043.12", kind: event, zh: "海湾节烟花之夜，一艘观众游船翻覆，「海豚」号救起十一人", en: "A spectators' pleasure boat capsized on a fireworks night of the Bay Festival, and the Dolphin took eleven people from the water"}
+      - {when: "2046.02–今", kind: post, step: up, line: guard, tier: local, body: mil_sca3gv, rank: 海岸警卫队中校, zh: "贝洛瓦海岸警卫队海湾巡逻支队副支队长，主管艇只维护和共和国日检阅的队形，支队长是[[per_1qj5ef]]", en: "Deputy Squadron Commander of the Bay Patrol Squadron, Belova Coast Guard, under [[per_1qj5ef]]; sees to the upkeep of the boats and the formation for the Republic Day review"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
-      zh: "恩贾基哈里·拉尼扎沃纳是海湾渡船船夫的儿子，小时候每天坐父亲的船上学，至今能叫出海湾里每一个浮标的编号。他在「鲣鸟」号上给[[per_1qj5ef]]当副艇长时两人就搭档，后来他接过[[per_ysj232]]和[[per_1qj5ef]]都带过的「海豚」号，当了六年艇长。2046 年起任副支队长，主管全支队的艇只维护和每年共和国日检阅的队形。他爱笑，在支队里人缘最好，海湾节那几天他在指挥艇上给值班的水兵分他母亲做的米糕。"
-      en: "Njakihary Lanizavona, a bay ferryman's son, rode his father's boat to school every day and can still name the number of every buoy in the bay. He and [[per_1qj5ef]] have been a team since he was her first officer on the Booby, and he went on to captain the Dolphin, the boat both [[per_ysj232]] and [[per_1qj5ef]] had commanded, for six years. Since 2046 he has been Deputy Squadron Commander, in charge of boat maintenance and of the formation for the Republic Day review. He laughs easily and is the most liked man in the squadron; on Bay Festival nights he hands out his mother's rice cakes to the sailors on watch aboard the command boat."
+      zh: "恩贾基哈里·拉尼扎沃纳是海湾渡船船夫的儿子，小时候每天坐父亲的船上学，至今能叫出海湾里每一个浮标的编号。他在「鲣鸟」号上给[[per_1qj5ef]]当副艇长时两人就搭档，后来他接过[[per_ysj232]]带过的「海豚」号，当了六年艇长。2046 年起任副支队长，主管全支队的艇只维护和每年共和国日检阅的队形。他爱笑，在支队里人缘最好，海湾节那几天他在指挥艇上给值班的水兵分他母亲做的米糕。"
+      en: "Njakihary Lanizavona, a bay ferryman's son, rode his father's boat to school every day and can still name the number of every buoy in the bay. He and [[per_1qj5ef]] have been a team since he was her first officer on the Booby, and he went on to captain the Dolphin, the boat [[per_ysj232]] had commanded, for six years. Since 2046 he has been Deputy Squadron Commander, in charge of boat maintenance and of the formation for the Republic Day review. He laughs easily and is the most liked man in the squadron; on Bay Festival nights he hands out his mother's rice cakes to the sailors on watch aboard the command boat."
     honours:
       - {order: ord_5e8523, years: [2044], note: {zh: "海湾节救起落水观众", en: "for pulling spectators from the water at the Bay Festival"}}
     look: "plump with chubby cheeks, thick curly black hair, a small chin goatee, light brown skin, a wide cheerful grin, laughter creases at the eyes"
@@ -439,13 +470,15 @@ cards:
       - {body: mil_sca3gv, zh: "贝洛瓦海岸警卫队海湾巡逻支队执法官", en: "Law Enforcement Officer, Bay Patrol Squadron, Belova Coast Guard", since: "2041.03"}
     career:
       - {when: "1993.08", kind: born, zh: "生于[[div_xfvevz]]，父亲是报关员，母亲是法院书记员", en: "Born in [[div_xfvevz]]; her father was a customs broker and her mother a court clerk"}
-      - {when: "2011–2016", kind: study, zh: "联合共和国国立大学法学院入学，大分裂后在贝洛瓦大学法学院毕业", en: "Entered the law faculty of the National University of the United Republic and graduated from the University of Belova Law School after the Sundering"}
-      - {when: "2017–2029", zh: "贝洛瓦国家警察港口分局警官、刑侦组组长，办过多起集装箱走私案", en: "Officer, then head of the criminal investigation team, at the National Police's port division, working many container smuggling cases"}
-      - {when: "2029–2030", zh: "转入贝洛瓦海岸警卫队，授海岸警卫队中尉", en: "Transferred to the Belova Coast Guard; commissioned lieutenant (junior grade)"}
-      - {when: "2030–2036", zh: "贝洛瓦海岸警卫队司令部海上执法处登检官，处长是[[per_ysj232]]（2033 年起）", en: "Boarding officer in the maritime law enforcement branch at Belova Coast Guard headquarters, headed from 2033 by [[per_ysj232]]"}
-      - {when: "2036–2040", zh: "贝洛瓦海岸警卫队南部巡逻支队登检队队长（海岸警卫队上尉），负责扣押走私船后的取证和移交检察署", en: "Leader of the Southern Patrol Squadron, Belova Coast Guard's boarding team (lieutenant, Coast Guard), gathering the evidence on seized smuggling boats and handing the cases to the prosecutors"}
-      - {when: "2040–2041", zh: "贝洛瓦海岸警卫队司令部法律顾问", en: "Legal adviser at Belova Coast Guard headquarters"}
-      - {when: "2041.03–今", kind: post, body: mil_sca3gv, zh: "贝洛瓦海岸警卫队海湾巡逻支队执法官，2044 年晋升海岸警卫队少校", en: "Law Enforcement Officer of the Bay Patrol Squadron, Belova Coast Guard; lieutenant commander, Coast Guard, from 2044"}
+      - {when: "2011–2016", kind: study, body: bld_2ys1c9, zh: "先入联合共和国国立大学法学院，后在贝洛瓦大学法学院毕业", en: "Began law at the National University of the United Republic and finished it at the University of Belova Law School"}
+      - {when: "2017–2023", kind: post, line: police, tier: local, zh: "国家警察港口分局警官，办集装箱走私案", en: "Officer in the National Police's port division, on container smuggling cases"}
+      - {when: "2023–2029", kind: post, step: up, line: police, tier: local, zh: "国家警察港口分局刑侦组组长", en: "Head of the criminal investigation team in the National Police's port division"}
+      - {when: "2029", kind: resigned, zh: "三十六岁离开国家警察，去海岸警卫队", en: "Left the National Police at thirty-six for the Coast Guard"}
+      - {when: "2029–2030", kind: post, step: down, line: guard, tier: centre, body: mil_kvg3k9, rank: 海岸警卫队中尉, zh: "转入贝洛瓦海岸警卫队，不再带组，从海岸警卫队中尉重新做起", en: "Entered the Belova Coast Guard as a lieutenant (junior grade), with no team under her"}
+      - {when: "2030–2036", kind: post, step: level, line: guard, tier: centre, body: mil_kvg3k9, zh: "贝洛瓦海岸警卫队司令部海上执法处登检官；2033 年起处长是[[per_ysj232]]", en: "Boarding officer in the maritime law enforcement branch at Belova Coast Guard headquarters, headed from 2033 by [[per_ysj232]]"}
+      - {when: "2036–2040", kind: post, step: up, line: guard, tier: local, body: mil_xsjd0c, rank: 海岸警卫队上尉, zh: "贝洛瓦海岸警卫队南部巡逻支队登检队队长；[[cfl_9xna5y]]中扣押的六十多艘走私船，一大半案卷由她整理后移交检察署", en: "Leader of the boarding team, Southern Patrol Squadron, Belova Coast Guard; of the sixty-odd smuggling boats seized in the [[cfl_9xna5y]], she made up more than half the case files that went to the prosecutors"}
+      - {when: "2040–2041", kind: post, step: level, line: guard, tier: centre, body: mil_kvg3k9, zh: "贝洛瓦海岸警卫队司令部法律顾问", en: "Legal adviser at Belova Coast Guard headquarters"}
+      - {when: "2041.03–今", kind: post, step: level, line: guard, tier: local, body: mil_sca3gv, rank: 海岸警卫队少校, zh: "贝洛瓦海岸警卫队海湾巡逻支队执法官，管登检、扣押和港口执法，2044 年晋升海岸警卫队少校", en: "Law Enforcement Officer of the Bay Patrol Squadron, Belova Coast Guard, for boardings, seizures and enforcement in the port; lieutenant commander from 2044"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "西特拉·拉科通凯里是报关员和法院书记员的女儿，学法律出身，在国家警察的港口分局办了十二年走私案，三十六岁才转进海岸警卫队。缉毒行动期间南部巡逻支队扣押的六十多艘船，案卷有一大半是她整理的，检察署起诉的案子没有一件因为证据被驳回。如今她在海湾巡逻支队管登检、扣押和港口里的一切执法，每年海湾节前要和警察、海关开三次协调会。她眼镜总挂在胸前的链子上，看文件时才戴上。"
@@ -466,14 +499,16 @@ cards:
     posts:
       - {body: mil_jebqy4, zh: "贝洛瓦国防军第 1 快速反应营副营长", en: "Deputy Battalion Commander, 1st Rapid Reaction Battalion, Belova Defence Force", since: "2043.08"}
     career:
-      - {when: "2009.02", kind: born, zh: "生于[[div_88qt9g]]的集镇，父亲开杂货铺，西岸战争期间铺子常给边境上的快速反应营送水", en: "Born in a market town in [[div_88qt9g]]; his father kept a general store which often sent water to the rapid reaction battalion on the border during the West Coast War"}
-      - {when: "2027–2029", kind: study, zh: "贝洛瓦国防军军官学校毕业，授少尉", en: "Graduated from the Belova Defence Force Officers' School; commissioned second lieutenant"}
-      - {when: "2029–2031", zh: "贝洛瓦国防军第 1 快速反应营排长，在家乡法西迈恩蒂县的萨希利亚边境警戒的最后两年", en: "Platoon leader, 1st Rapid Reaction Battalion, Belova Defence Force, in the last two years on the Sahiliyan border in his home county of Fasimainty"}
-      - {when: "2031–2033", zh: "贝洛瓦国防军第 1 步兵旅第 3 摩托化步兵营排长", en: "Platoon leader, 3rd Motorised Infantry Battalion, 1st Infantry Brigade, Belova Defence Force"}
-      - {when: "2033–2036", zh: "贝洛瓦国防军第 1 步兵旅侦察连副连长，连长是[[per_6azzv3]]", en: "Deputy commander of the reconnaissance company, 1st Infantry Brigade, Belova Defence Force, under [[per_6azzv3]]"}
-      - {when: "2036–2040", zh: "贝洛瓦国防军第 1 快速反应营第 2 连连长（上尉），缉毒行动期间作为全旅预备队两次增援瓦瓦拉拉纳", en: "Commander of 2nd Company, 1st Rapid Reaction Battalion, Belova Defence Force (captain), twice reinforcing Vavalalana as the brigade reserve during the anti-narcotics operations"}
-      - {when: "2040–2043", zh: "贝洛瓦国防军第 1 步兵旅作战科参谋（少校）", en: "Staff officer in the operations section, 1st Infantry Brigade, Belova Defence Force (major)"}
-      - {when: "2043.08–今", kind: post, body: mil_jebqy4, zh: "贝洛瓦国防军第 1 快速反应营副营长，营长是[[per_6azzv3]]；兼管安察哈梅纳边境接待站", en: "Deputy Battalion Commander of the 1st Rapid Reaction Battalion, Belova Defence Force, under [[per_6azzv3]], also running the Antsahamena border reception post"}
+      - {when: "2009.02", kind: born, zh: "生于[[div_88qt9g]]的集镇，父亲开杂货铺", en: "Born in a market town in [[div_88qt9g]], where his father kept a general store"}
+      - {when: "2021–2027", kind: study, zh: "在[[div_88qt9g]]的集镇读中学；快速反应营进驻边境后，放学骑三轮车替父亲的铺子送水", en: "Secondary school in a market town of [[div_88qt9g]]; when the rapid reaction battalion came to the border he took it water from his father's shop by tricycle after lessons"}
+      - {when: "2027–2029", kind: study, zh: "贝洛瓦国防军军官学校毕业，授少尉", en: "Belova Defence Force Officers' School; commissioned second lieutenant"}
+      - {when: "2029–2031", kind: post, line: command, tier: local, body: mil_jebqy4, rank: 少尉, zh: "贝洛瓦国防军第 1 快速反应营排长，守家乡的萨希利亚边境，赶上[[cfl_5mtv3j]]的头一年", en: "Platoon leader, 1st Rapid Reaction Battalion, Belova Defence Force, on the Sahiliyan border of his home county, through the first year of the [[cfl_5mtv3j]]"}
+      - {when: "2031–2033", kind: post, step: level, line: command, tier: local, body: mil_c9rghn, zh: "贝洛瓦国防军第 3 摩托化步兵营排长", en: "Platoon leader, 3rd Motorised Infantry Battalion, Belova Defence Force"}
+      - {when: "2033–2036", kind: post, step: up, line: command, tier: local, body: mil_958tbm, zh: "贝洛瓦国防军第 1 步兵旅侦察连副连长，连长是[[per_6azzv3]]", en: "Deputy commander of the reconnaissance company, 1st Infantry Brigade, Belova Defence Force, under [[per_6azzv3]]"}
+      - {when: "2036–2040", kind: post, step: up, line: command, tier: local, body: mil_jebqy4, rank: 上尉, zh: "贝洛瓦国防军第 1 快速反应营第 2 连连长；[[cfl_9xna5y]]中作为全旅预备队，两次增援瓦瓦拉拉纳", en: "Commander of 2nd Company, 1st Rapid Reaction Battalion, Belova Defence Force; as the brigade's reserve in the [[cfl_9xna5y]] the company was twice sent to Vavalalana"}
+      - {when: "2040–2043", kind: post, step: level, line: command, tier: local, body: mil_958tbm, rank: 少校, zh: "贝洛瓦国防军第 1 步兵旅作战科参谋", en: "Staff officer in the operations section, 1st Infantry Brigade, Belova Defence Force"}
+      - {when: "2043.08–今", kind: post, step: up, line: command, tier: local, body: mil_jebqy4, zh: "贝洛瓦国防军第 1 快速反应营副营长，再次给[[per_6azzv3]]当副手", en: "Deputy Battalion Commander of the 1st Rapid Reaction Battalion, Belova Defence Force, once more as second to [[per_6azzv3]]"}
+      - {when: "2043.08–今", kind: side, line: command, zh: "兼管安察哈梅纳边境接待站，用梅纳瓦利话给越境来的人问话，记录抄送内政部", en: "Also runs the Antsahamena border reception post, questioning in Menavalian those who come across and copying his notes to the Ministry of the Interior"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "马尔万·苏莱曼生在法西迈恩蒂县的集镇上，小时候帮父亲用三轮车给边境上的快速反应营送水，后来自己当了这个营的排长。他两次在[[per_6azzv3]]手下当副手，先是旅侦察连，再是快速反应营，营里的人说营长定规矩，他把规矩落到每个哨所。他学会了梅纳瓦利话，接待站里从红树林那边过来的人都由他先问话，他的问话记录写得像短篇小说，内政部的官员专门要求抄送。他下巴上有一道小疤，是十岁时从三轮车上摔下来留下的。"
@@ -492,16 +527,16 @@ cards:
     religion: {zh: "天主教", en: "Catholic"}
     rank: {zh: "少校", en: "Major"}
     posts:
-      - {body: mil_tbbctx, zh: "贝洛瓦国防军第 2 摩托化步兵营香草公路联合检查站站长", en: "Head of the Vanilla Road Joint Checkpoint, 2nd Motorised Infantry Battalion, 2nd Motorised Infantry Battalion, Belova Defence Force", since: "2044.06"}
+      - {body: mil_tbbctx, zh: "贝洛瓦国防军第 2 摩托化步兵营香草公路联合检查站站长", en: "Head of the Vanilla Road Joint Checkpoint, 2nd Motorised Infantry Battalion, Belova Defence Force", since: "2044.06"}
     career:
       - {when: "2011.10", kind: born, zh: "生于[[div_nwxjgh]]，父亲是香草收购商的司机，母亲在村里的天主教堂管账", en: "Born in [[div_nwxjgh]]; her father drove for a vanilla buyer and her mother kept the accounts of the village Catholic church"}
-      - {when: "2029–2031", kind: study, zh: "贝洛瓦国防军军官学校毕业，授少尉", en: "Graduated from the Belova Defence Force Officers' School; commissioned second lieutenant"}
-      - {when: "2031–2036", zh: "贝洛瓦国防军第 2 摩托化步兵营排长，营长是[[per_dwbz0b]]", en: "Platoon leader, 2nd Motorised Infantry Battalion, Belova Defence Force, under the battalion commander [[per_dwbz0b]]"}
-      - {when: "2036–2040", zh: "贝洛瓦国防军第 2 摩托化步兵营迫击炮排排长（中尉、上尉），缉毒行动期间在瓦瓦拉拉纳为越境部队提供火力支援", en: "Leader of the mortar platoon, 2nd Motorised Infantry Battalion, Belova Defence Force (lieutenant, then captain), giving fire support to the troops across the border from Vavalalana during the anti-narcotics operations"}
-      - {when: "2040–2041", zh: "参加停火后与海关缉毒队的联合检查站筹建", en: "Helped set up the joint checkpoint with the customs narcotics squad after the ceasefire"}
-      - {when: "2041–2044", zh: "贝洛瓦国防军第 2 摩托化步兵营香草公路联合检查站副站长", en: "Deputy head of the Vanilla Road Joint Checkpoint, 2nd Motorised Infantry Battalion, Belova Defence Force"}
-      - {when: "2044.06–今", kind: post, body: mil_tbbctx, zh: "贝洛瓦国防军第 2 摩托化步兵营香草公路联合检查站站长，2047 年晋升少校；营长是[[per_j68h3p]]（2045 年起）", en: "Head of the Vanilla Road Joint Checkpoint, 2nd Motorised Infantry Battalion, Belova Defence Force; major from 2047; her battalion commander since 2045 is [[per_j68h3p]]"}
-      - {when: "2045", zh: "定下收获季节冷藏车随到随查、有出口许可的车先查的规定", en: "Laid down the harvest rule that refrigerated lorries are checked on arrival and licensed export loads first"}
+      - {when: "2029–2031", kind: study, zh: "贝洛瓦国防军军官学校毕业，授少尉", en: "Belova Defence Force Officers' School; commissioned second lieutenant"}
+      - {when: "2031–2036", kind: post, line: command, tier: local, body: mil_tbbctx, rank: 少尉, zh: "贝洛瓦国防军第 2 摩托化步兵营排长，营长是[[per_dwbz0b]]", en: "Platoon leader, 2nd Motorised Infantry Battalion, Belova Defence Force, under [[per_dwbz0b]]"}
+      - {when: "2036–2040", kind: post, step: level, line: command, tier: local, body: mil_tbbctx, rank: 上尉, zh: "贝洛瓦国防军第 2 摩托化步兵营迫击炮排排长，[[cfl_9xna5y]]中从瓦瓦拉拉纳为越境部队提供火力", en: "Leader of the mortar platoon, 2nd Motorised Infantry Battalion, Belova Defence Force; gave fire support from Vavalalana to the troops across the border in the [[cfl_9xna5y]]"}
+      - {when: "2040–2041", kind: post, step: level, line: command, tier: local, body: mil_tbbctx, zh: "停火后留在香草公路，和海关缉毒队一起筹建联合检查站", en: "Stayed on the Vanilla Road after the ceasefire to set up a joint checkpoint with the customs narcotics squad"}
+      - {when: "2041–2044", kind: post, step: up, line: command, tier: local, body: mil_tbbctx, zh: "贝洛瓦国防军第 2 摩托化步兵营香草公路联合检查站副站长", en: "Deputy head of the Vanilla Road Joint Checkpoint, 2nd Motorised Infantry Battalion, Belova Defence Force"}
+      - {when: "2044.06–今", kind: post, step: up, line: command, tier: local, body: mil_tbbctx, rank: 少校, zh: "贝洛瓦国防军第 2 摩托化步兵营香草公路联合检查站站长，2047 年晋升少校；2045 年起营长是[[per_j68h3p]]", en: "Head of the Vanilla Road Joint Checkpoint, 2nd Motorised Infantry Battalion, Belova Defence Force; major from 2047; her battalion commander since 2045 is [[per_j68h3p]]"}
+      - {when: "2045", kind: event, zh: "香草收获季节定下规矩：冷藏车随到随查，有出口许可的车先查", en: "Made the harvest rule that refrigerated lorries are checked on arrival and licensed export loads go first"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "察拉马米·安德里安科托钦巴的父亲给香草收购商开了二十年卡车，她小时候坐在副驾驶座上走遍了香草公路，知道哪个收购点的秤不准。缉毒行动期间她带迫击炮排在瓦瓦拉拉纳打了四年，停火后留下来筹建和海关缉毒队合设的检查站，2044 年起任站长。收获季节运香草的卡车排出好几公里，她定下规矩：先查有出口许可的车，冷藏车随到随查，没有一个农民的香草因为排队而坏掉。她戴一对小金耳环，右眼下面有一颗痣。"

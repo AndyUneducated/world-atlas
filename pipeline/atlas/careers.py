@@ -627,8 +627,10 @@ def quotas(world, cards: dict, state: str, lanes: dict[str, list[str]], settled:
 
 
 def quota_errors(world, cards: dict, people: list[dict], q: dict) -> list[str]:
-    """These people's counts against a quota (pipeline/tools/people.py careers --quota): every measure within its
-    range, nobody with more than three of the rare turns, a third with none."""
+    """These people's counts against a quota (pipeline/tools/people.py careers --quota): no measure above its range,
+    nobody with more than three of the rare turns, a third with none. A count below its range is no fault of a
+    writer's: a lower bound that refuses their file is met with a fall or a loan nobody's card knows of (M320). The
+    state's band, which the build holds (share_errors), is where a low count shows, and it follows the honest number."""
     out = []
     done = [p for p in people if typed(p)]
     if len(done) < len(people):
@@ -636,8 +638,8 @@ def quota_errors(world, cards: dict, people: list[dict], q: dict) -> list[str]:
     for m, per in q["measures"].items():
         for pop, want in per.items():
             k, n = counted(world, cards, done, m, pop)
-            if not want["from"] <= k <= want["to"]:
-                out.append(f"quota: {m}{'' if pop == 'all' else ' ' + pop}: {k} of {n} people; the mix for these files is {want['from']}–{want['to']}")
+            if k > want["to"]:
+                out.append(f"quota: {m}{'' if pop == 'all' else ' ' + pop}: {k} of {n} people; the mix for these files is {want['from']}–{want['to']}; where every one is true, say so in the report")
     rare = {p["id"]: [m for m in q.get("rare", RARE) if MEASURES[m](entries(p))] for p in done}
     out += [f"quota: {pid} carries {len(ms)} of the rare turns ({', '.join(ms)}); at most three a person" for pid, ms in sorted(rare.items()) if len(ms) > 3]
     if done and 3 * sum(1 for ms in rare.values() if not ms) < len(done):
@@ -1123,11 +1125,11 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
                 if len(run) == HOLE:
                     say(f"{run[0]}–{y}: no entry covers these years: a gap is written as an entry with its years (idle, care, sick, sabbatical …), never left blank")
 
-    # 7. a turn that ends a post falls where one ends
-    seats = [e for e in es if e.kind in ("post", "side")]
+    # 7. a turn that ends a post falls where one ends; a worker is dismissed from an early job too (a contest is lost in none)
+    seats = [e for e in es if e.kind in ("post", "side", "early")]
     for e in es:
-        if e.kind in ENDING and not any((not h.open and abs(h.end - e.start) <= 1) or (e.kind == "defeated" and h.start <= e.start <= h.end) for h in seats):
-            say(f"career[{e.i}]: a {e.kind} in {e.start} ends no post: it falls on the year a post or side post ends, give or take one"
+        if e.kind in ENDING and not any((h.kind != "early" or e.kind != "defeated") and ((not h.open and abs(h.end - e.start) <= 1) or (e.kind == "defeated" and h.start <= e.start <= h.end)) for h in seats):
+            say(f"career[{e.i}]: a {e.kind} in {e.start} ends no post: it falls on the year a post, side post or early job ends, give or take one"
                 + (" (or, a contest lost in office, inside one)" if e.kind == "defeated" else ""))
 
     # 8. with an open post, no open break

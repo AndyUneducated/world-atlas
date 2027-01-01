@@ -5,8 +5,8 @@
 # Mode 2 (federal presidential): about four in ten ministers came from the Federal Assembly (and gave up their seats),
 # two from church work, two from the bar and the highland farms, a retired general at Defence, an economist at Finance.
 # Dates used here: the federation founded 2017; the Highland War 2018.02–2020.11 (ceasefire November 2020); presidential elections every
-# five years from 2018 (Homeland held the presidency 2018–2033, the Christian People's Party 2033–2043, Ravohasy since
-# 2043, re-elected over Rakoto in 2048). Honours are few (pomp low).
+# five years from 2018 (Homeland held the presidency 2018–2033, the Christian People's Party 2033–2043, Rakototoky since
+# 2043, re-elected over Andriambolavelo in 2048). Honours are few (pomp low).
 cards:
   - id: per_x8yb87  # 齐里·拉科托托基
     state: div_mj41d0
@@ -21,22 +21,26 @@ cards:
       - {body: pty_ndaaxe, zh: "[[pty_ndaaxe]]主席", en: "Chair of the [[pty_ndaaxe]]", since: "2040.05"}
     career:
       - {when: "1986.08", kind: born, zh: "生于[[div_6py47w]]火山脚下的一个咖啡小农家庭，父亲是福音派教会的平信徒传道人", en: "Born into a family of coffee smallholders below the volcano at [[div_6py47w]]; his father was a lay preacher of an evangelical church"}
-      - {when: "2005–2009", kind: study, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
-      - {when: "2010–2012", zh: "在美国留学，获公共管理硕士学位", en: "Studied in the United States; Master of Public Administration"}
-      - {when: "2012–2017", zh: "高原福音派教会联合会法律顾问，代理教会学校和教会土地的诉讼", en: "Legal adviser to the Highland Federation of Evangelical Churches, acting in cases over church schools and church land"}
-      - {when: "2017", zh: "当选制宪会议代表（[[div_6py47w]]），参与起草宪法序言；同年加入由教会联合会政治委员会改组的[[pty_ndaaxe]]", en: "Elected to the constituent assembly for [[div_6py47w]] and helped draft the preamble; joined the [[pty_ndaaxe]] when the churches' political committee became a party that year"}
-      - {when: "2018.02–2020.11", zh: "[[cfl_ppt006]]期间应召入伍，任安博哈拉联邦陆军第 2 高原步兵师军法处预备役中尉", en: "Called up in the [[cfl_ppt006]]; reserve lieutenant in the legal office of the Ambohara Federal Army's 2nd Highland Infantry Division"}
-      - {when: "2021–2028", zh: "2021 年在补选中当选联邦议会议员（[[div_6py47w]]选区），2025 年起任联邦议会国防委员会主席", en: "Elected to the Federal Assembly for [[div_6py47w]] at a by-election in 2021; chair of its Defence Committee from 2025"}
-      - {when: "2028–2033", zh: "内政部长，主持组建边境城镇的安博哈拉国民警卫队后备中队", en: "Minister of the Interior; set up Ambohara National Guard reserve companies in the border towns"}
-      - {when: "2033–2043", zh: "[[pty_ndaaxe]]败选后重返联邦议会（[[div_6py47w]]选区），任该党议会党团主席", en: "Returned to the Federal Assembly for [[div_6py47w]] after the [[pty_ndaaxe]] lost power, and led its parliamentary group"}
-      - {when: "2040.05–今", kind: post, body: pty_ndaaxe, zh: "[[pty_ndaaxe]]主席，由全国党代会选出，2044 年、2048 年连任", en: "Chair of the [[pty_ndaaxe]], elected by the national party congress and re-elected in 2044 and 2048"}
-      - {when: "2043.06", zh: "在总统选举第二轮中当选联邦总统，辞去议员职务", en: "Won the second round of the presidential election and gave up his seat in the Assembly"}
-      - {when: "2043.07–今", kind: post, body: div_mj41d0, zh: "联邦总统；2048 年 6 月第二轮以 53.6% 对 46.4% 击败[[pty_qx8ded]]的[[per_nz3dkw]]，连任", en: "Federal President; re-elected in June 2048, beating [[per_nz3dkw]] of the [[pty_qx8ded]] by 53.6% to 46.4% in the second round"}
+      - {when: "1999–2005", kind: study, zh: "在[[div_6py47w]]读中学，采收季放学后回自家坡地摘咖啡", en: "Secondary school in [[div_6py47w]]; picked coffee on the family's slope after lessons in the harvest"}
+      - {when: "2005–2009", kind: study, body: bld_xvcvyy, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
+      - {when: "2010–2012", kind: study, abroad: country:US, zh: "在美国留学，获公共管理硕士学位", en: "Studied in the United States; Master of Public Administration"}
+      - {when: "2012–2017", kind: post, line: practice, zh: "高原福音派教会联合会法律顾问，代理教会学校和教会土地的诉讼", en: "Legal adviser to the Highland Federation of Evangelical Churches, acting in cases over church schools and church land"}
+      - {when: "2017", kind: event, body: div_mj41d0, zh: "在[[div_6py47w]]当选制宪会议代表，参与起草宪法序言", en: "Elected to the constituent assembly for [[div_6py47w]] and helped draft the preamble to the constitution"}
+      - {when: "2017", kind: event, body: pty_ndaaxe, zh: "教会联合会的政治委员会改组为[[pty_ndaaxe]]，他随之入党", en: "Joined the [[pty_ndaaxe]] when the churches' political committee became a party"}
+      - {when: "2018.02–2020.11", kind: post, step: level, line: support, tier: local, body: mil_przeg1, rank: 中尉, zh: "[[cfl_ppt006]]期间应召入伍，在安博哈拉联邦陆军第 2 高原步兵师军法处任预备役中尉", en: "Called up in the [[cfl_ppt006]]; reserve lieutenant in the legal office of the Ambohara Federal Army's 2nd Highland Infantry Division"}
+      - {when: "2021–2025", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "补选进入联邦议会，代表[[div_6py47w]]选区", en: "Entered the Federal Assembly for [[div_6py47w]] at a by-election"}
+      - {when: "2025–2028", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会国防委员会主席，仍是[[div_6py47w]]选区议员", en: "Chair of the Federal Assembly's Defence Committee, still sitting for [[div_6py47w]]"}
+      - {when: "2028–2033", kind: post, step: up, line: interior, tier: centre, body: div_mj41d0, zh: "内政部长，主持组建边境城镇的安博哈拉国民警卫队后备中队", en: "Minister of the Interior; set up Ambohara National Guard reserve companies in the border towns"}
+      - {when: "2033–2041", kind: post, step: level, line: assembly, tier: centre, body: div_mj41d0, zh: "[[pty_ndaaxe]]败选后回到联邦议会，任该党议会党团主席；[[div_6py47w]]的议席保留到 2043 年", en: "Back in the Federal Assembly after the [[pty_ndaaxe]] lost power, as leader of its parliamentary group; kept the seat for [[div_6py47w]] until 2043"}
+      - {when: "2040.05–今", kind: post, step: up, line: party, tier: centre, body: pty_ndaaxe, zh: "[[pty_ndaaxe]]主席，由全国党代会选出，2044 年、2048 年连任", en: "Chair of the [[pty_ndaaxe]], elected by the national party congress and re-elected in 2044 and 2048"}
+      - {when: "2043.06", kind: event, body: div_mj41d0, zh: "在总统选举第二轮中胜出，随后辞去议席", en: "Won the second round of the presidential election and then gave up his seat in the Assembly"}
+      - {when: "2043.07–今", kind: post, step: up, line: executive, tier: centre, body: div_mj41d0, zh: "联邦总统，每周一在[[bld_smgzc1]]主持内阁会议，会前领祷", en: "Federal President; chairs the cabinet at [[bld_smgzc1]] every Monday, opening it with prayer"}
+      - {when: "2048.06", kind: event, body: div_mj41d0, zh: "连任联邦总统，第二轮以 53.6% 对 46.4% 击败[[pty_qx8ded]]的[[per_nz3dkw]]", en: "Re-elected Federal President, beating [[per_nz3dkw]] of the [[pty_qx8ded]] by 53.6% to 46.4% in the second round"}
     party: {zh: "[[pty_ndaaxe]]（2017 年建党时入党）", en: "[[pty_ndaaxe]] (joined at its founding in 2017)"}
     member_of: [pty_ndaaxe]
     notes:
-      zh: "齐里·拉科托托基是家园党第三位当选联邦总统的党首。他在安卡瓦的咖啡园长大，读完法律后在美国学公共管理，回国替福音派教会打学校和土地官司，立国时作为制宪会议代表参与起草宪法序言。高原战争期间他在第 2 高原步兵师当预备役军法官。此后他当了近二十年联邦议员，2028 年至 2033 年任内政部长，家园党在野的十年里领导议会党团，2043 年当选总统，2048 年连任。他每周一在[[bld_smgzc1]]主持内阁会议，会前带领祷告，议会演说常引用《诗篇》；在战争问题上坚持「停火线以北不让一寸土地」。"
-      en: "Tsiry Rakototoky is the third leader of the Homeland Party to be elected Federal President. He grew up on the coffee farms of Ankava, read law and then public administration in the United States, and came home to fight school and land cases for the evangelical churches; at the founding he sat in the constituent assembly and helped draft the preamble to the constitution. In the Highland War he served as a reserve legal officer with the 2nd Highland Infantry Division. He then spent nearly twenty years in the Federal Assembly, was Minister of the Interior from 2028 to 2033, led the party's parliamentary group through its ten years in opposition, and was elected president in 2043 and re-elected in 2048. Every Monday he chairs the cabinet at [[bld_smgzc1]], opening with prayer, and he often quotes the Psalms in his speeches; on the war he holds that not an inch north of the ceasefire line will be yielded."
+      zh: "齐里·拉科托托基是家园党第三位当选联邦总统的党首。他在安卡瓦的咖啡园长大，读完法律后在美国学公共管理，回国替福音派教会打学校和土地官司，立国时作为制宪会议代表参与起草宪法序言。高原战争期间他在第 2 高原步兵师当预备役军法官。此后他当了近二十年联邦议员，2028 年至 2033 年任内政部长，家园党在野的十年里大半时间领导议会党团，2043 年当选总统，2048 年连任。他每周一在[[bld_smgzc1]]主持内阁会议，会前带领祷告，议会演说常引用《诗篇》；在战争问题上坚持「停火线以北不让一寸土地」。"
+      en: "Tsiry Rakototoky is the third leader of the Homeland Party to be elected Federal President. He grew up on the coffee farms of Ankava, read law and then public administration in the United States, and came home to fight school and land cases for the evangelical churches; at the founding he sat in the constituent assembly and helped draft the preamble to the constitution. In the Highland War he served as a reserve legal officer with the 2nd Highland Infantry Division. He then spent nearly twenty years in the Federal Assembly, was Minister of the Interior from 2028 to 2033, led the party's parliamentary group for most of its ten years in opposition, and was elected president in 2043 and re-elected in 2048. Every Monday he chairs the cabinet at [[bld_smgzc1]], opening with prayer, and he often quotes the Psalms in his speeches; on the war he holds that not an inch north of the ceasefire line will be yielded."
     honours:
       - {order: ord_f3c7zq, grade: grand_cross, years: [2043], note: {zh: "联邦总统当然获授", en: "ex officio as Federal President"}}
     look: "short grey hair, neat grey moustache, rimless glasses, stocky build, broad cheekbones"
@@ -55,20 +59,24 @@ cards:
       - {body: div_mj41d0, zh: "联邦议会议员（[[div_qnzksj]]第 3 选区）", en: "Member of the Federal Assembly for [[div_qnzksj]] 3rd constituency", since: "2038"}
     career:
       - {when: "1990.03", kind: born, zh: "生于[[div_qnzksj]]旧城的一个教师家庭，父亲教中学历史，母亲是小学教师", en: "Born in the old town of [[div_qnzksj]] into a teachers' family; her father taught history at a secondary school, her mother at a primary school"}
-      - {when: "2008–2013", kind: study, zh: "联合共和国国立大学（今安博哈拉大学）文学院历史系毕业，获文学学士学位，2015 年获教育学硕士学位", en: "Graduated in history from the Faculty of Arts of the National University of the United Republic (now the University of Ambohara); Bachelor of Arts; Master of Education in 2015"}
-      - {when: "2013–2025", zh: "[[div_qnzksj]]圣玛利亚天主教女子中学历史教师，2020 年起任教务主任", en: "History teacher at St Mary's Catholic Girls' School in [[div_qnzksj]]; director of studies from 2020"}
-      - {when: "2018", zh: "加入[[pty_qx8ded]]", en: "Joined the [[pty_qx8ded]]"}
-      - {when: "2025–2034", zh: "圣玛利亚天主教女子中学校长，2029 年起兼任首都天主教学校校长联合会主席", en: "Headmistress of St Mary's Catholic Girls' School; chair of the capital's Association of Catholic School Heads from 2029"}
-      - {when: "2034–2038", zh: "[[div_qnzksj]]市议会议员", en: "Member of the [[div_qnzksj]] city council"}
-      - {when: "2038–今", kind: post, body: div_mj41d0, zh: "联邦议会议员（[[div_qnzksj]]第 3 选区），2038 年至 2043 年任联邦议会教育委员会副主席", en: "Member of the Federal Assembly for [[div_qnzksj]] 3rd constituency; deputy chair of its Education Committee 2038–2043"}
-      - {when: "2043.03–今", kind: post, body: pty_qx8ded, zh: "由全体党员直接投票选为[[pty_qx8ded]]主席，2047 年连任", en: "Elected chair of the [[pty_qx8ded]] by a direct vote of all members; re-elected in 2047"}
-      - {when: "2043.07–今", kind: post, body: div_mj41d0, zh: "反对党领袖", en: "Leader of the Opposition"}
-      - {when: "2048.06", zh: "作为[[pty_qx8ded]]的候选人参加总统选举，第二轮以 46.4% 对 53.6% 负于[[per_x8yb87]]", en: "Stood for president for the [[pty_qx8ded]] and lost the second round to [[per_x8yb87]] by 46.4% to 53.6%"}
+      - {when: "2008–2013", kind: study, body: bld_xvcvyy, zh: "联合共和国国立大学（今安博哈拉大学）文学院历史系毕业，获文学学士学位", en: "Graduated in history from the Faculty of Arts of the National University of the United Republic (now the University of Ambohara); Bachelor of Arts"}
+      - {when: "2013–2020", kind: post, line: school, zh: "在[[div_qnzksj]]的圣玛利亚天主教女子中学教历史", en: "Taught history at St Mary's Catholic Girls' School in [[div_qnzksj]]"}
+      - {when: "2013–2015", kind: study, body: bld_xvcvyy, zh: "一边教书一边读教育学，取得硕士学位", en: "Read for a Master of Education while teaching"}
+      - {when: "2018", kind: event, body: pty_qx8ded, zh: "加入[[pty_qx8ded]]", en: "Joined the [[pty_qx8ded]]"}
+      - {when: "2020–2025", kind: post, step: up, line: school, zh: "圣玛利亚天主教女子中学教务主任，排课之外仍教两个班的历史", en: "Director of studies at St Mary's Catholic Girls' School; drew up the timetable and kept two history classes of her own"}
+      - {when: "2025–2034", kind: post, step: up, line: school, zh: "接任圣玛利亚天主教女子中学校长，任内接收了一批从北方停火线逃来的难民女孩", en: "Headmistress of St Mary's Catholic Girls' School, which in her time took in a group of refugee girls from across the northern ceasefire line"}
+      - {when: "2029–2034", kind: side, line: association, zh: "首都天主教学校校长联合会主席", en: "Chair of the capital's Association of Catholic School Heads"}
+      - {when: "2034–2038", kind: post, step: level, line: assembly, tier: local, body: div_qnzksj, zh: "离开学校，任[[div_qnzksj]]市议会议员，这是她第一个民选职务", en: "Left the school for a seat on the [[div_qnzksj]] city council, her first elected office"}
+      - {when: "2038–今", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会议员（[[div_qnzksj]]第 3 选区），头五年任教育委员会副主席", en: "Member of the Federal Assembly for [[div_qnzksj]] 3rd constituency; deputy chair of its Education Committee for the first five years"}
+      - {when: "2043.03–今", kind: post, step: up, line: party, tier: centre, body: pty_qx8ded, zh: "全体党员直接投票选她为[[pty_qx8ded]]主席", en: "Chair of the [[pty_qx8ded]], elected by a direct vote of all its members"}
+      - {when: "2043.07–今", kind: post, step: level, line: assembly, tier: centre, body: div_mj41d0, zh: "反对党领袖，发言不用讲稿，统计表格夹在《圣经》里带上讲台", en: "Leader of the Opposition; speaks without notes and takes her statistical tables to the rostrum tucked inside her Bible"}
+      - {when: "2047", kind: event, body: pty_qx8ded, zh: "再次由全体党员投票选为[[pty_qx8ded]]主席", en: "Re-elected chair of the [[pty_qx8ded]] by the members' vote"}
+      - {when: "2048.06", kind: defeated, zh: "代表[[pty_qx8ded]]竞选联邦总统，第二轮以 46.4% 对 53.6% 负于[[per_x8yb87]]", en: "Stood for Federal President for the [[pty_qx8ded]] and lost the second round to [[per_x8yb87]] by 46.4% to 53.6%"}
     party: {zh: "[[pty_qx8ded]]（2018 年入党）", en: "[[pty_qx8ded]] (joined 2018)"}
     member_of: [pty_qx8ded]
     notes:
-      zh: "克里斯蒂亚娜·安德里安博拉韦洛是联邦政坛少有的女性党首。她出身于首都一个教师家庭，在圣玛利亚天主教女子中学教了十二年历史，又当了九年校长，任内学校接收了一批从北方停火线逃来的难民女孩。她从市议会进入联邦议会，2043 年由全体党员直接投票选为党首，同年起任反对党领袖。2048 年总统选举她进入第二轮，以 46.4% 对 53.6% 输给拉沃哈西。她主张在维持停火的前提下开放家庭团聚的通道，最低工资与物价挂钩；在反对堕胎和同性婚姻上与家园党一致。她在议会发言不用讲稿，常把统计表格夹在《圣经》里带上讲台。"
-      en: "Kristiana Andriambolavelo is one of the few women to lead a party in federal politics. She grew up in a teachers' family in the capital, taught history for twelve years at St Mary's Catholic Girls' School and was its headmistress for nine, during which the school took in a group of refugee girls who had fled across the northern ceasefire line. She went from the city council to the Federal Assembly, was elected party leader by a direct vote of all members in 2043 and has been Leader of the Opposition since that year. In the 2048 presidential election she reached the second round and lost to Ravohasy by 46.4% to 53.6%. She wants a crossing opened for divided families while the ceasefire holds and a minimum wage tied to prices, and she stands with the Homeland Party against abortion and same-sex marriage. She speaks in the Assembly without notes, and often carries her statistical tables to the rostrum tucked inside her Bible."
+      zh: "克里斯蒂亚娜·安德里安博拉韦洛是联邦政坛少有的女性党首。她出身于首都一个教师家庭，在圣玛利亚天主教女子中学教了十二年历史，又当了九年校长，任内学校接收了一批从北方停火线逃来的难民女孩。她从市议会进入联邦议会，2043 年由全体党员直接投票选为党首，同年起任反对党领袖。2048 年总统选举她进入第二轮，以 46.4% 对 53.6% 输给拉科托托基。她主张在维持停火的前提下开放家庭团聚的通道，最低工资与物价挂钩；在反对堕胎和同性婚姻上与家园党一致。她在议会发言不用讲稿，常把统计表格夹在《圣经》里带上讲台。"
+      en: "Kristiana Andriambolavelo is one of the few women to lead a party in federal politics. She grew up in a teachers' family in the capital, taught history for twelve years at St Mary's Catholic Girls' School and was its headmistress for nine, during which the school took in a group of refugee girls who had fled across the northern ceasefire line. She went from the city council to the Federal Assembly, was elected party leader by a direct vote of all members in 2043 and has been Leader of the Opposition since that year. In the 2048 presidential election she reached the second round and lost to Rakototoky by 46.4% to 53.6%. She wants a crossing opened for divided families while the ceasefire holds and a minimum wage tied to prices, and she stands with the Homeland Party against abortion and same-sex marriage. She speaks in the Assembly without notes, and often carries her statistical tables to the rostrum tucked inside her Bible."
     honours:
       - {order: ord_4qh718, years: [2032], note: {zh: "表彰教育工作", en: "for services to education"}}
     look: "shoulder-length wavy black hair streaked with grey, oval glasses, slim, small gold cross pendant"
@@ -86,15 +94,19 @@ cards:
       - {body: div_mj41d0, zh: "联邦议会议员（[[div_cwevsp]]第 1 选区）", en: "Member of the Federal Assembly for [[div_cwevsp]] 1st constituency", since: "2023"}
     career:
       - {when: "1982.11", kind: born, zh: "生于[[div_cwevsp]]老港的卡西里人街区，父亲经营一家船具店", en: "Born in the Kasiri quarter of the old harbour at [[div_cwevsp]]; his father kept a ship chandler's shop"}
+      - {when: "1995–2001", kind: study, zh: "在[[div_cwevsp]]读中学，星期六替父亲看船具店的柜台", en: "Secondary school in [[div_cwevsp]]; minded the counter of his father's shop on Saturdays"}
       - {when: "2001–2006", kind: study, zh: "联合共和国海事学院（[[div_cwevsp]]）轮机工程专业毕业，获工学学士学位", en: "Graduated in marine engineering from the Maritime College of the United Republic at [[div_cwevsp]]; Bachelor of Engineering"}
-      - {when: "2006–2014", zh: "[[div_cwevsp]]船厂轮机工程师，2011 年起任修船车间主任", en: "Marine engineer at the [[div_cwevsp]] shipyard; head of the ship-repair shop from 2011"}
-      - {when: "2014–2023", zh: "创办沙巴尼船舶代理公司，任总经理；[[cfl_ppt006]]期间公司承担经[[div_cwevsp]]港进口军需物资的代理", en: "Founded the Hassani Shipping Agency and ran it; in the [[cfl_ppt006]] the firm handled military supplies imported through [[div_cwevsp]]"}
-      - {when: "2018", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2018–2023", zh: "[[div_cwevsp]]市议会议员，任港口与航运委员会主席", en: "Member of the [[div_cwevsp]] city council and chair of its Port and Shipping Committee"}
-      - {when: "2023–2028", zh: "联邦议会议员（[[div_cwevsp]]第 1 选区）", en: "Member of the Federal Assembly for [[div_cwevsp]] 1st constituency"}
-      - {when: "2028–2033", zh: "交通部长，主持瓦凡博港集装箱码头的扩建", en: "Minister of Transport; oversaw the enlargement of the container terminal at Vavambo"}
-      - {when: "2033–2043", zh: "再次当选联邦议会议员（[[div_cwevsp]]第 1 选区），2038 年起任联邦议会预算委员会副主席", en: "Returned to the Federal Assembly for [[div_cwevsp]] 1st constituency; deputy chair of its Budget Committee from 2038"}
-      - {when: "2043.07–今", kind: post, body: div_mj41d0, zh: "联邦议会议长，2048 年连任", en: "Speaker of the Federal Assembly; re-elected in 2048"}
+      - {when: "2006–2011", kind: post, line: state_enterprise, body: poi_4rcegn, zh: "[[div_cwevsp]]船厂轮机工程师，给进坞的货船拆检主机", en: "Marine engineer at the [[div_cwevsp]] shipyard, stripping and checking the main engines of cargo ships in dock"}
+      - {when: "2011–2014", kind: post, step: up, line: state_enterprise, body: poi_4rcegn, zh: "升任[[div_cwevsp]]船厂修船车间主任", en: "Head of the ship-repair shop at the [[div_cwevsp]] shipyard"}
+      - {when: "2014–2023", kind: post, step: level, line: business, zh: "自己开了一家船舶代理公司；[[cfl_ppt006]]期间替联邦代理经[[div_cwevsp]]港进口的军需物资", en: "Set up a shipping agency of his own; in the [[cfl_ppt006]] it handled the military supplies the federation imported through [[div_cwevsp]]"}
+      - {when: "2018", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
+      - {when: "2018–2023", kind: side, line: assembly, body: div_cwevsp, zh: "[[div_cwevsp]]市议会议员，任港口与航运委员会主席", en: "Member of the [[div_cwevsp]] city council and chair of its Port and Shipping Committee"}
+      - {when: "2023–今", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会议员（[[div_cwevsp]]第 1 选区），当选后不再经营公司", en: "Member of the Federal Assembly for [[div_cwevsp]] 1st constituency; gave up running the agency on his election"}
+      - {when: "2028–2033", kind: post, step: up, line: works, tier: centre, body: div_mj41d0, zh: "交通部长，主持[[poi_7gzc5w]]集装箱码头的扩建", en: "Minister of Transport; oversaw the enlargement of the container terminal at the [[poi_7gzc5w]]"}
+      - {when: "2033", kind: event, body: div_mj41d0, zh: "[[pty_ndaaxe]]败选，他交出交通部，此后五年只是一名反对党议员", en: "Handed over the ministry when the [[pty_ndaaxe]] lost power, and for five years was simply an opposition member"}
+      - {when: "2038–2043", kind: post, step: down, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会预算委员会副主席，家园党当时仍在野", en: "Deputy chair of the Federal Assembly's Budget Committee, with the Homeland Party still in opposition"}
+      - {when: "2043.07–今", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会议长，会议开始前请各教派的牧师轮流领祷，有一次请了天主教神父，党内为此争论", en: "Speaker of the Federal Assembly; has ministers of the churches open sittings with prayer in turn, and once asked a Catholic priest, which caused argument in his party"}
+      - {when: "2048", kind: event, body: div_mj41d0, zh: "再次当选联邦议会议长", en: "Re-elected Speaker of the Federal Assembly"}
     party: {zh: "[[pty_ndaaxe]]（2018 年入党）", en: "[[pty_ndaaxe]] (joined 2018)"}
     member_of: [pty_ndaaxe]
     notes:
@@ -114,15 +126,17 @@ cards:
       - {body: div_mj41d0, zh: "外交部长", en: "Minister of Foreign Affairs", since: "2048.07"}
     career:
       - {when: "1995.06", kind: born, zh: "生于[[div_bhwdjs]]，父亲是岛上信号站的报务员，母亲是护士", en: "Born on [[div_bhwdjs]]; her father was a wireless operator at the island's signal station, her mother a nurse"}
-      - {when: "2013–2017", kind: study, zh: "安博哈拉大学法学院国际法专业毕业，获法学学士学位", en: "Graduated in international law from the University of Ambohara Law School; Bachelor of Laws"}
-      - {when: "2018–2020", kind: study, zh: "在美国留学，获国际关系硕士学位", en: "Studied in the United States; Master of International Relations"}
-      - {when: "2020–2025", zh: "外交部北美司三等秘书、二等秘书", en: "Third and then Second Secretary in the North America Department of the Ministry of Foreign Affairs"}
-      - {when: "2025–2029", zh: "联邦驻美国大使馆一等秘书，负责军事援助事务", en: "First Secretary at the federation's embassy in the United States, in charge of military aid"}
-      - {when: "2029–2033", zh: "外交部圣约同盟事务司副司长", en: "Deputy Director of the Covenant League Department, Ministry of Foreign Affairs"}
-      - {when: "2033–2038", zh: "离开外交部，任安博哈拉圣约大学国际关系学院副教授", en: "Left the foreign service to become associate professor at the School of International Relations, Ambohara Covenant University"}
-      - {when: "2036", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2038–2048", zh: "联邦议会议员（[[pty_ndaaxe]]全国名单），2043 年起任联邦议会外交与国防委员会主席", en: "Member of the Federal Assembly on the [[pty_ndaaxe]] national list; chair of its Foreign Affairs and Defence Committee from 2043"}
-      - {when: "2048.07–今", kind: post, body: div_mj41d0, zh: "外交部长，辞去议员职务", en: "Minister of Foreign Affairs, giving up her seat in the Assembly"}
+      - {when: "2013–2017", kind: study, body: bld_xvcvyy, zh: "安博哈拉大学法学院国际法专业毕业，获法学学士学位", en: "Graduated in international law from the University of Ambohara Law School; Bachelor of Laws"}
+      - {when: "2018–2020", kind: study, abroad: country:US, zh: "在美国留学，获国际关系硕士学位", en: "Studied in the United States; Master of International Relations"}
+      - {when: "2020–2025", kind: post, line: foreign, tier: centre, body: div_mj41d0, zh: "进外交部，在北美司先后任三等秘书和二等秘书", en: "Joined the Ministry of Foreign Affairs; Third and then Second Secretary in its North America Department"}
+      - {when: "2025–2029", kind: post, step: up, line: foreign, abroad: country:US, body: div_mj41d0, zh: "任联邦驻美国大使馆一等秘书，经办对联邦的军事援助", en: "First Secretary at the federation's embassy in the United States, handling military aid to the federation"}
+      - {when: "2029–2033", kind: post, step: up, line: foreign, tier: centre, body: div_mj41d0, zh: "外交部圣约同盟事务司副司长，主管与各盟国的往来", en: "Deputy Director of the Covenant League Department, Ministry of Foreign Affairs, in charge of dealings with the allies"}
+      - {when: "2033", kind: resigned, zh: "[[pty_ndaaxe]]下野后离开外交部，去大学教书", en: "Left the foreign service for a teaching post after the [[pty_ndaaxe]] lost power"}
+      - {when: "2033–2038", kind: post, step: level, line: academia, zh: "安博哈拉圣约大学国际关系学院副教授", en: "Associate professor at the School of International Relations, Ambohara Covenant University"}
+      - {when: "2036", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]，当时该党仍在野", en: "Joined the [[pty_ndaaxe]], then still in opposition"}
+      - {when: "2038–2043", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会议员，由[[pty_ndaaxe]]全国名单选出", en: "Member of the Federal Assembly, elected on the [[pty_ndaaxe]] national list"}
+      - {when: "2043–2048", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会外交与国防委员会主席", en: "Chair of the Federal Assembly's Foreign Affairs and Defence Committee"}
+      - {when: "2048.07–今", kind: post, step: up, line: foreign, tier: centre, body: div_mj41d0, zh: "外交部长，就任时辞去议席；代表联邦出席[[div_7t7xz6]]的停火联合监督会议", en: "Minister of Foreign Affairs, giving up her seat on appointment; represents the federation at the joint ceasefire monitoring meetings in the [[div_7t7xz6]]"}
     party: {zh: "[[pty_ndaaxe]]（2036 年入党）", en: "[[pty_ndaaxe]] (joined 2036)"}
     member_of: [pty_ndaaxe]
     notes:
@@ -142,14 +156,16 @@ cards:
       - {body: div_mj41d0, zh: "联邦财政部长", en: "Federal Minister of Finance", since: "2046.03"}
     career:
       - {when: "1993.02", kind: born, zh: "生于[[div_qnzksj]]，父亲是铁路局的会计，母亲在教会书店工作", en: "Born in [[div_qnzksj]]; his father was an accountant with the railway administration, his mother worked in a church bookshop"}
-      - {when: "2011–2015", kind: study, zh: "联合共和国国立大学（今安博哈拉大学）经济学院毕业，获经济学学士学位", en: "Graduated from the Faculty of Economics of the National University of the United Republic (now the University of Ambohara); Bachelor of Economics"}
-      - {when: "2017–2022", zh: "在美国留学，获经济学博士学位，论文研究战时小国的外债", en: "Studied in the United States; PhD in economics, with a thesis on the foreign debt of small states at war"}
-      - {when: "2022–2030", zh: "联邦银行研究局经济学家，2027 年起任研究局副局长", en: "Economist in the Research Department of the Federal Bank; deputy head of the department from 2027"}
-      - {when: "2030–2033", zh: "联邦财政部预算司司长", en: "Director of the Budget Department, Federal Ministry of Finance"}
-      - {when: "2033–2043", zh: "安博哈拉圣约大学经济学教授，2038 年起兼任家庭与信仰研究所首席经济学家", en: "Professor of economics at Ambohara Covenant University; chief economist of the Institute for Family and Faith from 2038"}
-      - {when: "2034", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2043.07–2046.03", zh: "联邦财政部常务副部长，主管预算和军费", en: "Permanent Deputy Minister at the Federal Ministry of Finance, in charge of the budget and defence spending"}
-      - {when: "2046.03–今", kind: post, body: div_mj41d0, zh: "联邦财政部长，2048 年留任", en: "Federal Minister of Finance; kept on in 2048"}
+      - {when: "2011–2015", kind: study, body: bld_xvcvyy, zh: "联合共和国国立大学（今安博哈拉大学）经济学院毕业，获经济学学士学位", en: "Graduated from the Faculty of Economics of the National University of the United Republic (now the University of Ambohara); Bachelor of Economics"}
+      - {when: "2017–2022", kind: study, abroad: country:US, zh: "在美国读经济学博士，论文研究战时小国的外债", en: "Doctorate in economics in the United States, with a thesis on the foreign debt of small states at war"}
+      - {when: "2022–2027", kind: post, line: finance, tier: centre, body: div_mj41d0, zh: "回国进联邦银行，在研究局任经济学家", en: "Came home to the Federal Bank as an economist in its Research Department"}
+      - {when: "2027–2030", kind: post, step: up, line: finance, tier: centre, body: div_mj41d0, zh: "联邦银行研究局副局长", en: "Deputy head of the Research Department of the Federal Bank"}
+      - {when: "2030–2033", kind: post, step: up, line: finance, tier: centre, body: div_mj41d0, zh: "调到联邦财政部任预算司司长，编制了三年的联邦预算", en: "Moved to the Federal Ministry of Finance as Director of the Budget Department and drew up three federal budgets"}
+      - {when: "2033–2043", kind: post, step: level, line: academia, zh: "安博哈拉圣约大学经济学教授，[[pty_ndaaxe]]在野的十年都在教书", en: "Professor of economics at Ambohara Covenant University, teaching through the ten years the [[pty_ndaaxe]] was out of power"}
+      - {when: "2034", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
+      - {when: "2038–2043", kind: side, line: association, zh: "家庭与信仰研究所首席经济学家，设计按子女人数递增的家庭补贴", en: "Chief economist of the Institute for Family and Faith, where he designed the family allowance that rises with each child"}
+      - {when: "2043.07–2046.03", kind: post, step: up, line: finance, tier: centre, body: div_mj41d0, zh: "回到联邦财政部任常务副部长，主管预算和军费", en: "Back at the Federal Ministry of Finance as permanent deputy minister, in charge of the budget and defence spending"}
+      - {when: "2046.03–今", kind: post, step: up, line: finance, tier: centre, body: div_mj41d0, zh: "联邦财政部长，前任因病辞职后接任，2048 年留任", en: "Federal Minister of Finance, succeeding a minister who resigned through illness; kept on in 2048"}
     party: {zh: "[[pty_ndaaxe]]（2034 年入党）", en: "[[pty_ndaaxe]] (joined 2034)"}
     member_of: [pty_ndaaxe]
     notes:
@@ -169,14 +185,18 @@ cards:
       - {body: div_mj41d0, zh: "司法部长", en: "Minister of Justice", since: "2043.07"}
     career:
       - {when: "1987.09", kind: born, zh: "生于[[div_wzx2kn]]安博河谷的一个稻农家庭，父亲是村里福音派教会的长老", en: "Born into a rice-farming family in the Ambo valley at [[div_wzx2kn]]; his father was an elder of the village evangelical church"}
-      - {when: "2006–2011", kind: study, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
-      - {when: "2011–2017", zh: "[[div_qnzksj]]一家律师事务所的实习律师、执业律师", en: "Trainee and then practising lawyer at a law firm in [[div_qnzksj]]"}
-      - {when: "2017–2043", zh: "创办拉科通德拉贝律师事务所，专办家事和土地案件", en: "Founded the Rakoto law firm, specialising in family and land cases"}
-      - {when: "2019", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2023–2033", zh: "[[org_5qnr74]]法律顾问，在联邦最高法院代理教会学校拨款案", en: "Legal adviser to the [[org_5qnr74]], arguing the church-school funding cases before the Federal Supreme Court"}
-      - {when: "2032–2036", zh: "安博哈拉律师公会会长", en: "President of the Ambohara Bar Association"}
-      - {when: "2034–2043", zh: "[[pty_ndaaxe]]品格委员会委员，审查党的候选人名单", en: "Member of the [[pty_ndaaxe]] Character Committee, vetting the party's lists of candidates"}
-      - {when: "2043.07–今", kind: post, body: div_mj41d0, zh: "司法部长，2048 年留任", en: "Minister of Justice; kept on in 2048"}
+      - {when: "1994–2000", kind: study, zh: "在安博河谷的村小学读书", en: "Village primary school in the Ambo valley"}
+      - {when: "2000–2006", kind: study, zh: "在[[div_wzx2kn]]城里寄宿读中学，插秧时回河谷下田", en: "Boarded at a secondary school in the town of [[div_wzx2kn]], going home to the valley for the planting"}
+      - {when: "2006–2011", kind: study, body: bld_xvcvyy, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
+      - {when: "2011–2013", kind: post, line: practice, zh: "在[[div_qnzksj]]一家律师事务所当实习律师", en: "Trainee lawyer at a law firm in [[div_qnzksj]]"}
+      - {when: "2013–2017", kind: post, step: up, line: practice, zh: "取得执业资格，留在同一家律师事务所", en: "Qualified and stayed with the same firm as a practising lawyer"}
+      - {when: "2017–2043", kind: post, step: level, line: practice, zh: "在[[div_qnzksj]]自己开业，只接家事和土地案件，一直做到入阁", en: "Opened his own firm in [[div_qnzksj]], taking only family and land cases, and ran it until he joined the cabinet"}
+      - {when: "2019", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
+      - {when: "2023–2033", kind: side, line: practice, body: org_5qnr74, zh: "[[org_5qnr74]]法律顾问，在[[bld_wah45h]]打赢教会学校与公立学校同等拨款的官司", en: "Legal adviser to the [[org_5qnr74]]; won at the [[bld_wah45h]] the case that gave church schools the same funding as state schools"}
+      - {when: "2032–2036", kind: side, line: association, zh: "安博哈拉律师公会会长", en: "President of the Ambohara Bar Association"}
+      - {when: "2034–2043", kind: side, line: party, body: pty_ndaaxe, zh: "[[pty_ndaaxe]]品格委员会委员，审查党的候选人名单", en: "Member of the [[pty_ndaaxe]] Character Committee, vetting the party's lists of candidates"}
+      - {when: "2043.07–今", kind: post, step: up, line: interior, tier: centre, body: div_mj41d0, zh: "司法部长，推动修改婚姻法，离婚前须先经教会调解", en: "Minister of Justice; took through the change to the marriage law that requires church mediation before a divorce"}
+      - {when: "2048.07", kind: event, body: div_mj41d0, zh: "总统连任后改组内阁，他留任司法部长", en: "Kept the justice ministry when the cabinet was re-formed after the president's re-election"}
     party: {zh: "[[pty_ndaaxe]]（2019 年入党）", en: "[[pty_ndaaxe]] (joined 2019)"}
     member_of: [pty_ndaaxe]
     faction: {zh: "讲坛派", en: "Pulpit Wing"}
@@ -199,16 +219,19 @@ cards:
     career:
       - {when: "1984.01", kind: born, zh: "生于[[div_z0k237]]的一个林场工人家庭", en: "Born into a forestry worker's family at [[div_z0k237]]"}
       - {when: "2002–2006", kind: study, zh: "联合共和国陆军军官学校毕业", en: "Graduated from the Army Officers' School of the United Republic"}
-      - {when: "2006–2017", zh: "联合共和国陆军高原步兵团排长、连长，至上尉", en: "Platoon and then company commander in a highland infantry regiment of the United Republic's army, rising to captain"}
-      - {when: "2017.06–2020.11", zh: "转入安博哈拉联邦陆军；[[cfl_ppt006]]（2018 年 2 月至 2020 年 11 月）中任联邦陆军第 2 高原步兵师第 4 步兵旅第 2 步兵营营长，在高原北缘作战，2019 年晋升少校", en: "Joined the Ambohara Federal Army; in the [[cfl_ppt006]] (February 2018 to November 2020) commanded the 2nd Infantry Battalion, 4th Infantry Brigade, 2nd Highland Infantry Division, fighting on the northern edge of the plateau; major in 2019"}
-      - {when: "2022–2023", zh: "在美国陆军指挥与参谋学院进修", en: "Course at the US Army Command and General Staff College"}
-      - {when: "2023–2027", zh: "安博哈拉联邦陆军第 2 装甲旅参谋长、副旅长，至上校", en: "Chief of staff and then deputy commander of the Ambohara Federal Army's 2nd Armoured Brigade, rising to colonel"}
-      - {when: "2027–2031", zh: "安博哈拉联邦陆军第 11 机械化旅旅长，2029 年晋升准将", en: "Commander of the Ambohara Federal Army's 11th Mechanised Brigade; brigadier general in 2029"}
-      - {when: "2031–2036", zh: "安博哈拉联邦陆军第 2 高原步兵师师长，驻守停火线，2033 年晋升少将", en: "Commander of the Ambohara Federal Army's 2nd Highland Infantry Division on the ceasefire line; major general in 2033"}
-      - {when: "2036–2040", zh: "安博哈拉联邦陆军司令，2037 年晋升中将", en: "Commander of the Ambohara Federal Army; lieutenant general in 2037"}
-      - {when: "2040–2044", zh: "联邦武装部队副总参谋长", en: "Deputy Chief of the General Staff of the Federal Armed Forces"}
-      - {when: "2044.06", zh: "退役，同年加入[[pty_ndaaxe]]", en: "Retired, and joined the [[pty_ndaaxe]] that year"}
-      - {when: "2045.01–今", kind: post, body: div_mj41d0, zh: "国防部长，2048 年留任", en: "Minister of Defence; kept on in 2048"}
+      - {when: "2006–2011", kind: post, line: command, tier: local, rank: 少尉, zh: "联合共和国陆军高原步兵团排长", en: "Platoon leader in a highland infantry regiment of the United Republic's army"}
+      - {when: "2011–2017", kind: post, step: up, line: command, tier: local, rank: 上尉, zh: "在同一个高原步兵团任连长，[[cfl_j7k475]]时仍是上尉", en: "Company commander in the same highland infantry regiment, and still a captain at the [[cfl_j7k475]]"}
+      - {when: "2017.06", kind: event, body: mil_d37ky3, zh: "带着自己的连队转入安博哈拉联邦陆军", en: "Brought his company over to the Ambohara Federal Army"}
+      - {when: "2017.06–2020.11", kind: post, step: up, line: command, tier: local, body: mil_przeg1, rank: 少校, zh: "安博哈拉联邦陆军第 2 高原步兵师第 4 步兵旅第 2 步兵营营长，[[cfl_ppt006]]中在高原北缘作战，营里过半的军官阵亡或负伤；2019 年晋升少校", en: "Commander of the 2nd Infantry Battalion, 4th Infantry Brigade, 2nd Highland Infantry Division, Ambohara Federal Army; fought on the northern edge of the plateau in the [[cfl_ppt006]], in which more than half the battalion's officers were killed or wounded; major in 2019"}
+      - {when: "2022–2023", kind: study, abroad: country:US, zh: "在美国陆军指挥与参谋学院进修", en: "Course at the US Army Command and General Staff College"}
+      - {when: "2023–2027", kind: post, step: up, line: command, tier: local, body: mil_gb16qm, rank: 上校, zh: "安博哈拉联邦陆军第 2 装甲旅参谋长，后任副旅长，晋升上校", en: "Chief of staff and then deputy commander of the Ambohara Federal Army's 2nd Armoured Brigade; promoted colonel"}
+      - {when: "2027–2031", kind: post, step: up, line: command, tier: local, body: mil_nvt7z2, rank: 准将, zh: "安博哈拉联邦陆军第 11 机械化旅旅长，2029 年晋升准将", en: "Commander of the Ambohara Federal Army's 11th Mechanised Brigade; brigadier general in 2029"}
+      - {when: "2031–2036", kind: post, step: up, line: command, tier: local, body: mil_przeg1, rank: 少将, zh: "安博哈拉联邦陆军第 2 高原步兵师师长，驻守停火线，2033 年晋升少将", en: "Commander of the Ambohara Federal Army's 2nd Highland Infantry Division on the ceasefire line; major general in 2033"}
+      - {when: "2036–2040", kind: post, step: up, line: command, tier: centre, body: mil_d37ky3, rank: 中将, zh: "安博哈拉联邦陆军司令，2037 年晋升中将", en: "Commander of the Ambohara Federal Army; lieutenant general in 2037"}
+      - {when: "2040–2044", kind: post, step: level, line: command, tier: centre, body: mil_msq3fx, zh: "联邦武装部队两名副总参谋长之一，分管地面部队", en: "One of two Deputy Chiefs of the General Staff of the Federal Armed Forces, for land forces"}
+      - {when: "2044.06–2045.01", kind: retired, zh: "以中将军衔退役，次年初又被召入内阁", en: "Retired as a lieutenant general; called into the cabinet early the next year"}
+      - {when: "2044", kind: event, body: pty_ndaaxe, zh: "退役后加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]] after retiring"}
+      - {when: "2045.01–今", kind: post, step: up, line: executive, tier: centre, body: div_mj41d0, zh: "国防部长，主持向美国采购防空导弹，反对缩减预备役，2048 年留任", en: "Minister of Defence; has overseen the purchase of air-defence missiles from the United States and opposes cuts to the reserve; kept on in 2048"}
     party: {zh: "[[pty_ndaaxe]]（2044 年退役后入党）", en: "[[pty_ndaaxe]] (joined 2044 after retiring)"}
     member_of: [pty_ndaaxe]
     faction: {zh: "前线派", en: "Frontline Wing"}
@@ -234,13 +257,14 @@ cards:
     career:
       - {when: "1992.12", kind: born, zh: "生于[[div_7kqjx0]]，父亲是高原南部一座福音派教会的牧师", en: "Born at [[div_7kqjx0]]; her father was pastor of an evangelical church in the southern highlands"}
       - {when: "2010–2014", kind: study, zh: "高原福音派神学院教育系毕业，获神学与教育学士学位", en: "Graduated from the education department of the Highland Evangelical Seminary, bachelor of theology and education"}
-      - {when: "2014–2016", kind: study, zh: "在美国留学，获教育学硕士学位", en: "Studied in the United States; Master of Education"}
-      - {when: "2016–2027", zh: "[[div_7kqjx0]]福音派中学英语教师，2022 年起任副校长", en: "English teacher at the Evangelical Secondary School of [[div_7kqjx0]]; deputy head from 2022"}
-      - {when: "2020", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2027–2036", zh: "[[div_7kqjx0]]福音派中学校长，学校开设寄宿部接收从伊索卡山区逃出的少年", en: "Head of the Evangelical Secondary School of [[div_7kqjx0]], where she opened a boarding house for children who had fled the Isoka hills"}
-      - {when: "2036–2043", zh: "[[org_5qnr74]]教育委员会秘书长", en: "Secretary-general of the Education Committee of the [[org_5qnr74]]"}
-      - {when: "2040–2043", zh: "家园妇女祈祷会副会长", en: "Vice-president of the Homeland Women's Prayer Fellowship"}
-      - {when: "2043.07–今", kind: post, body: div_mj41d0, zh: "教育与家庭部长，2048 年留任", en: "Minister of Education and the Family; kept on in 2048"}
+      - {when: "2014–2016", kind: study, abroad: country:US, zh: "在美国留学，获教育学硕士学位", en: "Studied in the United States; Master of Education"}
+      - {when: "2016–2022", kind: post, line: school, zh: "回到家乡，在[[div_7kqjx0]]福音派中学教英语", en: "Came home to teach English at the Evangelical Secondary School of [[div_7kqjx0]]"}
+      - {when: "2020", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
+      - {when: "2022–2027", kind: post, step: up, line: school, zh: "[[div_7kqjx0]]福音派中学副校长", en: "Deputy head of the Evangelical Secondary School of [[div_7kqjx0]]"}
+      - {when: "2027–2036", kind: post, step: up, line: school, zh: "任[[div_7kqjx0]]福音派中学校长，开设寄宿部，先后收留两百多名从伊索卡山区逃出的少年", en: "Head of the Evangelical Secondary School of [[div_7kqjx0]]; opened a boarding house that took in more than two hundred children who had fled the Isoka hills"}
+      - {when: "2036–2043", kind: post, step: up, line: association, body: org_5qnr74, zh: "[[org_5qnr74]]教育委员会秘书长，管教会学校的课程和拨款", en: "Secretary-general of the Education Committee of the [[org_5qnr74]], in charge of the church schools' curriculum and funding"}
+      - {when: "2040–2043", kind: side, line: association, zh: "家园妇女祈祷会副会长", en: "Vice-president of the Homeland Women's Prayer Fellowship"}
+      - {when: "2043.07–今", kind: post, step: up, line: social, tier: centre, body: div_mj41d0, zh: "教育与家庭部长，把公立学校的圣经课从每周一节加到两节；2048 年留任", en: "Minister of Education and the Family; raised Bible classes in state schools from one lesson a week to two; kept on in 2048"}
     party: {zh: "[[pty_ndaaxe]]（2020 年入党）", en: "[[pty_ndaaxe]] (joined 2020)"}
     member_of: [pty_ndaaxe]
     faction: {zh: "讲坛派", en: "Pulpit Wing"}
@@ -263,18 +287,22 @@ cards:
       - {body: div_mj41d0, zh: "交通部长", en: "Minister of Transport", since: "2048.07"}
     career:
       - {when: "1998.04", kind: born, zh: "生于[[div_gjh4td]]，父亲是港区火车站的站长", en: "Born at [[div_gjh4td]]; his father was stationmaster at the harbour station"}
-      - {when: "2016–2017", zh: "安博哈拉联邦陆军义务兵役，在铁道工程营服役", en: "National service with a railway engineer battalion of the Ambohara Federal Army"}
-      - {when: "2017–2022", kind: study, zh: "安博哈拉大学工学院土木工程专业毕业，获工学学士学位", en: "Graduated in civil engineering from the Faculty of Engineering, University of Ambohara; Bachelor of Engineering"}
-      - {when: "2022–2030", zh: "瓦塔铁路公司工务工程师，2027 年起任[[div_gjh4td]]工务段段长，负责断崖段的塌方抢修", en: "Permanent-way engineer with the Vavambo–Tamata Railway; head of the [[div_gjh4td]] maintenance district from 2027, in charge of clearing landslides on the escarpment section"}
-      - {when: "2023", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2030–2038", zh: "[[div_gjh4td]]市议会议员，2034 年起任市议会交通委员会主席", en: "Member of the [[div_gjh4td]] city council; chair of its Transport Committee from 2034"}
-      - {when: "2038–2048", zh: "联邦议会议员（[[div_gjh4td]]第 2 选区），2043 年起任联邦议会交通与基础设施委员会主席", en: "Member of the Federal Assembly for [[div_gjh4td]] 2nd constituency; chair of its Transport and Infrastructure Committee from 2043"}
-      - {when: "2048.07–今", kind: post, body: div_mj41d0, zh: "交通部长，辞去议员职务", en: "Minister of Transport, giving up his seat in the Assembly"}
+      - {when: "2016–2017", kind: early, line: service, zh: "服义务兵役，在铁道工程营抬枕木、铺道砟，服役期间联合共和国解体", en: "National service in a railway engineer battalion, laying sleepers and ballast; the United Republic broke up before he was discharged"}
+      - {when: "2017–2022", kind: study, body: bld_xvcvyy, zh: "安博哈拉大学工学院土木工程专业毕业，获工学学士学位", en: "Graduated in civil engineering from the Faculty of Engineering, University of Ambohara; Bachelor of Engineering"}
+      - {when: "2022–2027", kind: post, line: business, body: org_42jt76, zh: "[[org_42jt76]]工务工程师，雨季常在法拉纳断崖的塌方现场一连住上几天", en: "Permanent-way engineer with the [[org_42jt76]], often camped for days beside landslides on the Farana escarpment in the rains"}
+      - {when: "2023", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
+      - {when: "2027–2030", kind: post, step: up, line: business, body: org_42jt76, zh: "[[org_42jt76]][[div_gjh4td]]工务段段长，负责断崖段的抢修", en: "Head of the [[org_42jt76]]'s [[div_gjh4td]] maintenance district, in charge of emergency repairs on the escarpment section"}
+      - {when: "2030–2034", kind: post, step: level, line: assembly, tier: local, body: div_gjh4td, zh: "[[div_gjh4td]]市议会议员，是天主教城市里少见的家园党人", en: "Member of the [[div_gjh4td]] city council, a rare Homeland man in a Catholic city"}
+      - {when: "2033", kind: defeated, zh: "竞选联邦议会[[div_gjh4td]]第 2 选区，输给[[pty_qx8ded]]的候选人，留在市议会", en: "Stood for the Federal Assembly in [[div_gjh4td]] 2nd constituency, lost to the [[pty_qx8ded]] candidate and stayed on the council"}
+      - {when: "2034–2038", kind: post, step: up, line: assembly, tier: local, body: div_gjh4td, zh: "[[div_gjh4td]]市议会交通委员会主席", en: "Chair of the [[div_gjh4td]] city council's Transport Committee"}
+      - {when: "2038–2043", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会议员（[[div_gjh4td]]第 2 选区），选区里有不少天主教徒投他的票", en: "Member of the Federal Assembly for [[div_gjh4td]] 2nd constituency, with a good many Catholic votes"}
+      - {when: "2043–2048", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会交通与基础设施委员会主席", en: "Chair of the Federal Assembly's Transport and Infrastructure Committee"}
+      - {when: "2048.07–今", kind: post, step: up, line: works, tier: centre, body: div_mj41d0, zh: "交通部长，就任时辞去议席；主张在断崖段的铁路上修防护棚洞", en: "Minister of Transport, giving up his seat on appointment; wants rock shelters built over the railway on the escarpment"}
     party: {zh: "[[pty_ndaaxe]]（2023 年入党）", en: "[[pty_ndaaxe]] (joined 2023)"}
     member_of: [pty_ndaaxe]
     notes:
-      zh: "达维达·拉科通贾菲是铁路工程师出身的交通部长。他在塔马塔港区的火车站长大，父亲当了三十年站长；大学毕业后他进入瓦塔铁路公司，在法拉纳断崖段管了八年线路，雨季常在塌方现场一连住上几天。他从塔马塔市议会进入联邦议会，主持交通与基础设施委员会五年，2048 年入阁。他主张在瓦塔铁路断崖段修建防护棚洞，把单线改为部分复线，并推动塔马塔集装箱码头与铁路的联运。他是天主教城市塔马塔少见的家园党议员，选区里的天主教徒也常投他的票。"
-      en: "Davida Rakotonjafy is a railway engineer turned Minister of Transport. He grew up at the harbour station in Tamata, where his father was stationmaster for thirty years; after university he joined the Vavambo–Tamata Railway and looked after the line on the Farana escarpment for eight years, often spending days on end at landslides in the rainy season. He went from the Tamata city council to the Federal Assembly, chaired its Transport and Infrastructure Committee for five years and joined the cabinet in 2048. He wants rock shelters built on the escarpment section, parts of the single line doubled, and through traffic between the Tamata container terminal and the railway. He is a rare Homeland member for Catholic Tamata, and many Catholics in his constituency vote for him."
+      zh: "达维达·拉科通贾菲是铁路工程师出身的交通部长。他在塔马塔港区的火车站长大，父亲当了三十年站长；大学毕业后他进入联邦铁路局，在法拉纳断崖段管了八年线路，雨季常在塌方现场一连住上几天。他从塔马塔市议会进入联邦议会，主持交通与基础设施委员会五年，2048 年入阁。他主张在瓦塔铁路断崖段修建防护棚洞，并推动塔马塔集装箱码头与铁路的联运。他是天主教城市塔马塔少见的家园党议员，选区里的天主教徒也常投他的票。"
+      en: "Davida Rakotonjafy is a railway engineer turned Minister of Transport. He grew up at the harbour station in Tamata, where his father was stationmaster for thirty years; after university he joined the Vavambo–Tamata Railway and looked after the line on the Farana escarpment for eight years, often spending days on end at landslides in the rainy season. He went from the Tamata city council to the Federal Assembly, chaired its Transport and Infrastructure Committee for five years and joined the cabinet in 2048. He wants rock shelters built on the escarpment section and through traffic between the Tamata container terminal and the railway. He is a rare Homeland member for Catholic Tamata, and many Catholics in his constituency vote for him."
     look: "short black hair, neat goatee, broad-shouldered, sun-darkened face, easy grin"
 
   - id: per_g0d8pq  # 萨莫埃利·拉索阿察拉马里纳
@@ -289,13 +317,15 @@ cards:
       - {body: div_mj41d0, zh: "住房与建设部长", en: "Minister of Housing and Construction", since: "2048.07"}
     career:
       - {when: "2001.10", kind: born, zh: "生于[[div_0b42e0]]，父亲是海军基地的士官", en: "Born at [[div_0b42e0]]; his father was a petty officer at the naval base"}
-      - {when: "2019–2021", zh: "安博哈拉联邦海军义务兵役，在东南舰队工程队服役", en: "National service with the engineer detachment of the Ambohara Federal Navy's South-East Fleet"}
-      - {when: "2021–2026", kind: study, zh: "安博哈拉大学建筑学院毕业，获建筑学学士学位", en: "Graduated from the School of Architecture, University of Ambohara; Bachelor of Architecture"}
-      - {when: "2026–2033", zh: "[[div_0b42e0]]一家建筑设计事务所的建筑师，设计边境安置村和教会学校", en: "Architect with a design practice in [[div_0b42e0]], designing border resettlement villages and church schools"}
-      - {when: "2027", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2033–2043", zh: "[[div_0b42e0]]市议会议员，2038 年至 2043 年任副市长，主管城市建设", en: "Member of the [[div_0b42e0]] city council; deputy mayor in charge of building and planning 2038–2043"}
-      - {when: "2043–2048", zh: "联邦议会议员（[[div_0b42e0]]第 1 选区）", en: "Member of the Federal Assembly for [[div_0b42e0]] 1st constituency"}
-      - {when: "2048.07–今", kind: post, body: div_mj41d0, zh: "住房与建设部长，辞去议员职务", en: "Minister of Housing and Construction, giving up his seat in the Assembly"}
+      - {when: "2014–2019", kind: study, zh: "在[[div_0b42e0]]读完中学，家住海军基地的营房区", en: "Secondary school in [[div_0b42e0]], living in the barracks quarter of the naval base"}
+      - {when: "2019–2021", kind: early, line: service, body: mil_cf30mx, zh: "在安博哈拉联邦海军东南舰队工程队服义务兵役", en: "National service with the engineer detachment of the Ambohara Federal Navy's South-East Fleet"}
+      - {when: "2021–2026", kind: study, body: bld_xvcvyy, zh: "安博哈拉大学建筑学院毕业，获建筑学学士学位", en: "Graduated from the School of Architecture, University of Ambohara; Bachelor of Architecture"}
+      - {when: "2026–2033", kind: post, line: practice, zh: "在[[div_0b42e0]]一家建筑设计事务所任建筑师，画南部边境的安置村和教会学校", en: "Architect with a practice in [[div_0b42e0]], designing resettlement villages and church schools along the southern border"}
+      - {when: "2027", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
+      - {when: "2033–2038", kind: post, step: level, line: assembly, tier: local, body: div_0b42e0, zh: "[[div_0b42e0]]市议会议员，三十一岁离开设计事务所", en: "Member of the [[div_0b42e0]] city council, leaving the practice at thirty-one"}
+      - {when: "2038–2043", kind: post, step: up, line: executive, tier: local, body: div_0b42e0, zh: "[[div_0b42e0]]副市长，主管城市建设；推行祖辈住底层的「三代屋」", en: "Deputy mayor of [[div_0b42e0]] for building and planning; promoted the 'three-generation house', with the grandparents on the ground floor"}
+      - {when: "2043–2048", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会议员（[[div_0b42e0]]第 1 选区）", en: "Member of the Federal Assembly for [[div_0b42e0]] 1st constituency"}
+      - {when: "2048.07–今", kind: post, step: up, line: works, tier: centre, body: div_mj41d0, zh: "住房与建设部长，就任时辞去议席；修订联邦建筑规范，新建学校和医院须有防空地下室", en: "Minister of Housing and Construction, giving up his seat on appointment; revised the federal building code so that new schools and hospitals must have air-raid basements"}
     party: {zh: "[[pty_ndaaxe]]（2027 年入党）", en: "[[pty_ndaaxe]] (joined 2027)"}
     member_of: [pty_ndaaxe]
     notes:
@@ -316,18 +346,23 @@ cards:
       - {body: div_mj41d0, zh: "内政部长", en: "Minister of the Interior", since: "2043.07"}
     career:
       - {when: "1989.05", kind: born, zh: "生于[[div_6kfbjm]]的一个渔民家庭", en: "Born into a fishing family on [[div_6kfbjm]]"}
+      - {when: "1995–2001", kind: study, zh: "在[[div_6kfbjm]]岛上读小学，天气好时随父亲出海", en: "Primary school on [[div_6kfbjm]], going out in his father's boat in fair weather"}
+      - {when: "2001–2008", kind: study, zh: "在[[div_6kfbjm]]读中学，其间一家人改信福音派", en: "Secondary school on [[div_6kfbjm]]; the family turned evangelical in these years"}
       - {when: "2008–2011", kind: study, zh: "联合共和国警官学校毕业", en: "Graduated from the Police Officers' School of the United Republic"}
-      - {when: "2011–2017", zh: "联合共和国警察[[div_cwevsp]]港区分局警官", en: "Officer at the [[div_cwevsp]] harbour station of the United Republic's police"}
-      - {when: "2017–2028", zh: "安博哈拉国民警卫队[[div_7kqjx0]]边境大队中队长、副大队长，至少校，负责边境碉堡线和清剿伊索卡游击队的行动", en: "Company commander and then deputy commander of the Ambohara National Guard's [[div_7kqjx0]] Border Group, rising to major, responsible for the border blockhouse line and operations against the Isoka guerrillas"}
-      - {when: "2027", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2028–2043", zh: "联邦议会议员（[[div_6kfbjm]]选区），2033 年起任联邦议会内政与安全委员会副主席", en: "Member of the Federal Assembly for [[div_6kfbjm]]; deputy chair of its Interior and Security Committee from 2033"}
-      - {when: "2043.07–今", kind: post, body: div_mj41d0, zh: "内政部长，辞去议员职务；2048 年留任", en: "Minister of the Interior, giving up his seat in the Assembly; kept on in 2048"}
+      - {when: "2011–2017", kind: post, line: police, tier: local, zh: "联合共和国警察[[div_cwevsp]]港区分局警官", en: "Officer at the [[div_cwevsp]] harbour station of the United Republic's police"}
+      - {when: "2017–2023", kind: post, step: up, line: guard, tier: local, body: mil_vm97y7, rank: 国民警卫队上尉, zh: "转入新建的安博哈拉国民警卫队，任安德里纳大队中队长，守边境碉堡线", en: "Joined the new Ambohara National Guard as a company commander in the Andrina Battalion, holding part of the border blockhouse line"}
+      - {when: "2023–2028", kind: post, step: up, line: guard, tier: local, body: mil_vm97y7, rank: 国民警卫队少校, zh: "安博哈拉国民警卫队安德里纳大队副大队长，[[cfl_qbkys4]]中指挥对游击队的清剿，晋升少校", en: "Deputy commander of the Andrina Battalion, Ambohara National Guard; directed operations against the guerrillas in the [[cfl_qbkys4]]; promoted major"}
+      - {when: "2027", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
+      - {when: "2028–2033", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "退出警卫队，以[[pty_ndaaxe]]前线派的支持当选联邦议会议员，代表[[div_6kfbjm]]", en: "Left the Guard and was elected to the Federal Assembly for [[div_6kfbjm]] with the backing of the [[pty_ndaaxe]]'s Frontline Wing"}
+      - {when: "2033–2043", kind: post, step: level, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会内政与安全委员会副主席，仍代表[[div_6kfbjm]]", en: "Deputy chair of the Federal Assembly's Interior and Security Committee, still sitting for [[div_6kfbjm]]"}
+      - {when: "2043.07–今", kind: post, step: up, line: interior, tier: centre, body: div_mj41d0, zh: "内政部长，辞去议席；扩大国民警卫队的边境大队，收紧难民登记", en: "Minister of the Interior, giving up his seat; has enlarged the National Guard's border battalions and tightened refugee registration"}
+      - {when: "2048", kind: event, body: div_mj41d0, zh: "总统连任后留任内政部长", en: "Kept on as Minister of the Interior after the president's re-election"}
     party: {zh: "[[pty_ndaaxe]]（2027 年入党）", en: "[[pty_ndaaxe]] (joined 2027)"}
     member_of: [pty_ndaaxe]
     faction: {zh: "前线派", en: "Frontline Wing"}
     notes:
       zh: "查查·阿卜杜拉是西北外海努西姆博岛一个渔民的儿子，一家人在他少年时改信福音派。他读的是联合共和国的警官学校，大分裂后进入国民警卫队，在安德里纳的南部边境干了十一年，指挥过碉堡线上的守备和对伊索卡游击队的清剿。他在家园党前线派的支持下当选议员，在联邦议会代表努西姆博十五年。任内政部长以来，他扩大了国民警卫队的边境大队，给边境村庄的自卫团发放通信设备，并收紧了难民登记。人权组织批评边境清剿中的拘押程序，他回应说边境村民的安全优先。他至今在岛上保留着父亲的渔船。"
-      en: "Chacha Abdallah is the son of a fisherman from Nosimbo, the island off the north-west coast; his family turned evangelical when he was a boy. He trained at the United Republic's police officers' school, joined the National Guard after the Sundering and served eleven years on the southern border at Andrina, commanding garrisons on the blockhouse line and operations against the Isoka guerrillas. Backed by the Homeland Party's Frontline Wing, he was elected to the Assembly and sat for Nosimbo for fifteen years. As Minister of the Interior he has enlarged the National Guard's border groups, issued radios to the self-defence leagues of the border villages and tightened refugee registration. Human-rights groups have criticised detention procedures in the border operations; he answers that the safety of border villagers comes first. He still keeps his father's fishing boat on the island."
+      en: "Chacha Abdallah is the son of a fisherman from Nosimbo, the island off the north-west coast; his family turned evangelical when he was a boy. He trained at the United Republic's police officers' school, joined the National Guard after the Sundering and served eleven years on the southern border at Andrina, commanding garrisons on the blockhouse line and operations against the Isoka guerrillas. Backed by the Homeland Party's Frontline Wing, he was elected to the Assembly and sat for Nosimbo for fifteen years. As Minister of the Interior he has enlarged the National Guard's border battalions, issued radios to the self-defence leagues of the border villages and tightened refugee registration. Human-rights groups have criticised detention procedures in the border operations; he answers that the safety of border villagers comes first. He still keeps his father's fishing boat on the island."
     honours:
       - {order: ord_6p7q7r, grade: knight, years: [2026]}
     look: "shaved head, short greying beard, powerful build, dark brown skin, heavy brow"
@@ -344,13 +379,15 @@ cards:
       - {body: div_mj41d0, zh: "劳动部长", en: "Minister of Labour", since: "2043.07"}
     career:
       - {when: "1994.07", kind: born, zh: "生于[[div_cwevsp]]的工人区，父亲是水泥厂的窑工", en: "Born in the workers' district of [[div_cwevsp]]; his father was a kiln worker at the cement plant"}
-      - {when: "2013–2017", kind: study, zh: "安博哈拉大学社会学系毕业，获文学学士学位", en: "Graduated in sociology from the University of Ambohara; Bachelor of Arts"}
-      - {when: "2017–2024", zh: "[[div_cwevsp]]水泥厂人事科科员、劳资关系主管", en: "Clerk in the personnel office and then labour-relations manager at the [[div_cwevsp]] cement plant"}
-      - {when: "2021", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2024–2033", zh: "福音派工人团契秘书长，在港区和工厂组织工人祈祷会和互助储金", en: "Secretary-general of the Evangelical Workers' Fellowship, organising prayer meetings and mutual savings funds in the docks and factories"}
-      - {when: "2033–2038", zh: "[[div_cwevsp]]市议会议员", en: "Member of the [[div_cwevsp]] city council"}
-      - {when: "2038–2043", zh: "联邦议会议员（[[div_cwevsp]]第 3 选区），任联邦议会社会事务委员会委员", en: "Member of the Federal Assembly for [[div_cwevsp]] 3rd constituency; member of its Social Affairs Committee"}
-      - {when: "2043.07–今", kind: post, body: div_mj41d0, zh: "劳动部长，辞去议员职务；2048 年留任", en: "Minister of Labour, giving up his seat in the Assembly; kept on in 2048"}
+      - {when: "2013–2017", kind: study, body: bld_xvcvyy, zh: "安博哈拉大学社会学系毕业，获文学学士学位", en: "Graduated in sociology from the University of Ambohara; Bachelor of Arts"}
+      - {when: "2017–2021", kind: post, line: business, body: org_exm4fj, zh: "[[org_exm4fj]]瓦凡博水泥厂人事科科员，周末在港区橄榄球队打前锋", en: "Clerk in the personnel office of the [[org_exm4fj]]'s cement plant at Vavambo; played in the forwards for the docks team at weekends"}
+      - {when: "2021–2024", kind: post, step: up, line: business, body: org_exm4fj, zh: "升任同一家水泥厂的劳资关系主管，代表厂方谈工时和工伤", en: "Labour-relations manager at the same cement plant, dealing for the management over hours and injuries"}
+      - {when: "2021", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
+      - {when: "2024–2033", kind: post, step: level, line: association, zh: "福音派工人团契秘书长，在码头和工厂组织祈祷会和互助储金，与天主教工会争会员", en: "Secretary-general of the Evangelical Workers' Fellowship, which ran prayer meetings and savings funds in the docks and factories and competed with the Catholic unions for members"}
+      - {when: "2028", kind: defeated, zh: "第一次竞选[[div_cwevsp]]市议会，在港口工人区输给天主教工会支持的候选人", en: "Stood for the [[div_cwevsp]] city council for the first time and lost in the dockers' quarter to the candidate the Catholic unions backed"}
+      - {when: "2033–2038", kind: post, step: level, line: assembly, tier: local, body: div_cwevsp, zh: "当选[[div_cwevsp]]市议会议员，离开团契的职务", en: "Won a seat on the [[div_cwevsp]] city council and gave up his post with the Fellowship"}
+      - {when: "2038–2043", kind: post, step: up, line: assembly, tier: centre, body: div_mj41d0, zh: "联邦议会议员（[[div_cwevsp]]第 3 选区），在社会事务委员会", en: "Member of the Federal Assembly for [[div_cwevsp]] 3rd constituency, on its Social Affairs Committee"}
+      - {when: "2043.07–今", kind: post, step: up, line: social, tier: centre, body: div_mj41d0, zh: "劳动部长，辞去议席；给战争伤残者留出岗位配额，把星期日停业扩大到港口的非紧急作业；2048 年留任", en: "Minister of Labour, giving up his seat; set jobs aside for the war-disabled and extended Sunday closing to non-urgent work in the port; kept on in 2048"}
     party: {zh: "[[pty_ndaaxe]]（2021 年入党）", en: "[[pty_ndaaxe]] (joined 2021)"}
     member_of: [pty_ndaaxe]
     notes:
@@ -370,18 +407,22 @@ cards:
       - {body: div_mj41d0, zh: "卫生部长", en: "Minister of Health", since: "2045.09"}
     career:
       - {when: "1985.01", kind: born, zh: "生于[[div_wzx2kn]]，母亲是信义会诊所的护士", en: "Born at [[div_wzx2kn]]; his mother was a nurse at the Lutheran dispensary"}
-      - {when: "2003–2010", kind: study, zh: "联合共和国国立大学医学院（今安博哈拉大学医学院）毕业，获医学博士学位", en: "Graduated from the Medical School of the National University of the United Republic (now the University of Ambohara Medical School); Doctor of Medicine"}
-      - {when: "2010–2018", zh: "[[div_wzx2kn]]信义会医院外科医生", en: "Surgeon at the Lutheran Hospital of [[div_wzx2kn]]"}
-      - {when: "2018.02–2020.11", zh: "[[cfl_ppt006]]期间应召入伍，任安博哈拉联邦陆军第 2 高原步兵师野战医院外科医生（预备役上尉）", en: "Called up in the [[cfl_ppt006]]; surgeon at the field hospital of the Ambohara Federal Army's 2nd Highland Infantry Division (reserve captain)"}
-      - {when: "2020.12–2036", zh: "[[div_wzx2kn]]信义会医院院长，开设假肢车间和战伤康复科", en: "Director of the Lutheran Hospital of [[div_wzx2kn]], where he opened a prosthetics workshop and a war-injury rehabilitation ward"}
-      - {when: "2036–2045", zh: "安博哈拉教会医院联合会主席", en: "President of the Ambohara Union of Church Hospitals"}
-      - {when: "2038", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2045.09–今", kind: post, body: div_mj41d0, zh: "卫生部长，2048 年留任", en: "Minister of Health; kept on in 2048"}
+      - {when: "1991–1997", kind: study, zh: "在[[div_wzx2kn]]读小学，家就在诊所隔壁", en: "Primary school in [[div_wzx2kn]]; the family lived next door to the dispensary"}
+      - {when: "1997–2003", kind: study, zh: "[[div_wzx2kn]]的一所中学毕业，考取医学院", en: "Finished secondary school in [[div_wzx2kn]] and won a place to read medicine"}
+      - {when: "2003–2010", kind: study, body: bld_xvcvyy, zh: "联合共和国国立大学医学院（今安博哈拉大学医学院）毕业，获医学博士学位", en: "Graduated from the Medical School of the National University of the United Republic (now the University of Ambohara Medical School); Doctor of Medicine"}
+      - {when: "2010–2018", kind: post, line: social, tier: local, zh: "[[div_wzx2kn]]信义会医院外科医生", en: "Surgeon at the Lutheran Hospital of [[div_wzx2kn]]"}
+      - {when: "2018.02–2020.11", kind: post, step: level, line: support, tier: local, body: mil_przeg1, rank: 上尉, zh: "[[cfl_ppt006]]期间应召，在安博哈拉联邦陆军第 2 高原步兵师野战医院做外科手术，预备役上尉", en: "Called up in the [[cfl_ppt006]]; operated at the field hospital of the Ambohara Federal Army's 2nd Highland Infantry Division as a reserve captain"}
+      - {when: "2020.12–2036", kind: post, step: leap, line: social, tier: local, zh: "三十五岁由外科医生直接出任[[div_wzx2kn]]信义会医院院长；开设假肢车间和战伤康复科", en: "At thirty-five went from staff surgeon to director of the Lutheran Hospital of [[div_wzx2kn]]; opened a prosthetics workshop and a ward for war injuries"}
+      - {when: "2036–2045", kind: post, step: up, line: association, zh: "安博哈拉教会医院联合会主席，要求教会医院与公立医院同等拨款", en: "President of the Ambohara Union of Church Hospitals, pressing for the same funding as public hospitals"}
+      - {when: "2036–今", kind: side, line: social, zh: "每月回[[div_wzx2kn]]信义会医院做一天手术", en: "Operates one day a month at his old hospital in [[div_wzx2kn]]"}
+      - {when: "2038", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
+      - {when: "2045.09–今", kind: post, step: up, line: social, tier: centre, body: div_mj41d0, zh: "卫生部长，接替辞职的前任；建立战伤者终身免费康复的制度", en: "Minister of Health, appointed when his predecessor resigned; set up free lifelong rehabilitation for the war-injured"}
+      - {when: "2048", kind: event, body: div_mj41d0, zh: "新一届内阁成立，留任卫生部长", en: "Stayed at the health ministry in the new cabinet"}
     party: {zh: "[[pty_ndaaxe]]（2038 年入党）", en: "[[pty_ndaaxe]] (joined 2038)"}
     member_of: [pty_ndaaxe]
     notes:
-      zh: "菲蒂亚哈里·法诺梅赞波是外科医生出身的卫生部长。他在菲安特拉的信义会诊所边长大，高原战争期间在第 2 高原步兵师的野战医院做了三年外科医生，此后回到菲安特拉信义会医院当了十六年院长，开设了全国第一个假肢车间。他主持教会医院联合会时，推动教会医院与公立医院享受同等拨款，这一主张后来成了家园党的纲领。2045 年前任卫生部长辞职，他被任命接任。他任内扩大了替代役青年在教会医院的名额，主持建立了战伤者终身免费康复制度。他六十多岁仍每月到菲安特拉做一天手术。"
-      en: "Fitiahary Fanomezampo is a surgeon turned Minister of Health. He grew up beside the Lutheran dispensary at Fiantra, spent three years of the Highland War as a surgeon at the field hospital of the 2nd Highland Infantry Division, and then ran the Lutheran Hospital at Fiantra for sixteen years, opening the country's first prosthetics workshop. As president of the Union of Church Hospitals he pressed for church hospitals to be funded on the same terms as public ones, which later became Homeland Party policy. He was appointed minister in 2045 when his predecessor resigned. He has increased the places for young men doing alternative service in church hospitals and set up free lifelong rehabilitation for the war-injured. In his sixties he still operates one day a month at Fiantra."
+      zh: "菲蒂亚哈里·法诺梅赞波是外科医生出身的卫生部长。他在菲安特拉的信义会诊所边长大，高原战争期间在第 2 高原步兵师的野战医院做了三年外科医生，此后回到菲安特拉信义会医院当了十六年院长，开设了民间医院里第一个假肢车间。他主持教会医院联合会时，推动教会医院与公立医院享受同等拨款，这一主张后来成了家园党的纲领。2045 年前任卫生部长辞职，他被任命接任。他任内扩大了替代役青年在教会医院的名额，主持建立了战伤者终身免费康复制度。他六十多岁仍每月到菲安特拉做一天手术。"
+      en: "Fitiahary Fanomezampo is a surgeon turned Minister of Health. He grew up beside the Lutheran dispensary at Fiantra, spent three years of the Highland War as a surgeon at the field hospital of the 2nd Highland Infantry Division, and then ran the Lutheran Hospital at Fiantra for sixteen years, opening the first prosthetics workshop in a civilian hospital. As president of the Union of Church Hospitals he pressed for church hospitals to be funded on the same terms as public ones, which later became Homeland Party policy. He was appointed minister in 2045 when his predecessor resigned. He has increased the places for young men doing alternative service in church hospitals and set up free lifelong rehabilitation for the war-injured. In his sixties he still operates one day a month at Fiantra."
     honours:
       - {order: ord_kazaey, years: [2033]}
     look: "thin white hair, half-moon reading glasses, clean-shaven, tall and gaunt, long surgeon's hands"
@@ -398,18 +439,19 @@ cards:
       - {body: div_mj41d0, zh: "农业与环境部长", en: "Minister of Agriculture and the Environment", since: "2048.07"}
     career:
       - {when: "1996.05", kind: born, zh: "生于[[div_6py47w]]火山脚下的一座家族咖啡庄园，是庄园的第三代", en: "Born on a family coffee estate below the volcano at [[div_6py47w]], the third generation on the estate"}
-      - {when: "2014–2015", zh: "安博哈拉联邦陆军义务兵役", en: "National service with the Ambohara Federal Army"}
-      - {when: "2015–2019", kind: study, zh: "安博哈拉大学农学院毕业，获农学学士学位", en: "Graduated from the Faculty of Agriculture, University of Ambohara; Bachelor of Science"}
-      - {when: "2019–2021", kind: study, zh: "在美国留学，获农业经济学硕士学位", en: "Studied in the United States; Master of Agricultural Economics"}
-      - {when: "2021–2043", zh: "拉索洛翁吉咖啡庄园经理，引进遮阴种植和水洗加工，打开海外市场", en: "Manager of the Rasolovonjy coffee estate, introducing shade growing and washed processing and opening markets abroad"}
-      - {when: "2029", zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
-      - {when: "2032–2043", zh: "[[div_6py47w]]咖啡种植者协会主席", en: "Chair of the [[div_6py47w]] Coffee Growers' Association"}
-      - {when: "2043.07–2048.07", zh: "农业与环境部国务秘书，主管出口作物和林业", en: "State Secretary at the Ministry of Agriculture and the Environment, in charge of export crops and forestry"}
-      - {when: "2048.07–今", kind: post, body: div_mj41d0, zh: "农业与环境部长", en: "Minister of Agriculture and the Environment"}
+      - {when: "2008–2014", kind: study, zh: "[[div_6py47w]]中学毕业，假期在庄园的晒场翻豆子", en: "Secondary school in [[div_6py47w]]; turned beans on the estate's drying floor in the holidays"}
+      - {when: "2014–2015", kind: early, line: service, zh: "在联合共和国陆军服义务兵役", en: "National service in the United Republic's army"}
+      - {when: "2015–2019", kind: study, body: bld_xvcvyy, zh: "安博哈拉大学农学院毕业，获农学学士学位", en: "Graduated from the Faculty of Agriculture, University of Ambohara; Bachelor of Science"}
+      - {when: "2019–2021", kind: study, abroad: country:US, zh: "在美国留学，获农业经济学硕士学位", en: "Studied in the United States; Master of Agricultural Economics"}
+      - {when: "2021–2043", kind: post, line: business, zh: "拉索洛翁吉咖啡庄园经理，引进遮阴种植和水洗加工，打开海外市场", en: "Manager of the Rasolovonjy coffee estate, introducing shade growing and washed processing and opening markets abroad"}
+      - {when: "2029", kind: event, body: pty_ndaaxe, zh: "加入[[pty_ndaaxe]]", en: "Joined the [[pty_ndaaxe]]"}
+      - {when: "2032–2043", kind: side, line: association, zh: "[[div_6py47w]]咖啡种植者协会主席", en: "Chair of the [[div_6py47w]] Coffee Growers' Association"}
+      - {when: "2043.07–2048.07", kind: post, step: up, line: works, tier: centre, body: div_mj41d0, zh: "离开庄园，入农业与环境部任国务秘书，主管出口作物和林业", en: "Left the estate to become State Secretary at the Ministry of Agriculture and the Environment, for export crops and forestry"}
+      - {when: "2048.07–今", kind: post, step: up, line: works, tier: centre, body: div_mj41d0, zh: "农业与环境部长，在法拉纳断崖推行限额采伐；稻米保护价要同[[pty_1pt8ss]]商量", en: "Minister of Agriculture and the Environment; has brought in logging quotas on the Farana escarpment, and must settle the guaranteed rice price with the [[pty_1pt8ss]]"}
     party: {zh: "[[pty_ndaaxe]]（2029 年入党）", en: "[[pty_ndaaxe]] (joined 2029)"}
     member_of: [pty_ndaaxe]
     notes:
-      zh: "哈贾·拉索洛翁吉是安卡瓦一座家族咖啡庄园的第三代主人，与总统拉沃哈西是同乡。他在美国读农业经济学，回乡后经营庄园二十多年，引进遮阴种植和水洗加工，让安卡瓦的阿拉比卡咖啡打进了海外市场，又当了十一年咖啡种植者协会主席。2043 年他进入农业与环境部任国务秘书，2048 年升任部长。他主张扩大咖啡和石墨出口，在法拉纳断崖推行限额采伐；在稻米保护价和放牧地登记上，他常要与主持议会农业与土地委员会的高原农民党协商，农民党批评他「只懂出口作物」。他每天早上自己烘一壶咖啡带进部里。"
+      zh: "哈贾·拉索洛翁吉是安卡瓦一座家族咖啡庄园的第三代主人，与总统拉科托托基是同乡。他在美国读农业经济学，回乡后经营庄园二十多年，引进遮阴种植和水洗加工，让安卡瓦的阿拉比卡咖啡打进了海外市场，又当了十一年咖啡种植者协会主席。2043 年他进入农业与环境部任国务秘书，2048 年升任部长。他主张扩大咖啡和石墨出口，在法拉纳断崖推行限额采伐；在稻米保护价和放牧地登记上，他常要与主持议会农业与土地委员会的高原农民党协商，农民党批评他「只懂出口作物」。他每天早上自己烘一壶咖啡带进部里。"
       en: "Haja Rasolovonjy is the third generation to run a family coffee estate at Ankava, the president's home town. After studying agricultural economics in the United States he managed the estate for more than twenty years, introducing shade growing and washed processing that took Ankava arabica into markets abroad, and chaired the coffee growers' association for eleven years. He entered the Ministry of Agriculture and the Environment as state secretary in 2043 and became minister in 2048. He wants coffee and graphite exports expanded and has brought in logging quotas on the Farana escarpment; on guaranteed rice prices and the registration of grazing land he must deal with the Highland Farmers' Party, which chairs the Assembly's Agriculture and Land Committee and says he 'only understands export crops'. Every morning he roasts a pot of coffee to bring to the ministry."
     look: "wavy black hair parted at the side, trimmed moustache, medium build, tanned outdoor complexion"
 
@@ -425,13 +467,16 @@ cards:
       - {body: div_mj41d0, zh: "联邦最高法院首席大法官", en: "Chief Justice of the Federal Supreme Court", since: "2042.03"}
     career:
       - {when: "1979.07", kind: born, zh: "生于[[div_qnzksj]]，父亲是省法院的书记员", en: "Born in [[div_qnzksj]]; his father was a clerk at the provincial court"}
-      - {when: "1998–2005", zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位，2005 年获法学硕士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws; Master of Laws in 2005"}
-      - {when: "2005–2017", zh: "联合共和国安博哈拉省法院法官，审理民事案件", en: "Judge of the Ambohara Provincial Court of the United Republic, hearing civil cases"}
-      - {when: "2017–2025", zh: "联邦上诉法院法官，参与审理立国初期的财产归属和土地返还案件", en: "Judge of the Federal Court of Appeal, sitting on the property and land restitution cases of the federation's first years"}
-      - {when: "2025–2032", zh: "联邦上诉法院民事审判庭庭长", en: "President of the Civil Chamber of the Federal Court of Appeal"}
-      - {when: "2032–2039", zh: "联邦最高法院法官、民事庭庭长", en: "Judge of the Federal Supreme Court and President of its Civil Chamber"}
-      - {when: "2039–2042", zh: "联邦最高法院副院长", en: "Vice-President of the Federal Supreme Court"}
-      - {when: "2042.03–今", kind: post, body: div_mj41d0, zh: "联邦最高法院首席大法官", en: "Chief Justice of the Federal Supreme Court"}
+      - {when: "1985–1991", kind: study, zh: "在[[div_qnzksj]]旧城读小学", en: "Primary school in the old town of [[div_qnzksj]]"}
+      - {when: "1991–1998", kind: study, zh: "[[div_qnzksj]]的一所天主教中学毕业", en: "Finished at a Catholic secondary school in [[div_qnzksj]]"}
+      - {when: "1998–2003", kind: study, body: bld_xvcvyy, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
+      - {when: "2003–2005", kind: study, body: bld_xvcvyy, zh: "留在同一所法学院读民法，获法学硕士学位", en: "Stayed at the same law school to read civil law; Master of Laws"}
+      - {when: "2005–2017", kind: post, line: bench, tier: local, zh: "联合共和国安博哈拉省法院法官，审理民事案件", en: "Judge of the Ambohara Provincial Court of the United Republic, hearing civil cases"}
+      - {when: "2017–2025", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "联邦上诉法院法官，审理立国初期的财产归属和土地返还案件", en: "Judge of the Federal Court of Appeal, sitting on the property and land restitution cases of the federation's first years"}
+      - {when: "2025–2032", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "联邦上诉法院民事审判庭庭长", en: "President of the Civil Chamber of the Federal Court of Appeal"}
+      - {when: "2032–2039", kind: post, step: up, line: bench, tier: centre, body: div_mj41d0, zh: "进入[[bld_wah45h]]，任法官兼民事庭庭长，判决书以篇幅短出名", en: "Moved to the [[bld_wah45h]] as a judge and President of its Civil Chamber, known for short judgments"}
+      - {when: "2039–2042", kind: post, step: up, line: bench, tier: centre, body: div_mj41d0, zh: "联邦最高法院副院长", en: "Vice-President of the Federal Supreme Court"}
+      - {when: "2042.03–今", kind: post, step: up, line: bench, tier: centre, body: div_mj41d0, zh: "联邦最高法院首席大法官；在[[div_6xpx86]]一处检查站的难民拘押案中，法院判定国民警卫队超出了法定期限", en: "Chief Justice of the Federal Supreme Court; in one refugee detention case, from a checkpoint in [[div_6xpx86]], the court found that the National Guard had held people beyond the legal limit"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
       zh: "米亚利马赫法·拉科通凯里是联邦最高法院第四任首席大法官，也是天主教徒中第一位担任这一职务的人。他是省法院书记员的儿子，在联合共和国时期就是法官，立国后进入联邦上诉法院，审理了大量联合共和国财产归属和土地返还的案件。他在民事审判上工作了三十多年，起草的判决以篇幅短、引用宪法序言少著称。任首席大法官以来，法院审理了教会学校拨款、星期日停业和替代役期限等案件，多数维持了联邦法律，但在一起难民拘押案中判定国民警卫队超出法定期限。他每天步行从旧城的家走到法院，路上经过大教堂。"
@@ -452,15 +497,21 @@ cards:
       - {body: div_mj41d0, zh: "联邦最高法院法官、宪法审查庭庭长", en: "Judge of the Federal Supreme Court and President of its Constitutional Review Chamber", since: "2036.09"}
     career:
       - {when: "1983.04", kind: born, zh: "生于[[div_z0k237]]，父亲是乡村学校的校长", en: "Born at [[div_z0k237]]; his father was a village schoolmaster"}
-      - {when: "2001–2006", kind: study, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
-      - {when: "2008–2012", zh: "在美国留学，获宪法学博士学位", en: "Studied in the United States; doctorate in constitutional law"}
-      - {when: "2012–2036", zh: "安博哈拉大学法学院宪法学讲师、教授，2027 年起任宪法研究所所长", en: "Lecturer and then professor of constitutional law at the University of Ambohara Law School; director of its Institute of Constitutional Law from 2027"}
-      - {when: "2017", zh: "任制宪会议法律专家组成员，参与起草宪法的联邦条款", en: "Member of the constituent assembly's panel of legal experts, helping draft the federal articles of the constitution"}
-      - {when: "2036.09–今", kind: post, body: div_mj41d0, zh: "联邦最高法院法官，2040 年起兼任宪法审查庭庭长", en: "Judge of the Federal Supreme Court; President of its Constitutional Review Chamber from 2040"}
+      - {when: "1989–1995", kind: study, zh: "在父亲任校长的乡村学校读小学", en: "Primary classes at the village school his father ran"}
+      - {when: "1995–2001", kind: study, zh: "到[[div_z0k237]]城里读中学，周末走山路回家", en: "Secondary school in the town of [[div_z0k237]], walking home over the hills at weekends"}
+      - {when: "2001–2006", kind: study, body: bld_xvcvyy, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
+      - {when: "2006–2008", kind: care, zh: "回[[div_z0k237]]乡下照料母亲，推迟出国", en: "Went back to the country at [[div_z0k237]] to nurse his mother, putting off study abroad"}
+      - {when: "2008–2012", kind: study, abroad: country:US, zh: "在美国留学，获宪法学博士学位", en: "Studied in the United States; doctorate in constitutional law"}
+      - {when: "2012–2020", kind: post, line: academia, body: bld_xvcvyy, zh: "在联合共和国国立大学法学院（今安博哈拉大学法学院）任宪法学讲师", en: "Lecturer in constitutional law at the Law School of the National University of the United Republic (now the University of Ambohara Law School)"}
+      - {when: "2017", kind: event, body: div_mj41d0, zh: "进制宪会议的法律专家组，起草联邦与各市分权的条款", en: "Sat on the constituent assembly's panel of legal experts and drafted the articles dividing powers between the federation and the cities"}
+      - {when: "2020–2027", kind: post, step: up, line: academia, body: bld_xvcvyy, zh: "安博哈拉大学法学院宪法学教授，所著《联邦宪法评注》成为学生必读的教材", en: "Professor of constitutional law at the University of Ambohara Law School; his Commentary on the Federal Constitution became required reading for its students"}
+      - {when: "2027–2036", kind: post, step: up, line: academia, body: bld_xvcvyy, zh: "安博哈拉大学宪法研究所所长，照旧授课", en: "Director of the University of Ambohara's Institute of Constitutional Law, still lecturing"}
+      - {when: "2036.09–今", kind: post, step: up, line: bench, tier: centre, body: div_mj41d0, zh: "由大学进入联邦最高法院任法官", en: "Went from the university to the Federal Supreme Court as a judge"}
+      - {when: "2040", kind: event, body: div_mj41d0, zh: "出任联邦最高法院宪法审查庭庭长", en: "Became President of the Constitutional Review Chamber of the Federal Supreme Court"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
-      zh: "吉德奥纳·安德里安塔希里是联邦最高法院里唯一当过教授的法官。他在拉诺梅纳一个乡村校长家里长大，在美国读完宪法学博士，回国后在安博哈拉大学教了二十四年宪法。立国时他是制宪会议法律专家组的成员，负责起草联邦与各市分权的条款。他主持宪法审查庭以来，法院在联邦与各市的税收分成、联邦院的否决权等案件上多次支持了各市。他著有《联邦宪法评注》，是法学院学生必读的教材。他喜欢在拉诺梅纳的断崖上远足，每年雨季结束后带学生去看瀑布。"
-      en: "Gideona Andriantahiry is the only judge of the Federal Supreme Court to have been a professor. He grew up in a village schoolmaster's house at Ranomena, took a doctorate in constitutional law in the United States, and taught constitutional law at the University of Ambohara for twenty-four years. At the founding he sat on the constituent assembly's panel of legal experts and drafted the articles dividing powers between the federation and the cities. Since he took charge of the Constitutional Review Chamber the court has several times sided with the cities in cases over tax sharing and the Federal Council's veto. His Commentary on the Federal Constitution is required reading for law students. He likes to walk on the Ranomena escarpment, and each year at the end of the rains takes students to see the waterfalls."
+      zh: "吉德奥纳·安德里安塔希里是联邦最高法院里唯一当过教授的法官。他在拉诺梅纳一个乡村校长家里长大，大学毕业后回家照料了两年生病的母亲，才去美国读完宪法学博士，回国后在安博哈拉大学教了二十四年宪法。立国时他是制宪会议法律专家组的成员，负责起草联邦与各市分权的条款。他主持宪法审查庭以来，法院在联邦与各市的税收分成、联邦院的否决权等案件上多次支持了各市。他著有《联邦宪法评注》，是法学院学生必读的教材。他喜欢在拉诺梅纳的断崖上远足，每年雨季结束后带学生去看瀑布。"
+      en: "Gideona Andriantahiry is the only judge of the Federal Supreme Court to have been a professor. He grew up in a village schoolmaster's house at Ranomena, went home after university to nurse his mother for two years, then took a doctorate in constitutional law in the United States, and taught the subject at the University of Ambohara for twenty-four years. At the founding he sat on the constituent assembly's panel of legal experts and drafted the articles dividing powers between the federation and the cities. Since he took charge of the Constitutional Review Chamber the court has several times sided with the cities in cases over tax sharing and the Federal Council's veto. His Commentary on the Federal Constitution is required reading for law students. He likes to walk on the Ranomena escarpment, and each year at the end of the rains takes students to see the waterfalls."
     look: "bald crown with grey fringe, round tortoiseshell glasses, grey goatee, portly"
 
   - id: per_pc20pe  # 内赫米亚·拉贝赫里钦巴
@@ -475,12 +526,16 @@ cards:
       - {body: div_mj41d0, zh: "联邦最高法院法官、刑事庭庭长", en: "Judge of the Federal Supreme Court and President of its Criminal Chamber", since: "2040.04"}
     career:
       - {when: "1988.10", kind: born, zh: "生于[[div_7kqjx0]]的一个瘤牛牧人家庭", en: "Born into a family of zebu herders at [[div_7kqjx0]]"}
-      - {when: "2007–2012", kind: study, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
-      - {when: "2012–2017", zh: "联合共和国安德里纳地区检察院助理检察官", en: "Assistant prosecutor at the United Republic's Andrina district procuracy"}
-      - {when: "2017–2028", zh: "[[div_7kqjx0]]市检察院检察官，主办盗牛、边境走私和伊索卡游击队袭击案件，2023 年起任副检察长", en: "Prosecutor at the [[div_7kqjx0]] City Procuracy, handling cattle theft, border smuggling and Isoka guerrilla attacks; deputy chief prosecutor from 2023"}
-      - {when: "2028–2034", zh: "[[div_7kqjx0]]市检察院检察长", en: "Chief Prosecutor of the [[div_7kqjx0]] City Procuracy"}
-      - {when: "2034–2040", zh: "联邦总检察署副总检察长，主管刑事上诉", en: "Deputy Federal Prosecutor General, in charge of criminal appeals"}
-      - {when: "2040.04–今", kind: post, body: div_mj41d0, zh: "联邦最高法院法官、刑事庭庭长", en: "Judge of the Federal Supreme Court and President of its Criminal Chamber"}
+      - {when: "1995–2001", kind: study, zh: "在[[div_7kqjx0]]乡下读小学，早晚跟兄弟放牛", en: "Village primary school at [[div_7kqjx0]], herding with his brother before and after lessons"}
+      - {when: "2001–2007", kind: study, zh: "[[div_7kqjx0]]的一所中学毕业", en: "Finished secondary school in [[div_7kqjx0]]"}
+      - {when: "2007–2012", kind: study, body: bld_xvcvyy, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
+      - {when: "2012–2017", kind: post, line: prosecution, tier: local, zh: "联合共和国安德里纳地区检察院助理检察官，大部分案卷是盗牛", en: "Assistant prosecutor at the United Republic's Andrina district procuracy, with cattle theft in most of his files"}
+      - {when: "2017–2023", kind: post, step: up, line: prosecution, tier: local, body: div_7kqjx0, zh: "[[div_7kqjx0]]市检察院检察官，办理边境走私案；[[cfl_qbkys4]]波及边境后，也办游击队袭击村庄的案子", en: "Prosecutor at the [[div_7kqjx0]] City Prosecutor's Office, on border smuggling and, once the [[cfl_qbkys4]] reached the border, guerrilla raids on villages"}
+      - {when: "2023–2028", kind: post, step: up, line: prosecution, tier: local, body: div_7kqjx0, zh: "[[div_7kqjx0]]市检察院副检察长", en: "Deputy chief prosecutor at the [[div_7kqjx0]] City Prosecutor's Office"}
+      - {when: "2028–2034", kind: post, step: up, line: prosecution, tier: local, body: div_7kqjx0, zh: "[[div_7kqjx0]]市检察院检察长，在家乡的最后一任", en: "Chief Prosecutor of the [[div_7kqjx0]] City Prosecutor's Office, his last post in his home town"}
+      - {when: "2034–2040", kind: post, step: up, line: prosecution, tier: centre, body: div_mj41d0, zh: "联邦总检察署主管刑事上诉的副总检察长", en: "Deputy Federal Prosecutor General for criminal appeals"}
+      - {when: "2037", kind: event, body: div_mj41d0, zh: "主持制定被俘游击队员的起诉准则，把未成年的被征兵者与指挥员分开", en: "Drew up the guidelines for prosecuting captured guerrillas, which separate under-age conscripts from commanders"}
+      - {when: "2040.04–今", kind: post, step: up, line: bench, tier: centre, body: div_mj41d0, zh: "联邦最高法院法官、刑事庭庭长，几次因证据不足撤销边境案件的定罪", en: "Judge of the Federal Supreme Court and President of its Criminal Chamber; has several times quashed border convictions for want of evidence"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
       zh: "内赫米亚·拉贝赫里钦巴是在南部边境当了二十多年检察官的法官。他是安德里纳牧人的儿子，大分裂前后一直在家乡办案，经手过大量盗牛、走私和伊索卡游击队袭击边境村庄的案件，后来当了六年市检察长。调任联邦总检察署后，他主管刑事上诉，主持制定了被俘游击队员的起诉准则，把未成年的被征兵者与指挥员区分开来。他进入最高法院后主持刑事庭，判决以严格著称，但也多次因证据不足撤销边境案件的定罪。他至今在安德里纳养着几头瘤牛，由兄弟照看。"
@@ -499,12 +554,16 @@ cards:
       - {body: div_mj41d0, zh: "联邦最高法院法官（民事庭）", en: "Judge of the Federal Supreme Court (Civil Chamber)", since: "2041.06"}
     career:
       - {when: "1986.02", kind: born, zh: "生于[[div_cwevsp]]老港的一个卡西里商人家庭，家里经营丁香和布匹生意", en: "Born into a Kasiri merchant family by the old harbour of [[div_cwevsp]], dealing in cloves and cloth"}
-      - {when: "2004–2009", kind: study, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
-      - {when: "2009–2018", zh: "[[div_cwevsp]]一家海事律师事务所的律师，代理船运和保险案件", en: "Lawyer with a maritime law firm in [[div_cwevsp]], acting in shipping and insurance cases"}
-      - {when: "2018–2028", zh: "[[div_cwevsp]]市法院法官，2024 年起任商事审判庭审判长", en: "Judge of the [[div_cwevsp]] City Court; presiding judge of its Commercial Chamber from 2024"}
-      - {when: "2028–2035", zh: "联邦上诉法院法官，审理海事和商事上诉", en: "Judge of the Federal Court of Appeal, hearing maritime and commercial appeals"}
-      - {when: "2035–2041", zh: "联邦上诉法院商事审判庭庭长", en: "President of the Commercial Chamber of the Federal Court of Appeal"}
-      - {when: "2041.06–今", kind: post, body: div_mj41d0, zh: "联邦最高法院法官，在民事庭审理商事和海事案件", en: "Judge of the Federal Supreme Court, hearing commercial and maritime cases in its Civil Chamber"}
+      - {when: "1992–1998", kind: study, zh: "在[[div_cwevsp]]老港读小学，放学后到清真寺学阿拉伯语", en: "Primary school by the old harbour of [[div_cwevsp]], with Arabic lessons at the mosque afterwards"}
+      - {when: "1998–2004", kind: study, zh: "[[div_cwevsp]]的一所中学毕业，假期在家里的铺子记布匹账", en: "Finished secondary school in [[div_cwevsp]]; kept the cloth accounts in the family shop in the holidays"}
+      - {when: "2004–2009", kind: study, body: bld_xvcvyy, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
+      - {when: "2009–2018", kind: post, line: practice, zh: "[[div_cwevsp]]一家海事律师事务所的律师，代理船运和保险案件", en: "Lawyer with a maritime law firm in [[div_cwevsp]], acting in shipping and insurance cases"}
+      - {when: "2018–2024", kind: post, step: level, line: bench, tier: local, body: div_cwevsp, zh: "从律师转任[[div_cwevsp]]市法院法官，继续同船运和保险打交道", en: "Left the bar to become a judge of the [[div_cwevsp]] City Court, still dealing with shipping and insurance"}
+      - {when: "2024–2028", kind: post, step: up, line: bench, tier: local, body: div_cwevsp, zh: "[[div_cwevsp]]市法院商事审判庭审判长，案子多半来自港口", en: "Presiding judge of the Commercial Chamber of the [[div_cwevsp]] City Court, with most of his cases coming from the port"}
+      - {when: "2028–2035", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "联邦上诉法院法官，审理海事和商事上诉", en: "Judge of the Federal Court of Appeal, hearing maritime and commercial appeals"}
+      - {when: "2035–2041", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "联邦上诉法院商事审判庭庭长", en: "President of the Commercial Chamber of the Federal Court of Appeal"}
+      - {when: "2041", kind: event, body: div_mj41d0, zh: "最高法院的提名在议会引起争论；他在听证会上说，自己依照联邦法律而不是依照信仰判案，获得通过", en: "His nomination to the Supreme Court was argued over in the Assembly; he told the hearing that he judged by federal law, not by his own faith, and was confirmed"}
+      - {when: "2041.06–今", kind: post, step: up, line: bench, tier: centre, body: div_mj41d0, zh: "联邦最高法院法官，在民事庭审理港口和航运的商事上诉", en: "Judge of the Federal Supreme Court, hearing commercial appeals from the ports and shipping in its Civil Chamber"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
       zh: "赫里·哈吉是联邦最高法院第一位穆斯林法官。他出身于瓦凡博老港一个卖丁香和布匹的卡西里商人家庭，做了九年海事律师，此后在瓦凡博市法院和联邦上诉法院审理船运、保险和商事案件二十多年。他的任命在议会里引起过争论，家园党讲坛派的部分议员认为宪法序言要求法官尊重基督教伦理；他在任命听证会上说，他依照联邦法律而不是依照自己的信仰判案，最终获得通过。他在最高法院主要审理港口和航运的商事上诉。他说卡西里语、拉诺瓦语、英语和阿拉伯语，每个星期五中午到老港的清真寺做礼拜。"
@@ -523,12 +582,16 @@ cards:
       - {body: div_mj41d0, zh: "联邦最高法院法官、行政庭庭长", en: "Judge of the Federal Supreme Court and President of its Administrative Chamber", since: "2044.02"}
     career:
       - {when: "1990.08", kind: born, zh: "生于[[div_wzx2kn]]，父亲是稻作研究所的技术员", en: "Born at [[div_wzx2kn]]; her father was a technician at the rice research institute"}
-      - {when: "2009–2014", kind: study, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
-      - {when: "2014–2020", zh: "联合共和国农业部土地局法律科科员，后任联邦内政部土地登记司法律处副处长", en: "Legal officer in the Land Office of the United Republic's Ministry of Agriculture, then deputy head of the legal division of the Land Registry Department, Federal Ministry of the Interior"}
-      - {when: "2020–2029", zh: "[[div_wzx2kn]]市法院法官，审理土地和行政案件", en: "Judge of the [[div_wzx2kn]] City Court, hearing land and administrative cases"}
-      - {when: "2029–2038", zh: "联邦上诉法院法官，2034 年起任行政审判庭审判长", en: "Judge of the Federal Court of Appeal; presiding judge of its Administrative Chamber from 2034"}
-      - {when: "2038–2044", zh: "联邦上诉法院行政审判庭庭长", en: "President of the Administrative Chamber of the Federal Court of Appeal"}
-      - {when: "2044.02–今", kind: post, body: div_mj41d0, zh: "联邦最高法院法官、行政庭庭长", en: "Judge of the Federal Supreme Court and President of its Administrative Chamber"}
+      - {when: "1996–2002", kind: study, zh: "在[[div_wzx2kn]]读小学，住[[bld_q8xd1w]]的职工宿舍", en: "Primary school in [[div_wzx2kn]], living in the staff housing of the [[bld_q8xd1w]]"}
+      - {when: "2002–2009", kind: study, zh: "在[[div_wzx2kn]]读中学，毕业后考取法学院", en: "Secondary school in [[div_wzx2kn]], and from there a place to read law"}
+      - {when: "2009–2014", kind: study, body: bld_xvcvyy, zh: "联合共和国国立大学法学院（今安博哈拉大学法学院）毕业，获法学学士学位", en: "Graduated from the Law School of the National University of the United Republic (now the University of Ambohara Law School); Bachelor of Laws"}
+      - {when: "2014–2017", kind: post, line: works, tier: centre, zh: "联合共和国农业部土地局法律科科员，学会读旧殖民时期的地契", en: "Legal officer in the Land Office of the United Republic's Ministry of Agriculture, where she learned to read the old colonial-era deeds"}
+      - {when: "2017–2020", kind: post, step: up, line: interior, tier: centre, body: div_mj41d0, zh: "联邦内政部土地登记司法律处副处长，参与建立全国的土地登记", en: "Deputy head of the legal division of the Land Registry Department, Federal Ministry of the Interior, helping to set up the federation's land register"}
+      - {when: "2020–2029", kind: post, step: level, line: bench, tier: local, body: div_wzx2kn, zh: "[[div_wzx2kn]]市法院法官，审理土地和行政案件", en: "Judge of the [[div_wzx2kn]] City Court, hearing land and administrative cases"}
+      - {when: "2029–2034", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "联邦上诉法院法官，起草过放牧地归村社所有的判例", en: "Judge of the Federal Court of Appeal; wrote the precedent that keeps grazing land in village hands"}
+      - {when: "2034–2040", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "联邦上诉法院行政审判庭审判长", en: "Presiding judge in the Administrative Chamber of the Federal Court of Appeal"}
+      - {when: "2040–2044", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "接任联邦上诉法院行政审判庭庭长", en: "President of the Administrative Chamber of the Federal Court of Appeal"}
+      - {when: "2044.02–今", kind: post, step: up, line: bench, tier: centre, body: div_mj41d0, zh: "联邦最高法院法官、行政庭庭长，几次判令土地登记部门补正程序", en: "Judge of the Federal Supreme Court and President of its Administrative Chamber; has several times ordered the land registry to correct its procedure"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
       zh: "奥尔帕·拉尼扎沃纳是联邦最高法院行政庭的庭长，长于土地法。她在菲安特拉稻作研究所的职工宿舍里长大，大学毕业后在联合共和国农业部土地局工作，立国后参与建立联邦的土地登记制度，熟悉高原梯田的世代租佃和西部草原的放牧权。她在市法院和上诉法院审理了二十多年土地和行政案件，起草过放牧地归村社所有的判例。在最高法院，她主持了瘤牛放牧地登记和退伍军人分配荒地等案件的审理，判决多次要求土地登记部门补正程序。她是法院里少有的能读懂旧殖民时期地契的法官。"
@@ -547,16 +610,18 @@ cards:
       - {body: div_mj41d0, zh: "联邦最高法院法官（民事庭，主审家事案件）", en: "Judge of the Federal Supreme Court (Civil Chamber, family cases)", since: "2046.05"}
     career:
       - {when: "1992.03", kind: born, zh: "生于[[div_gjh4td]]的一个天主教卡西里家庭，父亲是罐头厂的工头", en: "Born into a Catholic Kasiri family at [[div_gjh4td]]; her father was a foreman at the cannery"}
+      - {when: "2004–2010", kind: study, zh: "[[div_gjh4td]]的一所教区中学毕业", en: "Finished at a parish secondary school in [[div_gjh4td]]"}
       - {when: "2010–2015", kind: study, zh: "塔马塔圣奥古斯丁天主教大学法学院毕业，获法学学士学位", en: "Graduated from the Law School of St Augustine Catholic University, Tamata; Bachelor of Laws"}
-      - {when: "2015–2022", zh: "[[div_gjh4td]]天主教法律援助中心律师，代理战争寡妇和孤儿的抚恤和继承案件", en: "Lawyer at the Catholic Legal Aid Centre in [[div_gjh4td]], acting for war widows and orphans in pension and inheritance cases"}
-      - {when: "2022–2032", zh: "[[div_gjh4td]]市法院家事审判庭法官，2028 年起任审判长", en: "Judge of the Family Chamber of the [[div_gjh4td]] City Court; presiding judge from 2028"}
-      - {when: "2032–2040", zh: "联邦上诉法院法官，审理家事和继承上诉", en: "Judge of the Federal Court of Appeal, hearing family and inheritance appeals"}
-      - {when: "2040–2046", zh: "联邦上诉法院民事审判庭副庭长", en: "Vice-President of the Civil Chamber of the Federal Court of Appeal"}
-      - {when: "2046.05–今", kind: post, body: div_mj41d0, zh: "联邦最高法院法官，在民事庭主审家事案件", en: "Judge of the Federal Supreme Court, hearing family cases in its Civil Chamber"}
+      - {when: "2015–2022", kind: post, line: association, zh: "[[div_gjh4td]]天主教法律援助中心律师，[[cfl_ppt006]]开始后主要替阵亡者的遗孀和孤儿争取抚恤和继承", en: "Lawyer at the Catholic Legal Aid Centre in [[div_gjh4td]]; from the outbreak of the [[cfl_ppt006]] mostly fought pension and inheritance cases for its widows and orphans"}
+      - {when: "2022–2028", kind: post, step: level, line: bench, tier: local, body: div_gjh4td, zh: "离开援助中心，任[[div_gjh4td]]市法院家事审判庭法官，审理监护和继承案件", en: "Left the centre to become a judge of the Family Chamber of the [[div_gjh4td]] City Court, hearing guardianship and inheritance cases"}
+      - {when: "2028–2032", kind: post, step: up, line: bench, tier: local, body: div_gjh4td, zh: "[[div_gjh4td]]市法院家事审判庭审判长", en: "Presiding judge of the Family Chamber of the [[div_gjh4td]] City Court"}
+      - {when: "2032–2040", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "联邦上诉法院法官，审理家事和继承上诉", en: "Judge of the Federal Court of Appeal, hearing family and inheritance appeals"}
+      - {when: "2040–2046", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "联邦上诉法院民事审判庭副庭长，仍审家事上诉", en: "Vice-President of the Civil Chamber of the Federal Court of Appeal, still sitting on family appeals"}
+      - {when: "2046.05–今", kind: post, step: up, line: bench, tier: centre, body: div_mj41d0, zh: "联邦最高法院法官，在民事庭主审家事案件；判决里写明，离婚前的调解不得拖延对家庭暴力受害者的保护", en: "Judge of the Federal Supreme Court, hearing family cases in its Civil Chamber; has written that mediation before divorce may not delay the protection of victims of domestic violence"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
-      zh: "扎瓦迪·拉马达尼是塔马塔一个天主教卡西里家庭的女儿，罐头厂工头的女儿，是联邦最高法院的第二位女法官。她在塔马塔的天主教大学读法律，毕业后在天主教法律援助中心为高原战争的寡妇和孤儿打抚恤和继承官司，此后在家事审判庭和上诉法院做了二十多年家事法官。在最高法院，她主审婚姻、监护和继承案件，曾在一起案件中判定被停火线隔开、多年未通音讯的配偶的继承权应予保留。司法部推行离婚前须经教会调解的规定后，她在判决中要求调解不得拖延对家庭暴力受害者的保护。她每年圣诞节回塔马塔的教区帮忙分发「人民的餐桌」募来的食物。"
-      en: "Zawadi Ramadhani, daughter of a cannery foreman in a Catholic Kasiri family at Tamata, is the second woman on the Federal Supreme Court. She read law at the Catholic university in Tamata and then worked at the Catholic Legal Aid Centre, fighting pension and inheritance cases for the widows and orphans of the Highland War, before spending more than twenty years as a family judge at the city court's family chamber and the Court of Appeal. In the Supreme Court she hears marriage, guardianship and inheritance cases; in one she held that the inheritance rights of spouses separated by the ceasefire line and long out of contact must be preserved. When the justice ministry made church mediation a required step before divorce, she wrote in a judgment that mediation may not delay the protection of victims of domestic violence. Every Christmas she goes home to her parish in Tamata to help hand out the food collected for the 'People's Table'."
+      zh: "扎瓦迪·拉马达尼是塔马塔一个天主教卡西里家庭的女儿，罐头厂工头的女儿，是联邦最高法院的第三位女法官。她在塔马塔的天主教大学读法律，毕业后在天主教法律援助中心为高原战争的寡妇和孤儿打抚恤和继承官司，此后在家事审判庭和上诉法院做了二十多年家事法官。在最高法院，她主审婚姻、监护和继承案件，曾在一起案件中判定被停火线隔开、多年未通音讯的配偶的继承权应予保留。司法部推行离婚前须经教会调解的规定后，她在判决中要求调解不得拖延对家庭暴力受害者的保护。她每年圣诞节回塔马塔的教区帮忙分发「人民的餐桌」募来的食物。"
+      en: "Zawadi Ramadhani, daughter of a cannery foreman in a Catholic Kasiri family at Tamata, is the third woman on the Federal Supreme Court. She read law at the Catholic university in Tamata and then worked at the Catholic Legal Aid Centre, fighting pension and inheritance cases for the widows and orphans of the Highland War, before spending more than twenty years as a family judge at the city court's family chamber and the Court of Appeal. In the Supreme Court she hears marriage, guardianship and inheritance cases; in one she held that the inheritance rights of spouses separated by the ceasefire line and long out of contact must be preserved. When the justice ministry made church mediation a required step before divorce, she wrote in a judgment that mediation may not delay the protection of victims of domestic violence. Every Christmas she goes home to her parish in Tamata to help hand out the food collected for the 'People's Table'."
     look: "dark brown skin, grey-streaked hair under a patterned headscarf, plump, warm smile"
 
   - id: per_tk45a0  # 塞德拉·安博希菲迪韦洛
@@ -571,14 +636,16 @@ cards:
       - {body: div_mj41d0, zh: "联邦最高法院法官（刑事庭）", en: "Judge of the Federal Supreme Court (Criminal Chamber)", since: "2047.10"}
     career:
       - {when: "1994.12", kind: born, zh: "生于[[div_0b42e0]]，父亲是海军基地修船厂的钳工", en: "Born at [[div_0b42e0]]; his father was a fitter at the naval base's ship-repair yard"}
-      - {when: "2013–2018", kind: study, zh: "安博哈拉大学法学院毕业，获法学学士学位", en: "Graduated from the University of Ambohara Law School; Bachelor of Laws"}
-      - {when: "2018–2030", zh: "联邦武装部队军法局军法官，在东南舰队和第 3 步兵旅办理军事审判案件，至海军中校", en: "Legal officer in the Military Justice Directorate of the Federal Armed Forces, trying cases in the South-East Fleet and the 3rd Infantry Brigade, rising to commander"}
-      - {when: "2030–2032", zh: "在美国留学，获法学硕士学位", en: "Studied in the United States; Master of Laws"}
-      - {when: "2032–2039", zh: "联邦上诉法院法官，审理刑事上诉和军人犯罪案件", en: "Judge of the Federal Court of Appeal, hearing criminal appeals and offences by servicemen"}
-      - {when: "2039–2047", zh: "联邦上诉法院刑事审判庭审判长", en: "Presiding judge in the Criminal Chamber of the Federal Court of Appeal"}
-      - {when: "2047.10–今", kind: post, body: div_mj41d0, zh: "联邦最高法院法官，在刑事庭审理案件", en: "Judge of the Federal Supreme Court, sitting in its Criminal Chamber"}
+      - {when: "2007–2013", kind: study, zh: "在[[div_0b42e0]]读完中学，课余在海边钓鱼", en: "Secondary school in [[div_0b42e0]], fishing off the shore when lessons were over"}
+      - {when: "2013–2018", kind: study, body: bld_xvcvyy, zh: "安博哈拉大学法学院毕业，获法学学士学位", en: "Graduated from the University of Ambohara Law School; Bachelor of Laws"}
+      - {when: "2018–2024", kind: post, line: support, tier: local, body: mil_cf30mx, zh: "穿上海军军装，由联邦武装部队军法局派到东南舰队任军法官，办理逃兵和军需贪污案件", en: "Put on naval uniform as a legal officer of the Federal Armed Forces' Military Justice Directorate with the South-East Fleet, on cases of desertion and stolen supplies"}
+      - {when: "2024–2030", kind: post, step: level, line: support, tier: local, body: mil_3fpnpb, rank: 海军中校, zh: "调到安博哈拉联邦陆军第 3 步兵旅任军法官，处理边境越权开火的案件，晋升海军中校", en: "Legal officer with the Ambohara Federal Army's 3rd Infantry Brigade, dealing with unlawful fire on the border; promoted to naval commander"}
+      - {when: "2030–2032", kind: study, abroad: country:US, zh: "脱下军装，去美国留学，获法学硕士学位", en: "Left the service to study in the United States; Master of Laws"}
+      - {when: "2032–2039", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "联邦上诉法院法官，审理刑事上诉和军人犯罪案件", en: "Judge of the Federal Court of Appeal, hearing criminal appeals and offences by servicemen"}
+      - {when: "2039–2047", kind: post, step: up, line: bench, tier: local, body: div_mj41d0, zh: "联邦上诉法院刑事审判庭审判长", en: "Presiding judge in the Criminal Chamber of the Federal Court of Appeal"}
+      - {when: "2047.10–今", kind: post, step: up, line: bench, tier: centre, body: div_mj41d0, zh: "联邦最高法院法官，在刑事庭审理涉及国民警卫队和军人的案件，主张边境清剿中的越权行为归普通法院管", en: "Judge of the Federal Supreme Court, hearing cases involving the National Guard and the military in its Criminal Chamber; holds that abuses in border operations belong in the ordinary courts"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not belong to a party)"}
     notes:
-      zh: "塞德拉·安博希菲迪韦洛是联邦最高法院最年轻的法官，也是唯一当过军法官的法官。他在安帕尼海军基地旁长大，大学毕业后穿上海军军装，在东南舰队和南部的第 3 步兵旅做了十二年军法官，处理过逃兵、边境越权开火和军需贪污案件。在美国读完法学硕士后，他转到联邦上诉法院，审理刑事上诉和军人犯罪案件十五年。在最高法院，他主要审理涉及国民警卫队和军人的刑事案件，主张军人在边境清剿中的越权行为由普通法院而不是军事法庭审理。他闲时在安帕尼的海边钓鱼，周末给教会青年团讲宪法。"
-      en: "Sedera Ambohifidivelo is the youngest judge of the Federal Supreme Court and the only one to have been a military lawyer. He grew up beside the naval base at Ampany, put on naval uniform after university and spent twelve years as a legal officer with the South-East Fleet and the 3rd Infantry Brigade in the south, dealing with desertion, unlawful fire on the border and theft of military supplies. After a master's in law in the United States he moved to the Federal Court of Appeal, where for fifteen years he heard criminal appeals and offences by servicemen. In the Supreme Court he hears mainly criminal cases involving the National Guard and the military, and holds that abuses by soldiers in border operations should be tried in the ordinary courts rather than by courts martial. In his spare time he fishes off the shore at Ampany, and at weekends teaches the constitution to a church youth group."
+      zh: "塞德拉·安博希菲迪韦洛是联邦最高法院最年轻的法官，也是其中唯一从军法官做起的。他在安帕尼海军基地旁长大，大学毕业后穿上海军军装，在东南舰队和南部的第 3 步兵旅做了十二年军法官，处理过逃兵、边境越权开火和军需贪污案件。在美国读完法学硕士后，他转到联邦上诉法院，审理刑事上诉和军人犯罪案件十五年。在最高法院，他主要审理涉及国民警卫队和军人的刑事案件，主张军人在边境清剿中的越权行为由普通法院而不是军事法庭审理。他闲时在安帕尼的海边钓鱼，周末给教会青年团讲宪法。"
+      en: "Sedera Ambohifidivelo is the youngest judge of the Federal Supreme Court and the only one to have begun as a military lawyer. He grew up beside the naval base at Ampany, put on naval uniform after university and spent twelve years as a legal officer with the South-East Fleet and the 3rd Infantry Brigade in the south, dealing with desertion, unlawful fire on the border and theft of military supplies. After a master's in law in the United States he moved to the Federal Court of Appeal, where for fifteen years he heard criminal appeals and offences by servicemen. In the Supreme Court he hears mainly criminal cases involving the National Guard and the military, and holds that abuses by soldiers in border operations should be tried in the ordinary courts rather than by courts martial. In his spare time he fishes off the shore at Ampany, and at weekends teaches the constitution to a church youth group."
     look: "short black hair, clean-shaven, athletic build, square jaw, steady direct gaze"

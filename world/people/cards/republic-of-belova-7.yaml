@@ -22,16 +22,18 @@ cards:
     career:
       - {when: "1995.09", kind: born, zh: "生于[[div_xfvevz]]港口区，父亲经营船具店，母亲是小学教师", en: "Born in the port district of [[div_xfvevz]]; her father kept a ship chandler's, her mother taught at a primary school"}
       - {when: "2013–2017", kind: study, zh: "联合共和国西海岸商学院经济系毕业，获经济学学士学位", en: "Studied economics at the United Republic's West Coast College of Commerce; Bachelor of Economics"}
-      - {when: "2017–2019", zh: "贝洛瓦临时政府经济委员会研究员，参与起草以低税率和自由贸易为核心的经济宪章", en: "Researcher on the Economic Committee of the Belova provisional government, helping to draft the economic charter of low taxes and free trade"}
-      - {when: "2019–2021", zh: "赴中国留学，获金融学硕士学位", en: "Studied in China; Master of Finance"}
-      - {when: "2021–2039", zh: "贝洛瓦海港投资银行分析师、并购部副总裁，2032 年任董事总经理，2035 年起任投资银行部主管，主持过海湾集装箱码头和安博塔加工区多家工厂的融资", en: "Analyst, then vice-president for mergers, at Belova Harbour Investment Bank; managing director from 2032 and head of investment banking from 2035, arranging finance for the bay container terminal and several Ambota zone factories"}
-      - {when: "2022", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2035–2039", zh: "[[pty_4mfc5r]]全国委员会财务主管", en: "Treasurer of the National Committee of the [[pty_4mfc5r]]"}
-      - {when: "2039.12–2043.12", zh: "财政部长，推行个人所得税单一税率，把企业所得税降到全岛最低一档", en: "Minister of Finance; introduced a flat rate of income tax and cut company tax to the lowest band on the island"}
-      - {when: "2043.12–2047.11", zh: "自由党在选举中失利后回到贝洛瓦海港投资银行任高级顾问", en: "After the Liberals lost the election, returned to Belova Harbour Investment Bank as senior adviser"}
-      - {when: "2044.06–今", kind: post, body: pty_4mfc5r, zh: "当选[[pty_4mfc5r]]主席", en: "Elected Chair of the [[pty_4mfc5r]]"}
-      - {when: "2047.11", zh: "在总统选举第二轮中以 55% 对 45% 击败[[pty_sba4y2]]的[[per_t8wam5]]", en: "Beat [[per_t8wam5]] of the [[pty_sba4y2]] by 55% to 45% in the second round of the presidential election"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "贝洛瓦共和国总统，在[[pty_2x7jg1]]的支持下组成国会多数", en: "President of the Republic of Belova, with a majority in Congress resting on the support of the [[pty_2x7jg1]]"}
+      - {when: "2017–2019", kind: post, line: finance, tier: centre, zh: "贝洛瓦临时政府经济委员会研究员，参与起草以低税率和自由贸易为核心的经济宪章", en: "Researcher on the Economic Committee of the Belova provisional government, helping to draft the economic charter of low taxes and free trade"}
+      - {when: "2019–2021", kind: study, abroad: "country:CN", zh: "赴中国留学，获金融学硕士学位", en: "Studied in China; Master of Finance"}
+      - {when: "2021–2032", kind: post, step: level, line: banking, zh: "进贝洛瓦海港投资银行做分析师，后任并购部副总裁", en: "Joined Belova Harbour Investment Bank as an analyst; later vice-president for mergers"}
+      - {when: "2022", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2032–2039", kind: post, step: up, line: banking, zh: "贝洛瓦海港投资银行董事总经理，2035 年起任投资银行部主管；海湾集装箱码头和安博塔加工区多家工厂的融资由她经手", en: "Managing director at Belova Harbour Investment Bank, head of investment banking from 2035; the finance for the bay container terminal and several Ambota zone factories went through her hands"}
+      - {when: "2035–2039", kind: side, line: party, body: pty_4mfc5r, zh: "[[pty_4mfc5r]]全国委员会财务主管", en: "Treasurer of the National Committee of the [[pty_4mfc5r]]"}
+      - {when: "2039.12–2043.12", kind: post, step: up, line: finance, tier: centre, body: div_4f0pgt, zh: "财政部长。个人所得税改为单一税率，企业所得税降到全岛最低一档", en: "Minister of Finance. Income tax went to a single flat rate and company tax to the lowest band on the island"}
+      - {when: "2043.12–2047.11", kind: post, step: down, line: banking, zh: "自由党败选，随政府下台，回贝洛瓦海港投资银行任高级顾问", en: "Out of office with the defeated Liberal government, went back to Belova Harbour Investment Bank as senior adviser"}
+      - {when: "2044.06", kind: event, zh: "竞选党主席，在党代表大会上胜过国会少数党领袖[[per_3vcjf4]]", en: "Stood for party chair and beat the party's leader in Congress, [[per_3vcjf4]], at the party congress"}
+      - {when: "2044.06–今", kind: post, step: up, line: party, tier: centre, body: pty_4mfc5r, zh: "[[pty_4mfc5r]]主席，接手时党刚刚下野半年", en: "Chair of the [[pty_4mfc5r]], which had been out of office for half a year when she took it over"}
+      - {when: "2047.11", kind: event, body: div_4f0pgt, zh: "在总统选举第二轮中以 55% 对 45% 击败[[pty_sba4y2]]的[[per_t8wam5]]", en: "Beat [[per_t8wam5]] of the [[pty_sba4y2]] by 55% to 45% in the second round of the presidential election"}
+      - {when: "2047.12–今", kind: post, step: up, line: executive, tier: centre, body: div_4f0pgt, zh: "贝洛瓦共和国总统，靠[[pty_2x7jg1]]的支持在国会过半", en: "President of the Republic of Belova, with a majority in Congress that rests on the [[pty_2x7jg1]]"}
     party: {zh: "[[pty_4mfc5r]]（2022 年入党）", en: "[[pty_4mfc5r]] (joined 2022)"}
     member_of: [pty_4mfc5r]
     faction: {zh: "金融派", en: "Finance Wing"}
@@ -57,22 +59,25 @@ cards:
       - {body: div_4f0pgt, zh: "国会议员", en: "Member of Congress", since: "2031.12"}
     career:
       - {when: "1990.04", kind: born, zh: "生于[[div_xfvevz]]港口区，父亲是码头装卸工", en: "Born in the port district of [[div_xfvevz]], the son of a docker"}
-      - {when: "2009–2014", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位，2015 年取得律师资格", en: "Studied law at the National University of the United Republic; Bachelor of Laws; admitted as an advocate in 2015"}
-      - {when: "2015–2018", zh: "在[[div_xfvevz]]一家律师事务所做劳动和海事案件", en: "Worked on labour and maritime cases at a law firm in [[div_xfvevz]]"}
-      - {when: "2018–2031", zh: "创办港口法律援助中心并任主任，为难民营的居民和码头工人提供免费法律援助", en: "Founded and directed the Harbour Legal Aid Centre, giving free legal help to the refugee camp's residents and to dockers"}
-      - {when: "2026", zh: "反对港口私有化的大游行后参与创建[[pty_sba4y2]]，代表人权派进入全国理事会", en: "After the great march against the sale of the port, helped to found the [[pty_sba4y2]], sitting on its National Council for the rights groups"}
-      - {when: "2031.12–今", kind: post, body: div_4f0pgt, zh: "靠[[org_z83dap]]的选票当选港口区选区的国会议员", en: "Elected to Congress for the port district seat on the votes of the [[org_z83dap]]"}
-      - {when: "2035–2043", zh: "国会司法与人权委员会委员，推动难民儿童入学的提案", en: "Member of the Justice and Human Rights Committee of Congress, pressing the bill to put refugee children in school"}
-      - {when: "2043.12–2047.12", zh: "国会[[pty_sba4y2]]党团主席，在国会通过共和国的第一部劳动法", en: "Leader of the [[pty_sba4y2]] caucus in Congress, carrying the republic's first labour law through the chamber"}
-      - {when: "2047.03–今", kind: post, body: pty_sba4y2, zh: "现任总统不再竞选连任后当选[[pty_sba4y2]]主席，并成为总统候选人", en: "Elected Chair of the [[pty_sba4y2]] and its presidential candidate when the incumbent president declined to run again"}
-      - {when: "2047.11", zh: "总统选举第二轮以 45% 的得票输给[[pty_4mfc5r]]的[[per_bcvrxq]]", en: "Lost the second round of the presidential election to [[per_bcvrxq]] of the [[pty_4mfc5r]] with 45% of the vote"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "国会少数党领袖", en: "Minority Leader in Congress"}
+      - {when: "1996–2008", kind: study, zh: "在港口区读完小学和中学，高中三年的学费由码头工人互助会垫付", en: "Went to primary and secondary school in the port district; the dockers' mutual-aid society advanced the fees for his last three years"}
+      - {when: "2008–2009", kind: early, line: manual, zh: "港口区一家印刷厂的装订工，攒第一年的大学学费", en: "Bindery hand at a printing works in the port district, saving for his first year at university"}
+      - {when: "2009–2014", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
+      - {when: "2015–2018", kind: post, line: practice, zh: "取得律师资格，在[[div_xfvevz]]一家律师事务所做劳动和海事案件", en: "Admitted as an advocate; worked on labour and maritime cases at a law firm in [[div_xfvevz]]"}
+      - {when: "2018–2031", kind: post, step: level, line: association, zh: "在港口外创办港口法律援助中心并任主任，难民营的居民和码头工人来打官司都不收费", en: "Founded and directed the Harbour Legal Aid Centre outside the port, which took cases for the refugee camp's residents and for dockers without a fee"}
+      - {when: "2026", kind: event, body: pty_sba4y2, zh: "反对港口私有化的大游行后参与创建[[pty_sba4y2]]，代表人权团体进入全国理事会", en: "After the great march against the sale of the port, helped to found the [[pty_sba4y2]] and sat on its National Board for the rights groups"}
+      - {when: "2031.12–今", kind: post, step: up, line: assembly, tier: centre, body: div_4f0pgt, zh: "靠[[org_z83dap]]的选票当选港口区选区的国会议员", en: "Elected to Congress for the port district seat on the votes of the [[org_z83dap]]"}
+      - {when: "2031–今", kind: side, line: association, zh: "离开援助中心后，每周六仍在工人区的「公民之家」坐诊，免费解答法律问题", en: "After leaving the Centre, still gives free legal advice every Saturday at the Citizens' House in the workers' quarter"}
+      - {when: "2035–2043", kind: side, line: assembly, zh: "国会司法与人权委员会委员，在野期间反复提出让难民儿童入学的议案", en: "Member of the Justice and Human Rights Committee of Congress; from the opposition benches, kept tabling a bill to put refugee children in school"}
+      - {when: "2043.12–2047.12", kind: post, step: up, line: assembly, tier: centre, body: div_4f0pgt, zh: "公民联盟重新执政，任国会[[pty_sba4y2]]党团主席，把共和国的第一部劳动法送过表决", en: "With the Alliance back in government, led the [[pty_sba4y2]] caucus in Congress and got the republic's first labour law through the vote"}
+      - {when: "2047.03–今", kind: post, step: up, line: party, tier: centre, body: pty_sba4y2, zh: "时任总统不再竞选连任，他当选[[pty_sba4y2]]主席，并成为总统候选人", en: "Elected Chair of the [[pty_sba4y2]], and its presidential candidate, when the president of the day declined to run again"}
+      - {when: "2047.11", kind: defeated, zh: "总统选举第二轮以 45% 的得票输给[[pty_4mfc5r]]的[[per_bcvrxq]]", en: "Lost the second round of the presidential election to [[per_bcvrxq]] of the [[pty_4mfc5r]] with 45% of the vote"}
+      - {when: "2047.12–今", kind: post, step: level, line: assembly, tier: centre, body: div_4f0pgt, zh: "国会少数党领袖，与[[pty_trd3n4]]一起投票反对边境围栏", en: "Minority Leader in Congress, voting with the [[pty_trd3n4]] against the border fence"}
     party: {zh: "[[pty_sba4y2]]（2026 年创党成员）", en: "[[pty_sba4y2]] (founding member, 2026)"}
     member_of: [pty_sba4y2]
     faction: {zh: "人权派", en: "Rights Wing"}
     notes:
-      zh: "马米尼艾纳·翁比福齐是码头工人的儿子。他读法律，大分裂后在港口外创办法律援助中心，十三年里为难民营的居民和码头工人免费打官司，2026 年参与创建公民联盟。2031 年他靠码头与加工区工会的选票当选国会议员，2043 年起任公民联盟党团主席，推动通过了共和国的第一部劳动法。2047 年他接任党主席并参加总统选举，第二轮以 45% 对 55% 输给拉贝米，此后任国会少数党领袖。他常说「我们要的不是更少的银行，而是更多的学校」，每周六仍在工人区的「公民之家」坐诊，免费解答法律问题。"
-      en: "Maminiaina Ombifotsy is a docker's son. He read law and after the Sundering opened a legal aid centre outside the port, spending thirteen years taking cases for the camp's refugees and the dockers without charge; in 2026 he helped found the Civic Alliance. Elected to Congress in 2031 on the votes of the Dock and Export Zone Workers' Union, he led the Alliance caucus from 2043 and carried the republic's first labour law. In 2047 he took over as party chair and ran for President, losing the second round to Rabemy by 45% to 55%, and has since been Minority Leader in Congress. He likes to say 'we do not want fewer banks, we want more schools', and on Saturdays he still gives free legal advice at a Citizens' House in the workers' district."
+      zh: "马米尼艾纳·翁比福齐是码头工人的儿子。他先在印刷厂装订了一年书攒学费，再读法律，大分裂后在港口外创办法律援助中心，十三年里为难民营的居民和码头工人免费打官司，2026 年参与创建公民联盟。2031 年他靠码头与加工区工会的选票当选国会议员，2043 年起任公民联盟党团主席，推动通过了共和国的第一部劳动法。2047 年他接任党主席并参加总统选举，第二轮以 45% 对 55% 输给拉贝米，此后任国会少数党领袖。他常说「我们要的不是更少的银行，而是更多的学校」，每周六仍在工人区的「公民之家」坐诊，免费解答法律问题。"
+      en: "Maminiaina Ombifotsy is a docker's son. He worked a year in a bindery to pay for university, read law and after the Sundering opened a legal aid centre outside the port, spending thirteen years taking cases for the camp's refugees and the dockers without charge; in 2026 he helped found the Civic Alliance. Elected to Congress in 2031 on the votes of the Dock and Export Zone Workers' Union, he led the Alliance caucus from 2043 and carried the republic's first labour law. In 2047 he took over as party chair and ran for President, losing the second round to Rabemy by 45% to 55%, and has since been Minority Leader in Congress. He likes to say 'we do not want fewer banks, we want more schools', and on Saturdays he still gives free legal advice at a Citizens' House in the workers' district."
     look: "close-cropped greying curly hair, short grey beard, round glasses, stocky, rolled shirtsleeves"
 
   - id: per_3vcjf4  # 奥宁措阿·兰巴梅纳
@@ -85,23 +90,28 @@ cards:
     religion: {zh: "新教", en: "Protestant"}
     posts:
       - {body: div_4f0pgt, zh: "国会议长", en: "Speaker of Congress", since: "2047.12"}
-      - {body: div_4f0pgt, zh: "国会议员", en: "Member of Congress", since: "2023.12"}
+      - {body: div_4f0pgt, zh: "国会议员", en: "Member of Congress", since: "2039.12"}
+      - {body: div_4f0pgt, zh: "国会议员", en: "Member of Congress", since: "2023.12", until: "2035.12"}
     career:
       - {when: "1983.07", kind: born, zh: "生于[[div_ah0qbp]]，家里在城外经营甘蔗种植园", en: "Born in [[div_ah0qbp]] to a family with a sugar cane plantation outside the town"}
+      - {when: "1989–1995", kind: study, zh: "在[[div_ah0qbp]]城外的乡村小学读书，同学多是砍蔗工的孩子", en: "Went to a village primary school outside [[div_ah0qbp]], mostly with cane cutters' children"}
+      - {when: "1995–2001", kind: study, zh: "到[[div_xfvevz]]上寄宿中学", en: "Boarded at a secondary school in [[div_xfvevz]]"}
       - {when: "2001–2005", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2006–2023", zh: "在[[div_ah0qbp]]执业，专做土地和种植园合同案件", en: "Practised law in [[div_ah0qbp]], specialising in land and plantation contracts"}
-      - {when: "2018", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2019–2023", zh: "[[div_ah0qbp]]市议会议员", en: "Member of the [[div_ah0qbp]] city council"}
-      - {when: "2023.12–今", kind: post, body: div_4f0pgt, zh: "当选[[div_ah0qbp]]选区的国会议员", en: "Elected to Congress for the [[div_ah0qbp]] seat"}
-      - {when: "2035.12–2039.12", zh: "辞去议席出任投资与开发部长，主持安博塔出口加工区的第二期扩建；2039 年重新当选国会议员", en: "Gave up her seat to serve as Minister of Investment and Development, overseeing the second phase of the Ambota export zone; re-elected to Congress in 2039"}
-      - {when: "2039.12–2043.12", zh: "国会[[pty_4mfc5r]]党团主席", en: "Leader of the [[pty_4mfc5r]] caucus in Congress"}
-      - {when: "2043.12–2047.12", zh: "国会少数党领袖", en: "Minority Leader in Congress"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "当选国会议长", en: "Elected Speaker of Congress"}
+      - {when: "2006–2023", kind: post, line: practice, zh: "在[[div_ah0qbp]]做律师，专办土地权属和种植园合同；出口加工区划定以后到处征地，这类案子多了起来", en: "Practised law in [[div_ah0qbp]], on land title and plantation contracts, a trade that grew when the new export zone began buying up land"}
+      - {when: "2018", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2019–2023", kind: side, line: assembly, body: div_ah0qbp, zh: "兼任[[div_ah0qbp]]市议会议员", en: "Sat on the [[div_ah0qbp]] city council beside her practice"}
+      - {when: "2023.12–2035.12", kind: post, step: up, line: assembly, tier: centre, body: div_4f0pgt, zh: "自由党执政时当选[[div_ah0qbp]]选区的国会议员，后八年坐在反对党一边", en: "Elected to Congress for the [[div_ah0qbp]] seat while the Liberals governed; the last eight years were in opposition"}
+      - {when: "2035.12–2039.12", kind: post, step: up, line: finance, tier: centre, body: div_4f0pgt, zh: "自由党重新执政，她辞去议席出任投资与开发部长，主持安博塔出口加工区的第二期扩建", en: "When the Liberals returned to power, gave up her seat to be Minister of Investment and Development, overseeing the second phase of the Ambota export zone"}
+      - {when: "2039.12–今", kind: post, step: level, line: assembly, tier: centre, body: div_4f0pgt, zh: "离开内阁，重新当选[[div_ah0qbp]]选区的国会议员，如今是任期最长的议员之一", en: "Left the cabinet and won the [[div_ah0qbp]] seat in Congress again; by now among its longest-serving members"}
+      - {when: "2039.12–2043.12", kind: post, step: level, line: assembly, tier: centre, body: div_4f0pgt, zh: "国会[[pty_4mfc5r]]党团主席，替政府排议程", en: "Leader of the [[pty_4mfc5r]] caucus in Congress, setting the government's order of business"}
+      - {when: "2043.12–2047.12", kind: post, step: level, line: assembly, tier: centre, body: div_4f0pgt, zh: "自由党失去政权，改任国会少数党领袖", en: "Minority Leader in Congress once the Liberals had lost power"}
+      - {when: "2044.06", kind: defeated, zh: "竞选[[pty_4mfc5r]]主席，输给前财政部长[[per_bcvrxq]]", en: "Stood for Chair of the [[pty_4mfc5r]] and lost to the former finance minister, [[per_bcvrxq]]"}
+      - {when: "2047.12–今", kind: post, step: up, line: assembly, tier: centre, body: div_4f0pgt, zh: "当选国会议长；辩论严格计时，关过一位本党议员的话筒", en: "Elected Speaker of Congress; keeps debates strictly to time and has switched off the microphone of a member of her own party"}
     party: {zh: "[[pty_4mfc5r]]（2018 年入党）", en: "[[pty_4mfc5r]] (joined 2018)"}
     member_of: [pty_4mfc5r]
     notes:
-      zh: "奥宁措阿·兰巴梅纳出身安博塔的甘蔗种植园家庭，当了十七年土地和合同律师，2023 年当选国会议员，是任期最长的议员之一。她当过四年投资与开发部长，主持了安博塔出口加工区的第二期扩建，后来任自由党党团主席，公民联盟执政的四年里任少数党领袖。2047 年她当选国会议长。她熟悉议事规则，主持辩论时严格计时，曾当场关掉一位本党议员的话筒。她每个周末回安博塔，在家族的种植园里过。"
-      en: "Onintsoa Lambamena comes from a sugar-planting family of Ambota. A land and contracts lawyer for seventeen years, she was elected to Congress in 2023 and is one of its longest-serving members. She was Minister of Investment and Development for four years, overseeing the second phase of the Ambota export zone, then led the Liberal caucus, and was Minority Leader through the four years of Civic Alliance government. In 2047 she was elected Speaker. She knows the rules of procedure thoroughly and keeps strict time in debate; she once cut the microphone of a member of her own party. She spends her weekends at the family plantation outside Ambota."
+      zh: "奥宁措阿·兰巴梅纳出身安博塔的甘蔗种植园家庭，当了十七年土地和合同律师，2023 年当选国会议员，是任期最长的议员之一。她当过四年投资与开发部长，主持了安博塔出口加工区的第二期扩建，后来任自由党党团主席，公民联盟执政的四年里任少数党领袖，其间竞选党主席，输给了拉贝米。2047 年她当选国会议长。她熟悉议事规则，主持辩论时严格计时，曾当场关掉一位本党议员的话筒。她每个周末回安博塔，在家族的种植园里过。"
+      en: "Onintsoa Lambamena comes from a sugar-planting family of Ambota. A land and contracts lawyer for seventeen years, she was elected to Congress in 2023 and is one of its longest-serving members. She was Minister of Investment and Development for four years, overseeing the second phase of the Ambota export zone, then led the Liberal caucus, and was Minority Leader through the four years of Civic Alliance government, in the course of which she stood for party chair and lost to Rabemy. In 2047 she was elected Speaker. She knows the rules of procedure thoroughly and keeps strict time in debate; she once cut the microphone of a member of her own party. She spends her weekends at the family plantation outside Ambota."
     honours:
       - {order: ord_8bxgcc, grade: commander, years: [2043]}
     look: "short silver hair, wide cheekbones, reading glasses on a chain, sturdy build, firm mouth"
@@ -118,18 +128,25 @@ cards:
       - {body: div_4f0pgt, zh: "副总统", en: "Vice-President", since: "2047.12"}
     career:
       - {when: "1987.02", kind: born, zh: "生于[[div_ah0qbp]]，父亲开了一家小轧棉厂", en: "Born in [[div_ah0qbp]], where his father ran a small cotton gin"}
+      - {when: "1993–2002", kind: study, zh: "在[[div_ah0qbp]]读小学和初中，收棉季节放学后在厂里过磅", en: "Primary and lower secondary school in [[div_ah0qbp]]; in the picking season he worked the scales at the gin after lessons"}
+      - {when: "2002–2005", kind: study, zh: "[[div_xfvevz]]一所工科高中，住校", en: "Boarded at a technical high school in [[div_xfvevz]]"}
       - {when: "2005–2009", kind: study, zh: "联合共和国西部工学院机械工程系毕业，获工学学士学位", en: "Studied mechanical engineering at the United Republic's Western Institute of Technology; Bachelor of Engineering"}
-      - {when: "2010–2027", zh: "家族的安博塔棉业公司工程师、厂长，2020 年起任总经理，把轧棉厂扩建为纺纱厂", en: "Engineer, then mill manager, at the family's Ambota Cotton Company; managing director from 2020, turning the gin into a spinning mill"}
-      - {when: "2025", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2027–2035", zh: "[[div_ah0qbp]]市议会议员，财政委员会主席", en: "Member of the [[div_ah0qbp]] city council, chairing its finance committee"}
-      - {when: "2035–2043", zh: "[[div_ah0qbp]]市长，连任两届，主持贝安高速铁路安博塔站周边的开发", en: "Mayor of [[div_ah0qbp]] for two terms, overseeing the development around the Ambota station of the Belova–Ambota High-Speed Railway"}
-      - {when: "2043.12–2047.12", zh: "当选[[div_ah0qbp]]郊区选区的国会议员", en: "Member of Congress for the [[div_ah0qbp]] suburban seat"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "作为[[per_bcvrxq]]的竞选搭档当选副总统，分管出口加工区和内陆种植园事务", en: "Elected Vice-President as [[per_bcvrxq]]'s running mate, with charge of the export zone and the inland plantations"}
+      - {when: "2010–2015", kind: post, line: business, zh: "回家族的安博塔棉业公司做工程师，管轧花机", en: "Came home to the family's Ambota Cotton Company as an engineer in charge of the gins"}
+      - {when: "2015–2020", kind: post, step: up, line: business, zh: "安博塔棉业公司厂长", en: "Mill manager of the Ambota Cotton Company"}
+      - {when: "2020–2027", kind: post, step: up, line: business, zh: "接手安博塔棉业公司，任总经理，把轧棉厂扩建为纺纱厂", en: "Took over the Ambota Cotton Company as managing director and turned the gin into a spinning mill"}
+      - {when: "2025", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2027–2035", kind: post, step: level, line: assembly, tier: local, body: div_ah0qbp, zh: "[[div_ah0qbp]]市议会议员，财政委员会主席，连任一次", en: "Member of the [[div_ah0qbp]] city council and chair of its finance committee, re-elected once"}
+      - {when: "2031.12", kind: defeated, zh: "首次竞选[[div_ah0qbp]]市长，输给[[pty_sba4y2]]的候选人，留在市议会", en: "Ran for Mayor of [[div_ah0qbp]], lost to the [[pty_sba4y2]] candidate and stayed on the council"}
+      - {when: "2035–2043", kind: post, step: up, line: executive, tier: local, body: div_ah0qbp, zh: "第二次参选，当选[[div_ah0qbp]]市长；任内贝安高速铁路通车，车站周边盖起新住宅区", en: "Elected Mayor of [[div_ah0qbp]] at the second attempt; the Belova–Ambota High-Speed Railway opened in his time and new housing went up around the station"}
+      - {when: "2039.12", kind: event, zh: "连任市长，公民联盟的[[per_6tpawt]]任副市长，分管住房和公共交通", en: "Re-elected mayor, with [[per_6tpawt]] of the Civic Alliance as deputy mayor for housing and transport"}
+      - {when: "2043.12–2047.12", kind: post, step: level, line: assembly, tier: centre, body: div_4f0pgt, zh: "当选[[div_ah0qbp]]郊区选区的国会议员，坐在反对党一边", en: "Member of Congress for the [[div_ah0qbp]] suburban seat, on the opposition side"}
+      - {when: "2047.11", kind: event, zh: "自由党在总统选举第二轮获胜，内陆的工厂主和种植园主多因为他才投票", en: "The Liberals won the second round of the presidential election; many inland mill owners and planters had voted for the ticket on his account"}
+      - {when: "2047.12–今", kind: post, step: up, line: executive, tier: centre, body: div_4f0pgt, zh: "作为[[per_bcvrxq]]的竞选搭档当选副总统，分管出口加工区和内陆种植园事务", en: "Elected Vice-President as [[per_bcvrxq]]'s running mate, with charge of the export zone and the inland plantations"}
     party: {zh: "[[pty_4mfc5r]]（2025 年入党）", en: "[[pty_4mfc5r]] (joined 2025)"}
     member_of: [pty_4mfc5r]
     notes:
-      zh: "埃里韦洛·安博希沃拉韦洛是安博塔一个轧棉厂主的儿子，学机械，在家族企业做了十七年，从工程师做到总经理，把父亲的轧棉厂扩建成纺纱厂。他从市议员做起，2035 年当选安博塔市长，连任两届，任内贝安高速铁路通车，车站周围建起了新住宅区。2043 年他进入国会，2047 年作为拉贝米的竞选搭档当选副总统。首都的银行家多支持拉贝米，内陆的工厂主和种植园主则因为他才投给自由党；新贝洛瓦党在安博塔的地方领袖与他私交也不错。他说话慢，爱讲棉花价格。"
-      en: "Herivelo Ambohivolavelo is the son of an Ambota cotton ginner. He trained as a mechanical engineer and spent seventeen years in the family firm, rising from engineer to managing director and turning his father's gin into a spinning mill. He started on the city council, became Mayor of Ambota in 2035 and served two terms, in which the high-speed railway opened and new housing rose around its station. He entered Congress in 2043 and in 2047 was elected Vice-President as Rabemy's running mate. The capital's bankers mostly back Rabemy; the inland mill owners and planters voted Liberal because of him, and he is on good terms with the New Belova Party's local leaders in Ambota. He speaks slowly and likes to talk about cotton prices."
+      zh: "埃里韦洛·安博希沃拉韦洛是安博塔一个轧棉厂主的儿子，学机械，在家族企业做了十七年，从工程师做到总经理，把父亲的轧棉厂扩建成纺纱厂。他从市议员做起，2031 年竞选安博塔市长落败，2035 年当选，连任两届，任内贝安高速铁路通车，车站周围建起了新住宅区。2043 年他进入国会，2047 年作为拉贝米的竞选搭档当选副总统。首都的银行家多支持拉贝米，内陆的工厂主和种植园主则因为他才投给自由党；新贝洛瓦党在安博塔的地方领袖与他私交也不错。他说话慢，爱讲棉花价格。"
+      en: "Herivelo Ambohivolavelo is the son of an Ambota cotton ginner. He trained as a mechanical engineer and spent seventeen years in the family firm, rising from engineer to managing director and turning his father's gin into a spinning mill. He started on the city council, lost a first race for Mayor of Ambota in 2031, won in 2035 and served two terms, in which the high-speed railway opened and new housing rose around its station. He entered Congress in 2043 and in 2047 was elected Vice-President as Rabemy's running mate. The capital's bankers mostly back Rabemy; the inland mill owners and planters voted Liberal because of him, and he is on good terms with the New Belova Party's local leaders in Ambota. He speaks slowly and likes to talk about cotton prices."
     look: "bald crown, grey fringe of hair, grey moustache, heavy-set, short-sleeved shirt without tie"
 
   - id: per_vgfx82  # 劳达·拉贾布
@@ -144,20 +161,24 @@ cards:
       - {body: div_4f0pgt, zh: "外交部长", en: "Minister of Foreign Affairs", since: "2047.12"}
     career:
       - {when: "1994.12", kind: born, zh: "生于[[div_xfvevz]]老城的卡西里商人家庭，祖辈经营丁香和布匹贸易", en: "Born into a Kasiri merchant family in the old town of [[div_xfvevz]], whose forebears traded in cloves and cloth"}
+      - {when: "2000–2012", kind: study, zh: "在老城读小学和女子中学，在家说卡西里语，在学校说拉诺瓦语", en: "Went to primary school and a girls' secondary school in the old town, speaking Kasiri at home and Ranovan in class"}
       - {when: "2012–2016", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2018–2028", zh: "外交部条约法律司科员、副司长，参与谈判共和国与萨希利亚的通航协定", en: "Officer, then Deputy Director, in the Treaty and Legal Department of the Ministry of Foreign Affairs, helping to negotiate the shipping agreement with Sahiliya"}
-      - {when: "2028–2030", zh: "赴中国留学，获国际法硕士学位", en: "Studied in China; Master of International Law"}
-      - {when: "2030–2039", zh: "[[div_xfvevz]]一家律师事务所合伙人，主办航运和贸易仲裁案件", en: "Partner at a law firm in [[div_xfvevz]], leading shipping and trade arbitrations"}
-      - {when: "2034", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2039.12–2043.12", zh: "外交部副部长，主管对外贸易谈判，签署共和国与世俗协约各国的关税协定", en: "Deputy Minister of Foreign Affairs for trade negotiations, signing the tariff agreements with the states of the Secular Accord"}
-      - {when: "2044–2047", zh: "开放社会与市场研究所高级研究员", en: "Senior Fellow at the Institute for Open Society and Markets"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "外交部长，主持对萨希利亚的情报和无人机支援协定续约", en: "Minister of Foreign Affairs, renewing the agreement on intelligence and drone support for Sahiliya"}
+      - {when: "2016–2018", kind: idle, zh: "待业。报考外交官，笔试通过，[[cfl_j7k475]]爆发，面试没有举行", en: "Out of work. She had passed the written examination for the diplomatic service when the [[cfl_j7k475]] broke out, and the interviews were never held"}
+      - {when: "2018–2023", kind: post, line: foreign, tier: centre, body: div_4f0pgt, zh: "进入新成立的外交部，任条约法律司科员", en: "Joined the new Ministry of Foreign Affairs as an officer in its Treaty and Legal Department"}
+      - {when: "2023–2028", kind: post, step: up, line: foreign, tier: centre, body: div_4f0pgt, zh: "外交部条约法律司副司长，参与谈判共和国与[[div_t5zph6]]的通航协定", en: "Deputy Director of the Treaty and Legal Department, on the team that negotiated the shipping agreement with [[div_t5zph6]]"}
+      - {when: "2028–2030", kind: study, abroad: "country:CN", zh: "赴中国留学，获国际法硕士学位", en: "Studied in China; Master of International Law"}
+      - {when: "2030–2039", kind: post, step: level, line: practice, zh: "离开外交部，任[[div_xfvevz]]一家律师事务所合伙人，主办航运和贸易仲裁", en: "Left the ministry for a partnership at a law firm in [[div_xfvevz]], leading shipping and trade arbitrations"}
+      - {when: "2034", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2039.12–2043.12", kind: post, step: up, line: foreign, tier: centre, body: div_4f0pgt, zh: "外交部副部长，主管对外贸易谈判，签署共和国与世俗协约各国的关税协定", en: "Deputy Minister of Foreign Affairs for trade negotiations; signed the tariff agreements with the states of the Secular Accord"}
+      - {when: "2044–2047", kind: post, step: aside, line: academia, zh: "自由党下台后，在该党的智库开放社会与市场研究所任高级研究员", en: "With the Liberals out of office, Senior Fellow at their think tank, the Institute for Open Society and Markets"}
+      - {when: "2047.12", kind: event, body: pty_4mfc5r, zh: "入阁前退出[[pty_4mfc5r]]，以无党派专家身份接受任命", en: "Left the [[pty_4mfc5r]] before joining the cabinet, taking the appointment as a non-partisan expert"}
+      - {when: "2047.12–今", kind: post, step: up, line: foreign, tier: centre, body: div_4f0pgt, zh: "外交部长，主持对[[div_t5zph6]]的情报和无人机支援协定续约", en: "Minister of Foreign Affairs; renewed the agreement on intelligence and drone support for [[div_t5zph6]]"}
     party: {zh: "无党派（2034–2047 年为[[pty_4mfc5r]]党员，入阁时退党，以专家身份任外交部长）", en: "Non-partisan (a member of the [[pty_4mfc5r]] 2034–2047; left on joining the cabinet as an expert)"}
     member_of: []
     independent: true
     notes:
-      zh: "劳达·拉贾布出身首都老城的卡西里商人家庭，母语是卡西里语。她读法律，大分裂后进入新成立的外交部，在条约法律司工作了十年，参与谈判与萨希利亚的通航协定，之后在中国读国际法硕士，回国做了九年航运仲裁律师。自由党执政时她当过四年外交部副部长，主管贸易谈判；在野期间在党的智库做研究。2047 年她退出自由党，以无党派专家身份出任外交部长，是共和国第一位穆斯林外交部长。她坚持「我们的盟友是每一个付钱的客户」，主张在世俗协约之外同西海岸各国做生意。"
-      en: "Rawdha Rajabu comes from a Kasiri merchant family in the capital's old town and speaks Kasiri as her mother tongue. She read law, joined the new Ministry of Foreign Affairs after the Sundering and spent ten years in its Treaty and Legal Department, helping to negotiate the shipping agreement with Sahiliya; she then took a master's in international law in China and spent nine years as a shipping arbitration lawyer. Under the last Liberal government she was Deputy Minister for trade negotiations, and in opposition she worked at the party's think tank. In 2047 she left the party to become Minister of Foreign Affairs as a non-partisan expert, the republic's first Muslim in the post. She holds that 'our allies are every customer who pays' and wants trade with the west-coast states beyond the Secular Accord."
+      zh: "劳达·拉贾布出身首都老城的卡西里商人家庭，母语是卡西里语。她读法律，考外交官时赶上大分裂，面试没有举行，2018 年才进入新成立的外交部，在条约法律司工作了十年，参与谈判与萨希利亚的通航协定，之后在中国读国际法硕士，回国做了九年航运仲裁律师。自由党执政时她当过四年外交部副部长，主管贸易谈判；在野期间在党的智库做研究。2047 年她退出自由党，以无党派专家身份出任外交部长，是共和国第一位穆斯林外交部长。她坚持「我们的盟友是每一个付钱的客户」，主张在世俗协约之外同西海岸各国做生意。"
+      en: "Rawdha Rajabu comes from a Kasiri merchant family in the capital's old town and speaks Kasiri as her mother tongue. She read law, lost her diplomatic service interviews to the Sundering, joined the new Ministry of Foreign Affairs in 2018 and spent ten years in its Treaty and Legal Department, helping to negotiate the shipping agreement with Sahiliya; she then took a master's in international law in China and spent nine years as a shipping arbitration lawyer. Under the last Liberal government she was Deputy Minister for trade negotiations, and in opposition she worked at the party's think tank. In 2047 she left the party to become Minister of Foreign Affairs as a non-partisan expert, the republic's first Muslim in the post. She holds that 'our allies are every customer who pays' and wants trade with the west-coast states beyond the Secular Accord."
     look: "patterned silk headscarf, oval face, rimless glasses, slim, cream jacket"
 
   - id: per_54m6mp  # 兰贾·泽利贝
@@ -172,19 +193,21 @@ cards:
       - {body: div_4f0pgt, zh: "财政部长", en: "Minister of Finance", since: "2047.12"}
     career:
       - {when: "2000.03", kind: born, zh: "生于[[div_xfvevz]]，父母都是银行职员", en: "Born in [[div_xfvevz]]; both her parents were bank clerks"}
-      - {when: "2019–2023", kind: study, zh: "贝洛瓦大学经济系毕业，获经济学学士学位", en: "Studied economics at the University of Belova; Bachelor of Economics"}
-      - {when: "2024–2026", zh: "赴美国留学，获工商管理硕士学位", en: "Studied in the United States; Master of Business Administration"}
-      - {when: "2026–2039", zh: "[[org_c0t32v]]旗下海湾银行资金部交易员、风险管理部总经理", en: "Trader in the treasury, then head of risk management, at Bay Bank, part of [[org_c0t32v]]"}
-      - {when: "2039.12–2043.12", zh: "借调财政部任预算司司长，编制单一税率改革后的四年预算", en: "Seconded to the Ministry of Finance as Director of the Budget Department, drawing up four budgets after the flat-tax reform"}
-      - {when: "2040", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2043.12–2047.12", zh: "回到海湾银行任首席财务官", en: "Returned to Bay Bank as Chief Financial Officer"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "财政部长，提出出口加工区扩大一倍、外资企业前五年免税的方案", en: "Minister of Finance; put forward the plan to double the export processing zone with five tax-free years for foreign firms"}
+      - {when: "2019–2023", kind: study, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]经济系毕业，获经济学学士学位", en: "Studied economics at the [[bld_2ys1c9]]; Bachelor of Economics"}
+      - {when: "2023–2024", kind: early, line: service, body: org_94parp, zh: "[[org_94parp]]夜班接线员，在港口仓库楼上替一家外国保险公司接理赔电话", en: "Night operator at [[org_94parp]], taking claims calls for a foreign insurer above a warehouse at the port"}
+      - {when: "2024–2026", kind: study, abroad: "country:US", zh: "赴美国留学，获工商管理硕士学位", en: "Studied in the United States; Master of Business Administration"}
+      - {when: "2026–2033", kind: post, line: banking, body: org_ea1ejc, zh: "从美国回来，进[[org_ea1ejc]]资金部做外汇交易员", en: "Came back from America to trade foreign exchange in the treasury of [[org_ea1ejc]]"}
+      - {when: "2033–2039", kind: post, step: up, line: banking, body: org_ea1ejc, zh: "[[org_ea1ejc]]风险管理部总经理，每季度向[[bld_dvxcry]]报送银行对本集团的贷款清单", en: "Head of risk management at [[org_ea1ejc]]; sent [[bld_dvxcry]] the quarterly list of what the bank had lent its own group"}
+      - {when: "2039.12–2043.12", kind: post, step: up, line: finance, tier: centre, body: div_4f0pgt, zh: "由财政部长[[per_bcvrxq]]借调到财政部，任预算司司长，编了单一税率改革后的四份预算", en: "Borrowed from the bank by the finance minister, [[per_bcvrxq]], as Director of the Budget Department; drew up the four budgets that followed the flat-tax reform"}
+      - {when: "2040", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2043.12–2047.12", kind: post, step: level, line: banking, body: org_ea1ejc, zh: "借调期满，回[[org_ea1ejc]]任首席财务官", en: "Her secondment over, returned to [[org_ea1ejc]] as Chief Financial Officer"}
+      - {when: "2047.12–今", kind: post, step: up, line: finance, tier: centre, body: div_4f0pgt, zh: "财政部长，提出出口加工区扩大一倍、外资企业前五年免税的方案", en: "Minister of Finance; put forward the plan to double the export processing zone with five tax-free years for foreign firms"}
     party: {zh: "[[pty_4mfc5r]]（2040 年入党）", en: "[[pty_4mfc5r]] (joined 2040)"}
     member_of: [pty_4mfc5r]
     faction: {zh: "金融派", en: "Finance Wing"}
     notes:
-      zh: "兰贾·泽利贝是内阁中几位海湾控股前高管之一。她读经济，在美国读完工商管理硕士后进入海湾控股旗下的海湾银行，从交易员做到风险管理部总经理。拉贝米任财政部长时把她借调到财政部当预算司司长，四年里编了单一税率改革后的四份预算。自由党下台后她回银行任首席财务官，2047 年出任财政部长。公民联盟和港口绿党批评她的加工区免税方案「为海湾控股量身定做」，她回应说免税只给新来的外资。她每天清晨在海滨跑步，在财政部里以做表格又快又细出名。"
-      en: "Lanja Zelibe is one of several former Bay Holdings executives in the cabinet. She read economics and, after an MBA in the United States, joined the group's Bay Bank, rising from trader to head of risk management. When Rabemy was finance minister she had her seconded as Director of the Budget Department, where she drew up four budgets after the flat-tax reform. When the Liberals fell she went back to the bank as chief financial officer, and in 2047 she became Minister of Finance. The Civic Alliance and the Harbour Greens say her tax holiday for the zone is 'tailor-made for Bay Holdings'; she answers that it applies only to new foreign investors. She runs along the seafront at dawn and is known in the ministry for fast, meticulous spreadsheets."
+      zh: "兰贾·泽利贝是内阁中几位海湾控股前高管之一。她读经济，毕业后当过一年夜班接线员，在美国读完工商管理硕士后进入海湾控股旗下的海湾银行，从交易员做到风险管理部总经理。拉贝米任财政部长时把她借调到财政部当预算司司长，四年里编了单一税率改革后的四份预算。自由党下台后她回银行任首席财务官，2047 年出任财政部长。公民联盟和港口绿党批评她的加工区免税方案「为海湾控股量身定做」，她回应说免税只给新来的外资。她每天清晨在海滨跑步，在财政部里以做表格又快又细出名。"
+      en: "Lanja Zelibe is one of several former Bay Holdings executives in the cabinet. She read economics, spent a year as a night operator and, after an MBA in the United States, joined the group's Bay Bank, rising from trader to head of risk management. When Rabemy was finance minister she had her seconded as Director of the Budget Department, where she drew up four budgets after the flat-tax reform. When the Liberals fell she went back to the bank as chief financial officer, and in 2047 she became Minister of Finance. The Civic Alliance and the Harbour Greens say her tax holiday for the zone is 'tailor-made for Bay Holdings'; she answers that it applies only to new foreign investors. She runs along the seafront at dawn and is known in the ministry for fast, meticulous spreadsheets."
     look: "short natural curls, narrow face, slim, charcoal trouser suit, black-framed glasses"
 
   - id: per_30vkva  # 哈西纳瓦洛娜·安德里安波诺梅纳
@@ -200,13 +223,14 @@ cards:
     career:
       - {when: "1992.08", kind: born, zh: "生于[[div_xfvevz]]，父亲是法院书记官，母亲是护士", en: "Born in [[div_xfvevz]]; her father was a court clerk, her mother a nurse"}
       - {when: "2010–2015", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2015–2018", zh: "在[[div_xfvevz]]一家律师事务所实习，2018 年取得律师资格", en: "Trainee at a law firm in [[div_xfvevz]]; admitted as an advocate in 2018"}
-      - {when: "2018–2032", zh: "商事诉讼律师，代理银行和船运公司的合同纠纷", en: "Commercial litigator, representing banks and shipping companies in contract disputes"}
-      - {when: "2026–2028", zh: "在职攻读贝洛瓦大学法学博士学位，论文写民事诉讼的期限制度", en: "Took a doctorate in law at the University of Belova part-time, with a thesis on time limits in civil procedure"}
-      - {when: "2032–2047", zh: "贝洛瓦大学法学院民事诉讼法教授，2040 年起任院长", en: "Professor of civil procedure at the University of Belova Law School, dean from 2040"}
-      - {when: "2036", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2041", zh: "受司法部委托起草商事法院改革方案，在[[div_xfvevz]]市法院设立商事快速审理庭", en: "Drafted the commercial courts reform for the Ministry of Justice, which set up a fast-track commercial chamber in the [[div_xfvevz]] City Court"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "司法部长，推动新的反走私法实施和法院案件电子化", en: "Minister of Justice, implementing the new anti-smuggling law and putting court cases online"}
+      - {when: "2015–2018", kind: post, line: practice, zh: "[[div_xfvevz]]一家律师事务所的实习律师，2018 年取得律师资格", en: "Trainee at a law firm in [[div_xfvevz]]; admitted as an advocate in 2018"}
+      - {when: "2018–2032", kind: post, step: up, line: practice, zh: "商事诉讼律师，替银行和船运公司打合同官司", en: "Commercial litigator, fighting contract disputes for banks and shipping companies"}
+      - {when: "2026–2028", kind: study, body: bld_2ys1c9, zh: "在职读完[[bld_2ys1c9]]法学博士，论文写民事诉讼的期限制度", en: "Took a doctorate in law at the [[bld_2ys1c9]] while in practice, with a thesis on time limits in civil procedure"}
+      - {when: "2032–2040", kind: post, step: level, line: academia, body: bld_2ys1c9, zh: "不再接案，到[[bld_2ys1c9]]法学院任民事诉讼法教授", en: "Gave up her cases for the chair of civil procedure at the [[bld_2ys1c9]] Law School"}
+      - {when: "2036", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2040–2047", kind: post, step: up, line: academia, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]法学院院长", en: "Dean of the [[bld_2ys1c9]] Law School"}
+      - {when: "2041", kind: event, zh: "受司法部委托起草商事法院改革方案，[[div_xfvevz]]市法院据此设立商事快速审理庭", en: "Drafted the commercial courts reform for the Ministry of Justice; the [[div_xfvevz]] City Court set up a fast-track commercial chamber on the strength of it"}
+      - {when: "2047.12–今", kind: post, step: up, line: interior, tier: centre, body: div_4f0pgt, zh: "司法部长，负责实施新的反走私法，并把法院案件搬到网上", en: "Minister of Justice, carrying out the new anti-smuggling law and putting court cases online"}
     party: {zh: "[[pty_4mfc5r]]（2036 年入党）", en: "[[pty_4mfc5r]] (joined 2036)"}
     member_of: [pty_4mfc5r]
     notes:
@@ -226,13 +250,17 @@ cards:
       - {body: div_4f0pgt, zh: "国防部长", en: "Minister of Defence", since: "2047.12"}
     career:
       - {when: "2003.05", kind: born, zh: "生于[[div_xfvevz]]，父亲是渔船船主", en: "Born in [[div_xfvevz]], the daughter of a fishing-boat owner"}
-      - {when: "2021–2024", zh: "志愿服役三年，任贝洛瓦国防军空中警备队直升机中队机械师，以下士退役", en: "Served three years as a volunteer, a mechanic in the helicopter squadron of the Belova Defence Force Air Guard; left as a corporal"}
-      - {when: "2024–2028", kind: study, zh: "贝洛瓦大学计算机系毕业，获理学学士学位", en: "Studied computer science at the University of Belova; Bachelor of Science"}
-      - {when: "2028–2039", zh: "海鹞无人系统公司软件工程师、项目经理，2035 年起任首席运营官，为国防军和海岸警卫队提供侦察无人机", en: "Software engineer, then project manager, at Sea Kite Unmanned Systems, chief operating officer from 2035, supplying reconnaissance drones to the Defence Force and the Coast Guard"}
-      - {when: "2037", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2039.12–2047.12", zh: "当选[[div_xfvevz]]南岸选区的国会议员", en: "Member of Congress for the south shore seat of [[div_xfvevz]]"}
-      - {when: "2043.12–2047.12", zh: "国会国防与情报委员会[[pty_4mfc5r]]首席委员", en: "Ranking [[pty_4mfc5r]] member of the Defence and Intelligence Committee of Congress"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "辞去议席出任国防部长，主张不扩军，把预算投在无人机、情报和防空系统上", en: "Gave up her seat to become Minister of Defence, holding numbers steady and spending on drones, intelligence and air defence"}
+      - {when: "2021–2024", kind: early, line: service, body: mil_kb344t, zh: "十八岁志愿服役三年，在[[mil_kb344t]]当机械师，以下士退役", en: "Volunteered at eighteen for three years' service as a mechanic in the [[mil_kb344t]]; left as a corporal"}
+      - {when: "2024–2028", kind: study, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]计算机系毕业，获理学学士学位", en: "Studied computer science at the [[bld_2ys1c9]]; Bachelor of Science"}
+      - {when: "2028–2032", kind: post, line: business, zh: "海鹞无人系统公司软件工程师，写飞行控制程序", en: "Software engineer at Seahawk Unmanned Systems, writing flight control code"}
+      - {when: "2032–2035", kind: post, step: up, line: business, zh: "海鹞无人系统公司项目经理，向国防军和海岸警卫队交付侦察无人机", en: "Project manager at Seahawk Unmanned Systems, delivering reconnaissance drones to the Defence Force and the Coast Guard"}
+      - {when: "2035–2039", kind: post, step: up, line: business, zh: "海鹞无人系统公司首席运营官", en: "Chief operating officer of Seahawk Unmanned Systems"}
+      - {when: "2037", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2039.12–2047.12", kind: post, step: up, line: assembly, tier: centre, body: div_4f0pgt, zh: "当选[[div_xfvevz]]南岸选区的国会议员，2043 年连任", en: "Elected to Congress for the south shore seat of [[div_xfvevz]]; held it in 2043"}
+      - {when: "2039–2043", kind: side, line: assembly, zh: "国会国防与情报委员会委员", en: "Member of the Defence and Intelligence Committee of Congress"}
+      - {when: "2043.12–2047.12", kind: side, line: assembly, zh: "在野期间任国防与情报委员会[[pty_4mfc5r]]首席委员", en: "In opposition, ranking [[pty_4mfc5r]] member of the Defence and Intelligence Committee"}
+      - {when: "2047.12", kind: event, zh: "入阁前卖掉在海鹞公司的全部股份", en: "Sold all her shares in Seahawk before joining the cabinet"}
+      - {when: "2047.12–今", kind: post, step: up, line: executive, tier: centre, body: div_4f0pgt, zh: "辞去议席出任国防部长；兵员不增，预算投向无人机、情报和防空系统", en: "Gave up her seat to become Minister of Defence; numbers stay where they are and the money goes on drones, intelligence and air defence"}
     party: {zh: "[[pty_4mfc5r]]（2037 年入党）", en: "[[pty_4mfc5r]] (joined 2037)"}
     member_of: [pty_4mfc5r]
     faction: {zh: "自由意志派", en: "Libertarian Wing"}
@@ -255,14 +283,19 @@ cards:
       - {body: div_4f0pgt, zh: "教育部长", en: "Minister of Education", since: "2047.12"}
     career:
       - {when: "1989.01", kind: born, zh: "生于[[div_ah0qbp]]，父亲是种植园的会计，母亲在教会学校教书", en: "Born in [[div_ah0qbp]]; his father was a plantation bookkeeper, his mother taught at a church school"}
+      - {when: "1995–2001", kind: study, zh: "在[[div_ah0qbp]]一所教会小学读书", en: "At a church primary school in [[div_ah0qbp]]"}
+      - {when: "2001–2007", kind: study, zh: "[[div_ah0qbp]]第二中学学生", en: "Pupil at [[div_ah0qbp]] No. 2 Secondary School"}
       - {when: "2007–2011", kind: study, zh: "联合共和国西部师范学院数学系毕业", en: "Graduated in mathematics from the United Republic's Western Teachers' College"}
-      - {when: "2011–2022", zh: "[[div_ah0qbp]]第二中学数学教师", en: "Mathematics teacher at [[div_ah0qbp]] No. 2 Secondary School"}
-      - {when: "2022–2031", zh: "[[div_ah0qbp]]第二中学校长，开设面向加工区工人子女的夜校", en: "Headmaster of [[div_ah0qbp]] No. 2 Secondary School, opening evening classes for the children of zone workers"}
-      - {when: "2030", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2031–2035", zh: "[[div_ah0qbp]]市议会议员，教育委员会主席", en: "Member of the [[div_ah0qbp]] city council, chairing its education committee"}
-      - {when: "2035.12–2047.12", zh: "当选[[div_ah0qbp]]北区选区的国会议员", en: "Member of Congress for the [[div_ah0qbp]] North seat"}
-      - {when: "2039.12–2043.12", zh: "国会教育与科技委员会主席，推动中学开设编程课", en: "Chair of the Education and Technology Committee of Congress, introducing programming classes in secondary schools"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "辞去议席出任教育部长，推行由企业资助的职业学校计划", en: "Gave up his seat to become Minister of Education, launching a programme of vocational schools funded by business"}
+      - {when: "2011–2022", kind: post, line: school, zh: "师范毕业，回母校[[div_ah0qbp]]第二中学教数学", en: "Fresh from college, went back to his old school, [[div_ah0qbp]] No. 2 Secondary, to teach mathematics"}
+      - {when: "2011–今", kind: side, line: association, zh: "[[div_ah0qbp]]一间教堂唱诗班的男低音，周末排练", en: "Sings bass in a church choir in [[div_ah0qbp]], rehearsing at weekends"}
+      - {when: "2022–2031", kind: post, step: up, line: school, zh: "[[div_ah0qbp]]第二中学校长，晚上把教室开给加工区工人的子女上夜校", en: "Headmaster of [[div_ah0qbp]] No. 2 Secondary School; opened its classrooms in the evening to the children of zone workers"}
+      - {when: "2030", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2031–2035", kind: post, step: level, line: assembly, tier: local, body: div_ah0qbp, zh: "[[div_ah0qbp]]市议会议员，任教育委员会主席，不再教书", en: "Member of the [[div_ah0qbp]] city council, chairing its education committee; gave up teaching"}
+      - {when: "2035.12–2047.12", kind: post, step: up, line: assembly, tier: centre, body: div_4f0pgt, zh: "当选[[div_ah0qbp]]北区选区的国会议员，坐满三届", en: "Member of Congress for the [[div_ah0qbp]] North seat for three full terms"}
+      - {when: "2035–2039", kind: side, line: assembly, zh: "国会教育与科技委员会委员", en: "Member of the Education and Technology Committee of Congress"}
+      - {when: "2039.12–2043.12", kind: side, line: assembly, zh: "国会教育与科技委员会主席，推动中学开设编程课", en: "Chair of the Education and Technology Committee, which brought programming classes into secondary schools"}
+      - {when: "2043.12", kind: event, zh: "自由党丢掉政权，他保住北区的议席，交出委员会主席一职", en: "Held his seat as the Liberals lost power, and gave up the committee chair"}
+      - {when: "2047.12–今", kind: post, step: up, line: social, tier: centre, body: div_4f0pgt, zh: "辞去议席出任教育部长，推行企业出钱、按工厂和软件公司的需要开课的职业学校", en: "Gave up his seat to become Minister of Education; his vocational schools are paid for by business and teach what the factories and software firms ask for"}
     party: {zh: "[[pty_4mfc5r]]（2030 年入党）", en: "[[pty_4mfc5r]] (joined 2030)"}
     member_of: [pty_4mfc5r]
     notes:
@@ -282,12 +315,15 @@ cards:
       - {body: div_4f0pgt, zh: "交通与港口部长", en: "Minister of Transport and Ports", since: "2047.12"}
     career:
       - {when: "1991.10", kind: born, zh: "生于[[div_xfvevz]]老城，父亲是独桅帆船的船长", en: "Born in the old town of [[div_xfvevz]], the son of a dhow captain"}
+      - {when: "1998–2009", kind: study, zh: "在老城读小学和中学，假期随父亲的船沿西海岸运货", en: "Went to school in the old town and spent the holidays on his father's dhow, carrying cargo along the west coast"}
       - {when: "2009–2013", kind: study, zh: "联合共和国海事学院航海系毕业，取得三副证书", en: "Studied navigation at the United Republic Maritime Academy; third mate's certificate"}
-      - {when: "2013–2020", zh: "远洋货轮三副、二副、大副，2019 年取得船长资格", en: "Third, second and chief officer on ocean-going freighters; master's certificate in 2019"}
-      - {when: "2020–2032", zh: "[[org_c0t32v]]旗下海湾集装箱码头公司调度主任、运营经理，2027 年起任总经理", en: "Head of dispatch, then operations manager, at Bay Container Terminals, part of [[org_c0t32v]]; general manager from 2027"}
-      - {when: "2032–2047", zh: "[[org_c0t32v]]旗下海湾航运公司首席执行官，开辟通往中国港口的直达航线", en: "Chief executive of Bay Shipping, part of [[org_c0t32v]], opening direct services to Chinese ports"}
-      - {when: "2035", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "交通与港口部长，推进港口码头的私营化经营和中国投资的港口扩建工程", en: "Minister of Transport and Ports, pressing on with private operation of the port's berths and the Chinese-funded harbour extension"}
+      - {when: "2013–2017", kind: post, line: business, zh: "远洋货轮三副，后任二副", en: "Third officer, later second officer, on ocean-going freighters"}
+      - {when: "2017–2020", kind: post, step: up, line: business, zh: "远洋货轮大副，2019 年取得船长资格", en: "Chief officer on ocean-going freighters; gained his master's certificate in 2019"}
+      - {when: "2020–2027", kind: post, step: level, line: business, body: org_c0t32v, zh: "上岸，进[[org_c0t32v]]旗下的海湾集装箱码头公司，先任调度主任，后任运营经理", en: "Came ashore to Bay Container Terminals, part of [[org_c0t32v]], as head of dispatch and then operations manager"}
+      - {when: "2027–2032", kind: post, step: up, line: business, body: org_c0t32v, zh: "海湾集装箱码头公司总经理", en: "General manager of Bay Container Terminals"}
+      - {when: "2032–2047", kind: post, step: up, line: business, body: org_c0t32v, zh: "[[org_c0t32v]]旗下海湾航运公司首席执行官，开辟通往中国港口的直达航线，每年自己随船跑一趟", en: "Chief executive of Bay Shipping, part of [[org_c0t32v]]; opened direct services to Chinese ports and sailed one voyage a year himself"}
+      - {when: "2035", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2047.12–今", kind: post, step: up, line: works, tier: centre, body: div_4f0pgt, zh: "交通与港口部长，推进码头私营和中国投资的港口扩建，[[org_z83dap]]多次在港口门外抗议", en: "Minister of Transport and Ports, pressing on with private berths and the Chinese-funded harbour extension; the [[org_z83dap]] has protested at the port gates more than once"}
     party: {zh: "[[pty_4mfc5r]]（2035 年入党）", en: "[[pty_4mfc5r]] (joined 2035)"}
     member_of: [pty_4mfc5r]
     notes:
@@ -307,19 +343,22 @@ cards:
       - {body: div_4f0pgt, zh: "投资与开发部长", en: "Minister of Investment and Development", since: "2047.12"}
     career:
       - {when: "1998.06", kind: born, zh: "生于[[div_ah0qbp]]，父亲是糖厂的电工", en: "Born in [[div_ah0qbp]], the son of an electrician at the sugar mill"}
-      - {when: "2017–2021", kind: study, zh: "贝洛瓦大学工商管理系毕业，获工商管理学士学位", en: "Studied business administration at the University of Belova; Bachelor of Business Administration"}
-      - {when: "2021–2023", kind: study, zh: "赴中国留学，获经济特区管理方向的经济学硕士学位", en: "Studied in China; Master of Economics, specialising in the management of special economic zones"}
-      - {when: "2023–2035", zh: "安博塔出口加工区管理局招商处科员、处长，2031 年起任副局长", en: "Officer, then head, of the investment promotion division of the Ambota Export Processing Zone Authority; deputy director-general from 2031"}
-      - {when: "2035–2040", zh: "安博塔出口加工区管理局局长，引进三家电子装配厂", en: "Director-General of the Ambota Export Processing Zone Authority, bringing in three electronics assembly plants"}
-      - {when: "2040", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2040–2047", zh: "[[org_c0t32v]]旗下海湾软件园首席执行官", en: "Chief executive of the Bay Software Park, part of [[org_c0t32v]]"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "投资与开发部长，主持出口加工区扩大一倍的计划", en: "Minister of Investment and Development, in charge of the plan to double the export processing zone"}
+      - {when: "2017–2021", kind: study, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]工商管理系毕业，获工商管理学士学位", en: "Studied business administration at the [[bld_2ys1c9]]; Bachelor of Business Administration"}
+      - {when: "2021–2023", kind: study, abroad: "country:CN", zh: "赴中国留学，学经济特区管理，获经济学硕士学位", en: "Studied the management of special economic zones in China; Master of Economics"}
+      - {when: "2023–2028", kind: post, line: finance, tier: local, zh: "安博塔出口加工区管理局招商处科员", en: "Officer in the investment promotion division of the Ambota Export Processing Zone Authority"}
+      - {when: "2028–2031", kind: post, step: up, line: finance, tier: local, zh: "安博塔出口加工区管理局招商处处长", en: "Head of the investment promotion division of the Ambota Export Processing Zone Authority"}
+      - {when: "2031–2035", kind: post, step: up, line: finance, tier: local, zh: "加工区管理局副局长；2033 年一家大客户撤走订单，九千人失业，他重新去找投资者", en: "Deputy director-general of the Zone Authority; when a large customer withdrew its orders in 2033 and nine thousand people lost their jobs, he went looking for new investors"}
+      - {when: "2035–2040.02", kind: post, step: up, line: finance, tier: local, zh: "加工区管理局局长，引进三家电子装配厂", en: "Director-General of the Zone Authority; brought in three electronics assembly plants"}
+      - {when: "2040.02–2040.06", kind: detained, zh: "检察总署起诉管理局两名官员受贿，他停职接受询问，本人未被起诉", en: "Suspended and questioned while the Public Prosecution Service tried two of the Authority's officials for bribery; he was not charged"}
+      - {when: "2040", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2040–2047", kind: post, step: level, line: business, body: org_c0t32v, zh: "没有回管理局，转任[[org_c0t32v]]旗下海湾软件园首席执行官", en: "Did not go back to the Authority; became chief executive of the Bay Software Park, part of [[org_c0t32v]]"}
+      - {when: "2047.12–今", kind: post, step: up, line: finance, tier: centre, body: div_4f0pgt, zh: "投资与开发部长，主持加工区扩大一倍的计划，答应新区先修污水管再招商", en: "Minister of Investment and Development, in charge of doubling the export zone; has agreed to lay the new area's sewers before letting its plots"}
     party: {zh: "[[pty_4mfc5r]]（2040 年入党）", en: "[[pty_4mfc5r]] (joined 2040)"}
     member_of: [pty_4mfc5r]
     faction: {zh: "自由意志派", en: "Libertarian Wing"}
     notes:
-      zh: "里沃·索利贝是安博塔糖厂电工的儿子，贝洛瓦大学毕业后在中国读了经济特区管理，回国进入安博塔出口加工区管理局，十七年里从招商科员做到局长，引进了三家电子装配厂。2040 年他转到海湾控股任软件园首席执行官，同年加入自由党。2047 年他出任投资与开发部长，主持加工区扩大一倍的计划。港口绿党要求扩建前先建好废水处理厂，他同意在新区先修污水管再招商。他是内阁中最年轻的男性部长，喜欢在会上用手机投影讲数据。"
-      en: "Rivo Solibe is the son of an electrician at the Ambota sugar mill. After the University of Belova he studied the management of special economic zones in China and joined the Ambota Export Processing Zone Authority, rising in seventeen years from investment promotion officer to director-general and bringing in three electronics assembly plants. In 2040 he moved to Bay Holdings as chief executive of its software park and joined the Liberal Party. Since 2047 he has been Minister of Investment and Development, in charge of doubling the zone. When the Harbour Greens demanded a wastewater plant before any expansion, he agreed to lay the sewers in the new area before inviting tenants. He is the youngest man in the cabinet and likes to present figures from his phone in meetings."
+      zh: "里沃·索利贝是安博塔糖厂电工的儿子，贝洛瓦大学毕业后在中国读了经济特区管理，回国进入安博塔出口加工区管理局，十七年里从招商科员做到局长，引进了三家电子装配厂。2040 年两名下属因受贿受审，他停职接受询问，未被起诉，随后转到海湾控股任软件园首席执行官，同年加入自由党。2047 年他出任投资与开发部长，主持加工区扩大一倍的计划。港口绿党要求扩建前先建好废水处理厂，他同意在新区先修污水管再招商。他是内阁中最年轻的男性部长，喜欢在会上用手机投影讲数据。"
+      en: "Rivo Solibe is the son of an electrician at the Ambota sugar mill. After the University of Belova he studied the management of special economic zones in China and joined the Ambota Export Processing Zone Authority, rising in seventeen years from investment promotion officer to director-general and bringing in three electronics assembly plants. In 2040 two of his officials were tried for bribery and he was suspended and questioned, though not charged; he then moved to Bay Holdings as chief executive of its software park and joined the Liberal Party. Since 2047 he has been Minister of Investment and Development, in charge of doubling the zone. When the Harbour Greens demanded a wastewater plant before any expansion, he agreed to lay the sewers in the new area before inviting tenants. He is the youngest man in the cabinet and likes to present figures from his phone in meetings."
     look: "short black hair with a side part, clean-shaven, slim, fitted grey suit, no tie"
 
   - id: per_vqc6fr  # 马赫里·安德里亚纳里索阿
@@ -334,14 +373,18 @@ cards:
       - {body: div_4f0pgt, zh: "内政部长", en: "Minister of the Interior", since: "2047.12"}
     career:
       - {when: "1986.11", kind: born, zh: "生于[[div_xfvevz]]北岸，父亲是港务局的职员", en: "Born on the north shore of [[div_xfvevz]], the son of a port authority clerk"}
+      - {when: "1992–1998", kind: study, zh: "[[div_xfvevz]]北岸的区立小学", en: "At a district primary school on the north shore of [[div_xfvevz]]"}
+      - {when: "1998–2004", kind: study, zh: "每天乘渡船过湾，到老城上中学", en: "Crossed the bay by ferry every day to secondary school in the old town"}
       - {when: "2004–2009", kind: study, zh: "联合共和国国立大学政治学系毕业，获文学学士学位", en: "Studied political science at the National University of the United Republic; Bachelor of Arts"}
-      - {when: "2009–2017", zh: "联合共和国西海岸港务管理处科员", en: "Officer in the United Republic's West Coast Port Administration"}
-      - {when: "2018–2027", zh: "[[div_xfvevz]]市政府人事处处长，2023 年起任市政府秘书长", en: "Head of personnel in the [[div_xfvevz]] city government, its secretary-general from 2023"}
-      - {when: "2019", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2027–2031", zh: "[[div_xfvevz]]市议会议员", en: "Member of the [[div_xfvevz]] city council"}
-      - {when: "2031.12–2047.12", zh: "当选[[div_xfvevz]]北岸选区的国会议员，连任四届", en: "Member of Congress for the north shore seat of [[div_xfvevz]], re-elected three times"}
-      - {when: "2039.12–2043.12", zh: "国会[[pty_4mfc5r]]党鞭", en: "[[pty_4mfc5r]] whip in Congress"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "辞去议席出任内政部长，主管国家警察总署和难民营的登记与工作许可制度", en: "Gave up his seat to become Minister of the Interior, over the National Police and the registration and work-permit scheme for the refugee camp"}
+      - {when: "2009–2017", kind: post, line: works, tier: local, zh: "联合共和国西海岸港务管理处科员，登记进港船只和泊位费", en: "Officer in the United Republic's West Coast Port Administration, recording ships in and berth fees due"}
+      - {when: "2017.11", kind: event, zh: "[[cfl_j7k475]]后，联合共和国的港务管理处撤销", en: "The United Republic's port administration was wound up after the [[cfl_j7k475]]"}
+      - {when: "2018–2023", kind: post, step: leap, line: interior, tier: local, body: div_xfvevz, zh: "首都市政府新设，从科员直接升任人事处处长，没有当过科长", en: "Went from desk officer to head of personnel in the capital's new city government, without having run a section"}
+      - {when: "2019", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2023–2027", kind: post, step: up, line: interior, tier: local, body: div_xfvevz, zh: "[[div_xfvevz]]市政府秘书长，各处的公文和人事都经他的手", en: "Secretary-general of the [[div_xfvevz]] city government; every department's papers and appointments passed over his desk"}
+      - {when: "2027–2031", kind: post, step: level, line: assembly, tier: local, body: div_xfvevz, zh: "离开文官职位参选，任[[div_xfvevz]]市议会议员", en: "Left the civil service to stand for election; member of the [[div_xfvevz]] city council"}
+      - {when: "2031.12–2047.12", kind: post, step: up, line: assembly, tier: centre, body: div_4f0pgt, zh: "当选[[div_xfvevz]]北岸选区的国会议员，连任四届", en: "Member of Congress for the north shore seat of [[div_xfvevz]], serving four terms"}
+      - {when: "2039.12–2043.12", kind: side, line: assembly, zh: "国会[[pty_4mfc5r]]党鞭，负责凑票，记得每位议员的生日", en: "[[pty_4mfc5r]] whip in Congress; counted the votes and knew every member's birthday"}
+      - {when: "2047.12–今", kind: post, step: up, line: interior, tier: centre, body: div_4f0pgt, zh: "辞去议席出任内政部长，主管国家警察总署和难民营；先登记、后发工作许可的办法由他写进同一部条例", en: "Gave up his seat to become Minister of the Interior, over the National Police and the refugee camp; wrote registration first and work permits second into a single regulation"}
     party: {zh: "[[pty_4mfc5r]]（2019 年入党）", en: "[[pty_4mfc5r]] (joined 2019)"}
     member_of: [pty_4mfc5r]
     notes:
@@ -361,12 +404,14 @@ cards:
       - {body: div_4f0pgt, zh: "劳动部长", en: "Minister of Labour", since: "2047.12"}
     career:
       - {when: "1996.02", kind: born, zh: "生于[[div_ah0qbp]]，父母在棉花种植园做工", en: "Born in [[div_ah0qbp]]; his parents worked on a cotton plantation"}
-      - {when: "2014–2019", kind: study, zh: "在联合共和国国立大学入学，[[cfl_j7k475]]后转入贝洛瓦大学，经济系毕业，获经济学学士学位", en: "Entered the National University of the United Republic and after the [[cfl_j7k475]] transferred to the University of Belova; Bachelor of Economics"}
-      - {when: "2019–2029", zh: "[[div_ah0qbp]]出口加工区一家纺织厂的人事主管、厂长助理", en: "Personnel officer, then assistant to the manager, at a textile mill in the [[div_ah0qbp]] export zone"}
-      - {when: "2024", zh: "作为资方代表参加加工区一个月联合罢工的谈判", en: "Sat on the employers' side in the talks that ended the month-long joint strike in the zone"}
-      - {when: "2029–2047", zh: "安博塔出口加工区企业协会秘书长，每年与[[org_z83dap]]谈判工资", en: "Secretary-General of the Ambota Export Zone Employers' Association, negotiating wages every year with the [[org_z83dap]]"}
-      - {when: "2033", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "劳动部长，主持修订劳动法中的临时工条款，并为难民营的工人发放工作许可", en: "Minister of Labour, revising the labour law's rules on casual workers and issuing work permits to workers from the refugee camp"}
+      - {when: "2002–2014", kind: study, zh: "先在种植园的小学读书，后到[[div_ah0qbp]]镇上读中学", en: "Went to the plantation's own primary school, then to secondary school in [[div_ah0qbp]]"}
+      - {when: "2014–2017", kind: study, zh: "就读联合共和国国立大学经济系，[[cfl_j7k475]]中学校停课，没有读完", en: "Read economics at the National University of the United Republic until the [[cfl_j7k475]] stopped its classes"}
+      - {when: "2018–2019", kind: study, body: bld_2ys1c9, zh: "转入[[bld_2ys1c9]]，补完学分，获经济学学士学位", en: "Transferred to the [[bld_2ys1c9]] and made up the missing credits; Bachelor of Economics"}
+      - {when: "2019–2029", kind: post, line: business, zh: "[[div_ah0qbp]]出口加工区一家纺织厂的人事主管，后兼厂长助理", en: "Personnel manager, later also assistant to the manager, at a textile mill in the [[div_ah0qbp]] export zone"}
+      - {when: "2024", kind: event, zh: "码头和加工区联合罢工一个月，他代表厂方坐上谈判桌", en: "Sat on the employers' side of the table in the talks that ended the month-long joint strike of the docks and the zone"}
+      - {when: "2029–2047", kind: post, step: up, line: association, zh: "安博塔出口加工区企业协会秘书长，每年同[[org_z83dap]]谈工资；2040 年起，对面坐的工会主席是[[per_579h81]]", en: "Secretary-General of the Ambota Export Zone Employers' Association, settling wages every year with the [[org_z83dap]]; from 2040 the union's chair across the table was [[per_579h81]]"}
+      - {when: "2033", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2047.12–今", kind: post, step: up, line: social, tier: centre, body: div_4f0pgt, zh: "劳动部长。修订劳动法的临时工条款，工会反对；给难民营工人发工作许可，工会支持", en: "Minister of Labour. The union opposes his revision of the rules on casual workers and supports his work permits for the refugee camp"}
     party: {zh: "[[pty_4mfc5r]]（2033 年入党）", en: "[[pty_4mfc5r]] (joined 2033)"}
     member_of: [pty_4mfc5r]
     notes:
@@ -386,13 +431,14 @@ cards:
       - {body: div_4f0pgt, zh: "卫生部长", en: "Minister of Health", since: "2047.12"}
     career:
       - {when: "1993.04", kind: born, zh: "生于[[div_xfvevz]]，父亲是药剂师", en: "Born in [[div_xfvevz]], the daughter of a pharmacist"}
-      - {when: "2011–2018", kind: study, zh: "联合共和国国立大学医学院入学，[[cfl_j7k475]]后在贝洛瓦大学医学院毕业，获医学博士学位", en: "Entered the medical school of the National University of the United Republic and graduated after the [[cfl_j7k475]] from the University of Belova medical school; Doctor of Medicine"}
-      - {when: "2018–2027", zh: "[[div_xfvevz]]总医院内科医生，周末在港口外的难民营诊所义诊", en: "Physician in internal medicine at [[div_xfvevz]] General Hospital, volunteering at weekends in the clinic of the refugee camp outside the port"}
-      - {when: "2027–2029", zh: "赴中国留学，获公共卫生硕士学位", en: "Studied in China; Master of Public Health"}
-      - {when: "2029–2039", zh: "海湾医疗集团医务总监", en: "Medical Director of the Bay Health Group"}
-      - {when: "2038", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2039–2047", zh: "海湾医疗集团首席执行官，在[[div_ah0qbp]]开设第二家私立医院", en: "Chief executive of the Bay Health Group, opening its second private hospital in [[div_ah0qbp]]"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "卫生部长，推行由私营医院承接的公共医疗保险", en: "Minister of Health, introducing public health insurance delivered through private hospitals"}
+      - {when: "2011–2018", kind: study, zh: "考入联合共和国国立大学医学院，[[cfl_j7k475]]后在[[bld_2ys1c9]]毕业，获医学博士学位", en: "Entered the medical school of the National University of the United Republic and, after the [[cfl_j7k475]], graduated from the [[bld_2ys1c9]]; Doctor of Medicine"}
+      - {when: "2018–2027", kind: post, line: social, tier: local, body: bld_4206dt, zh: "[[bld_4206dt]]内科医生", en: "Physician in internal medicine at [[bld_4206dt]]"}
+      - {when: "2018–2027", kind: side, line: association, body: poi_41t07m, zh: "周末到[[poi_41t07m]]的诊所义诊", en: "Volunteered at weekends in the clinic of the [[poi_41t07m]]"}
+      - {when: "2027–2029", kind: study, abroad: "country:CN", zh: "赴中国留学，获公共卫生硕士学位", en: "Studied in China; Master of Public Health"}
+      - {when: "2029–2039", kind: post, step: up, line: business, zh: "转到私营的海湾医疗集团，任医务总监", en: "Moved to the private sector as Medical Director of the Bay Health Group"}
+      - {when: "2038", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2039–2047", kind: post, step: up, line: business, zh: "海湾医疗集团首席执行官，在[[div_ah0qbp]]开设集团的第二家医院", en: "Chief executive of the Bay Health Group; opened its second hospital, in [[div_ah0qbp]]"}
+      - {when: "2047.12–今", kind: post, step: up, line: social, tier: centre, body: div_4f0pgt, zh: "卫生部长，推行国家出钱、私营医院承接的公共医疗保险，先保持工作许可的难民和临时工", en: "Minister of Health, bringing in public health insurance paid for by the state and delivered by private hospitals, beginning with refugees on work permits and casual workers"}
     party: {zh: "[[pty_4mfc5r]]（2038 年入党）", en: "[[pty_4mfc5r]] (joined 2038)"}
     member_of: [pty_4mfc5r]
     notes:
@@ -412,13 +458,15 @@ cards:
       - {body: div_4f0pgt, zh: "环境部长", en: "Minister of the Environment", since: "2047.12"}
     career:
       - {when: "2002.09", kind: born, zh: "生于[[div_xfvevz]]海湾北岸的华人街，父母经营海产干货店", en: "Born in the Chinese quarter on the north shore of [[div_xfvevz]]; her parents kept a dried-seafood shop"}
-      - {when: "2020–2024", kind: study, zh: "贝洛瓦大学经济系毕业，获经济学学士学位", en: "Studied economics at the University of Belova; Bachelor of Economics"}
-      - {when: "2024–2030", zh: "赴中国留学，获环境经济学硕士和博士学位", en: "Studied in China; master's and doctorate in environmental economics"}
-      - {when: "2030–2040", zh: "贝洛瓦大学经济系讲师、副教授，研究排污收费和海湾渔业", en: "Lecturer, then associate professor, of economics at the University of Belova, working on pollution charges and the bay fisheries"}
-      - {when: "2040", zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
-      - {when: "2040–2043", zh: "环境部政策与规划司司长，设计出口加工区按排污量收费的制度", en: "Director of the Policy and Planning Department of the Ministry of the Environment, designing the export zone's charges by volume of discharge"}
-      - {when: "2043–2047", zh: "[[org_c0t32v]]可持续发展总监", en: "Director of Sustainability at [[org_c0t32v]]"}
-      - {when: "2047.12–今", kind: post, body: div_4f0pgt, zh: "环境部长，推行海湾排污许可交易", en: "Minister of the Environment, introducing tradeable discharge permits for the bay"}
+      - {when: "2009–2020", kind: study, zh: "在华人街读小学，在北岸读中学，周末在店里拣虾米", en: "Went to primary school in the Chinese quarter and secondary school on the north shore; sorted dried shrimp in the shop at weekends"}
+      - {when: "2020–2024", kind: study, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]经济系毕业，获经济学学士学位", en: "Studied economics at the [[bld_2ys1c9]]; Bachelor of Economics"}
+      - {when: "2024–2030", kind: study, abroad: "country:CN", zh: "赴中国留学，先后获环境经济学硕士和博士学位", en: "Studied in China; master's degree, then doctorate, in environmental economics"}
+      - {when: "2030–2036", kind: post, line: academia, body: bld_2ys1c9, zh: "回[[bld_2ys1c9]]任经济系讲师，研究海湾渔业", en: "Came back to the [[bld_2ys1c9]] as a lecturer in economics, working on the bay fisheries"}
+      - {when: "2036–2040", kind: post, step: up, line: academia, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]经济系副教授，研究转向工厂的排污收费", en: "Associate professor of economics at the [[bld_2ys1c9]]; her research turned to pollution charges for factories"}
+      - {when: "2040", kind: event, body: pty_4mfc5r, zh: "加入[[pty_4mfc5r]]", en: "Joined the [[pty_4mfc5r]]"}
+      - {when: "2040–2043", kind: post, step: up, line: works, tier: centre, body: div_4f0pgt, zh: "环境部政策与规划司司长，设计出口加工区按排污量收费的制度", en: "Director of the Policy and Planning Department of the Ministry of the Environment; designed the export zone's charges by volume of discharge"}
+      - {when: "2043–2047", kind: post, step: level, line: business, body: org_c0t32v, zh: "自由党下台后离开环境部，任[[org_c0t32v]]可持续发展总监", en: "Left the ministry when the Liberals lost office; Director of Sustainability at [[org_c0t32v]]"}
+      - {when: "2047.12–今", kind: post, step: up, line: works, tier: centre, body: div_4f0pgt, zh: "环境部长，推行海湾排污许可交易，总量逐年减少，水质数据每天公布", en: "Minister of the Environment; discharge permits for the bay can now be bought and sold, the total shrinks each year and the water readings are published daily"}
     party: {zh: "[[pty_4mfc5r]]（2040 年入党）", en: "[[pty_4mfc5r]] (joined 2040)"}
     member_of: [pty_4mfc5r]
     notes:
@@ -438,16 +486,23 @@ cards:
       - {body: div_4f0pgt, zh: "最高法院首席大法官", en: "Chief Justice of the Supreme Court", since: "2042.06"}
     career:
       - {when: "1980.03", kind: born, zh: "生于[[div_xfvevz]]，父亲是海关官员", en: "Born in [[div_xfvevz]], the son of a customs officer"}
+      - {when: "1986–1992", kind: study, zh: "[[div_xfvevz]]老城的教区小学", en: "At the parish primary school in the old town of [[div_xfvevz]]"}
+      - {when: "1992–1998", kind: study, zh: "[[div_xfvevz]]一所公立中学，选读拉丁文", en: "At a state secondary school in [[div_xfvevz]], taking Latin as his option"}
       - {when: "1998–2003", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2004–2017", zh: "联合共和国贝洛瓦区法院法官，审理自由贸易区的商事案件", en: "Judge of the United Republic's Belova District Court, hearing commercial cases from the free-trade zone"}
-      - {when: "2018–2025", zh: "[[div_xfvevz]]市法院法官，2021 年起任商事庭庭长", en: "Judge of the [[div_xfvevz]] City Court, presiding judge of its commercial chamber from 2021"}
-      - {when: "2025–2034", zh: "上诉法院法官，2029 年起任民商事审判庭审判长", en: "Judge of the Court of Appeal, presiding judge of its civil and commercial chamber from 2029"}
-      - {when: "2034–2042", zh: "最高法院法官，商事庭庭长", en: "Judge of the Supreme Court, president of its commercial chamber"}
-      - {when: "2042.06–今", kind: post, body: div_4f0pgt, zh: "最高法院首席大法官", en: "Chief Justice of the Supreme Court"}
+      - {when: "2003–2004", kind: study, zh: "联合共和国司法研修所学员，结业后分配到法院", en: "Trainee at the United Republic Judicial Training Institute, which posted him to the bench"}
+      - {when: "2004–2017", kind: post, line: bench, tier: local, zh: "联合共和国贝洛瓦区法院法官，审理自由贸易区的商事案件", en: "Judge of the United Republic's Belova District Court, hearing commercial cases from the free-trade zone"}
+      - {when: "2017", kind: event, zh: "[[cfl_j7k475]]终结了联合共和国的区法院，他没有离开首都", en: "The [[cfl_j7k475]] put an end to the United Republic's district court; he stayed on in the capital"}
+      - {when: "2018–2021", kind: post, step: level, line: bench, tier: local, zh: "[[div_xfvevz]]市法院新设，他任法官，是共和国的第一批法官之一", en: "Judge of the [[div_xfvevz]] City Court, among the first judges of the republic"}
+      - {when: "2021–2025", kind: post, step: up, line: bench, tier: local, zh: "[[div_xfvevz]]市法院商事庭庭长，案子多是提单、船租和贷款", en: "Presiding judge of the commercial chamber of the [[div_xfvevz]] City Court, mostly on bills of lading, charters and loans"}
+      - {when: "2025–2029", kind: post, step: up, line: bench, tier: local, zh: "升任上诉法院法官，在民商事审判庭审理上诉案件", en: "Judge of the Court of Appeal, sitting on civil and commercial appeals"}
+      - {when: "2029–2034", kind: post, step: up, line: bench, tier: local, zh: "上诉法院民商事审判庭审判长，写的判决以短著称", en: "Presiding judge of the civil and commercial chamber of the Court of Appeal, where his judgments were known for being short"}
+      - {when: "2034–2042", kind: post, step: up, line: bench, tier: centre, body: bld_fx6fw8, zh: "进入[[bld_fx6fw8]]，任法官兼商事庭庭长", en: "Went up to the [[bld_fx6fw8]] as a judge and president of its commercial chamber"}
+      - {when: "2042.06", kind: event, zh: "国会确认首席大法官的提名，公民联盟也投了赞成票", en: "Confirmed by Congress as Chief Justice, the Civic Alliance voting in favour"}
+      - {when: "2042.06–今", kind: post, step: up, line: bench, tier: centre, body: div_4f0pgt, zh: "最高法院首席大法官，任内公开全部判决书，并直播重大案件的宣判", en: "Chief Justice of the Supreme Court; all its judgments are now published and the verdicts in major cases broadcast live"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not join a party)"}
     notes:
-      zh: "贝察拉·马佐是海关官员的儿子，在联合共和国的区法院当了十三年法官，大分裂后留在首都的市法院，是共和国第一批法官之一。他一生主要审理商事案件，从市法院商事庭庭长做到上诉法院审判长，2034 年进入最高法院主持商事庭，2042 年由公民联盟出身的总统提名、国会确认为首席大法官，自由党也投了赞成票。他写的判决以短著称，常说银行家需要的是能预见的判决。在他任内，最高法院公开了所有判决书，并开始直播重大案件的宣判。"
-      en: "Betsara Mazo, a customs officer's son, spent thirteen years as a judge of the United Republic's district court and stayed on at the capital's City Court after the Sundering, one of the republic's first judges. He has spent his career mostly on commercial cases, rising from presiding judge of the City Court's commercial chamber to presiding judge in the Court of Appeal; he joined the Supreme Court in 2034 at the head of its commercial chamber, and in 2042 was nominated Chief Justice by a Civic Alliance president and confirmed by Congress with Liberal votes as well. His judgments are known for their brevity, and he likes to say that bankers need judgments they can foresee. Under him the Supreme Court has published all its judgments and broadcasts the delivery of major ones."
+      zh: "贝察拉·马佐是海关官员的儿子，在联合共和国的区法院当了十三年法官，大分裂后留在首都的市法院，是共和国第一批法官之一。他一生主要审理商事案件，从市法院商事庭庭长做到上诉法院审判长，2034 年进入最高法院主持商事庭，2042 年由自由党出身的总统提名、国会确认为首席大法官，公民联盟也投了赞成票。他写的判决以短著称，常说银行家需要的是能预见的判决。在他任内，最高法院公开了所有判决书，并开始直播重大案件的宣判。"
+      en: "Betsara Mazo, a customs officer's son, spent thirteen years as a judge of the United Republic's district court and stayed on at the capital's City Court after the Sundering, one of the republic's first judges. He has spent his career mostly on commercial cases, rising from presiding judge of the City Court's commercial chamber to presiding judge in the Court of Appeal; he joined the Supreme Court in 2034 at the head of its commercial chamber, and in 2042 was nominated Chief Justice by a Liberal president and confirmed by Congress with Civic Alliance votes as well. His judgments are known for their brevity, and he likes to say that bankers need judgments they can foresee. Under him the Supreme Court has published all its judgments and broadcasts the delivery of major ones."
     honours:
       - {order: ord_8bxgcc, grade: commander, years: [2042]}
     look: "white close-cropped hair, white moustache, deep-set eyes, lean, black judicial robe"
@@ -464,11 +519,18 @@ cards:
       - {body: div_4f0pgt, zh: "最高法院法官（刑事庭庭长）", en: "Judge of the Supreme Court (President of the Criminal Chamber)", since: "2038.03"}
     career:
       - {when: "1985.07", kind: born, zh: "生于[[div_ah0qbp]]，父亲是镇上的警察", en: "Born in [[div_ah0qbp]], the son of a town policeman"}
+      - {when: "1991–1997", kind: study, zh: "在[[div_ah0qbp]]读小学，那时镇外全是甘蔗田", en: "Primary school in [[div_ah0qbp]], when there was nothing but cane beyond the last houses"}
+      - {when: "1997–2003", kind: study, zh: "在[[div_ah0qbp]]读中学，打校篮球队", en: "Secondary school in [[div_ah0qbp]]; played for its basketball team"}
       - {when: "2003–2008", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2009–2017", zh: "联合共和国西海岸检察院检察官", en: "Prosecutor in the United Republic's West Coast Prosecution Office"}
-      - {when: "2018–2027", zh: "[[div_ah0qbp]]市检察院检察官，2023 年起任检察长", en: "Prosecutor in the [[div_ah0qbp]] City Prosecution Office, its chief prosecutor from 2023"}
-      - {when: "2027–2038", zh: "转任上诉法院法官，2032 年起任刑事审判庭审判长，审理多起安博维走私团伙案件", en: "Moved to the bench as a judge of the Court of Appeal, presiding judge of its criminal chamber from 2032, trying several cases against Ambovy smuggling rings"}
-      - {when: "2038.03–今", kind: post, body: div_4f0pgt, zh: "最高法院法官，2042 年起任刑事庭庭长", en: "Judge of the Supreme Court, president of its criminal chamber from 2042"}
+      - {when: "2008–2009", kind: study, zh: "联合共和国司法研修所学员，选检察方向", en: "Trainee at the United Republic Judicial Training Institute, on the prosecution side"}
+      - {when: "2009–2017", kind: post, line: prosecution, tier: local, zh: "联合共和国西海岸检察院检察官", en: "Prosecutor in the United Republic's West Coast Prosecution Office"}
+      - {when: "2017.11", kind: event, zh: "联合共和国在[[cfl_j7k475]]中解体，西海岸检察院随之关门", en: "The West Coast Prosecution Office closed when the United Republic broke up in the [[cfl_j7k475]]"}
+      - {when: "2018–2023", kind: post, step: level, line: prosecution, tier: local, zh: "调回家乡，任[[div_ah0qbp]]市检察院检察官", en: "Went home as a prosecutor in the [[div_ah0qbp]] City Prosecution Office"}
+      - {when: "2023–2027", kind: post, step: up, line: prosecution, tier: local, zh: "[[div_ah0qbp]]市检察院检察长", en: "Chief prosecutor of the [[div_ah0qbp]] City Prosecution Office"}
+      - {when: "2027–2032", kind: post, step: level, line: bench, tier: local, zh: "做了十八年检察官后转任法官，进上诉法院刑事审判庭", en: "Moved to the bench after eighteen years as a prosecutor, as a judge in the criminal chamber of the Court of Appeal"}
+      - {when: "2032–2038", kind: post, step: up, line: bench, tier: local, zh: "上诉法院刑事审判庭审判长，审理多起安博维走私团伙案件", en: "Presiding judge of the criminal chamber of the Court of Appeal, trying several cases against Ambovy smuggling rings"}
+      - {when: "2038.03–今", kind: post, step: up, line: bench, tier: centre, body: div_4f0pgt, zh: "最高法院法官。量刑偏严，也写过几份撤销警方非法取证的判决", en: "Judge of the Supreme Court. He sentences on the heavy side, yet has written several judgments throwing out evidence the police took unlawfully"}
+      - {when: "2042", kind: event, body: bld_fx6fw8, zh: "接任[[bld_fx6fw8]]刑事庭庭长", en: "Became President of the Criminal Chamber of the [[bld_fx6fw8]]"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not join a party)"}
     notes:
       zh: "马哈佐·拉韦洛齐亚罗是安博塔一位警察的儿子，做了十八年检察官，从联合共和国的西海岸检察院做到安博塔市检察长，2027 年转任法官。在上诉法院刑事审判庭，他审理了多起安博维走私团伙的案件，2038 年进入最高法院，2042 年起主持刑事庭。他在量刑上被认为偏严，但也写过几份撤销警方非法取证所得证据的判决，人权律师常引用。新的反走私法实施后，他主持的刑事庭将审查其中加重刑罚的条款是否合宪。"
@@ -487,15 +549,22 @@ cards:
       - {body: div_4f0pgt, zh: "最高法院法官（行政庭庭长）", en: "Judge of the Supreme Court (President of the Administrative Chamber)", since: "2041.02"}
     career:
       - {when: "1988.12", kind: born, zh: "生于[[div_xfvevz]]，父母都是中学教师", en: "Born in [[div_xfvevz]]; both her parents were secondary school teachers"}
+      - {when: "1994–2000", kind: study, zh: "在[[div_xfvevz]]老城的公立小学读书", en: "At a state primary school in the old town of [[div_xfvevz]]"}
+      - {when: "2000–2006", kind: study, zh: "[[div_xfvevz]]一所女子中学，参加辩论队", en: "At a girls' secondary school in [[div_xfvevz]], on its debating team"}
       - {when: "2006–2011", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2012–2017", zh: "联合共和国国立大学公法研究所助理研究员，2017 年获法学博士学位", en: "Research assistant at the Institute of Public Law of the National University of the United Republic; doctorate in law in 2017"}
-      - {when: "2018", zh: "为临时政府起草共和国宪法中关于行政诉讼的条款", en: "Drafted the constitution's articles on administrative litigation for the provisional government"}
-      - {when: "2018–2041", zh: "贝洛瓦大学法学院行政法讲师、教授", en: "Lecturer, then professor, of administrative law at the University of Belova Law School"}
-      - {when: "2041.02–今", kind: post, body: div_4f0pgt, zh: "最高法院法官，2045 年起任行政庭庭长", en: "Judge of the Supreme Court, president of its administrative chamber from 2045"}
+      - {when: "2012–2017", kind: post, line: academia, zh: "联合共和国国立大学公法研究所助理研究员，一边工作一边写博士论文", en: "Research assistant at the Institute of Public Law of the National University of the United Republic, writing her thesis alongside the job"}
+      - {when: "2017", kind: event, zh: "获联合共和国国立大学法学博士学位", en: "Took her doctorate in law at the National University of the United Republic"}
+      - {when: "2018", kind: event, zh: "为临时政府起草共和国宪法中关于行政诉讼的条款", en: "Drafted the constitution's articles on administrative litigation for the provisional government"}
+      - {when: "2018–2029", kind: post, step: up, line: academia, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]法学院行政法讲师，教的正是自己起草过的条款", en: "Lecturer in administrative law at the [[bld_2ys1c9]] Law School, teaching the articles she had helped to draft"}
+      - {when: "2029–2030", kind: sabbatical, zh: "停课一年，写完共和国第一本行政法教科书", en: "Took a year off teaching to finish the republic's first textbook of administrative law"}
+      - {when: "2030–2041", kind: post, step: up, line: academia, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]法学院行政法教授，用自己写的那本教科书上课", en: "Professor of administrative law at the [[bld_2ys1c9]] Law School, teaching from her own textbook"}
+      - {when: "2041.02–今", kind: post, step: up, line: bench, tier: centre, body: div_4f0pgt, zh: "最高法院法官，每学期仍回法学院讲一次课", en: "Judge of the Supreme Court; still gives one lecture a term at the Law School"}
+      - {when: "2045", kind: event, body: bld_fx6fw8, zh: "接任[[bld_fx6fw8]]行政庭庭长", en: "Became President of the Administrative Chamber of the [[bld_fx6fw8]]"}
+      - {when: "2048", kind: event, body: bld_fx6fw8, zh: "主笔的一份判决要求政府先公开环境评估再修边境围栏，工程推迟一年", en: "Wrote the judgment that made the government publish its environmental assessment before building the border fence, which put the work back a year"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not join a party)"}
     notes:
-      zh: "诺米耶·拉科托拉希是两位中学教师的女儿，在联合共和国国立大学读完法学博士，大分裂后为临时政府起草了宪法中关于行政诉讼的条款，此后在贝洛瓦大学教了二十三年行政法，写过共和国第一本行政法教科书。2041 年她进入最高法院，2045 年起主持行政庭。她主笔的一份判决要求政府在边境围栏动工前公开环境评估，使工程推迟了一年，新贝洛瓦党为此批评她「越权」。她仍每学期回法学院讲一次课。"
-      en: "Nomie Rakotolahy, the daughter of two secondary school teachers, took her doctorate in law at the National University of the United Republic and after the Sundering drafted the constitution's articles on administrative litigation for the provisional government; she then taught administrative law at the University of Belova for twenty-three years and wrote the republic's first textbook on the subject. She joined the Supreme Court in 2041 and has presided over its administrative chamber since 2045. A judgment she wrote required the government to publish an environmental assessment before work began on the border fence, delaying it by a year, and the New Belova Party accused her of 'overreach'. She still gives one lecture a term at the law school."
+      zh: "诺米耶·拉科托拉希是两位中学教师的女儿，在联合共和国国立大学读完法学博士，大分裂后为临时政府起草了宪法中关于行政诉讼的条款，此后在贝洛瓦大学教了二十三年行政法，其间停课一年，写出共和国第一本行政法教科书。2041 年她进入最高法院，2045 年起主持行政庭。她主笔的一份判决要求政府在边境围栏动工前公开环境评估，使工程推迟了一年，新贝洛瓦党为此批评她「越权」。她仍每学期回法学院讲一次课。"
+      en: "Nomie Rakotolahy, the daughter of two secondary school teachers, took her doctorate in law at the National University of the United Republic and after the Sundering drafted the constitution's articles on administrative litigation for the provisional government; she then taught administrative law at the University of Belova for twenty-three years and took a year off to write the republic's first textbook on the subject. She joined the Supreme Court in 2041 and has presided over its administrative chamber since 2045. A judgment she wrote required the government to publish an environmental assessment before work began on the border fence, delaying it by a year, and the New Belova Party accused her of 'overreach'. She still gives one lecture a term at the law school."
     look: "cropped grey natural hair, long neck, slim, large round glasses, black robe"
 
   - id: per_4zx5s2  # 法尼隆措阿·洛瓦齐亚罗
@@ -510,16 +579,21 @@ cards:
       - {body: div_4f0pgt, zh: "最高法院法官（民事庭）", en: "Judge of the Supreme Court (Civil Chamber)", since: "2043.04"}
     career:
       - {when: "1990.05", kind: born, zh: "生于[[div_ah0qbp]]，父亲是棉花收购商", en: "Born in [[div_ah0qbp]], the daughter of a cotton buyer"}
+      - {when: "1996–2002", kind: study, zh: "[[div_ah0qbp]]一所教会小学", en: "At a church primary school in [[div_ah0qbp]]"}
+      - {when: "2002–2005", kind: study, zh: "在[[div_ah0qbp]]读初中，寄住在学校宿舍", en: "Lower secondary school in [[div_ah0qbp]], as a boarder"}
+      - {when: "2005–2008", kind: study, zh: "在[[div_ah0qbp]]读完高中文科班", en: "Finished upper secondary school in [[div_ah0qbp]], in the arts stream"}
       - {when: "2008–2013", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2013–2018", zh: "在[[div_ah0qbp]]一家律师事务所做家事和继承案件", en: "Worked on family and inheritance cases at a law firm in [[div_ah0qbp]]"}
-      - {when: "2018–2030", zh: "[[div_ah0qbp]]市法院法官，2025 年起任民事庭庭长", en: "Judge of the [[div_ah0qbp]] City Court, presiding judge of its civil chamber from 2025"}
-      - {when: "2030–2039", zh: "[[div_ah0qbp]]市法院院长", en: "President of the [[div_ah0qbp]] City Court"}
-      - {when: "2039–2043", zh: "上诉法院法官，民事审判庭审判长", en: "Judge of the Court of Appeal, presiding judge of its civil chamber"}
-      - {when: "2043.04–今", kind: post, body: div_4f0pgt, zh: "最高法院法官，民事庭", en: "Judge of the Supreme Court, in the civil chamber"}
+      - {when: "2013–2018", kind: post, line: practice, zh: "回到[[div_ah0qbp]]，在一家律师事务所做家事和继承案件", en: "Came home to [[div_ah0qbp]] to do family and inheritance cases at a law firm"}
+      - {when: "2018–2025", kind: post, step: level, line: bench, tier: local, zh: "[[div_ah0qbp]]市法院新设，她从律师转任法官，是该院的第一批法官之一", en: "Left the bar for the new [[div_ah0qbp]] City Court, as one of its first judges"}
+      - {when: "2025–2030", kind: post, step: up, line: bench, tier: local, zh: "[[div_ah0qbp]]市法院民事庭庭长，种植园的地界官司大多归她审", en: "Presiding judge of the civil chamber of the [[div_ah0qbp]] City Court, where most of the plantation boundary suits came to her"}
+      - {when: "2030–2039", kind: post, step: up, line: bench, tier: local, zh: "[[div_ah0qbp]]市法院院长，到离任时在这家法院待了二十一年", en: "President of the [[div_ah0qbp]] City Court; when she left she had been at the court for twenty-one years"}
+      - {when: "2039–2043", kind: post, step: up, line: bench, tier: local, zh: "到首都任上诉法院法官，民事审判庭审判长", en: "Moved to the capital as a judge of the Court of Appeal and presiding judge of its civil chamber"}
+      - {when: "2043.04–今", kind: post, step: up, line: bench, tier: centre, body: div_4f0pgt, zh: "最高法院法官，在民事庭审案，说话仍带安博塔口音", en: "Judge of the Supreme Court, in the civil chamber, still with her Ambota accent"}
+      - {when: "2046", kind: event, body: bld_fx6fw8, zh: "写下判决，承认难民营里由宗教领袖主持的婚姻有效", en: "Wrote the judgment that recognised marriages conducted by religious leaders inside the refugee camp"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not join a party)"}
     notes:
-      zh: "法尼隆措阿·洛瓦齐亚罗是安博塔棉花收购商的女儿，做了五年家事律师，2018 年成为安博塔市法院的第一批法官，此后二十一年没有离开过这家法院，从法官做到民事庭庭长、院长。2039 年她进入上诉法院，2043 年由公民联盟出身的总统提名进入最高法院。她审理过大量种植园土地和难民婚姻登记的案件，一份判决承认了在难民营里由宗教领袖主持的婚姻的效力。她是最高法院里唯一的内陆法官出身的人，说话带安博塔口音。"
-      en: "Fanilontsoa Lovatsiaro, a cotton buyer's daughter from Ambota, was a family lawyer for five years and in 2018 became one of the first judges of the Ambota City Court, where she stayed twenty-one years, rising to presiding judge of the civil chamber and president of the court. She moved to the Court of Appeal in 2039 and was nominated to the Supreme Court in 2043 by a Civic Alliance president. She has heard many cases on plantation land and on the registration of refugees' marriages, and one of her judgments recognised marriages conducted by religious leaders inside the camp. She is the only member of the Supreme Court who came up through an inland court, and she speaks with an Ambota accent."
+      zh: "法尼隆措阿·洛瓦齐亚罗是安博塔棉花收购商的女儿，做了五年家事律师，2018 年成为安博塔市法院的第一批法官，此后二十一年没有离开过这家法院，从法官做到民事庭庭长、院长。2039 年她进入上诉法院，2043 年由自由党出身的总统提名进入最高法院。她审理过大量种植园土地和难民婚姻登记的案件，一份判决承认了在难民营里由宗教领袖主持的婚姻的效力。她是最高法院里唯一的内陆法官出身的人，说话带安博塔口音。"
+      en: "Fanilontsoa Lovatsiaro, a cotton buyer's daughter from Ambota, was a family lawyer for five years and in 2018 became one of the first judges of the Ambota City Court, where she stayed twenty-one years, rising to presiding judge of the civil chamber and president of the court. She moved to the Court of Appeal in 2039 and was nominated to the Supreme Court in 2043 by a Liberal president. She has heard many cases on plantation land and on the registration of refugees' marriages, and one of her judgments recognised marriages conducted by religious leaders inside the camp. She is the only member of the Supreme Court who came up through an inland court, and she speaks with an Ambota accent."
     look: "hair in short twists, wide cheekbones, motherly face, sturdy build, black robe"
 
   - id: per_64td8m  # 卡洛扎拉·贝沃沃卡
@@ -534,10 +608,17 @@ cards:
       - {body: div_4f0pgt, zh: "最高法院法官（商事庭庭长）", en: "Judge of the Supreme Court (President of the Commercial Chamber)", since: "2036.09"}
     career:
       - {when: "1982.10", kind: born, zh: "生于[[div_xfvevz]]，父亲是船运公司的会计", en: "Born in [[div_xfvevz]], the daughter of a shipping company accountant"}
+      - {when: "1988–1994", kind: study, zh: "[[div_xfvevz]]老城的一所新教小学", en: "At a Protestant primary school in the old town of [[div_xfvevz]]"}
+      - {when: "1994–1997", kind: study, zh: "在[[div_xfvevz]]一所公立中学读初中", en: "Lower forms of a state secondary school in [[div_xfvevz]]"}
+      - {when: "1997–2000", kind: study, zh: "升入同一所公立中学的高中部", en: "Went on to the upper forms of the same school"}
       - {when: "2000–2005", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2006–2036", zh: "在[[div_xfvevz]]执业三十年，2014 年成为一家商事律师事务所的合伙人，专做银行和海事纠纷", en: "Practised in [[div_xfvevz]] for thirty years, from 2014 as partner in a commercial firm, specialising in banking and maritime disputes"}
-      - {when: "2028–2032", zh: "贝洛瓦律师公会会长", en: "President of the Belova Bar Association"}
-      - {when: "2036.09–今", kind: post, body: div_4f0pgt, zh: "最高法院法官，2042 年起任商事庭庭长", en: "Judge of the Supreme Court, president of its commercial chamber from 2042"}
+      - {when: "2006", kind: event, zh: "取得律师资格", en: "Admitted as an advocate"}
+      - {when: "2006–2014", kind: post, line: practice, zh: "在[[div_xfvevz]]一家商事律师事务所做律师，专做银行和海事纠纷", en: "Lawyer at a commercial firm in [[div_xfvevz]], on banking and maritime disputes"}
+      - {when: "2014–2036", kind: post, step: up, line: practice, zh: "成为这家商事律师事务所的合伙人，代理银行和船运公司，一直做到离开律师界", en: "Made a partner in the firm, acting for banks and shipping lines until she gave up practice"}
+      - {when: "2028–2032", kind: side, line: association, zh: "贝洛瓦律师公会会长，任满一届四年，期间照常接案", en: "President of the Belova Bar Association for four years, taking cases as before"}
+      - {when: "2036.09–今", kind: post, step: up, line: bench, tier: centre, body: div_4f0pgt, zh: "从律师直接任最高法院法官，没有在下级法院坐过堂。[[org_c0t32v]]不服证券与交易委员会的第一次罚款，上诉到商事庭，原决定维持", en: "Went straight from the bar to be Judge of the Supreme Court, without sitting in a lower one. [[org_c0t32v]] appealed to the commercial chamber against its first fine from the Securities and Exchange Commission, and the fine stood"}
+      - {when: "2042", kind: event, body: bld_fx6fw8, zh: "[[per_2n8wy6]]升任首席大法官，她接任[[bld_fx6fw8]]商事庭庭长", en: "Became President of the Commercial Chamber of the [[bld_fx6fw8]] when [[per_2n8wy6]] rose to Chief Justice"}
+      - {when: "2046", kind: event, body: bld_fx6fw8, zh: "[[org_c0t32v]]第二次被证券与交易委员会罚款后再来上诉，她主持的商事庭仍维持原决定", en: "[[org_c0t32v]] came back to appeal against the Commission's second fine, and the chamber under her upheld it again"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not join a party)"}
     notes:
       zh: "卡洛扎拉·贝沃沃卡是最高法院里唯一一位从律师直接成为法官的人。她在首都执业三十年，是商事律所的合伙人，代理银行和船运公司，当过律师公会会长。2036 年她由自由党出身的总统提名进入最高法院，2042 年接替升任首席大法官的贝察拉·马佐主持商事庭。证券与交易委员会对海湾控股的两次罚款都上诉到她的商事庭，两次都被维持。她以提问尖锐出名，律师们说在她的法庭上不能念稿子。"
@@ -556,16 +637,22 @@ cards:
       - {body: div_4f0pgt, zh: "最高法院法官（民事庭庭长）", en: "Judge of the Supreme Court (President of the Civil Chamber)", since: "2044.05"}
     career:
       - {when: "1987.03", kind: born, zh: "生于[[div_xfvevz]]南岸的渔村，父亲是渔民", en: "Born in a fishing village on the south shore of [[div_xfvevz]], the son of a fisherman"}
+      - {when: "1993–1999", kind: study, zh: "南岸渔村的小学，两个年级合用一间教室", en: "At the village primary school on the south shore, two forms to a classroom"}
+      - {when: "1999–2002", kind: study, zh: "在[[div_xfvevz]]南岸读初中", en: "Lower secondary school on the south shore of [[div_xfvevz]]"}
+      - {when: "2002–2005", kind: study, zh: "考进[[div_xfvevz]]城里的高中，住校三年", en: "Won a place at an upper secondary school in the city of [[div_xfvevz]] and boarded there for three years"}
       - {when: "2005–2010", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2011–2017", zh: "联合共和国西海岸法律援助署律师", en: "Lawyer with the United Republic's West Coast Legal Aid Office"}
-      - {when: "2018–2028", zh: "[[div_xfvevz]]市法院法官，审理劳动和租赁案件", en: "Judge of the [[div_xfvevz]] City Court, hearing labour and tenancy cases"}
-      - {when: "2028–2036", zh: "[[div_xfvevz]]市法院劳动庭庭长", en: "Presiding judge of the labour chamber of the [[div_xfvevz]] City Court"}
-      - {when: "2036–2044", zh: "上诉法院法官，2040 年起任副院长", en: "Judge of the Court of Appeal, vice-president from 2040"}
-      - {when: "2044.05–今", kind: post, body: div_4f0pgt, zh: "最高法院法官，2047 年起任民事庭庭长", en: "Judge of the Supreme Court, president of its civil chamber from 2047"}
+      - {when: "2011–2017", kind: post, line: practice, zh: "联合共和国西海岸法律援助署律师，替付不起律师费的人出庭", en: "Lawyer with the United Republic's West Coast Legal Aid Office, appearing for people who could not pay counsel"}
+      - {when: "2017.11–2018", kind: idle, zh: "[[cfl_j7k475]]后联合共和国的法律援助署不复存在，他失业数月，等到首都的新法院招法官", en: "Out of work for some months when the United Republic's legal aid office ceased to exist with the [[cfl_j7k475]], until the capital's new court took on judges"}
+      - {when: "2018–2028", kind: post, step: level, line: bench, tier: local, zh: "进入新设的[[div_xfvevz]]市法院任法官，审理劳动和租赁案件", en: "Joined the new [[div_xfvevz]] City Court as a judge, hearing labour and tenancy cases"}
+      - {when: "2028–2036", kind: post, step: up, line: bench, tier: local, zh: "[[div_xfvevz]]市法院劳动庭庭长，码头和工厂的欠薪案多在这里审", en: "Presiding judge of the labour chamber of the [[div_xfvevz]] City Court, where most of the unpaid-wage cases from docks and factories were heard"}
+      - {when: "2036–2040", kind: post, step: up, line: bench, tier: local, zh: "上诉法院法官，仍以劳动案件为主", en: "Judge of the Court of Appeal, still mainly on labour cases"}
+      - {when: "2040–2044", kind: post, step: up, line: bench, tier: local, zh: "上诉法院副院长，审案之外分担法院的行政事务", en: "Vice-President of the Court of Appeal, sharing in the running of the court as well as sitting"}
+      - {when: "2044.05–今", kind: post, step: up, line: bench, tier: centre, body: div_4f0pgt, zh: "最高法院法官。[[org_z83dap]]替难民工人同[[org_c0t32v]]打的同工同酬官司，终审归他的民事庭", en: "Judge of the Supreme Court. The equal-pay suit that the [[org_z83dap]] is bringing for refugee workers against [[org_c0t32v]] will end in his chamber"}
+      - {when: "2047", kind: event, body: bld_fx6fw8, zh: "接任[[bld_fx6fw8]]民事庭庭长", en: "Became President of the Civil Chamber of the [[bld_fx6fw8]]"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not join a party)"}
     notes:
-      zh: "贝塔法·拉科托齐奥里是南岸渔民的儿子，读完法律后在联合共和国的法律援助署做了六年律师，大分裂后进入首都市法院，审理劳动和租赁案件十八年，后来主持劳动庭。2036 年他进入上诉法院，当过副院长，2044 年由公民联盟出身的总统提名进入最高法院，2047 年起主持民事庭。他是最高法院中审理劳动案件最多的法官，码头与加工区工会代表难民同海湾控股打的同工同酬官司，最终将由他的民事庭裁决。他信奉祖灵，每年回渔村参加家族的迁葬礼。"
-      en: "Betafa Rakototsiory is a south-shore fisherman's son. After law school he spent six years as a lawyer with the United Republic's legal aid office, then joined the capital's City Court after the Sundering, hearing labour and tenancy cases for eighteen years and later presiding over its labour chamber. He moved to the Court of Appeal in 2036, becoming vice-president, was nominated to the Supreme Court in 2044 by a Civic Alliance president and has presided over its civil chamber since 2047. He has heard more labour cases than any other member of the court, and the equal-pay suit the Dock and Export Zone Workers' Union is bringing for refugees against Bay Holdings will finally be decided by his chamber. He follows the ancestral religion and goes home to the village each year for his family's reburial rites."
+      zh: "贝塔法·拉科托齐奥里是南岸渔民的儿子，读完法律后在联合共和国的法律援助署做了六年律师，大分裂后失业数月，再进入首都市法院，审理劳动和租赁案件十八年，后来主持劳动庭。2036 年他进入上诉法院，当过副院长，2044 年由公民联盟出身的总统提名进入最高法院，2047 年起主持民事庭。他是最高法院中审理劳动案件最多的法官，码头与加工区工会代表难民同海湾控股打的同工同酬官司，最终将由他的民事庭裁决。他信奉祖灵，每年回渔村参加家族的迁葬礼。"
+      en: "Betafa Rakototsiory is a south-shore fisherman's son. After law school he spent six years as a lawyer with the United Republic's legal aid office, was out of work for some months after the Sundering, then joined the capital's City Court, hearing labour and tenancy cases for eighteen years and later presiding over its labour chamber. He moved to the Court of Appeal in 2036, becoming vice-president, was nominated to the Supreme Court in 2044 by a Civic Alliance president and has presided over its civil chamber since 2047. He has heard more labour cases than any other member of the court, and the equal-pay suit the Dock and Export Zone Workers' Union is bringing for refugees against Bay Holdings will finally be decided by his chamber. He follows the ancestral religion and goes home to the village each year for his family's reburial rites."
     look: "short tight grey curls, broad nose, weathered skin, heavy shoulders, black robe"
 
   - id: per_qtbs4p  # 诺阿·佐托贝
@@ -580,13 +667,16 @@ cards:
       - {body: div_4f0pgt, zh: "最高法院法官（行政庭）", en: "Judge of the Supreme Court (Administrative Chamber)", since: "2046.10"}
     career:
       - {when: "1992.01", kind: born, zh: "生于[[div_xfvevz]]，父亲是邮局职员", en: "Born in [[div_xfvevz]], the son of a post office clerk"}
+      - {when: "1998–2004", kind: study, zh: "在[[div_xfvevz]]读公立小学", en: "State primary school in [[div_xfvevz]]"}
+      - {when: "2004–2010", kind: study, zh: "[[div_xfvevz]]一所天主教中学，在校乐队学会吹萨克斯", en: "At a Catholic secondary school in [[div_xfvevz]], where he learnt the saxophone in the school band"}
       - {when: "2010–2015", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2015–2017", zh: "联合共和国西海岸港务管理处法律顾问", en: "Legal adviser to the United Republic's West Coast Port Administration"}
-      - {when: "2018–2029", zh: "内政部法律司科员、副司长，起草难民营管理的第一部条例", en: "Officer, then deputy director, in the Legal Department of the Ministry of the Interior, drafting the first regulation on the refugee camp"}
-      - {when: "2029–2031", zh: "赴中国留学，获行政法硕士学位", en: "Studied in China; Master of Administrative Law"}
-      - {when: "2031–2039", zh: "[[div_xfvevz]]市法院法官，行政庭", en: "Judge of the [[div_xfvevz]] City Court, in its administrative chamber"}
-      - {when: "2039–2046", zh: "上诉法院法官，行政审判庭审判长", en: "Judge of the Court of Appeal, presiding judge of its administrative chamber"}
-      - {when: "2046.10–今", kind: post, body: div_4f0pgt, zh: "最高法院法官，行政庭", en: "Judge of the Supreme Court, in the administrative chamber"}
+      - {when: "2015–2017", kind: post, line: works, tier: local, zh: "联合共和国西海岸港务管理处法律顾问，审泊位和仓库的租约", en: "Legal adviser to the United Republic's West Coast Port Administration, going through leases of berths and warehouses"}
+      - {when: "2018–2024", kind: post, step: level, line: interior, tier: centre, body: div_4f0pgt, zh: "内政部成立后进法律司当科员，起草管理难民营的第一部条例", en: "Joined the Legal Department of the new Ministry of the Interior as an officer and drafted the first regulation on the refugee camp"}
+      - {when: "2024–2029", kind: post, step: up, line: interior, tier: centre, body: div_4f0pgt, zh: "内政部法律司副司长，条例的修订和解释仍由他经手", en: "Deputy Director of the Legal Department of the Ministry of the Interior, still handling the regulation's amendments and its interpretation"}
+      - {when: "2029–2031", kind: study, abroad: "country:CN", zh: "离开内政部，赴中国留学，获行政法硕士学位", en: "Left the ministry to study in China; Master of Administrative Law"}
+      - {when: "2031–2039", kind: post, step: level, line: bench, tier: local, zh: "回国转任法官，在[[div_xfvevz]]市法院行政庭审理营业执照和税务纠纷", en: "Came home to be a judge, hearing disputes over business licences and taxes in the administrative chamber of the [[div_xfvevz]] City Court"}
+      - {when: "2039–2046", kind: post, step: up, line: bench, tier: local, zh: "上诉法院行政审判庭审判长，移民申请的上诉案件逐年增多", en: "Presiding judge of the administrative chamber of the Court of Appeal, with more immigration appeals each year"}
+      - {when: "2046.10–今", kind: post, step: up, line: bench, tier: centre, body: div_4f0pgt, zh: "最高法院法官，行政庭。难民营登记的案件他一律回避，因为条例是他起草的", en: "Judge of the Supreme Court, in the administrative chamber. He stands down from every case on the registration of the camp's residents, having drafted the regulation himself"}
     party: {zh: "无党派（法官不得加入政党）", en: "Non-partisan (judges may not join a party)"}
     notes:
       zh: "诺阿·佐托贝是最高法院最年轻的法官。他读完法律后在港务管理处当法律顾问，大分裂后进入内政部法律司，十一年里起草了难民营管理的第一部条例，之后在中国读行政法硕士，回国转任法官。他在首都市法院和上诉法院审理了十五年行政案件，多是营业执照、税务和移民申请的纠纷，2046 年由公民联盟出身的总统提名进入最高法院。因为曾在内政部起草难民营条例，他在涉及难民营登记制度的案件中主动回避。他业余吹萨克斯，在海湾节的爵士音乐会上演出过。"
@@ -605,17 +695,22 @@ cards:
       - {body: div_4f0pgt, zh: "贝洛瓦货币管理局总裁", en: "Governor of the Belova Monetary Authority", since: "2042.07"}
     career:
       - {when: "1988.12", kind: born, zh: "生于[[div_xfvevz]]，父亲是外汇兑换商", en: "Born in [[div_xfvevz]], the son of a money changer"}
+      - {when: "1994–2000", kind: study, zh: "[[div_xfvevz]]港口区的公立小学", en: "At a state primary school in the port district of [[div_xfvevz]]"}
+      - {when: "2000–2003", kind: study, zh: "在[[div_xfvevz]]一所公立中学读初中", en: "Lower forms of a state secondary school in [[div_xfvevz]]"}
+      - {when: "2003–2006", kind: study, zh: "[[div_xfvevz]]一所高中的理科班", en: "In the science stream of an upper secondary school in [[div_xfvevz]]"}
       - {when: "2006–2010", kind: study, zh: "联合共和国国立大学经济系毕业，获经济学学士学位", en: "Studied economics at the National University of the United Republic; Bachelor of Economics"}
-      - {when: "2011–2017", zh: "赴美国留学，获经济学博士学位，论文写小型开放经济的货币局制度", en: "Studied in the United States; doctorate in economics, with a thesis on currency boards in small open economies"}
-      - {when: "2017–2018", zh: "贝洛瓦临时政府经济委员会顾问，设计贝洛瓦元的发行制度", en: "Adviser to the Economic Committee of the Belova provisional government, designing the issue of the Belova dollar"}
-      - {when: "2018–2028", zh: "贝洛瓦货币管理局研究部经济学家，2023 年起任研究部主任", en: "Economist in the Research Department of the Belova Monetary Authority, its director from 2023"}
-      - {when: "2028–2034", zh: "在海外一家国际开发银行任高级经济学家，负责岛屿和小国的金融监管援助", en: "Senior economist at an international development bank abroad, in charge of financial supervision assistance for island and small states"}
-      - {when: "2034–2042", zh: "贝洛瓦货币管理局副总裁，主管银行监管", en: "Deputy Governor of the Belova Monetary Authority, in charge of bank supervision"}
-      - {when: "2042.07–今", kind: post, body: div_4f0pgt, zh: "贝洛瓦货币管理局总裁，2047 年连任", en: "Governor of the Belova Monetary Authority, reappointed in 2047"}
+      - {when: "2011–2017", kind: study, abroad: "country:US", zh: "赴美国留学，获经济学博士学位，论文写小型开放经济的货币局制度", en: "Studied in the United States; doctorate in economics, with a thesis on currency boards in small open economies"}
+      - {when: "2017–2018", kind: post, line: finance, tier: centre, zh: "[[cfl_j7k475]]后回国，任贝洛瓦临时政府经济委员会顾问，设计贝洛瓦元的发行制度", en: "Came home after the [[cfl_j7k475]] to advise the Economic Committee of the Belova provisional government, and designed the issue of the Belova dollar"}
+      - {when: "2018–2023", kind: post, step: level, line: finance, tier: centre, body: div_4f0pgt, zh: "贝洛瓦货币管理局研究部经济学家", en: "Economist in the Research Department of the Belova Monetary Authority"}
+      - {when: "2023–2028", kind: post, step: up, line: finance, tier: centre, body: div_4f0pgt, zh: "贝洛瓦货币管理局研究部主任，在这里前后做了十年研究", en: "Director of the Research Department of the Belova Monetary Authority, which brought his time in research there to ten years"}
+      - {when: "2028–2034", kind: post, step: level, line: organisation, zh: "在海外一家国际开发银行任高级经济学家，给岛屿和小国的金融监管出主意", en: "Senior economist at an international development bank abroad, advising islands and small states on financial supervision"}
+      - {when: "2034–2042", kind: post, step: up, line: finance, tier: centre, body: div_4f0pgt, zh: "回国任贝洛瓦货币管理局副总裁，主管银行监管", en: "Returned as Deputy Governor of the Belova Monetary Authority, in charge of bank supervision"}
+      - {when: "2042.07–今", kind: post, step: up, line: finance, tier: centre, body: div_4f0pgt, zh: "贝洛瓦货币管理局总裁。贝洛瓦元的汇率制度没有动过；自由党金融派想放松银行的资本金要求，他没有答应", en: "Governor of the Belova Monetary Authority. He has left the Belova dollar's exchange arrangement alone and refused the Liberals' Finance Wing when it wanted banks' capital requirements relaxed"}
+      - {when: "2047", kind: event, zh: "连任货币管理局总裁；记者说他的记者会是全国最无聊的", en: "Reappointed Governor; reporters call his press conferences the dullest in the country"}
     party: {zh: "无党派（货币管理局的负责人不得加入政党）", en: "Non-partisan (the heads of the Monetary Authority may not join a party)"}
     notes:
-      zh: "马哈西纳·贝沃贝是外汇兑换商的儿子，在美国读经济学博士，论文写的正是小型开放经济的货币局制度。大分裂后他回国，为临时政府设计了贝洛瓦元的发行制度，此后在货币管理局做了十年研究，又去海外的国际开发银行工作六年，2034 年回国任副总裁主管银行监管，2042 年由公民联盟出身的总统任命为总裁，2047 年拉贝米总统让他连任。他坚持贝洛瓦元的汇率制度不变，也顶住压力保留了银行的资本金要求，金融派曾希望放松这一规定。他说话谨慎，记者说他的记者会是全国最无聊的。"
-      en: "Mahasina Bevobe is a money changer's son. He took a doctorate in economics in the United States with a thesis on precisely the currency boards of small open economies, and after the Sundering came home to design the issue of the Belova dollar for the provisional government. He spent ten years in research at the Monetary Authority and six at an international development bank abroad, returned in 2034 as Deputy Governor for bank supervision, was appointed Governor in 2042 by a Civic Alliance president and was kept on by President Rafasi in 2047. He has held the Belova dollar's exchange arrangement unchanged and resisted pressure from the Finance Wing to relax banks' capital requirements. He speaks with great caution; reporters call his press conferences the dullest in the country."
+      zh: "马哈西纳·贝沃贝是外汇兑换商的儿子，在美国读经济学博士，论文写的正是小型开放经济的货币局制度。大分裂后他回国，为临时政府设计了贝洛瓦元的发行制度，此后在货币管理局做了十年研究，又去海外的国际开发银行工作六年，2034 年回国任副总裁主管银行监管，2042 年由自由党出身的总统任命为总裁，2047 年拉贝米总统让他连任。他坚持贝洛瓦元的汇率制度不变，也顶住压力保留了银行的资本金要求，金融派曾希望放松这一规定。他说话谨慎，记者说他的记者会是全国最无聊的。"
+      en: "Mahasina Bevobe is a money changer's son. He took a doctorate in economics in the United States with a thesis on precisely the currency boards of small open economies, and after the Sundering came home to design the issue of the Belova dollar for the provisional government. He spent ten years in research at the Monetary Authority and six at an international development bank abroad, returned in 2034 as Deputy Governor for bank supervision, was appointed Governor in 2042 by a Liberal president and was kept on by President Rabemy in 2047. He has held the Belova dollar's exchange arrangement unchanged and resisted pressure from the Finance Wing to relax banks' capital requirements. He speaks with great caution; reporters call his press conferences the dullest in the country."
     look: "grey receding hair, clean-shaven, wire-rimmed glasses, thin, dark suit with white shirt"
 
   - id: per_3kre53  # 黄天元
@@ -630,12 +725,15 @@ cards:
       - {body: div_4f0pgt, zh: "证券与交易委员会主席", en: "Chair of the Securities and Exchange Commission", since: "2045.04"}
     career:
       - {when: "1994.05", kind: born, zh: "生于[[div_xfvevz]]华人街，父亲经营五金批发", en: "Born in the Chinese quarter of [[div_xfvevz]]; his father ran a hardware wholesale business"}
+      - {when: "2000–2006", kind: study, zh: "在[[div_xfvevz]]华人街读华文小学", en: "At a Chinese-language primary school in the Chinese quarter of [[div_xfvevz]]"}
+      - {when: "2006–2012", kind: study, zh: "在[[div_xfvevz]]北岸读中学", en: "Secondary school on the north shore of [[div_xfvevz]]"}
       - {when: "2012–2017", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2018–2021", zh: "赴中国留学，获证券法方向的法学硕士学位", en: "Studied in China; Master of Laws in securities law"}
-      - {when: "2021–2032", zh: "[[div_xfvevz]]一家律师事务所的证券律师，2028 年成为合伙人，主办企业上市", en: "Securities lawyer at a firm in [[div_xfvevz]], partner from 2028, handling stock market listings"}
-      - {when: "2032–2040", zh: "贝洛瓦证券交易所首席合规官", en: "Chief Compliance Officer of the Belova Stock Exchange"}
-      - {when: "2040–2045", zh: "证券与交易委员会委员，主管上市公司信息披露", en: "Commissioner of the Securities and Exchange Commission, in charge of disclosure by listed companies"}
-      - {when: "2045.04–今", kind: post, body: div_4f0pgt, zh: "证券与交易委员会主席，第二次就关联交易对[[org_c0t32v]]处以罚款", en: "Chair of the Securities and Exchange Commission; fined [[org_c0t32v]] for related-party dealings for the second time"}
+      - {when: "2018–2021", kind: study, abroad: "country:CN", zh: "赴中国留学，获证券法方向的法学硕士学位", en: "Studied in China; Master of Laws in securities law"}
+      - {when: "2021–2028", kind: post, line: practice, zh: "[[div_xfvevz]]一家律师事务所的证券律师，写招股书，核对公司账目", en: "Securities lawyer at a firm in [[div_xfvevz]], writing prospectuses and checking company accounts"}
+      - {when: "2028–2032", kind: post, step: up, line: practice, zh: "成为律师事务所合伙人，前后办成十几家公司的上市", en: "Partner in the firm; by the time he left he had taken more than a dozen companies to market"}
+      - {when: "2032–2040", kind: post, step: level, line: business, body: bld_14ykvb, zh: "换到交易所一边，任[[bld_14ykvb]]首席合规官", en: "Crossed to the exchange's side of the table as Chief Compliance Officer of the [[bld_14ykvb]]"}
+      - {when: "2040–2045", kind: post, step: up, line: finance, tier: centre, body: div_4f0pgt, zh: "证券与交易委员会委员，主管上市公司的信息披露", en: "Commissioner of the Securities and Exchange Commission, in charge of disclosure by listed companies"}
+      - {when: "2045.04–今", kind: post, step: up, line: finance, tier: centre, body: div_4f0pgt, zh: "证券与交易委员会主席，因关联交易对[[org_c0t32v]]作出第二次罚款，没有移送检察院，[[pty_sba4y2]]说他手软", en: "Chair of the Securities and Exchange Commission; fined [[org_c0t32v]] for related-party dealings for the second time but sent nothing to the prosecutors, which the [[pty_sba4y2]] calls soft"}
     party: {zh: "无党派（委员会成员不得加入政党）", en: "Non-partisan (members of the Commission may not join a party)"}
     notes:
       zh: "黄天元在首都华人街长大，父亲做五金批发。他读法律，在中国读证券法硕士，回国做了十一年证券律师，主办过十几家公司上市，之后任证券交易所首席合规官八年，2040 年进入证券与交易委员会，2045 年由公民联盟出身的总统任命为主席。委员会曾两次因关联交易对海湾控股罚款，第二次是在他任内，罚款经最高法院商事庭维持，但委员会未提起刑事移送，公民联盟为此批评他手软。他在家说闽南话，每天步行上班，办公桌上放着一把算盘。"
@@ -654,12 +752,18 @@ cards:
       - {body: div_4f0pgt, zh: "反腐败委员会主席", en: "Chair of the Anti-Corruption Commission", since: "2044.09"}
     career:
       - {when: "1991.06", kind: born, zh: "生于[[div_ah0qbp]]，父亲是牧师", en: "Born in [[div_ah0qbp]], the daughter of a pastor"}
+      - {when: "1997–2003", kind: study, zh: "[[div_ah0qbp]]一所教会小学", en: "At a church primary school in [[div_ah0qbp]]"}
+      - {when: "2003–2009", kind: study, zh: "在[[div_ah0qbp]]的一所女子中学读书", en: "At a girls' secondary school in [[div_ah0qbp]]"}
       - {when: "2009–2014", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2015–2024", zh: "联合共和国西海岸检察院见习检察官，[[cfl_j7k475]]后任[[div_ah0qbp]]市检察院检察官", en: "Trainee prosecutor in the United Republic's West Coast Prosecution Office, then after the [[cfl_j7k475]] prosecutor in the [[div_ah0qbp]] City Prosecution Office"}
-      - {when: "2024–2032", zh: "[[div_xfvevz]]市检察院经济犯罪科检察官、科长", en: "Prosecutor, then head, of the economic crimes section of the [[div_xfvevz]] City Prosecution Office"}
-      - {when: "2032–2040", zh: "检察总署经济犯罪检察厅厅长，起诉加工区管理局两名官员受贿案", en: "Head of the Economic Crimes Directorate of the Public Prosecution Service, prosecuting two officials of the export zone authority for bribery"}
-      - {when: "2040–2044", zh: "反腐败委员会副主席", en: "Deputy Chair of the Anti-Corruption Commission"}
-      - {when: "2044.09–今", kind: post, body: div_4f0pgt, zh: "反腐败委员会主席，调查[[org_c0t32v]]与港口码头租约的关系", en: "Chair of the Anti-Corruption Commission, investigating the dealings of [[org_c0t32v]] over the port berth leases"}
+      - {when: "2014–2015", kind: study, zh: "联合共和国司法研修所学员，结业后分到检察院", en: "Trainee at the United Republic Judicial Training Institute, which assigned her to the prosecution service"}
+      - {when: "2015–2017", kind: post, line: prosecution, tier: local, zh: "联合共和国西海岸检察院见习检察官，做到[[cfl_j7k475]]为止", en: "Trainee prosecutor in the United Republic's West Coast Prosecution Office until the [[cfl_j7k475]]"}
+      - {when: "2018–2024", kind: post, step: up, line: prosecution, tier: local, zh: "回到家乡，任[[div_ah0qbp]]市检察院检察官", en: "Went home as a full prosecutor in the [[div_ah0qbp]] City Prosecution Office"}
+      - {when: "2024–2028", kind: post, step: level, line: prosecution, tier: local, zh: "调到首都，在[[div_xfvevz]]市检察院经济犯罪科办案", en: "Transferred to the capital, to the economic crimes section of the [[div_xfvevz]] City Prosecution Office"}
+      - {when: "2028–2032", kind: post, step: up, line: prosecution, tier: local, zh: "[[div_xfvevz]]市检察院经济犯罪科科长", en: "Head of the economic crimes section of the [[div_xfvevz]] City Prosecution Office"}
+      - {when: "2032–2040", kind: post, step: up, line: prosecution, tier: centre, body: div_4f0pgt, zh: "检察总署经济犯罪检察厅厅长，任内起诉了出口加工区管理局两名受贿的官员", en: "Head of the Economic Crimes Directorate of the Public Prosecution Service; prosecuted two officials of the export zone authority for taking bribes"}
+      - {when: "2040.02", kind: event, zh: "加工区管理局的受贿案开审，局长[[per_sake3g]]停职接受询问，未被起诉", en: "The zone authority case came to trial; its director-general, [[per_sake3g]], was suspended and questioned but not charged"}
+      - {when: "2040–2044", kind: post, step: up, line: interior, tier: centre, body: div_4f0pgt, zh: "当了二十五年检察官后离开检察系统，任反腐败委员会副主席", en: "Left the prosecution service after twenty-five years to be Deputy Chair of the Anti-Corruption Commission"}
+      - {when: "2044.09–今", kind: post, step: up, line: interior, tier: centre, body: div_4f0pgt, zh: "反腐败委员会主席。[[org_c0t32v]]的码头租约案以罚款了结，没有起诉；部长们的财产申报每年公开", en: "Chair of the Anti-Corruption Commission. The case of [[org_c0t32v]] and the berth leases closed with a fine and no prosecution; ministers' declarations of assets are published every year"}
     party: {zh: "无党派（委员会成员不得加入政党）", en: "Non-partisan (members of the Commission may not join a party)"}
     notes:
       zh: "哈贾法尼里·隆巴沃拉是安博塔一位牧师的女儿，做了二十五年检察官，从安博塔市检察院到首都的经济犯罪科，再到检察总署经济犯罪检察厅厅长，起诉过出口加工区管理局两名受贿的官员。2040 年她进入反腐败委员会任副主席，2044 年由公民联盟出身的总统任命为主席。委员会调查过海湾控股与港口码头租约的关系，最后以罚款结案，没有起诉，两边都不满意。她要求所有部长每年公开财产申报，拉贝米政府照办了。她每周日在安博塔的教会弹管风琴。"
@@ -678,11 +782,19 @@ cards:
       - {body: div_4f0pgt, zh: "全国选举委员会主席", en: "Chair of the National Electoral Commission", since: "2042.03"}
     career:
       - {when: "1985.01", kind: born, zh: "生于[[div_xfvevz]]，父亲是中学的华文教师", en: "Born in [[div_xfvevz]], the daughter of a Chinese-language teacher at a secondary school"}
+      - {when: "1991–1997", kind: study, zh: "在[[div_xfvevz]]华人街读小学，在家说客家话", en: "Primary school in the Chinese quarter of [[div_xfvevz]]; the family spoke Hakka at home"}
+      - {when: "1997–2000", kind: study, zh: "在[[div_xfvevz]]北岸读初中", en: "Lower secondary school on the north shore of [[div_xfvevz]]"}
+      - {when: "2000–2003", kind: study, zh: "[[div_xfvevz]]一所公立高中的理科生", en: "Science pupil at a state upper secondary school in [[div_xfvevz]]"}
       - {when: "2003–2007", kind: study, zh: "联合共和国国立大学统计系毕业，获理学学士学位", en: "Studied statistics at the National University of the United Republic; Bachelor of Science"}
-      - {when: "2007–2017", zh: "联合共和国统计局西海岸分局统计员，参加 2014 年人口普查", en: "Statistician in the West Coast Office of the United Republic's Statistics Bureau, working on the 2014 census"}
-      - {when: "2018–2034", zh: "贝洛瓦大学统计系讲师、教授，2019 年为第一次总统选举设计选民登记抽样核查", en: "Lecturer, then professor, of statistics at the University of Belova; in 2019 designed the sample audit of the voter rolls for the first presidential election"}
-      - {when: "2034–2042", zh: "全国选举委员会委员，主持国会混合选举制的计票规则修订", en: "Member of the National Electoral Commission, leading the revision of the counting rules for the mixed system of election to Congress"}
-      - {when: "2042.03–今", kind: post, body: div_4f0pgt, zh: "全国选举委员会主席，主持 2043 年和 2047 年的总统与国会选举", en: "Chair of the National Electoral Commission, running the presidential and congressional elections of 2043 and 2047"}
+      - {when: "2007–2017", kind: post, line: finance, tier: local, zh: "联合共和国统计局西海岸分局统计员", en: "Statistician in the West Coast Office of the United Republic's Statistics Bureau"}
+      - {when: "2014", kind: event, zh: "参加联合共和国的人口普查，核对西海岸各区交上来的表册", en: "Worked on the United Republic's census, checking the returns from the districts of the west coast"}
+      - {when: "2018–2026", kind: post, step: level, line: academia, body: bld_2ys1c9, zh: "统计局没有了，她到[[bld_2ys1c9]]统计系任讲师", en: "With the Statistics Bureau gone, became a lecturer in statistics at the [[bld_2ys1c9]]"}
+      - {when: "2019", kind: event, zh: "为共和国第一次总统选举设计选民登记的抽样核查", en: "Designed the sample audit of the voter rolls for the republic's first presidential election"}
+      - {when: "2026–2034", kind: post, step: up, line: academia, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]统计系教授，讲授抽样调查", en: "Professor of statistics at the [[bld_2ys1c9]], teaching survey sampling"}
+      - {when: "2034–2042", kind: post, step: up, line: interior, tier: centre, body: div_4f0pgt, zh: "全国选举委员会委员，国会混合选举制的计票规则由她主持修订", en: "Member of the National Electoral Commission, in charge of revising the counting rules for the mixed system of election to Congress"}
+      - {when: "2042.03–今", kind: post, step: up, line: interior, tier: centre, body: div_4f0pgt, zh: "全国选举委员会主席。难民营门口设了投票站，已入籍的居民可以就近投票；计票夜她在大厅守到最后", en: "Chair of the National Electoral Commission. Naturalised residents of the refugee camp now vote at a polling station by its gate, and on election nights she stays in the hall until the last count is in"}
+      - {when: "2043.12", kind: event, zh: "主持任内第一次总统和国会选举，政权易手，败选的一方承认结果", en: "Ran her first presidential and congressional elections; power changed hands and the losing side accepted the result"}
+      - {when: "2047.11", kind: event, zh: "第二次主持总统选举，到第二轮才分出胜负，结果同样没有争议", en: "Her second presidential election was settled only in a second round, again without dispute"}
     party: {zh: "无党派（委员会成员不得加入政党）", en: "Non-partisan (members of the Commission may not join a party)"}
     notes:
       zh: "刘晓梅是华文教师的女儿，在联合共和国统计局做了十年统计员，参加过 2014 年的人口普查。大分裂后她到贝洛瓦大学教统计，2019 年为共和国第一次总统选举设计了选民登记的抽样核查。2034 年她进入全国选举委员会，主持修订了国会混合选举制的计票规则，2042 年任主席，主持了 2043 年和 2047 年两次选举，两次的结果都得到败选一方的承认。她主张让难民营中已入籍的居民在营地附近投票，投票站至今设在营地门口。她每次计票都在委员会的大厅里通宵守到最后。"
@@ -702,20 +814,23 @@ cards:
       - {body: mil_b3ajzn, zh: "贝洛瓦国防军司令", en: "Commander of the Belova Defence Force", since: "2046.09"}
     career:
       - {when: "1994.08", kind: born, zh: "生于[[div_xfvevz]]，父亲是港口的起重机司机", en: "Born in [[div_xfvevz]], the son of a port crane driver"}
-      - {when: "2012–2016", kind: study, zh: "联合共和国陆军西部军官学校毕业，授少尉", en: "Graduated from the United Republic Army's Western Officers' School; commissioned second lieutenant"}
-      - {when: "2016–2017", zh: "联合共和国陆军西部军区步兵营排长", en: "Platoon leader in an infantry battalion of the United Republic Army's Western Military District"}
-      - {when: "2018–2024", zh: "加入新组建的贝洛瓦国防军，任第 1 步兵旅第 1 步兵营第 2 连排长、连长", en: "Joined the newly formed Belova Defence Force as platoon leader, then commander, of 2nd Company, 1st Infantry Battalion, 1st Infantry Brigade"}
-      - {when: "2024–2025", zh: "赴中国进修指挥参谋课程", en: "Took a command and staff course in China"}
-      - {when: "2025–2031", zh: "贝洛瓦国防军第 1 快速反应营副营长、营长（中校），[[cfl_5mtv3j]]爆发前后在萨希利亚边境执行警戒", en: "Deputy commander, then commander, of the 1st Rapid Reaction Battalion of the Belova Defence Force (lieutenant colonel), guarding the Sahiliyan border before and in the first year of the [[cfl_5mtv3j]]"}
-      - {when: "2031–2036", zh: "贝洛瓦国防军司令部作战处处长（上校）", en: "Head of Operations at Belova Defence Force Headquarters (colonel)"}
-      - {when: "2036–2040", zh: "贝洛瓦国防军特种作战大队大队长，指挥对安博维卡特尔的缉毒行动", en: "Commander of the Special Operations Group of the Belova Defence Force, leading the anti-narcotics operations against the Ambovy cartels"}
-      - {when: "2040–2044", zh: "贝洛瓦国防军第 1 步兵旅旅长，2041 年晋升准将", en: "Commander of the 1st Infantry Brigade of the Belova Defence Force; brigadier general from 2041"}
-      - {when: "2044–2046", zh: "贝洛瓦国防军参谋长", en: "Chief of Staff of the Belova Defence Force"}
-      - {when: "2046.09–今", kind: post, body: mil_b3ajzn, zh: "贝洛瓦国防军司令，晋升少将", en: "Commander of the Belova Defence Force; promoted to major general"}
-      - {when: "2049.04", zh: "晋升中将", en: "Promoted Lieutenant General"}
+      - {when: "2000–2006", kind: study, zh: "在[[div_xfvevz]]港口区读小学", en: "Primary school in the port district of [[div_xfvevz]]"}
+      - {when: "2006–2012", kind: study, zh: "[[div_xfvevz]]一所公立中学，毕业那年报考军校", en: "At a state secondary school in [[div_xfvevz]]; sat the officers' school examination in his last year"}
+      - {when: "2012–2016", kind: study, zh: "联合共和国陆军西部军官学校步兵科毕业", en: "Trained for the infantry at the United Republic Army's Western Officers' School"}
+      - {when: "2016–2017", kind: post, line: command, tier: local, rank: 少尉, zh: "联合共和国陆军西部军区步兵营排长，一年后[[cfl_j7k475]]，军队瓦解", en: "Platoon leader in an infantry battalion of the United Republic Army's Western Military District; a year later came the [[cfl_j7k475]] and the army fell apart"}
+      - {when: "2018–2021", kind: post, step: level, line: command, tier: local, body: mil_958tbm, zh: "加入新组建的贝洛瓦国防军，任第 1 步兵旅第 1 步兵营第 2 连排长", en: "Joined the newly formed Belova Defence Force as a platoon leader in 2nd Company, 1st Infantry Battalion, 1st Infantry Brigade"}
+      - {when: "2021–2024", kind: post, step: up, line: command, tier: local, body: mil_958tbm, rank: 上尉, zh: "接任第 1 步兵旅第 1 步兵营第 2 连连长", en: "Took command of the same 2nd Company, 1st Infantry Battalion, 1st Infantry Brigade"}
+      - {when: "2024–2025", kind: study, abroad: "country:CN", zh: "赴中国进修指挥参谋课程", en: "Took a command and staff course in China"}
+      - {when: "2025–2031", kind: post, step: up, line: command, tier: local, body: mil_jebqy4, rank: 中校, zh: "贝洛瓦国防军第 1 快速反应营副营长，同年接任营长，在萨希利亚边境警戒六年，[[cfl_5mtv3j]]的第一年也在那里", en: "Deputy commander of the 1st Rapid Reaction Battalion, Belova Defence Force, and its commander within the year; kept it on the Sahiliyan border for six years, the first of the [[cfl_5mtv3j]] among them"}
+      - {when: "2031–2036", kind: post, step: up, line: command, tier: centre, body: mil_b3ajzn, rank: 上校, zh: "贝洛瓦国防军司令部作战处处长", en: "Head of Operations at Belova Defence Force headquarters"}
+      - {when: "2036–2040", kind: post, step: level, line: command, tier: local, body: mil_13zteh, zh: "贝洛瓦国防军特种作战大队大队长，[[cfl_9xna5y]]中的越境夜袭由他指挥，直到停火", en: "Commander of the Special Operations Group, Belova Defence Force; directed the night raids across the border in the [[cfl_9xna5y]] until the ceasefire"}
+      - {when: "2038", kind: event, body: mil_13zteh, zh: "大队夜袭河口藏货点时遭到埋伏，行动报告送交国会，随后是长时间的调查", en: "His group ran into an ambush in a night raid on a river-mouth cache; the operation report went to Congress and a long inquiry followed"}
+      - {when: "2040–2044", kind: post, step: up, line: command, tier: local, body: mil_958tbm, rank: 准将, zh: "贝洛瓦国防军第 1 步兵旅旅长，2041 年晋升准将", en: "Commander of the 1st Infantry Brigade, Belova Defence Force; brigadier general from 2041"}
+      - {when: "2044–2046", kind: post, step: up, line: command, tier: centre, body: mil_b3ajzn, zh: "贝洛瓦国防军参谋长，副手是[[per_w66dcy]]", en: "Chief of Staff of the Belova Defence Force, with [[per_w66dcy]] as his deputy"}
+      - {when: "2046.09–今", kind: post, step: up, line: command, tier: centre, body: mil_b3ajzn, rank: 中将, zh: "经国会听证，任贝洛瓦国防军司令，晋升少将，2049 年 4 月起为中将；经费先给无人机和夜间作战", en: "Commander of the Belova Defence Force after a hearing in Congress; promoted major general, and lieutenant general from April 2049. Drones and night fighting come first in his budget"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
-      zh: "坦贾基尼艾纳·扎菲乔诺是港口起重机司机的儿子，从联合共和国陆军的军官学校毕业时只当了一年排长，联合共和国就瓦解了。2018 年他加入新组建的贝洛瓦国防军，从连长做起，在中国进修过指挥参谋课程，西岸战争爆发前后率快速反应营在萨希利亚边境警戒。2036 年起他指挥特种作战大队，主持了对安博维卡特尔的历次缉毒行动，直到 2040 年停火。此后他任步兵旅旅长和参谋长，2046 年由公民联盟出身的总统任命为国防军司令。他主张小而精的军队，把无人机和夜间作战能力放在首位，与现任国防部长看法一致。"
+      zh: "坦贾基尼艾纳·扎菲乔诺是港口起重机司机的儿子，从联合共和国陆军的军官学校毕业时只当了一年排长，联合共和国就瓦解了。2018 年他加入新组建的贝洛瓦国防军，从排长做起，在中国进修过指挥参谋课程，西岸战争爆发前后率快速反应营在萨希利亚边境警戒。2036 年起他指挥特种作战大队，主持了对安博维卡特尔的历次缉毒行动，直到 2040 年停火。此后他任步兵旅旅长和参谋长，2046 年由公民联盟出身的总统任命为国防军司令。他主张小而精的军队，把无人机和夜间作战能力放在首位，与现任国防部长看法一致。"
       en: "Tanjakiniaina Zafijono is the son of a port crane driver. He had been a platoon leader for only a year after leaving the United Republic Army's officers' school when the United Republic broke up. In 2018 he joined the newly formed Belova Defence Force as a company officer, took a command and staff course in China and led the rapid reaction battalion on the Sahiliyan border before and in the first year of the West Coast War. From 2036 he commanded the Special Operations Group through the anti-narcotics operations against the Ambovy cartels until the ceasefire of 2040. He then commanded the infantry brigade and served as chief of staff, and in 2046 a Civic Alliance president appointed him commander of the Defence Force. He wants a small, highly trained force with drones and night fighting first, a view the present defence minister shares."
     honours:
       - {order: ord_krage9, grade: officer, years: [2039]}
@@ -735,13 +850,17 @@ cards:
       - {body: mil_kvg3k9, zh: "贝洛瓦海岸警卫队司令", en: "Commandant of the Belova Coast Guard", since: "2045.06"}
     career:
       - {when: "1996.03", kind: born, zh: "生于[[div_xfvevz]]南岸的渔村，父亲是领港员", en: "Born in a fishing village on the south shore of [[div_xfvevz]], the daughter of a harbour pilot"}
-      - {when: "2014–2018", kind: study, zh: "联合共和国海事学院入学，[[cfl_j7k475]]后在贝洛瓦海事学院毕业，航海专业", en: "Entered the United Republic Maritime Academy and graduated in navigation from the Belova Maritime College after the [[cfl_j7k475]]"}
-      - {when: "2019–2027", zh: "加入贝洛瓦海岸警卫队，任海湾巡逻支队巡逻艇「鲣鸟」号航海官、副艇长", en: "Joined the Belova Coast Guard as navigating officer, then first officer, of the patrol boat 'Booby' in the Bay Patrol Squadron"}
-      - {when: "2027–2033", zh: "贝洛瓦海岸警卫队海湾巡逻支队巡逻艇「海豚」号艇长（海岸警卫队少校）", en: "Captain of the patrol boat 'Dolphin' in the Bay Patrol Squadron, Belova Coast Guard (lieutenant commander, Coast Guard)"}
-      - {when: "2033–2036", zh: "贝洛瓦海岸警卫队司令部海上执法处处长", en: "Head of Maritime Law Enforcement at Belova Coast Guard Headquarters"}
-      - {when: "2036–2040", zh: "贝洛瓦海岸警卫队南部巡逻支队支队长（海岸警卫队上校），拦截安博维走私快艇", en: "Commander of the Southern Patrol Squadron, Belova Coast Guard (captain, Coast Guard), intercepting Ambovy smuggling speedboats"}
-      - {when: "2040–2045", zh: "贝洛瓦海岸警卫队海湾巡逻支队支队长、副司令", en: "Commander of the Bay Patrol Squadron, then Deputy Commandant of the Belova Coast Guard"}
-      - {when: "2045.06–今", kind: post, body: mil_kvg3k9, zh: "贝洛瓦海岸警卫队司令，晋升海岸警卫队准将", en: "Commandant of the Belova Coast Guard; promoted to commodore"}
+      - {when: "2002–2008", kind: study, zh: "[[div_xfvevz]]南岸的教区小学", en: "At the parish primary school on the south shore of [[div_xfvevz]]"}
+      - {when: "2008–2014", kind: study, zh: "在[[div_xfvevz]]城里读中学，校划艇队队员", en: "Secondary school in the city of [[div_xfvevz]], where she rowed for the school"}
+      - {when: "2014–2017", kind: study, zh: "联合共和国海事学院航海专业学员，读到第三年[[cfl_j7k475]]，学校停办", en: "Cadet in navigation at the United Republic Maritime Academy, which closed in her third year with the [[cfl_j7k475]]"}
+      - {when: "2018", kind: study, zh: "转入贝洛瓦海事学院，航海专业毕业", en: "Transferred to the Belova Maritime College and graduated in navigation"}
+      - {when: "2019–2023", kind: post, line: guard, tier: local, body: mil_sca3gv, rank: 海岸警卫队少尉, zh: "加入成立刚一年的贝洛瓦海岸警卫队，任海湾巡逻支队巡逻艇「鲣鸟」号航海官", en: "Joined the year-old Belova Coast Guard as navigating officer of the patrol boat Booby, Bay Patrol Squadron"}
+      - {when: "2023–2027", kind: post, step: up, line: guard, tier: local, body: mil_sca3gv, zh: "贝洛瓦海岸警卫队海湾巡逻支队「鲣鸟」号副艇长", en: "First officer of the same boat, the Booby, in the Bay Patrol Squadron, Belova Coast Guard"}
+      - {when: "2027–2033", kind: post, step: up, line: guard, tier: local, body: mil_sca3gv, rank: 海岸警卫队少校, zh: "贝洛瓦海岸警卫队海湾巡逻支队「海豚」号艇长，至此在巡逻艇上干了十四年", en: "Captain of the patrol boat Dolphin, Bay Patrol Squadron, Belova Coast Guard, which brought her years on patrol boats to fourteen"}
+      - {when: "2033–2036", kind: post, step: up, line: guard, tier: centre, body: mil_kvg3k9, zh: "上岸，任贝洛瓦海岸警卫队司令部海上执法处处长", en: "Came ashore as Head of Maritime Law Enforcement at Belova Coast Guard headquarters"}
+      - {when: "2036–2040", kind: post, step: up, line: guard, tier: local, body: mil_xsjd0c, rank: 海岸警卫队上校, zh: "贝洛瓦海岸警卫队南部巡逻支队支队长，在[[cfl_9xna5y]]中守南部河口，四年扣押走私船六十多艘", en: "Commander of the Southern Patrol Squadron, Belova Coast Guard, holding the southern river mouths in the [[cfl_9xna5y]]; her boats seized more than sixty smuggling craft in four years"}
+      - {when: "2040–2045", kind: post, step: level, line: guard, tier: local, body: mil_sca3gv, zh: "停火后调回首都，任贝洛瓦海岸警卫队海湾巡逻支队支队长，后来兼任副司令", en: "Brought back to the capital after the ceasefire to command the Bay Patrol Squadron, Belova Coast Guard, and later made Deputy Commandant as well"}
+      - {when: "2045.06–今", kind: post, step: up, line: guard, tier: centre, body: mil_kvg3k9, rank: 海岸警卫队准将, zh: "贝洛瓦海岸警卫队司令，晋升准将；不添新艇，先给旧艇装夜视雷达和无人机", en: "Commandant of the Belova Coast Guard, promoted commodore; buys no new boats until the old ones have night radar and drones"}
     party: {zh: "无党派（现役军人不得加入政党）", en: "Non-partisan (serving officers may not join a party)"}
     notes:
       zh: "齐基马米·佩洛贝是南岸领港员的女儿，在海事学院读航海时赶上大分裂，毕业后加入刚成立的海岸警卫队，在巡逻艇上干了十四年，当过「海豚」号艇长。缉毒行动期间她任南部巡逻支队支队长，拦截安博维的走私快艇，支队四年里扣押了六十多艘船。2045 年她由公民联盟出身的总统任命为海岸警卫队司令，是共和国第一位女性军种司令。每年共和国日，总统在海湾边检阅的就是她的巡逻艇。她主张加装无人机和夜视雷达，而不是添置新艇。"
@@ -763,12 +882,19 @@ cards:
       - {body: div_4f0pgt, zh: "检察总署检察总长", en: "Prosecutor General of the Public Prosecution Service", since: "2044.10"}
     career:
       - {when: "1984.10", kind: born, zh: "生于[[div_xfvevz]]老城，父亲是清真寺学校的教师", en: "Born in the old town of [[div_xfvevz]], the son of a mosque school teacher"}
+      - {when: "1990–1996", kind: study, zh: "在[[div_xfvevz]]老城读公立小学，下午去清真寺学校念经文", en: "State primary school in the old town of [[div_xfvevz]], with scripture at the mosque school in the afternoons"}
+      - {when: "1996–1999", kind: study, zh: "在[[div_xfvevz]]老城读初中", en: "Lower secondary school in the old town of [[div_xfvevz]]"}
+      - {when: "1999–2002", kind: study, zh: "[[div_xfvevz]]一所公立高中的文科生", en: "Arts pupil at a state upper secondary school in [[div_xfvevz]]"}
       - {when: "2002–2007", kind: study, zh: "联合共和国国立大学法学院毕业，获法学学士学位", en: "Studied law at the National University of the United Republic; Bachelor of Laws"}
-      - {when: "2008–2017", zh: "联合共和国西海岸检察院检察官", en: "Prosecutor in the United Republic's West Coast Prosecution Office"}
-      - {when: "2018–2029", zh: "[[div_xfvevz]]市检察院检察官，2024 年起任副检察长", en: "Prosecutor in the [[div_xfvevz]] City Prosecution Office, deputy chief prosecutor from 2024"}
-      - {when: "2029–2038", zh: "检察总署反走私检察厅厅长，起诉安博维卡特尔在[[div_xfvevz]]港的接货网络", en: "Head of the Anti-Smuggling Directorate of the Public Prosecution Service, prosecuting the Ambovy cartels' receiving network in the port of [[div_xfvevz]]"}
-      - {when: "2038–2044", zh: "检察总署副检察总长", en: "Deputy Prosecutor General of the Public Prosecution Service"}
-      - {when: "2044.10–今", kind: post, body: div_4f0pgt, zh: "检察总署检察总长", en: "Prosecutor General of the Public Prosecution Service"}
+      - {when: "2007–2008", kind: study, zh: "联合共和国司法研修所学员，检察方向", en: "Trainee at the United Republic Judicial Training Institute, for the prosecution service"}
+      - {when: "2008–2017", kind: post, line: prosecution, tier: local, zh: "联合共和国西海岸检察院检察官，做到[[cfl_j7k475]]那年", en: "Prosecutor in the United Republic's West Coast Prosecution Office up to the year of the [[cfl_j7k475]]"}
+      - {when: "2017.11", kind: event, zh: "西海岸检察院随联合共和国一同解散", en: "The West Coast Prosecution Office was dissolved along with the United Republic"}
+      - {when: "2018–2024", kind: post, step: level, line: prosecution, tier: local, zh: "留在首都，转任新设的[[div_xfvevz]]市检察院检察官", en: "Stayed in the capital as a prosecutor in the new [[div_xfvevz]] City Prosecution Office"}
+      - {when: "2024–2029", kind: post, step: up, line: prosecution, tier: local, zh: "[[div_xfvevz]]市检察院副检察长", en: "Deputy chief prosecutor of the [[div_xfvevz]] City Prosecution Office"}
+      - {when: "2029–2038", kind: post, step: up, line: prosecution, tier: centre, body: div_4f0pgt, zh: "检察总署反走私检察厅厅长，起诉安博维卡特尔在首都港口的接货网络", en: "Head of the Anti-Smuggling Directorate of the Public Prosecution Service, prosecuting the Ambovy cartels' receiving network in the capital's port"}
+      - {when: "2033", kind: event, zh: "接货网络案审判期间一名证人遇害，此后两年他由警察贴身保护", en: "A witness was killed during the trial of the receiving network, and for the next two years he lived under police guard"}
+      - {when: "2038–2044", kind: post, step: up, line: prosecution, tier: centre, body: div_4f0pgt, zh: "检察总署副检察总长", en: "Deputy Prosecutor General of the Public Prosecution Service"}
+      - {when: "2044.10–今", kind: post, step: up, line: prosecution, tier: centre, body: div_4f0pgt, zh: "检察总署检察总长，同反腐败委员会一起办过加工区官员的受贿案；对[[org_c0t32v]]没有起诉，理由是证据不足", en: "Prosecutor General of the Public Prosecution Service. He has worked with the Anti-Corruption Commission against bribe-taking zone officials; he has brought no case against [[org_c0t32v]], for want of evidence"}
     party: {zh: "无党派（检察官不得加入政党）", en: "Non-partisan (prosecutors may not join a party)"}
     notes:
       zh: "伊克巴勒·西迈是首都老城清真寺学校教师的儿子，做了四十年检察官，从联合共和国的西海岸检察院做起，大分裂后在首都市检察院任副检察长，2029 年起主管检察总署的反走私检察厅九年，起诉了安博维卡特尔在首都港口的接货网络，一名证人在审判期间遇害后，他本人有两年由警察贴身保护。2038 年他任副检察总长，2044 年由公民联盟出身的总统任命为检察总长。他与反腐败委员会合作起诉过加工区的受贿官员，但没有对海湾控股提起诉讼，理由是证据不足。他每周五在老城的清真寺礼拜。"
@@ -789,13 +915,15 @@ cards:
       - {body: div_4f0pgt, zh: "国家警察总署总监", en: "Director General of the National Police", since: "2045.03"}
     career:
       - {when: "1993.11", kind: born, zh: "生于[[div_ah0qbp]]，父亲是甘蔗种植园的工头", en: "Born in [[div_ah0qbp]], the son of a foreman on a sugar cane plantation"}
+      - {when: "2000–2006", kind: study, zh: "在种植园边上的乡村小学读书", en: "Village primary school on the edge of the plantation"}
+      - {when: "2006–2012", kind: study, zh: "在[[div_ah0qbp]]镇上读中学，住校", en: "Boarded at a secondary school in the town of [[div_ah0qbp]]"}
       - {when: "2012–2016", kind: study, zh: "联合共和国警察学院毕业，授见习警督", en: "Graduated from the United Republic Police Academy as a probationary inspector"}
-      - {when: "2016–2017", zh: "联合共和国西海岸警察局巡警队警督", en: "Inspector in the patrol division of the United Republic's West Coast Police"}
-      - {when: "2018–2026", zh: "加入贝洛瓦国家警察，在[[per_ft5m72]]指挥的反走私大队任侦查组长", en: "Joined the Belova National Police as a team leader of detectives in the anti-smuggling brigade under [[per_ft5m72]]"}
-      - {when: "2026–2034", zh: "[[div_xfvevz]]警察局刑侦处处长", en: "Head of the Criminal Investigation Division of the [[div_xfvevz]] police"}
-      - {when: "2034–2040", zh: "[[div_ah0qbp]]警察局局长", en: "Chief of the [[div_ah0qbp]] police"}
-      - {when: "2040–2045", zh: "国家警察总署副总监，主管边境和港口警务", en: "Deputy Director General of the National Police, in charge of border and port policing"}
-      - {when: "2045.03–今", kind: post, body: div_4f0pgt, zh: "国家警察总署总监", en: "Director General of the National Police"}
+      - {when: "2016–2017", kind: post, line: police, tier: local, zh: "联合共和国西海岸警察局巡警队警督", en: "Inspector in the patrol division of the United Republic's West Coast Police"}
+      - {when: "2018–2026", kind: post, step: level, line: police, tier: local, zh: "加入贝洛瓦国家警察，在[[per_ft5m72]]指挥的反走私大队当侦查组长，办港口的走私案", en: "Joined the Belova National Police as leader of a detective team in the anti-smuggling brigade under [[per_ft5m72]], on cases in the port"}
+      - {when: "2026–2034", kind: post, step: up, line: police, tier: local, zh: "[[div_xfvevz]]警察局刑侦处处长；头六年的局长还是[[per_ft5m72]]", en: "Head of the Criminal Investigation Division of the [[div_xfvevz]] police, for the first six years again under [[per_ft5m72]]"}
+      - {when: "2034–2040", kind: post, step: up, line: police, tier: local, zh: "回到家乡，任[[div_ah0qbp]]警察局局长", en: "Went home as chief of the [[div_ah0qbp]] police"}
+      - {when: "2040–2045", kind: post, step: up, line: police, tier: centre, body: div_4f0pgt, zh: "国家警察总署副总监，主管边境和港口警务", en: "Deputy Director General of the National Police, in charge of border and port policing"}
+      - {when: "2045.03–今", kind: post, step: up, line: police, tier: centre, body: div_4f0pgt, zh: "国家警察总署总监。难民营登记期间不准警员进营查证件，登记点设在营地门口", en: "Director General of the National Police. During the registration of the refugee camp he kept officers from going in to check papers and had the desks set up at the gate"}
     party: {zh: "无党派（警察不得加入政党）", en: "Non-partisan (police officers may not join a party)"}
     notes:
       zh: "齐雷西·塔洛是安博塔种植园工头的儿子，从联合共和国的警察学院毕业，大分裂后加入贝洛瓦国家警察，在佐扎纳哈里·扎菲齐科指挥的反走私大队当了八年侦查组长，后来任首都刑侦处处长和安博塔警察局长。2040 年他任副总监主管边境和港口警务，2045 年由公民联盟出身的总统任命为总监。新贝洛瓦党视他为自己人，他本人则强调警察不站队，在难民营登记中禁止警员进入营地查证件，只在营地门口设登记点。他每年参加警察篮球联赛，打控球后卫。"
@@ -816,17 +944,20 @@ cards:
       - {body: div_4f0pgt, zh: "国家情报局局长", en: "Director of the National Intelligence Service", since: "2048.01"}
     career:
       - {when: "1995.07", kind: born, zh: "生于[[div_xfvevz]]，父母是电话局的交换机工程师", en: "Born in [[div_xfvevz]]; both his parents were telephone-exchange engineers"}
-      - {when: "2013–2018", kind: study, zh: "在联合共和国国立大学入学，[[cfl_j7k475]]后转入贝洛瓦大学，数学系毕业", en: "Entered the National University of the United Republic and after the [[cfl_j7k475]] transferred to the University of Belova, graduating in mathematics"}
-      - {when: "2019–2024", zh: "[[div_xfvevz]]一家软件公司的程序员，为银行编写加密系统", en: "Programmer at a software company in [[div_xfvevz]], writing encryption systems for banks"}
-      - {when: "2024–2030", zh: "进入国家情报局技术情报处，任信号分析员", en: "Joined the Technical Intelligence Division of the National Intelligence Service as a signals analyst"}
-      - {when: "2030–2032", zh: "[[cfl_5mtv3j]]期间任国家情报局驻萨希利亚联络组组长", en: "Head of the National Intelligence Service's liaison team in Sahiliya during the [[cfl_5mtv3j]]"}
-      - {when: "2033–2040", zh: "国家情报局技术情报处处长，建立无人机侦察数据中心", en: "Head of the Technical Intelligence Division, setting up the drone reconnaissance data centre"}
-      - {when: "2040–2048", zh: "国家情报局副局长", en: "Deputy Director of the National Intelligence Service"}
-      - {when: "2048.01–今", kind: post, body: div_4f0pgt, zh: "国家情报局局长", en: "Director of the National Intelligence Service"}
+      - {when: "2001–2007", kind: study, zh: "在[[div_xfvevz]]读公立小学", en: "State primary school in [[div_xfvevz]]"}
+      - {when: "2007–2013", kind: study, zh: "[[div_xfvevz]]一所理科中学", en: "At a secondary school for the sciences in [[div_xfvevz]]"}
+      - {when: "2013–2017", kind: study, zh: "联合共和国国立大学数学系学生，[[cfl_j7k475]]中断了最后一年", en: "Read mathematics at the National University of the United Republic until the [[cfl_j7k475]] broke into his last year"}
+      - {when: "2018", kind: study, body: bld_2ys1c9, zh: "转入[[bld_2ys1c9]]，从数学系毕业", en: "Transferred to the [[bld_2ys1c9]] and took his degree in mathematics"}
+      - {when: "2019–2024", kind: post, line: business, zh: "[[div_xfvevz]]一家软件公司的程序员，为银行编写加密系统", en: "Programmer at a software company in [[div_xfvevz]], writing encryption systems for banks"}
+      - {when: "2024–2030", kind: post, step: level, line: secret, tier: centre, body: div_4f0pgt, zh: "离开软件业，进国家情报局技术情报处当信号分析员", en: "Left software for the Technical Intelligence Division of the National Intelligence Service, as a signals analyst"}
+      - {when: "2030–2032", kind: post, step: up, line: secret, abroad: div_t5zph6, zh: "[[cfl_5mtv3j]]爆发后率国家情报局联络组进驻萨希利亚，当组长到停火", en: "On the outbreak of the [[cfl_5mtv3j]] took the National Intelligence Service's liaison team to Sahiliya and led it until the ceasefire"}
+      - {when: "2033–2040", kind: post, step: up, line: secret, tier: centre, body: div_4f0pgt, zh: "国家情报局技术情报处处长，建起无人机侦察数据中心，给萨希利亚的情报至今由这里发出", en: "Head of the Technical Intelligence Division of the National Intelligence Service; built the drone reconnaissance data centre through which intelligence still goes to Sahiliya"}
+      - {when: "2040–2048", kind: post, step: up, line: secret, tier: centre, body: div_4f0pgt, zh: "国家情报局副局长，政府两次换党，他都留任", en: "Deputy Director of the National Intelligence Service, kept on through two changes of government"}
+      - {when: "2048.01–今", kind: post, step: up, line: secret, tier: centre, body: div_4f0pgt, zh: "国家情报局局长。他只在国会公开作证过一次，讲的是怎样监听走私团伙的卫星电话", en: "Director of the National Intelligence Service. He has testified in public before Congress once, on how the service listens to the smuggling rings' satellite phones"}
     party: {zh: "无党派", en: "Non-partisan"}
     notes:
       zh: "沃拉尼艾纳·齐拉尼是两位交换机工程师的儿子，读数学，在软件公司为银行写了五年加密系统，2024 年进入国家情报局做信号分析。西岸战争期间他带领驻萨希利亚的联络组，此后建立了无人机侦察数据中心，共和国向萨希利亚提供的情报和无人机支援至今经由这个中心。他当了八年副局长，2048 年由拉贝米总统任命为局长，是自由党「把钱花在情报和无人机上」主张的执行者。他几乎从不公开露面，唯一一次在国会作证是解释情报局如何监听走私团伙的卫星电话。"
-      en: "Volaniaina Tsilany, the son of two telephone-exchange engineers, read mathematics and spent five years writing encryption systems for banks at a software company before joining the National Intelligence Service as a signals analyst in 2024. He led the liaison team in Sahiliya during the West Coast War and then built the drone reconnaissance data centre through which the republic's intelligence and drone support to Sahiliya still runs. After eight years as deputy, he was appointed Director by President Rafasi in 2048, the man who carries out the Liberal policy of spending on intelligence and drones. He almost never appears in public; his only testimony before Congress explained how the service monitors the smuggling rings' satellite phones."
+      en: "Volaniaina Tsilany, the son of two telephone-exchange engineers, read mathematics and spent five years writing encryption systems for banks at a software company before joining the National Intelligence Service as a signals analyst in 2024. He led the liaison team in Sahiliya during the West Coast War and then built the drone reconnaissance data centre through which the republic's intelligence and drone support to Sahiliya still runs. After eight years as deputy, he was appointed Director by President Rabemy in 2048, the man who carries out the Liberal policy of spending on intelligence and drones. He almost never appears in public; his only testimony before Congress explained how the service monitors the smuggling rings' satellite phones."
     look: "short dark hair, medium-brown skin, thin face, frameless glasses, slight build"
 
   - id: per_ft5m72  # 佐扎纳哈里·扎菲齐科
@@ -842,20 +973,24 @@ cards:
       - {body: div_4f0pgt, zh: "国会议员", en: "Member of Congress", since: "2035.12"}
     career:
       - {when: "1982.05", kind: born, zh: "生于[[div_ah0qbp]]，父亲开杂货店", en: "Born in [[div_ah0qbp]], where his father kept a grocery"}
+      - {when: "1988–1994", kind: study, zh: "在[[div_ah0qbp]]读公立小学", en: "State primary school in [[div_ah0qbp]]"}
+      - {when: "1994–1997", kind: study, zh: "在[[div_ah0qbp]]一所公立中学读初中", en: "Lower secondary school in [[div_ah0qbp]], at a state school"}
+      - {when: "1997–2000", kind: study, zh: "在[[div_ah0qbp]]读完高中", en: "Finished upper secondary school in [[div_ah0qbp]]"}
       - {when: "2001–2005", kind: study, zh: "联合共和国警察学院毕业，授见习警督", en: "Graduated from the United Republic Police Academy as a probationary inspector"}
-      - {when: "2005–2017", zh: "联合共和国西海岸警察局警督、刑侦科长", en: "Inspector, then head of criminal investigation, in the United Republic's West Coast Police"}
-      - {when: "2018–2026", zh: "贝洛瓦国家警察反走私大队大队长，捣毁港口的多个走私团伙", en: "Commander of the anti-smuggling brigade of the Belova National Police, breaking up several smuggling rings in the port"}
-      - {when: "2026–2032", zh: "[[div_xfvevz]]警察局局长", en: "Chief of the [[div_xfvevz]] police"}
-      - {when: "2032", zh: "从警察局退休，与首都的店主协会和退休警察协会发起要求加强治安的市民运动", en: "Retired from the police and, with the capital's shopkeepers' and retired police officers' associations, started a citizens' movement for safer streets"}
-      - {when: "2033.04–今", kind: post, body: pty_2x7jg1, zh: "市民运动改组为[[pty_2x7jg1]]，当选主席", en: "Elected Chair when the movement became the [[pty_2x7jg1]]"}
-      - {when: "2035.12–今", kind: post, body: div_4f0pgt, zh: "当选[[div_ah0qbp]]南区选区的国会议员", en: "Member of Congress for the [[div_ah0qbp]] South seat"}
-      - {when: "2047.12–今", zh: "率[[pty_2x7jg1]]与[[pty_4mfc5r]]组成国会多数，推动难民营登记制度和新的反走私法", en: "Led the [[pty_2x7jg1]] into a majority in Congress with the [[pty_4mfc5r]], pressing for the registration of camp residents and a new anti-smuggling law"}
+      - {when: "2005–2011", kind: post, line: police, tier: local, zh: "联合共和国西海岸警察局警督，在[[div_xfvevz]]值勤", en: "Inspector in the United Republic's West Coast Police, on duty in [[div_xfvevz]]"}
+      - {when: "2011–2017", kind: post, step: up, line: police, tier: local, zh: "联合共和国西海岸警察局刑侦科长，直到[[cfl_j7k475]]", en: "Head of criminal investigation in the United Republic's West Coast Police, until the [[cfl_j7k475]]"}
+      - {when: "2018–2026", kind: post, step: up, line: police, tier: local, zh: "贝洛瓦国家警察反走私大队大队长，捣毁港口的多个走私团伙；[[per_tqgttc]]在他手下带侦查组", en: "Commander of the anti-smuggling brigade of the Belova National Police, which broke up several rings in the port; [[per_tqgttc]] led one of his detective teams"}
+      - {when: "2026–2032", kind: post, step: up, line: police, tier: local, zh: "[[div_xfvevz]]警察局局长，仍把走私案放在前面", en: "Chief of the [[div_xfvevz]] police, still putting smuggling cases first"}
+      - {when: "2032–2033", kind: retired, zh: "当满二十七年警察后退休，出来领导首都店主协会和退休警察协会的治安市民运动", en: "Retired after twenty-seven years in the police and took the lead of the citizens' movement for safer streets, begun by the capital's shopkeepers' and retired officers' associations"}
+      - {when: "2033.04–今", kind: post, step: up, line: party, tier: centre, body: pty_2x7jg1, zh: "市民运动改组为[[pty_2x7jg1]]，他当选主席；发言前仍照警察的习惯把要点写在卡片上", en: "Elected Chair when the movement became the [[pty_2x7jg1]]; still writes his points on index cards before he speaks, as he did in the police"}
+      - {when: "2035.12–今", kind: side, line: assembly, body: div_4f0pgt, zh: "[[div_ah0qbp]]南区选区的国会议员，主张在同梅纳瓦利的边界上修监控围栏", en: "Member of Congress for the [[div_ah0qbp]] South seat; wants a monitored fence along the border with Menavaly"}
+      - {when: "2047.12", kind: event, body: pty_2x7jg1, zh: "率[[pty_2x7jg1]]与[[pty_4mfc5r]]组成国会多数，推动难民营登记制度和新的反走私法", en: "Took the [[pty_2x7jg1]] into a majority in Congress with the [[pty_4mfc5r]], pressing for the registration of the refugee camp and a new anti-smuggling law"}
     party: {zh: "[[pty_2x7jg1]]（2033 年创党）", en: "[[pty_2x7jg1]] (founder, 2033)"}
     member_of: [pty_2x7jg1]
     faction: {zh: "治安派", en: "Order Wing"}
     notes:
-      zh: "佐扎纳哈里·扎菲齐科是安博塔杂货店主的儿子，当了二十七年警察。大分裂后他指挥国家警察的反走私大队，在港口捣毁了多个走私团伙，2026 年起任首都警察局长六年，以打击走私出名。退休后他与店主协会和退休警察协会发起市民运动，2033 年改组为新贝洛瓦党并任主席，2035 年当选国会议员。2047 年起他的党与自由党组成国会多数，推动了难民营登记制度和新的反走私法，也坚持在与梅纳瓦利的边界修建监控围栏。他常说「没有安全，就没有市场」，在国会里仍保持警察的习惯，发言前先把要点写在卡片上。"
-      en: "Zozanahary Zafitsiko, son of an Ambota grocer, was a policeman for twenty-seven years. After the Sundering he commanded the National Police's anti-smuggling brigade, breaking up several rings in the port, and from 2026 he was the capital's police chief for six years, known for his war on smuggling. On retiring he started a citizens' movement with the shopkeepers' and retired police officers' associations, which in 2033 became the New Belova Party with him as chair, and in 2035 he was elected to Congress. Since 2047 his party has formed the majority in Congress with the Liberals, pushing through the registration of camp residents and a new anti-smuggling law, and he insists on a monitored fence along the border with Menavaly. 'Without security there is no market,' he likes to say, and he still writes his points on index cards before speaking, as he did in the police."
+      zh: "佐扎纳哈里·扎菲齐科是安博塔杂货店主的儿子，当了二十七年警察。大分裂后他指挥国家警察的反走私大队，在港口捣毁了多个走私团伙，2026 年起任首都警察局长六年，以打击走私出名。退休后他出来领导店主协会和退休警察协会的市民运动，2033 年改组为新贝洛瓦党并任主席，2035 年当选国会议员。2047 年起他的党与自由党组成国会多数，推动了难民营登记制度和新的反走私法，也坚持在与梅纳瓦利的边界修建监控围栏。他常说「没有安全，就没有市场」，在国会里仍保持警察的习惯，发言前先把要点写在卡片上。"
+      en: "Zozanahary Zafitsiko, son of an Ambota grocer, was a policeman for twenty-seven years. After the Sundering he commanded the National Police's anti-smuggling brigade, breaking up several rings in the port, and from 2026 he was the capital's police chief for six years, known for his war on smuggling. On retiring he took the lead of the citizens' movement of the shopkeepers' and retired police officers' associations, which in 2033 became the New Belova Party with him as chair, and in 2035 he was elected to Congress. Since 2047 his party has formed the majority in Congress with the Liberals, pushing through the registration of camp residents and a new anti-smuggling law, and he insists on a monitored fence along the border with Menavaly. 'Without security there is no market,' he likes to say, and he still writes his points on index cards before speaking, as he did in the police."
     honours:
       - {order: ord_a6pyz0, years: [2030]}
     look: "grey crew cut, thick grey moustache, heavy jowls, barrel-chested, dark suit"
@@ -873,13 +1008,17 @@ cards:
       - {body: div_4f0pgt, zh: "国会议员", en: "Member of Congress", since: "2043.12"}
     career:
       - {when: "2005.02", kind: born, zh: "生于[[div_xfvevz]]南岸的渔村，父母都是渔民", en: "Born in a fishing village on the south shore of [[div_xfvevz]]; both her parents fished"}
-      - {when: "2023–2027", kind: study, zh: "贝洛瓦大学生物系毕业，获理学学士学位", en: "Studied biology at the University of Belova; Bachelor of Science"}
-      - {when: "2028–2033", zh: "赴中国留学，获海洋生物学博士学位，论文写珊瑚白化", en: "Studied in China; doctorate in marine biology, with a thesis on coral bleaching"}
-      - {when: "2033–今", zh: "贝洛瓦大学海洋生物学讲师，2040 年起任副教授，研究海湾珊瑚礁", en: "Lecturer in marine biology at the University of Belova, associate professor from 2040, studying the bay's coral reefs"}
-      - {when: "2034–2036", zh: "参加南岸渔民和大学生发起的红树林保护运动，阻止出口加工区的填海计划", en: "Took part in the mangrove campaign of south-shore fishers and students that stopped the export zone's land reclamation"}
-      - {when: "2036", zh: "参与创建[[pty_trd3n4]]", en: "Helped to found the [[pty_trd3n4]]"}
-      - {when: "2042.05–今", kind: post, body: pty_trd3n4, zh: "当选[[pty_trd3n4]]两位联合主席之一", en: "Elected one of the two Co-Chairs of the [[pty_trd3n4]]"}
-      - {when: "2043.12–今", kind: post, body: div_4f0pgt, zh: "当选国会议员（比例代表名单），推动海湾水质监测法", en: "Elected to Congress from the party list, pressing the Bay Water Quality Monitoring Act"}
+      - {when: "2011–2017", kind: study, zh: "在南岸渔村读小学，毕业那年[[cfl_j7k475]]", en: "Village primary school on the south shore, finishing in the year of the [[cfl_j7k475]]"}
+      - {when: "2017–2023", kind: study, zh: "每天从渔村乘车进[[div_xfvevz]]城里上中学", en: "Took the bus each day from the village to secondary school in the city of [[div_xfvevz]]"}
+      - {when: "2023–2027", kind: study, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]生物系毕业，获理学学士学位", en: "Studied biology at the [[bld_2ys1c9]]; Bachelor of Science"}
+      - {when: "2028–2033", kind: study, abroad: "country:CN", zh: "赴中国留学，获海洋生物学博士学位，论文写珊瑚白化", en: "Studied in China; doctorate in marine biology, with a thesis on coral bleaching"}
+      - {when: "2033–2040", kind: post, line: academia, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]海洋生物学讲师，研究海湾里的珊瑚礁", en: "Lecturer in marine biology at the [[bld_2ys1c9]], studying the coral reefs of the bay"}
+      - {when: "2034–2036", kind: side, line: association, zh: "参加南岸渔民和大学生的红树林保护运动，出口加工区的填海计划两年后停下", en: "Joined the south-shore fishers and students in the mangrove campaign; after two years the export zone's land reclamation was stopped"}
+      - {when: "2036", kind: event, body: pty_trd3n4, zh: "同运动里的渔民和学生一起创建[[pty_trd3n4]]；三年后首都市议会选举，[[per_44wker]]等人都没有选上", en: "Founded the [[pty_trd3n4]] with fishers and students from the campaign; three years later [[per_44wker]] and the party's other candidates for the capital's council all lost"}
+      - {when: "2040–2042", kind: post, step: up, line: academia, body: bld_2ys1c9, zh: "升任[[bld_2ys1c9]]海洋生物学副教授", en: "Promoted associate professor of marine biology at the [[bld_2ys1c9]]"}
+      - {when: "2042.05–今", kind: post, step: up, line: party, tier: centre, body: pty_trd3n4, zh: "当选[[pty_trd3n4]]两位联合主席之一，另一位是南岸的渔民；常带记者乘船去看白化的珊瑚", en: "Elected one of the two Co-Chairs of the [[pty_trd3n4]], the other being a south-shore fisherman; often takes reporters out by boat to see the bleached coral"}
+      - {when: "2042–今", kind: side, line: academia, body: bld_2ys1c9, zh: "保留[[bld_2ys1c9]]的副教授职位，继续授课", en: "Has kept her associate professorship at the [[bld_2ys1c9]] and goes on teaching"}
+      - {when: "2043.12–今", kind: side, line: assembly, body: div_4f0pgt, zh: "由比例代表名单选入国会，推动通过海湾水质监测法，一半议员薪水捐给党", en: "Entered Congress from the party list and carried the Bay Water Quality Monitoring Act; half her salary as a member goes to the party"}
     party: {zh: "[[pty_trd3n4]]（2036 年创党成员）", en: "[[pty_trd3n4]] (founding member, 2036)"}
     member_of: [pty_trd3n4]
     faction: {zh: "红树林派", en: "Mangrove Wing"}
@@ -900,12 +1039,19 @@ cards:
       - {body: org_c0t32v, zh: "[[org_c0t32v]]董事长", en: "Chair of [[org_c0t32v]]", since: "2020.06"}
     career:
       - {when: "1986.09", kind: born, zh: "生于[[div_xfvevz]]港口区，父亲在自由贸易区开一家报关行", en: "Born in the port district of [[div_xfvevz]]; his father ran a customs brokerage in the free-trade zone"}
-      - {when: "2005–2011", kind: study, zh: "赴美国留学，获金融学学士和工商管理硕士学位", en: "Studied in the United States; bachelor's degree in finance and Master of Business Administration"}
-      - {when: "2011–2020", zh: "回国进入父亲的报关行，任总经理", en: "Came home to his father's customs brokerage, becoming its general manager"}
-      - {when: "2018", zh: "临时政府开放港口后，买下废弃的国营码头和一家濒临倒闭的银行，报关行改组为海湾控股", en: "When the provisional government opened the port, bought the abandoned state docks and a failing bank, turning the brokerage into Bay Holdings"}
-      - {when: "2020.06–今", kind: post, body: org_c0t32v, zh: "父亲退休，接任[[org_c0t32v]]董事长", en: "Succeeded his retiring father as Chair of [[org_c0t32v]]"}
-      - {when: "2022–2039", zh: "先后收购船运、保险和软件公司，建成海湾软件园，并取得[[org_xc8acg]]的多数股份", en: "Bought shipping, insurance and software companies in turn, built the Bay Software Park and took a majority stake in [[org_xc8acg]]"}
-      - {when: "2040–今", zh: "参与中国在海湾港口的扩建投资，在阿瓦拉齐沿海经济区开设银行分行", en: "Joined the Chinese investment in the extension of the bay port and opened a bank branch in Avaratsy's coastal economic zone"}
+      - {when: "1992–1998", kind: study, zh: "[[div_xfvevz]]的一所私立天主教小学", en: "At a private Catholic primary school in [[div_xfvevz]]"}
+      - {when: "1998–2001", kind: study, zh: "在[[div_xfvevz]]一所天主教中学读初中", en: "Lower secondary school in [[div_xfvevz]], at a Catholic school"}
+      - {when: "2001–2004", kind: study, zh: "在[[div_xfvevz]]读高中，随后准备出国留学", en: "Upper secondary school in [[div_xfvevz]], then made ready to study abroad"}
+      - {when: "2005–2009", kind: study, abroad: "country:US", zh: "赴美国留学，获金融学学士学位", en: "Studied in the United States; bachelor's degree in finance"}
+      - {when: "2009–2011", kind: study, abroad: "country:US", zh: "留在美国，读完工商管理硕士", en: "Stayed on in the United States for a Master of Business Administration"}
+      - {when: "2011–2020", kind: post, line: business, zh: "回国进入父亲的报关行，任总经理", en: "Came home to run his father's customs brokerage as its general manager"}
+      - {when: "2018", kind: event, zh: "临时政府开放港口，他买下废弃的国营码头和一家濒临倒闭的银行，报关行改组为[[org_c0t32v]]", en: "When the provisional government opened the port, bought the abandoned state docks and a failing bank and turned the brokerage into [[org_c0t32v]]"}
+      - {when: "2020.06–今", kind: post, step: up, line: business, body: org_c0t32v, zh: "父亲退休，接任[[org_c0t32v]]董事长，家族保留控股权；旗下几位高管后来入阁", en: "Succeeded his retiring father as Chair of [[org_c0t32v]], with control kept in the family; several of its executives have since gone into the cabinet"}
+      - {when: "2022", kind: event, zh: "开始收购，此后十几年里买下船运、保险和软件公司，并取得[[org_xc8acg]]的多数股份", en: "Began buying: over the next decade and more he added shipping, insurance and software companies and a majority stake in [[org_xc8acg]]"}
+      - {when: "2029", kind: event, zh: "集团的银行收购两家储蓄所，存款升到全国第一", en: "The group's bank took over two savings banks and moved to first place in the country for deposits"}
+      - {when: "2031", kind: event, body: org_ea1ejc, zh: "银行上市，改名[[org_ea1ejc]]，控股权仍在集团手里", en: "The bank was listed on the exchange and renamed [[org_ea1ejc]], with control left in the group's hands"}
+      - {when: "2038", kind: event, zh: "[[org_ea1ejc]]在[[div_r9whm0]]的沿海经济区开设第一家境外分行", en: "[[org_ea1ejc]] opened its first foreign branch, in the coastal economic zone of [[div_r9whm0]]"}
+      - {when: "2040", kind: event, zh: "集团参股中国在海湾港口的扩建工程，有议员担心共和国把港口押给了别人", en: "The group took a share in the Chinese-funded extension of the bay port; some members of Congress feared the republic had pawned it"}
     party: {zh: "无党籍（[[pty_4mfc5r]]最大的捐款人之一）", en: "No party membership (one of the largest donors to the [[pty_4mfc5r]])"}
     member_of: []
     independent: true
@@ -928,12 +1074,16 @@ cards:
       - {body: org_z83dap, zh: "[[org_z83dap]]主席", en: "Chair of the [[org_z83dap]]", since: "2040.05"}
     career:
       - {when: "1994.01", kind: born, zh: "生于[[div_ah0qbp]]，父亲是甘蔗工，母亲是洗衣工", en: "Born in [[div_ah0qbp]]; her father cut cane, her mother took in washing"}
-      - {when: "2010–2022", zh: "初中毕业后进入[[div_ah0qbp]]出口加工区的纺织厂，当了十二年缝纫女工", en: "Left school at sixteen for a textile mill in the [[div_ah0qbp]] export zone, where she was a seamstress for twelve years"}
-      - {when: "2022", zh: "参加加工区女工罢工后被解雇，成为加工区女工工会的专职组织员", en: "Dismissed after taking part in a strike of the zone's women workers, and became a full-time organiser of their union"}
-      - {when: "2024", zh: "参与领导码头和加工区一个月的联合罢工，两家工会随后合并为[[org_z83dap]]", en: "Helped lead the month-long joint strike of dockers and zone workers, after which the two unions merged as the [[org_z83dap]]"}
-      - {when: "2024–2040", zh: "[[org_z83dap]]加工区分部书记、副主席", en: "Secretary of the export zone section, then Vice-Chair, of the [[org_z83dap]]"}
-      - {when: "2026", zh: "加入[[pty_sba4y2]]", en: "Joined the [[pty_sba4y2]]"}
-      - {when: "2040.05–今", kind: post, body: org_z83dap, zh: "当选[[org_z83dap]]主席，在难民营设立三个办事处，代表难民工人同[[org_c0t32v]]打同工同酬的官司", en: "Elected Chair of the [[org_z83dap]], opening three offices in the refugee camp and suing [[org_c0t32v]] for equal pay for refugee workers"}
+      - {when: "2000–2006", kind: study, zh: "在[[div_ah0qbp]]城外的乡村小学读书", en: "Village primary school outside [[div_ah0qbp]]"}
+      - {when: "2006–2010", kind: study, zh: "在[[div_ah0qbp]]读初中，毕业后没有再上学", en: "Lower secondary school in [[div_ah0qbp]], the last of her schooling"}
+      - {when: "2010–2022", kind: early, line: manual, zh: "十六岁进[[div_ah0qbp]]出口加工区的一家纺织厂当缝纫女工，一干十二年", en: "Went into a textile mill in the [[div_ah0qbp]] export zone at sixteen and worked there as a seamstress for twelve years"}
+      - {when: "2022", kind: removed, zh: "参加加工区女工罢工，被纺织厂解雇", en: "Dismissed by the mill for joining a strike of the zone's women workers"}
+      - {when: "2022–2024", kind: post, line: union, zh: "加工区女工工会的专职组织员，在厂门外发传单、收会费", en: "Full-time organiser for the union of the zone's women workers, handing out leaflets and collecting dues at the factory gates"}
+      - {when: "2024", kind: event, body: org_z83dap, zh: "参与领导码头和加工区一个月的联合罢工，两家工会随后合并为[[org_z83dap]]", en: "Helped to lead the month-long joint strike of the docks and the zone, after which the two unions merged as the [[org_z83dap]]"}
+      - {when: "2024–2032", kind: post, step: up, line: union, body: org_z83dap, zh: "[[org_z83dap]]加工区分部书记", en: "Secretary of the export zone section of the [[org_z83dap]]"}
+      - {when: "2026", kind: event, body: pty_sba4y2, zh: "加入[[pty_sba4y2]]", en: "Joined the [[pty_sba4y2]]"}
+      - {when: "2032–2040", kind: post, step: up, line: union, body: org_z83dap, zh: "[[org_z83dap]]副主席。老会员怕难民抢饭碗，她主张吸收难民入会", en: "Deputy Chair of the [[org_z83dap]]. Older members feared for their jobs; she argued for letting the refugees in"}
+      - {when: "2040.05–今", kind: post, step: up, line: union, body: org_z83dap, zh: "当选[[org_z83dap]]主席，在难民营设三个办事处，代表难民工人同[[org_c0t32v]]打同工同酬的官司；每年五一在港口边的工伤纪念碑前念出新添的名字", en: "Elected Chair of the [[org_z83dap]]; opened three offices in the refugee camp and is suing [[org_c0t32v]] for equal pay for refugee workers. Every May Day she reads out the year's new names at the memorial to workers killed on the job beside the port"}
     party: {zh: "[[pty_sba4y2]]（2026 年入党）", en: "[[pty_sba4y2]] (joined 2026)"}
     member_of: [pty_sba4y2]
     faction: {zh: "工会派", en: "Union Wing"}
@@ -954,12 +1104,14 @@ cards:
       - {body: org_xc8acg, zh: "[[org_xc8acg]]台长", en: "Director of [[org_xc8acg]]", since: "2045.09"}
     career:
       - {when: "2000.10", kind: born, zh: "生于[[div_xfvevz]]，父亲是报社排字工", en: "Born in [[div_xfvevz]], the daughter of a newspaper typesetter"}
-      - {when: "2018–2022", kind: study, zh: "贝洛瓦大学新闻系毕业，获文学学士学位", en: "Studied journalism at the University of Belova; Bachelor of Arts"}
-      - {when: "2022–2028", zh: "[[org_xc8acg]]新闻部记者，跑港口和法院新闻", en: "Reporter in the news department of [[org_xc8acg]], covering the port and the courts"}
-      - {when: "2028–2041", zh: "[[org_xc8acg]]战地记者，报道[[cfl_5mtv3j]]和对安博维卡特尔的缉毒行动", en: "War correspondent for [[org_xc8acg]], covering the [[cfl_5mtv3j]] and the anti-narcotics operations against the Ambovy cartels"}
-      - {when: "2032", zh: "在萨希利亚北部的一次伏击中受伤，左臂中弹", en: "Wounded in an ambush in northern Sahiliya, shot in the left arm"}
-      - {when: "2041–2045", zh: "[[org_xc8acg]]新闻部主任", en: "Head of News at [[org_xc8acg]]"}
-      - {when: "2045.09–今", kind: post, body: org_xc8acg, zh: "[[org_xc8acg]]台长，承诺新闻部的人事不经董事会", en: "Director of [[org_xc8acg]], pledging that the board would have no say over appointments in the newsroom"}
+      - {when: "2006–2012", kind: study, zh: "在[[div_xfvevz]]读公立小学", en: "State primary school in [[div_xfvevz]]"}
+      - {when: "2012–2018", kind: study, zh: "[[div_xfvevz]]一所公立中学，[[cfl_j7k475]]中停课数月", en: "At a state secondary school in [[div_xfvevz]], which shut for some months in the [[cfl_j7k475]]"}
+      - {when: "2018–2022", kind: study, body: bld_2ys1c9, zh: "[[bld_2ys1c9]]新闻系毕业，获文学学士学位", en: "Studied journalism at the [[bld_2ys1c9]]; Bachelor of Arts"}
+      - {when: "2022–2028", kind: post, line: media, body: org_xc8acg, zh: "[[org_xc8acg]]新闻部记者，跑港口和法院新闻", en: "Reporter in the news department of [[org_xc8acg]], covering the port and the courts"}
+      - {when: "2028–2041", kind: post, step: level, line: media, body: org_xc8acg, zh: "[[org_xc8acg]]战地记者，先后报道[[cfl_5mtv3j]]和[[cfl_9xna5y]]", en: "War correspondent for [[org_xc8acg]], covering first the [[cfl_5mtv3j]] and then the [[cfl_9xna5y]]"}
+      - {when: "2032", kind: event, abroad: div_t5zph6, zh: "在萨希利亚北部报道[[cfl_5mtv3j]]时遇伏，左臂中弹，至今不能完全伸直", en: "Shot in the left arm in an ambush in northern Sahiliya while covering the [[cfl_5mtv3j]]; she still cannot fully straighten it"}
+      - {when: "2041–2045", kind: post, step: leap, line: media, body: org_xc8acg, zh: "从记者直接升任[[org_xc8acg]]新闻部主任，没有当过频道主编", en: "Went straight from reporting to Head of News at [[org_xc8acg]], without having edited a channel"}
+      - {when: "2045.09–今", kind: post, step: up, line: media, body: org_xc8acg, zh: "[[org_xc8acg]]台长。记者工会两次公开抗议股东干预，她承诺新闻部的人事不经董事会", en: "Director of [[org_xc8acg]]. After the journalists' union twice protested in public against interference by the shareholders, she pledged to keep newsroom appointments away from the board"}
     party: {zh: "无党派", en: "Non-partisan"}
     notes:
       zh: "齐基·安德里安皮迪是报社排字工的女儿，读新闻，毕业后进入海湾电视台跑港口和法院。2028 年起她做了十三年战地记者，报道过西岸战争和对安博维卡特尔的缉毒行动，2032 年在萨希利亚北部的一次伏击中左臂中弹。她后来任新闻部主任，2045 年任台长。电视台的大股东海湾控股是自由党最大的捐款人，记者工会两次公开抗议股东干预，她因此承诺新闻部的人事不经董事会。批评者说电视台对海湾控股的官司和中国在港口的投资报道太少，她回答说记者有权选题。她至今左臂不能完全伸直。"

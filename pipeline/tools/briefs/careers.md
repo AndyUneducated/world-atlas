@@ -225,7 +225,7 @@ care, sabbatical, detained) shares no time with a post, side or early, nor with 
 fine: 2029–2033 then 2033–2040). Two entries of kind post share no more than one year (a handover): work held beside
 the main post for longer is a `side`, unless one of the two answers a row of `posts` (a member of parliament since
 2039 who was a minister 2041–2047: both stand). `removed`, `resigned` and `defeated` fall on the year a post or side ends, give or
-take one (a contest lost while in office may fall inside the post). Nobody who holds a post now is idle, sick or
+take one (a contest lost while in office may fall inside the post); a dismissal or a resignation may end an `early` job too. Nobody who holds a post now is idle, sick or
 detained "to the present". An entry runs to the present (–今) only if it answers a row of `posts`, or is a state the
 person is in now (retired, exile, a break), or is work in a body without a card.
 A war is named by its link ([[cfl_…]], the pack lists them), never by its name in words, and only in an entry whose
@@ -245,9 +245,21 @@ say of them, the stations the old career had) and count afterwards. Never reach 
 attachment, a course or a main post invented inside or beside a true station, by dividing a post, or by changing a
 label; never drop or retype a true station to stay low. A file of judges, guards or local councillors ends short of
 some floors: say so in the report, and it is accepted.
-The other lines (leap, setback, defeat, gap, detained, exile) are ranges, and these turns are yours to write, where the
-person's notes, the old career, or a gap or join between two old stations carries them. Land inside them if the lives
-allow it; a true one from the old career stands even where it takes you over.
+The other lines (leap, setback, defeat, gap, detained, exile) are the state's ranges shared out the same way. A turn that
+the notes, the old career or another card states is written. You may also make up a new one, if it is sound and woven in:
+- Sound: it fits the person's age, notes, posts, party and place, its cause is something the world holds (an election that
+  was held, a command that was merged, a war, a family the notes name), and you have looked up that no card contradicts
+  it: who won that seat, who held that post, which party stood, where the person was that year.
+- Woven in: what comes before leads to it and what comes after follows from it in the person's own career; and at least
+  one other place shows it. For a lost election, a removal, a suspension, a detention or a flight that place is another
+  card (the winner's or the successor's career, the party, the body, a colleague who was there); for a year of illness or
+  care, a year out of work or an early job, the person's notes. Write the echoes that fall in your own people's careers;
+  list every other one in your report under WEAVE: card, field, the one clause to add in both languages.
+- Not stiff: an echo is one plain clause from that card's own point of view, where that card would speak of it anyway.
+  The text does not explain why the turn is there, and no turn repeats another person's. One new turn in a life is
+  usually enough; most lives need none. Never cut a true station out to make room, and never write one for a count: a
+  count below the range is no fault (the self-check says "short").
+A true one from the old career stands even where it takes you over.
 What each counts: dept: two lines of one sector among their posts. tier: posts at the centre and local posts.
 sector: posts in two sectors. abroad: any entry with `abroad`. plateau (passed over, or settled): a post that ended
 after nine years or more in it; or a post held now for nine years or more that was reached by a step `level` or
