@@ -480,6 +480,10 @@ function ArmedForces({
           ...(m.rank_inflation
             ? ([[t("rankInflation", lang), m.rank_inflation[lang]]] as [string, ReactNode][])
             : []),
+          // a state set outside the bands altogether says so in its own sentence (M322)
+          ...(m.rank_outside_band
+            ? ([[t("rankOutsideBand", lang), m.rank_outside_band[lang]]] as [string, ReactNode][])
+            : []),
           [
             t("forces", lang),
             m.forces.length ? (

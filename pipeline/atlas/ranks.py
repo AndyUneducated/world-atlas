@@ -14,7 +14,8 @@ generals, one of thirty thousand a single major general at the top. What is data
   (`regular`); the state's `nation.military.active` is the sum of those that are. That figure picks the band: a
   militia, a reserve or part-time volunteers do not lift a state into a higher one.
 - **A state's regime** (`nation.regime`), and, where its ranks are inflated on purpose, the sentence that says so
-  (`nation.military.rank_inflation`, shown on its card).
+  (`nation.military.rank_inflation`, shown on its card); or, for a state the owner has set outside the bands
+  altogether (M322), the sentence `nation.military.rank_outside_band`, which must be beyond what inflation allows.
 - **The bands** (world/registry/rank-bands.yaml): by regime and regular strength, the lowest and the highest grade
   the state's highest rank may be of, and general officers per thousand regular troops, from which the range of
   their number is computed.
@@ -243,6 +244,15 @@ def errors(world) -> list[str]:
                 rungs.setdefault(r["zh"], r)
         if inflation is not None and not (isinstance(inflation, dict) and all(isinstance(inflation.get(k), str) and inflation[k].strip() for k in ("zh", "en"))):
             out.append(f"{who}: nation.military.rank_inflation is the sentence that says its ranks are inflated (zh, en)")
+        # M322: a state the owner has set outside the bands (a leader's state whose ranks are gifts of the leader, far
+        # beyond what rank_inflation allows) says so in a sentence of its own, shown on its card; it is then held to
+        # neither the highest rank nor the number, and it cannot be claimed idly: it must pass what inflation allows
+        military = ((d.get("nation") or {}).get("military") or {}) if isinstance(d.get("nation"), dict) else {}
+        outside = military.get("rank_outside_band") if isinstance(military, dict) else None
+        if outside is not None and not (isinstance(outside, dict) and all(isinstance(outside.get(k), str) and outside[k].strip() for k in ("zh", "en"))):
+            out.append(f"{who}: nation.military.rank_outside_band is the sentence that says its ranks stand outside the bands (zh, en)")
+        if outside is not None and inflation is not None:
+            out.append(f"{who}: nation.military says both rank_inflation and rank_outside_band: one of the two")
         held = band(regime, active) if regime in regimes and active is not None else None
         if held is None:
             continue
@@ -273,7 +283,12 @@ def errors(world) -> list[str]:
             ceiling = min(level(held["top"]) + t["inflated"]["top_up"], len(order) - 1) if held["top"] is not None else -1
             most = math.ceil(hi * t["inflated"]["count_times"])
         said = "; its ranks are inflated, so up to " + f"{named(ceiling)} and {most}" if inflation is not None else ""
-        if top > ceiling:
+        if outside is not None:
+            roof = min(level(held["top"]) + t["inflated"]["top_up"], len(order) - 1) if held["top"] is not None else -1
+            if top <= roof and count <= math.ceil(hi * t["inflated"]["count_times"]):
+                out.append(f"{frm}; it has {count} and its highest rank is {named(top)}: within what a state of inflated ranks may have, so "
+                           f"nation.military.rank_outside_band says nothing true of it: say rank_inflation, or take the sentence out {fix}")
+        elif top > ceiling:
             over = sorted(i for g, people in got.items() if level(g) > ceiling for i, r in people if not r.get("personal"))
             out_of_band[f"{sid} top"] = (f"{frm}{said}; {len(over)} of its people hold a higher rank ({', '.join(over[:5])}{' …' if len(over) > 5 else ''}: "
                                          f"{named(top)}): lower the rank, or, where the state's ranks are inflated on purpose, say so in "
@@ -281,7 +296,7 @@ def errors(world) -> list[str]:
         elif top < level(held["floor"]):
             out_of_band[f"{sid} top"] = (f"{frm}; its highest rank is {named(top)}, too low for its strength: the officer at the head of its forces "
                                          f"bears a rank of grade {named(level(held['floor']))} or {named(level(held['top']))} {fix}")
-        if not lo <= count <= most:
+        if outside is None and not lo <= count <= most:
             out_of_band[f"{sid} count"] = (f"{frm}{said}; it has {count}: " + (f"too many; lower ranks, or say that its ranks are inflated {fix}" if count > most else
                                            f"too few: the officers in its general officers' posts (commanders of its services, districts and "
                                            f"brigades, chiefs of staff) bear the ranks of those posts {fix}"))
@@ -429,15 +444,27 @@ def word_errors(world) -> list[str]:
     failing = {}
     for p in world.person_cards:
         rank = (p.get("rank") or {}).get("zh") if isinstance(p.get("rank"), dict) else None
-        own = rung_of(rank, state_rungs(world, p.get("state"), by_state)) if rank else None
+        # M322: an officer another state lends (the card's rank names that state's force in its brackets: 「大校（中国人民解放军）」
+        # in a trust territory's multinational force) is held to the ladders of the state that sent him, whose ranks he bears
+        lent = re.findall(r"（(.*?)）", rank or "")
+        home = next((sid for sid, lads in by_state.items() if sid != p.get("state")
+                     and any((f.get("names") or {}).get("zh") in lent for f, _ in lads)), p.get("state"))
+        own = rung_of(rank, state_rungs(world, home, by_state)) if rank else None
         # the ladders the card's rank stands on: text is held to their names (an officer's earlier service under
         # another ladder of the state, or abroad, is not this check's to judge)
-        mine = {w: en for f, ladder in by_state.get(p.get("state"), []) if own and any(r["zh"] == own["zh"] for r in ladder)
+        mine = {w: en for f, ladder in by_state.get(home, []) if own and any(r["zh"] == own["zh"] for r in ladder)
                 for w, en in words.get(f["id"], {}).items()}
         if not mine:
             continue
         pat = re.compile(r"(?<![A-Za-z])(" + "|".join(re.escape(w).replace(r"\ ", "[ -]") for w in sorted(mine, key=len, reverse=True)) + r")(?![A-Za-z])", re.I)
-        texts = [(f"career {c.get('when')}", c.get("en")) for c in p.get("career") or [] if isinstance(c, dict)]
+        # M322: an entry that begins before the card's state was founded tells service under the state before it (a
+        # commission of 2009 in the United Republic's army, on the card of an officer of a state of 2017): its ranks are
+        # that army's and are not held to this ladder
+        founded = (world.states.get(p.get("state")) or {}).get("founded")
+        def before(c) -> bool:
+            m = re.match(r"(\d{4})", str(c.get("when", "")))
+            return bool(m) and _whole(founded) and int(m.group(1)) < founded
+        texts = [(f"career {c.get('when')}", c.get("en")) for c in p.get("career") or [] if isinstance(c, dict) and not before(c)]
         texts.append(("notes", (p.get("notes") or {}).get("en") if isinstance(p.get("notes"), dict) else None))
         hits = [(at, m.group(1)) for at, s in texts if isinstance(s, str) for m in pat.finditer(s)]
         if hits:

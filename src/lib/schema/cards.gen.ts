@@ -453,6 +453,8 @@ export type NationFacts = {
     reserve: number;
     /** The sentence that says its ranks are inflated (M324): it has more general officers, or a higher rank at the top, than the band of its regime and regular strength, and on purpose. A state that states it is held to be above its band (atlas/ranks.py: it cannot be claimed idly) and within the table's limits for such a state; the card shows the sentence in its military section, and no other text of the card need repeat it. */
     rank_inflation?: Localized;
+    /** The sentence that says its ranks stand outside the bands of general officers altogether (M322, the owner's decision for a leader's state whose ranks are the leader's gifts): more and higher than even rank_inflation allows. A state that states it is held to neither the highest rank nor the number of its band (atlas/ranks.py: it must be beyond what inflation allows, and cannot say both); the card shows the sentence in its military section. */
+    rank_outside_band?: Localized;
     /** 1 (token) to 5 (great power). */
     strength: 1 | 2 | 3 | 4 | 5;
     /** Its armed and security forces by name, each with a force card at the top of a tree (world/military). */

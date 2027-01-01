@@ -1,5 +1,7 @@
 # 图片的配方：两类欠账
 
+> **M322（2027-01-01）`picture_stale` 清空。** 23 条里 1 条（`per_aagxt0`）是生年被误改成 1898：改回 1922 后画像不再过期；其余 22 张全部重画，逐张看过。`picture_before_recipes` 相应减到 6,735（另含因提衔和改职级重画的 5 张）。下文是清空以前的记录。
+
 M316 起每张画出来的图（肖像、勋章图、冲突和奇观油画、企业标志）都有一条配方，写明它是照什么画的：`world/registry/pictures/*.yaml`，
 规则见 [engineering.md](../engineering.md)「图片的配方」。检查在 `pipeline/atlas/pictures.py`（`errors`、`before_recipes`）。
 
