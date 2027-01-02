@@ -34,7 +34,7 @@ import {
   type PartyPart,
 } from "./Politics";
 import { displayName, shortName, t, type StringKey } from "../lib/i18n";
-import { FORCE_BRANCH } from "../lib/schema/tables.gen";
+import { CITIZENSHIP, FORCE_BRANCH, STANCE } from "../lib/schema/tables.gen";
 import type {
   AtlasData,
   CardOf,
@@ -859,6 +859,22 @@ function LocalFactsSection({ entity, lang }: { entity: CardOf<"division">; lang:
   );
 }
 
+/** How a state's first-level unit stands towards the state's government, and its residents' citizenship (M149). */
+function UnitStandingSection({ entity, lang }: { entity: CardOf<"division">; lang: Lang }) {
+  const { stance, citizenship } = entity;
+  if (!stance && !citizenship) return null;
+  return (
+    <Section title={t("unitStanding", lang)}>
+      <Rows
+        rows={[
+          ...(stance ? [[t("stance", lang), STANCE[stance][lang]] as [string, ReactNode]] : []),
+          ...(citizenship ? [[t("citizenship", lang), CITIZENSHIP[citizenship][lang]] as [string, ReactNode]] : []),
+        ]}
+      />
+    </Section>
+  );
+}
+
 /** Parts of the default card a grouped card reuses, placed in its groups. */
 type SharedParts = {
   about: ReactNode;
@@ -908,6 +924,7 @@ function divisionGroups(
       title: t("groupPolitics", lang),
       body: (
         <>
+          <UnitStandingSection entity={entity} lang={lang} />
           {shared.legislature}
           {shared.council}
           {shared.election}
@@ -916,6 +933,8 @@ function divisionGroups(
         </>
       ),
       show: !!(
+        entity.stance ||
+        entity.citizenship ||
         entity.legislature ||
         entity.council ||
         entity.election ||

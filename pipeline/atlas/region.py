@@ -1287,6 +1287,12 @@ def _engineering(x: SimpleNamespace) -> None:
         ent["engineering"]["max_grade_permille"] = round(engineering.max_grade(prof) * 1000, 1)
         ent["structures"] = {kind: {"names": structure_name(kind, prof, i0, i1, path, rt, km), "km": round(km, 1)}
                              for kind, (km, i0, i1) in engineering.longest_structures(prof).items() if km >= 0.2}
+        # a line given as `undersea` whose longest tunnel goes under water is marked so, as the lines between two
+        # territories are (routes.merge_crossings): that tunnel is no mountain tunnel (figures.RECORDS)
+        if undersea and "tunnel" in ent["structures"]:
+            km, i0, i1 = engineering.longest_structures(prof)["tunnel"]
+            if prof.wet[i0:i1 + 1].any():
+                ent["stats"]["undersea_tunnel_km"] = round(km, 1)
         if "speed" not in std:
             return
         limits = []

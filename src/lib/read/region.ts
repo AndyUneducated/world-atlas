@@ -57,6 +57,10 @@ export function sharedLands(data: AtlasData): { region: Region; states: CardOf<"
 /** What a region's land is called: the island's name, the territory's. */
 export const landName = (region: Region, lang: Lang): string => region.names[lang];
 
+/** The list a class of road stands in: two systems that head the list of a network alike (市道 of a territory and of an
+ * autonomous state) share it. */
+const roadGroup = (network: string, heading: Localized): string => `${network}.${heading.en}`;
+
 /** What a state calls a road of a route's class, and what a list of them is headed (`road_system` on the state's
  * record; the words are schema/enums.json road_system). A route is called by the system of its state, or of the
  * first state it crosses. Undefined for a route whose network no road system names: a street, a railway. */
@@ -68,18 +72,20 @@ export function roadClass(data: AtlasData, e: Entity): (Word & { heading: Locali
   const words: Partial<Record<string, Word>> = ROAD_SYSTEM[system].words;
   const word = words[e.network];
   if (!word?.heading) throw new Error(`${e.id}: a ${e.network} in ${body.id}, whose road system \`${system}\` names no such road (schema/enums.json)`);
-  return { ...word, heading: word.heading, key: `${system}.${e.network}` };
+  return { ...word, heading: word.heading, key: roadGroup(e.network, word.heading) };
 }
 
 /** Every class of road a road system names, in the order the explore panel lists them: each system's in the
- * definition's order. */
+ * definition's order, a list two systems share once. */
 export function roadClasses(): { key: string; heading: Localized }[] {
-  return Object.entries(ROAD_SYSTEM).flatMap(([system, row]) =>
-    Object.entries(row.words).map(([network, word]) => {
+  const groups = new Map<string, { key: string; heading: Localized }>();
+  for (const [system, row] of Object.entries(ROAD_SYSTEM))
+    for (const [network, word] of Object.entries(row.words)) {
       if (!word.heading) throw new Error(`road system ${system}: ${network} has no heading (schema/enums.json)`);
-      return { key: `${system}.${network}`, heading: word.heading };
-    }),
-  );
+      const key = roadGroup(network, word.heading);
+      if (!groups.has(key)) groups.set(key, { key, heading: word.heading });
+    }
+  return [...groups.values()];
 }
 
 export type UnitWord = keyof (typeof UNIT_TYPE)[keyof typeof UNIT_TYPE]["words"];

@@ -227,7 +227,7 @@ npx tsc -b && npm run dev # 浏览器里看一遍
    岛上跨城的公路和山河归哪一国由构建按形状算；占比正好落在细屑界线附近的，构建会报错，要把线或边界挪开一点。
    国名的全称和简称要对得上（M323，`docs/schema.md`「全称和简称」）：中英文全称的政体词、修饰词和地形词一一对应（词表是 `schema/card.json` 的 `generic_name_words.terms`，新词加进去；地名里含有表中词的国家要写简称），简称由全称的字词构成；`--check` 不通过会指出是哪个国家、读出了哪些词。
 10. **国家和地区的特性写在它自己的记录上**（M315，`docs/schema.md`「国家和地区的特性」有完整的表；缺了 `build.py --check` 报错并指出是哪个国家、哪一项）。新地区要写的：
-   - 每个国家（和不在地图上的国家的每块领地）：`road_system`（它怎样称呼各级公路：`trunk` 干线 / 次级，`tiered` 国家 / 领地 / 市；新的叫法在 `schema/enums.json` 的 `road_system` 加一行）。
+   - 每个国家（和不在地图上的国家的每块领地）：`road_system`（它怎样称呼各级公路：`trunk` 干线 / 次级，`tiered` 国家 / 领地 / 市，`state` 州 / 市（加州）；新的叫法在 `schema/enums.json` 的 `road_system` 加一行）。
    - 生成器的 `streets.nation_naming` 点了名的国家：`street_names: {people: <语言>, words: <语言>}`（街名用谁的人名库、用哪种语言的地名词根）。
    - 每个国家的 `traits.military_power: true` 或 `false`（必写）。有部队的国家在 `nation` 里写 `regime`（体制家族）；每支没有上级的部队写 `regular`，`nation.military.active` 等于写 `true` 的部队兵力之和；军衔序列里相当于将官的每一级写 `grade`（自有称号也写）：将官人数和最高军衔按 `world/registry/rank-bands.yaml` 核对（M324，[military.md](military.md)「将官和兵力」），`build.py --check` 不过会指出是哪个国家、差在哪里。五千人以上的国家要有将官的人物名片才过得了。国家名片的 `nation.military.forces` 只写部队名字，军种由构建从部队名片取。公路编号不连排的（沿用现实编号、军用代号）：`world/registry/numbering.yaml` 该国的 `roads`。
    - 以国家为键的几张表各加一条：`world/people/honours.yaml`（`pomp`、`cult` 都写）、`world/people/looks.yaml`、`world/names/profiles.yaml`（`langs` 必写；有西语的写 `double_surname`）、`world/registry/plates.yaml`、`world/registry/flag-system.yaml`。
