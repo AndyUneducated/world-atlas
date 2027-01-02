@@ -1,5 +1,6 @@
 """Apply a batch of exact text replacements described in a YAML file, all or nothing: every edit must match the
-expected number of times, or no file is written.
+expected number of times, or no file is written. Each file is replaced whole in one step, after every YAML file
+among them has been read as YAML: it is the way to edit a source file that others are reading (M328).
 
     python pipeline/tools/replace.py edits.yaml           # apply
     python pipeline/tools/replace.py edits.yaml --dry     # only report the matches
@@ -65,9 +66,20 @@ def main():
         sys.exit(f"{bad} edit(s) did not match as expected; nothing written")
     if args.dry:
         return
+    # atomically (M328): each file is written whole beside itself and put in place in one step, and only once every
+    # YAML file among them reads as YAML, so that no other reader of the tree ever meets half a file or one that
+    # does not load (in M320 a writer cut off in mid-edit left a card file that stopped every other writer)
     for f, t in texts.items():
-        with open(f, "w", encoding="utf-8", newline="\n") as out:
+        if f.suffix in (".yaml", ".yml"):
+            try:
+                yaml.safe_load(t)
+            except yaml.YAMLError as err:
+                sys.exit(f"{f.relative_to(ROOT)} would no longer read as YAML after these edits ({str(err).splitlines()[0]}); nothing written")
+    for f, t in texts.items():
+        tmp = f.with_name(f.name + ".tmp")
+        with open(tmp, "w", encoding="utf-8", newline="\n") as out:
             out.write(t)
+        tmp.replace(f)
     print(f"written: {len(texts)} file(s)")
 
 

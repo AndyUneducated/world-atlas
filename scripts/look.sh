@@ -12,6 +12,18 @@ V=democratic-people-s-republic-3.yaml
 M=world/military/$V
 last=""; for a in "$@"; do last="$a"; done
 for a in "$@"; do case "$a" in "$M") ;; *"$V"*) echo "refused: that file is withheld" >&2; exit 2;; esac; done
+# M328: three gaps closed, each by refusing. An argument that is a path on disk must lie under world/ and hold no
+# "..": so no built file and no copy elsewhere is searched. The unit file is searched in a call of its own, as the
+# last argument with no other path beside it: that call runs without --exclude, so no folder may come with it.
+n=$#; i=0
+for a in "$@"; do i=$((i+1))
+  if [ -e "$a" ]; then
+    case "$a" in *..*) echo "refused: no '..' in a path" >&2; exit 2;; world|world/*) ;;
+      *) echo "refused: $a is a path outside world/ (if it is your pattern, write it so that it names no file)" >&2; exit 2;; esac
+    if [ "$last" = "$M" ] && [ $i -lt $n ]; then echo "refused: search the unit file in a call of its own" >&2; exit 2; fi
+    if [ "$a" = "$M" ] && [ $i -lt $n ]; then echo "refused: name the unit file last, in a call of its own" >&2; exit 2; fi
+  fi
+done
 case "$last" in
   "$M") exec grep -Hn "$@";;
   world/*|world) ;;

@@ -62,17 +62,37 @@ jobs:
       - name: Install pipeline dependencies
         run: pip install -r pipeline/requirements.txt
 
-      # Region and stage results. build.py checks each one's key itself (its inputs, its code, and the system, C
-      # library and Python that built it), so a stale restore is safe and only the regions that changed are rebuilt.
+      # Region and stage results, named by what they are made of (M327): the key of the map's inputs (the code the map
+      # stage runs, what it reads of schema/, the sources it reads: mapstage.inputs_key, the key the Linux record
+      # carries) and the system that builds (cache.machine: what a region's own key holds of it). A commit that
+      # changes only card text, card code or a card-only part of schema/ has the key of the commit before: it restores
+      # that exact cache, rebuilds no region and saves nothing. Until M327 the key was a hash of pipeline/, world/ and
+      # schema/, so nearly every commit saved another 350 MB copy and the repository stood over GitHub's 10 GB.
+      # Nothing here is trusted for correctness: build.py checks each region's key itself, so a restore of another
+      # map's results (the fallbacks below, or a cache from before M327) is safe and only costs the regions that
+      # changed. If the key cannot be worked out here (the sources do not load: the gate will say why), the name is
+      # this commit's own and the newest cache is restored.
       # The merged map in .cache/map is restored too but never reused here: it goes with the files of public/data,
       # which a fresh checkout does not have, so the map stage always runs (from the cached regions).
+      - name: Name the map by its inputs
+        id: map
+        run: |
+          inputs=$(python pipeline/tools/machines.py inputs | tail -n 1) || inputs=""
+          machine=$(python pipeline/tools/machines.py machine | tail -n 1) || machine=""
+          echo "$inputs" | grep -Eqx '[0-9a-f]{16}' || inputs="unnamed-$GITHUB_SHA"
+          echo "$machine" | grep -Eqx '[0-9a-f]{16}' || machine="unknown"
+          echo "key=atlas-map-$machine-$inputs" >> "$GITHUB_OUTPUT"
+          echo "machine=atlas-map-$machine-" >> "$GITHUB_OUTPUT"
+
       - name: Restore pipeline results
         id: results
         uses: actions/cache/restore@v6
         with:
           path: .cache
-          key: atlas-${{ hashFiles('pipeline/**', 'world/**', 'schema/**') }}
-          restore-keys: atlas-
+          key: ${{ steps.map.outputs.key }}
+          restore-keys: |
+            ${{ steps.map.outputs.machine }}
+            atlas-
 
       - name: Cache tippecanoe
         id: tippecanoe
@@ -112,13 +132,22 @@ jobs:
           sh scripts/gate.sh --ci
 
       # ... saved whether or not the run goes on to pass: a run that stops at the record check (the usual
-      # end of a map change pushed without `npm run data:linux`) has built every region, and the next run needs them
-      - name: Save pipeline results
+      # end of a map change pushed without `npm run data:linux`) has built every region, and the next run needs them.
+      # Saved only when no cache of this name was restored, and only when every region of today's key is there: a
+      # cache is never replaced, so one saved from a run that stopped before its regions were built would be restored
+      # under this map's name, regions missing, by every later run (M327).
+      - name: See that every region is built
+        id: built
         if: always() && steps.results.outputs.cache-hit != 'true'
+        run: |
+          if python pipeline/tools/machines.py regions; then echo "all=true" >> "$GITHUB_OUTPUT"; else echo "all=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Save pipeline results
+        if: always() && steps.results.outputs.cache-hit != 'true' && steps.built.outputs.all == 'true' && !startsWith(steps.map.outputs.key, 'atlas-map-unknown') && !contains(steps.map.outputs.key, 'unnamed')
         uses: actions/cache/save@v6
         with:
           path: .cache
-          key: atlas-${{ hashFiles('pipeline/**', 'world/**', 'schema/**') }}
+          key: ${{ steps.map.outputs.key }}
 
       # M316: what this build generated (the cards no source record names, the figures records are measured by),
       # written as the map stage ends, so it is uploaded even when a later check stops the build: an author whose

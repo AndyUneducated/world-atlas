@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 
-from . import ages, agree, belong, careers, debt, figures, insignia, linux, lint, military, numerics, orders, partyorg, people, pictures, pipeline, ranks, schema, seen, traits
+from . import ages, agree, belong, careers, debt, figures, insignia, linux, lint, military, noticed, numerics, orders, partyorg, people, pictures, pipeline, plots, ranks, schema, seen, traits
 from .cardstage import SOURCE_KEYS_REWRITTEN, slim
 from .pipeline import Have, check
 from .world import TEXT_KEYS
@@ -146,6 +146,16 @@ def _ratchet(h: Have) -> list[str]:
 @check("a picture drawn since the commit before carries a record that someone looked at it (M327)", *SOURCES, holds="publish")
 def _seen(h: Have) -> list[str]:
     return seen.errors()
+
+
+@check("the registers of things noticed and of plots used are in form, and nothing noticed is due at a stage that is done (M328)", *SOURCES)
+def _registers(h: Have) -> list[str]:
+    return noticed.form_errors() + plots.errors()
+
+
+@check("a thing noticed leaves the register only with its ruling (M328)", *SOURCES, holds="publish")
+def _noticed(h: Have) -> list[str]:
+    return noticed.shrink_errors()
 
 
 # ---- the cards --------------------------------------------------------------------------------------------------------

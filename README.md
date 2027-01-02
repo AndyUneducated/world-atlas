@@ -302,6 +302,16 @@ build (the site's types and reading layer, the checks of the sources, the key of
 minute. After a deploy, `npm run live` (`scripts/live-check.py`) asks the site which commit it was built from
 (`data/build.json`) and prints `PASS` when that is `HEAD` ([`docs/engineering.md`](docs/engineering.md), 关口).
 
+`npm run ship -- "<commit message>"` (`scripts/ship.sh`, M328) is the gate, the commit, the push, the wait for the
+CI run of that commit and the live check, as one command with an honest exit code at every stage: it works only on
+`main`, stops on a gate that says `FAIL`, lists the new files and adds none that is not named (`--add <path>`,
+`--add-all-new`, or `--without-new` to leave them), never adds `.claude/` or `scratch/`, never amends or forces.
+`--no-wait` returns after the push and `--watch-only` waits for the run of `HEAD` alone; `--dry-run` says every step
+and does none. `npm run state` prints where the work stands from the coordinator's state file. How work is carried
+from an order to the live site (the state file, questions to the owner at plan time, the register of things noticed
+and not changed, subagents' records and their screening) is in [`docs/working-state.md`](docs/working-state.md), and
+what "done" means for each kind of change in [`docs/review.md`](docs/review.md) 九.
+
 `pipeline/requirements.txt` pins numpy, scipy and shapely. The deployed site is built by CI on Linux, and that build
 is the truth: a build on another system differs in a few generated details (after M316 a Mac's build differs from a Linux build of the same sources in five lines' paths; a Linux build on ARM and one on x86 are byte for byte the same),
 so what the Linux build generates is recorded in `world/registry/linux-build.json` and every machine checks against
@@ -331,11 +341,19 @@ a half, and its fast tier 11 seconds. The build says which it did: `map: cached`
 | `--text` | The cards and write stages on the map as last built, in about 45 s: enough after editing notes, traits, parties, forces, person cards, orders or conflicts. If anything the map is made of has changed it stops and says what: run a build |
 | `--only <region> …` | Rebuild only the named regions (`cn-vk`, `ranova`, …); the others come from their last cached result, even if out of date. Such a map is not today's: `--text` and verify.py refuse it, and the next plain build rebuilds exactly the regions that were out of date |
 | `--fresh` | Ignore the cached map, regions and stages |
+| `--audit-map` | Build every region (or those of `--only`) from nothing and compare each with its stored result; stores and writes nothing, exits 1 on a difference or when there is nothing stored to compare (about 4 minutes) |
 | `--jobs N` | Regions built at once, one process each (default: one per core, at most 8) |
 
 The map is rebuilt when anything it reads changes: its code (every module the map stage can run, its imports read
-from the syntax tree by `atlas/cache.py`), `schema/`, the machine that builds it (system, processor, C library,
-Python, the numeric libraries and GEOS), or its sources. What it reads is recorded, not listed by hand: the regions
+from the syntax tree by `atlas/cache.py`), what those modules read of `schema/` (the values of the enumerations and
+tables they name, not the files' bytes), the machine that builds it (system, processor, C library, Python, the
+numeric libraries and GEOS), or its sources. The code of the cards (ranks, careers, people, figures …) and the parts
+of `schema/` only cards use are not among them (M327): the map stage does not run them, every build is held to that
+(the interpreter reports each function that runs while the map is made, and the build stops on one outside the key),
+and `pipeline/tests/mapkey.py`, a step of the gate, holds the stored regions to it again. An edit there costs a
+text-only build, not a rebuild of every region and a Linux build. `python pipeline/build.py --audit-map` builds every
+region from nothing and compares it with its stored result, byte for byte; `.github/workflows/audit.yml` runs it
+weekly. What it reads is recorded, not listed by hand: the regions
 and the steps after them read the world through a recorder and are stopped on a table their key does not cover, or
 on a file of `world/` they open for themselves. It is built without card text, so an edit to text never rebuilds it.
 A step of the cards stage declares the card keys it adds, removes or changes and is held to them on every run; a
@@ -477,7 +495,8 @@ that could not check says `SKIPPED`, which is not a pass (exit 2). CI runs the g
 layer first, builds (the build validates the sources first, every record to its full depth, and fails on a warning), stops if the committed record of the Linux build is not what it generated (`pipeline/tools/machines.py check`; the record is uploaded either way), then runs verify beside the site test, the planted faults, the vector tiles and the site build, and deploys only if
 every step passed. Pushing to `main` runs the pipeline and
 deploys to GitHub Pages through `.github/workflows/deploy.yml`; CI keeps `.cache` between
-runs, so only the regions that changed are rebuilt.
+runs under the key of the map's inputs, so only the regions that changed are rebuilt, and a commit that changes no
+input of the map restores the cache of the commit before and saves none.
 
 Display-only layers with many features (land cover, streams, sea depth, streets, buildings) are packed into a
 [PMTiles](https://docs.protomaps.com/pmtiles/) vector tile archive by `pipeline/tiles.py`

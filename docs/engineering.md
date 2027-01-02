@@ -59,7 +59,7 @@
 - **席位只有一种写法** `{title, name}`，每种名片的定义列出席位在哪里、担任者是有名片的人、登记表里的人还是只有名字。登记和名片范围由这一栏决定，不看键名；管线和网站都按这张表找人。担任者和这一栏对不上（只有名字的却是登记表里的人；该有名片的没登记或没名片）构建就停下。
 - **必填的标准是「没有它这张名片就是错的」**（构建一定算出，或地图集的规矩要求每张都有），不是「现在每张都有」；写在 `docs/schema.md`。
 - 取回数据的上限由用户在 2026-12-30 放宽（单个文件 150 MB、合计 240 MB，`verify.py`）：质量优先，不为了体积删字段、缩短文字或降低精度。此前为体积省掉的三样已恢复：名片上荣誉记录的文字、街道名片的 `source` 和 `status`、`streets-named` 图层的属性。
-- 地区的缓存键包含 `schema/`（`atlas/cache.py` 和 CI 的缓存键）：改枚举或定义会让地区重建。
+- 地区的缓存键包含地图代码从 `schema/` 读到的内容（`atlas/cache.py`；M327 以前是 `schema/` 全部文件的字节）：改地图用到的枚举会让地区重建，改只有名片用的字段、形状和枚举不会（见「地图的键」）。
 - **一个概念一种写法**，旧写法已整体转换，`--check` 拒绝旧写法：`hq`（地点）/ `hq_in`（行政区）、政党的 `state`、`capital` / `capital_name`、`at` 只指名片、`at_km`、`align`、`leader_nation`。
 - **可有可无和必填分清**：字段要么必填（缺了构建不过），要么可选（没有就不显示那一栏）。网站不为「可能缺」写默认值；旗帜的图样、构图、纹章、路牌符号的名字也是枚举，画和名单对不上编译不过或 `test:site` 不过，`FlagArt` 不再画素色布。
 - **新增内容的三样保证**：检查是 `--check` / `--lint` / 构建 / `verify.py` / `check:schema` / `test:site`；入口是 `schema/` 加 `npm run gen`；规则在 `docs/schema.md`。
@@ -102,7 +102,7 @@
 - **中间成品**：地图阶段的结果（各张名片在地图阶段结束时的样子、地区清单、警告）存在 `.cache/map/map.pkl`，名片阶段永远从它开始，不从自己上一次的成品开始，所以不需要「先清掉再重做」。地图一旦建好就留着：名片阶段出错停下时，`public/data` 里是这张地图的图层、还没有名片，改好以后 `--text` 接着写（不再把建好的地图连同图层一起删掉、退回上一次的成品）。
 - **地图阶段读不到文字**：它用的是去掉文字键的世界（`World.without_text()`，地区进程里也是），所以改正文不可能让地图过期，也不可能有地区偷偷读了不在缓存键里的文字。
 - **地图阶段读了什么是记下来核对的，不靠手写的清单**（复审 B2）：合并之后的各步和每个地区的进程，都经一个记录读取的外壳读 `World`，读到声明之外的表就停下（`mapstage.READS`、`REGION_READS`）；构建期间由 Python 的审计钩子记下打开过的每个文件，地图代码自己去开 `world/` 下的文件也停下（`mapstage.Watch`）。地图要用的表都先装进 `World`（街名词库 `street_names`、各语言的叫法 `languages` 原来由地区代码自己读文件，后者不在任何缓存键里，改了它什么都不会重建）。地区的键由 `World.region_sources` 给出：名片记录只取这个地区里的和通到这里的（这一步是按内容挑的，记录外壳只能看到表、看不到是哪几条），其余的表（`REGION_TABLES`）整张进键。
-- **缓存键**覆盖它读的全部：地图阶段能运行到的每个模块的代码（导入关系从语法树取，`cache.imports`，函数里的延迟导入也算；读不懂的导入写法直接报错）、`schema/`、**构建它的机器**（系统、处理器、C 库、Python、numpy、scipy、shapely 和 GEOS 的版本，`cache.machine`：不同系统算出的地区不会混进同一张地图）、每个地区的键、声明的那些源数据。键在构建开始前算；构建过程中源文件或代码被改了，这次的地图不保存。地图存的是每个地区**实际合并进来的那份结果**的键：`--only` 从缓存里拿了别的地区的旧结果，这张地图就不算今天的，下一次 `build.py` 指出并重建那些地区，`--text` 拒绝它。
+- **缓存键**覆盖它读的全部：地图阶段能运行到的每个模块的代码（导入关系从语法树取，`cache.imports`，函数里的延迟导入也算；读不懂的导入写法直接报错）、这些模块从 `schema/` 读到的内容（M327，见「地图的键」）、**构建它的机器**（系统、处理器、C 库、Python、numpy、scipy、shapely 和 GEOS 的版本，`cache.machine`：不同系统算出的地区不会混进同一张地图）、每个地区的键、声明的那些源数据。键在构建开始前算；构建过程中源文件或代码被改了，这次的地图不保存。地图存的是每个地区**实际合并进来的那份结果**的键：`--only` 从缓存里拿了别的地区的旧结果，这张地图就不算今天的，下一次 `build.py` 指出并重建那些地区，`--text` 拒绝它。
 - **步骤声明自己写什么**：名片阶段的每一步列出它可以在已有名片上增加、删除或改动的键，和可以新建的名片种类（`@step(... writes=(...))`）；每次运行逐步核对（`pipeline.hold_writes`：每一步前后每张名片的每个键都比较，键的值被改了也算），动了没声明的键就停下。
 - **检查一张表**（`atlas/checks.py`）：每条检查登记一次，写明需要什么（源文件 / 名片 / 写出的成品）。每个命令跑它具备条件的全部检查：`--check` 跑只需源文件的；`--lint`、`--text`、完整构建在写文件之前跑需要名片的；`verify.py` 全跑（它自己那些查成品的检查也登记在同一张表）。所以不会有「这条检查 `--lint` 有、`--check` 没有」。`holds` 写明不通过时拦什么：`build`（什么都不写）或 `publish`（数据照写，好让读它的工具去修，比如重画过期的肖像；`--lint`、`verify.py`、CI 不通过）。`--lint` 两种都列，包括只需要源文件的那条「欠账只减不增」。
 - **逐字节相同是一道检查**：`verify.py` 的「a second run gives the same bytes」从同一份地图再跑一遍名片阶段和写出阶段，和磁盘上的 `entities.json`、`zones.geojson`、`warnings.json`、清单（除时间戳）、全部徽标逐字节比较。只有一份代码以后两者不可能因为代码不同而不同；这道检查拦的是某一步读了声明之外的东西（上一次留下的文件、时钟、集合的顺序）。另一道「the map is today's, whole」查磁盘上的数据确实出自同一次构建。
@@ -179,7 +179,7 @@
 提交之前要过的那一关只有一个定义：`scripts/gate.sh`。本机跑 `npm run gate`（完整）或 `npm run gate -- --fast`（不需要构建的那些，一分钟内）；CI 跑同一份清单（`sh scripts/gate.sh --ci`，`.github/workflows/deploy.yml`）。此前它有四份互不包含的写法（一份不入库的脚本、CI、`docs/review.md` 的清单、`npm run data`），而且只看日志判断过没过。
 
 - **退出码说真话**：每一步的退出码都算数；每步打印一行（名字、退出码、秒数、输出的最后一行），最后一行是 `PASS` 或 `FAIL`，任何一步失败或没跑成，脚本退出码非零。每步的完整输出在 `scratch/gate/<步骤>.log`（不入库；CI 上折叠打印在日志里）。没有「每次都失败、大家约定不看」的步骤。
-- **每样证明只做一次**。清单：`tsc`、`schema`、`layer`（网站的类型、生成的类型、读取层）；`look`（`scripts/look.sh` 仍然拒绝不给看的那个文件，`pipeline/tests/look-test.sh`）；`check`（只在 `--fast`：源文件的检查）；`linuxkey`（已提交的 Linux 记录出自这棵树的地图，`machines.py key`；CI 上换成 `record`，即 `machines.py check`，记录的内容就是这次构建生成的）；`build`（构建，先跑源文件的检查，再跑名片的全部检查）；`verify`（整张表在写出的文件上再跑一遍，加上只拦发布的两条和「再跑一次逐字节相同」）；`site`（`npm run test:site`）；`plant`（埋错测试，`pipeline/tests/planted.py`）；`tiles`（打包显示图层）；`sitebuild`（`npm run build`）。
+- **每样证明只做一次**。清单：`tsc`、`schema`、`layer`（网站的类型、生成的类型、读取层）；`look`（`scripts/look.sh` 仍然拒绝不给看的那个文件，`pipeline/tests/look-test.sh`）；`check`（只在 `--fast`：源文件的检查）；`linuxkey`（已提交的 Linux 记录出自这棵树的地图，`machines.py key`；CI 上换成 `record`，即 `machines.py check`，记录的内容就是这次构建生成的）；`build`（构建，先跑源文件的检查，再跑名片的全部检查）；`verify`（整张表在写出的文件上再跑一遍，加上只拦发布的两条和「再跑一次逐字节相同」）；`site`（`npm run test:site`）；`plant`（埋错测试，`pipeline/tests/planted.py`）；`mapkey`（地图的键没有漏掉做地图的代码，`pipeline/tests/mapkey.py`，M327）；`tiles`（打包显示图层）；`sitebuild`（`npm run build`）。
 - **不再单独跑的，和它们由谁覆盖**：
   - `build.py --lint`：它列的每一行，构建或 `verify.py` 都跑。源文件的检查和名片的检查（`holds: build`），构建自己跑、不过就停（`build.py` 开头、`cardstage.run`）；步骤自己拒绝的（写了没声明的键、名片无处归属、记号填不上）构建同样停；只拦发布的两条（`known debt only shrinks` 和 `every picture has its recipe and is what its card says`）是 `verify.py` 的两行，和 `--lint` 一样按 `DEBT_BASE` 比较；警告现在让构建自己失败，`verify.py` 的 `no build warnings` 也拦。`--lint` 这个命令还在，写名片时不写文件地自查用。
   - `build.py --text` 再加 `cmp`、第二遍 `verify.py`：`verify.py` 的「a second run gives the same bytes」从同一份地图再跑名片阶段和写出阶段，逐字节比较 `entities.json`、`zones.geojson`、`warnings.json`、清单（除时间戳）和全部徽标，正是那一步手工比的东西。
@@ -194,6 +194,32 @@
 - **不给看的人不靠 grep 过滤**：`build.py` 和 `verify.py` 的输出在代码里按 `pipeline/tools/private_ids.py` 的名单过滤，点到名单上编号的行不打印，只报 `N findings withheld`，计数和退出码不变。没有名单的地方（CI、新克隆）照常全部打印。
 - **上线以后**：构建写 `public/data/build.json`（提交、系统、地图输入键、每个数据文件的 sha256，`pipeline/atlas/buildinfo.py`），`python scripts/live-check.py`（`npm run live`）取线上那份和本地 `HEAD` 比，打印 `PASS` 或 `FAIL`。线上是 CI 在 Linux 上构建的，Mac 的构建末位数字不同（`docs/platforms.md`），所以两种系统之间只要求提交和地图输入键相同；文件的 sha256 只用来核对线上实际提供的文件就是它自己那次构建列出的。
 - **三样保证**：检查是关口自己的退出码和 `pipeline/tests/`（埋错测试、`look.sh` 的拒绝）；入口是 `npm run gate`，文档只指向它，不再另抄命令清单；规则在这里和 `docs/review.md` 第六节。
+
+## 地图的键（M327）
+
+地图只在它的输入变了时重做。M327 以前，地区的键是约 50 个模块的字节加 `schema/` 的全部文件，其中 17 个模块是只管名片的代码，只因为 `world.py` 的源文件检查导入了它们才在里面：改 `ranks.py`、`people.py`、`careers.py` 或名片的定义，八个地区全部重建（CI 多十分钟，本机还要跑二三十分钟的 `npm run data:linux`），而地图不可能变。
+
+- **键里有什么**（`atlas/cache.py`）：地图阶段能运行到的模块（`map_modules()`，33 个；地区是其中 28 个，`region_modules()`），仍然从语法树取导入关系，但不跟进 `cache.APART` 点名的函数：`World.validate`、`World._source_key_errors`、`World._organization_errors`（源文件的检查：构建在做地图之前跑，地区的进程从不跑）和 `linux.measured`、`linux.reference_errors`（读地图记录的）。名片的模块只能经这几个函数到达，所以不在键里。`world.py` 整个仍在键里（检查和地图用的表写在同一个模块），改它的检查仍然重建地图；把检查搬出 `world.py` 是以后的事。
+- **`schema/` 按读到的内容进键**：地图的模块只通过四个读取函数读定义（`schema.ids`、`values`、`names`、`all_inputs`，参数写成字面量），`cache.definition_reads()` 从语法树把这些调用找出来，键里放的是它们现在从文件读出的值。地图的模块里出现别的 `schema.` 用法直接报错。所以改只有名片用的字段、形状（`kinds/` 的字段、`types.json`、`parts/`）和地图没读的枚举不动地图；改地图读的枚举（连同 `names` 读的整行）会重建。
+- **完整性是证明的，不是相信的**。键漏掉一个地图用到的模块，地图就悄悄过期，所以有三层：
+  1. **每次构建都拦**（`cache.Ran`）：做地图时（每个地区的进程从加载世界起；合并之后的各步），解释器把每个第一次进入的函数报上来（`sys.monitoring`，每个函数只报一次，没有可察觉的开销），`schema.py` 记下它提供的每一次读取。跑了键外模块的代码、跑了 `APART` 里的函数、整份读了定义、或读了键里没有的那一项，构建停下，什么都不存。没跑过的代码不可能参与做地图，不管谁导入了谁。
+  2. **关口里再核对**（`pipeline/tests/mapkey.py`，关口的 `mapkey` 一步）：每个地区的结果和合并后的地图旁边存着「做它时跑了哪些模块、读了定义的哪几项」（`made-by.json`），逐个和今天的键比；没有这份记录的算没检查，不算通过。另外在一个全新的进程里导入地图的模块、像地区进程那样加载世界、算键，核对已加载的模块和读过的定义都在键里；并把守卫本身试一遍（故意跑键外的模块、`APART` 的函数、整份读取、键外的读取，必须逐项报出）。
+  3. **兜底**：`python pipeline/build.py --audit-map` 把每个地区从零重建（不用任何缓存），和缓存里的结果逐字节比较，有差异或无可比较就以 1 退出；不写数据、不动缓存里的地区。**改了 `cache.py` 的键、`APART` 或 `mapstage.py` 声明的读取之后要跑一次**；`.github/workflows/audit.yml` 每周一在 CI 上对部署流程的缓存跑一次，不部署。
+- **地图记录里的数字每次现算**：记录里「参评纪录的数字」由名片代码（`figures.RECORDS`）决定谁参评，这段代码不是地图的输入，所以不再存进 `map.pkl`，每次写记录时从地图的名片现读（`mapstage.write_record`、`linux.measured`）。
+- **CI 的缓存按地图的输入键命名**（`deploy.yml`）：`atlas-map-<机器>-<输入键>`，只改文字、名片代码或名片定义的提交和上一次提交同名，恢复后一个地区都不重建，也不再存一份；只有每个地区都建好了才存。旧缓存只作为退路恢复，对不对由 `build.py` 自己按键判断。
+- **三样保证**：检查是 `cache.Ran`（每次构建）、`mapkey`（关口）、`--audit-map`（每周）；入口是 `cache.APART` 和四个读取函数，新的地图代码照常写 `from . import …` 和 `schema.values("…")` 就自动进键；规则在这里。
+
+## 工作方式（M328）
+
+2027-01-01 的流程审查（第三批）：一个单元从开工到上线约 112 分钟，其中协调者逐篇读报告、逐条裁定占三成，等 CI 占两成；进度、待用户定的事和「看到了没改」的事只在对话和会被删掉的草稿里。M328 把做法落成工具和写明的规则，细则在 [`working-state.md`](working-state.md)，每类改动的「做完」定义在 [`review.md`](review.md) 第九节。
+
+- **一条命令上线**：`npm run ship -- "<说明>"`（`scripts/ship.sh`）：只在 `main` 上、有改动才做；跑完整关口，`FAIL` 就停；没入库的新文件列出来，要逐个 `--add`、`--add-all-new` 或 `--without-new` 说明去留；`.claude/` 和 `scratch/` 永远不提交；提交、推送（不改写、不强推）；然后等这次提交的 CI（`gh run watch`）、跑 `live-check.py --wait`，结果一行写进 `scratch/ship.log`。`--no-wait` 推完就返回，`--watch-only` 只等 HEAD 的 CI 和线上核对（放后台，协调者接着做下一个单元），`--dry-run` 只说不做。每个阶段的退出码都算数。
+- **交回的是记录**：子助手交回一行一条的 JSON（格式在任务书 `pipeline/tools/briefs/careers.md` 的 HAND BACK 和 `pipeline/tools/screen.py`），`screen.py` 在协调者读之前标出五种情况并说明理由：情节用过（登记表 `world/registry/plots-used.yaml`，从空开始）、受勋同年受处分、按年份分不清是哪场战争、照办会使某条带出界（用 `people.py bands` 的同一段计数）、点到不存在的名片；点到未入库名单上的人的记录只计数、不出现在任何输出里。前三种和第四种在 2027-01-01 各出过一次，都是撤回了事。
+- **状态在文件里**：协调者只从 `scratch/STATE.md` 干活（骨架固定，`npm run state` 打印进度）；要用户定的事在计划时就问，一个单元最多五个，各带默认做法。
+- **看到了没改的进登记表**：`world/registry/noticed.yaml`，一行一件（什么、在哪、谁定、哪个阶段看到、最晚哪个阶段裁定）。把关和欠账清单同一种、方向相反（`pipeline/atlas/noticed.py`，对比上一次提交）：一行不见了或内容变了，同一次提交的 `DECISIONS.md` 必须有新文字点到它的 key，否则 `--lint`、`verify.py` 和 CI 不过（`holds: publish`）；文件的格式、`due` 的阶段已经打钩而这一行还在，`build.py --check` 就不过。它查不出那句话是不是真的裁定，也查不出没登记的事。
+- **写文件要整体替换**：成批修改用 `pipeline/tools/replace.py`，它在全部改动都对得上、每个 YAML 文件改后仍然读得出时才写，每个文件一步换上；任务书写明「每一次工具调用之后文件都是完整的」。
+- **搜索**：`scripts/look.sh` 一次调用可以带几个 `-e` 模式、点几个文件，子助手不需要把几条搜索串起来；它拒绝什么没有改（那要用户发话），`pipeline/tests/look-test.sh` 加了几个模式、几个文件时仍然拒绝那个文件的三条。
+- **三样保证**：检查是 `pipeline/atlas/checks.py` 的两行（登记表的格式；只因裁定而减少）和关口的 `workflow` 一步（`pipeline/tests/workflow.py`，不需要构建，`--fast` 也跑）；入口是 `npm run ship`、`npm run state`、`screen.py` 和任务书；规则在 `working-state.md` 和 `review.md` 第九节。界面改动的截图没有做成脚本（要加浏览器依赖，定了不加），是写明的手工一步。
 
 ## 迁移脚本用完就删（用户定，2027-01-01）
 

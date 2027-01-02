@@ -9,7 +9,7 @@ from pathlib import Path
 import numpy as np
 import yaml
 
-from . import figures, filing, languages, placeforms, schema
+from . import filing, languages, placeforms, schema
 
 ROOT = Path(__file__).resolve().parents[2]
 WORLD_DIR = ROOT / "world"
@@ -885,7 +885,9 @@ class World:
         return any(g.get("party") == p.get("id") for g in groups)
 
     def validate(self) -> list[str]:
-        from . import codecheck, military, traits  # noqa: PLC0415  (they read the world; nothing here reads them back)
+        # the modules of the cards, which read the world; nothing else here reads them back, and the map stage, which
+        # never validates, does not run them: they are in no key of the map (cache.APART, M327)
+        from . import codecheck, figures, military, traits  # noqa: PLC0415
         return (schema.definition_errors() + traits.definition_errors() + codecheck.errors(self) + traits.errors(self) + self._source_key_errors() + filing.errors(self) + military.source_errors(self) + figures.source_errors(self) + self.structure_errors + self.flag_record_errors + self._international_errors() + self._bloc_errors() + self._state_and_entity_errors() + self._division_errors() + self._route_errors()
                 + self._line_errors() + self._feature_errors() + self._place_errors() + self._railway_errors()
                 + self._crossing_errors() + self._generator_errors() + self._politics_errors() + self._organization_errors())

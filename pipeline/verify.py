@@ -40,7 +40,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 
 import private_ids  # noqa: E402
-from atlas import belong, buildinfo, cardstage, checks, mapstage, namewords, people, pipeline, schema, traits  # noqa: E402, F401  (checks registers the table)
+from atlas import belong, buildinfo, cardstage, careers, checks, mapstage, namewords, people, pipeline, schema, traits  # noqa: E402, F401  (checks registers the table)
 from atlas.common import OUT  # noqa: E402
 from atlas.pipeline import Have  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
@@ -1512,6 +1512,7 @@ def main():
     private_ids.filter_output()
     began = time.monotonic()
     world = World()
+    careers.loaded(world)  # its person files, parsed once
     ents, manifest = load("entities.json"), load("manifest.json")
     results: dict[str, list[str]] = {}
     # every check of the one table (atlas/checks.py and the rows above): verify.py has every artifact

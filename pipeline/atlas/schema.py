@@ -43,10 +43,26 @@ def _read(path: Path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-@lru_cache(maxsize=None)
+# What this process has read of the definition (M327): each narrow read as (reader, *arguments), and ("whole",) when the
+# definition was taken whole. The map stage is held to the narrow reads its key covers by their values (cache.Ran):
+# a kind's fields and the shapes, which only the cards use, are then no input of the map.
+READ: set[tuple] = set()
+
+
 def load() -> dict:
     """The whole definition: {card, types, enums, parts: {name: …}, kinds: {kind: …}}, each kind with the fields and
     seats of the parts it includes already merged in (`fields`, `seats`)."""
+    READ.add(("whole",))
+    return _whole()
+
+
+@lru_cache(maxsize=None)
+def _whole() -> dict:
+    return _parsed()
+
+
+def _parsed() -> dict:
+    """The definition as the files have it now."""
     parts = {p.stem: _read(p) for p in sorted((DIR / "parts").glob("*.json"))}
     card = _read(DIR / "card.json")
     kinds = {}
@@ -66,10 +82,45 @@ def load() -> dict:
             "enums": {k: v for k, v in _read(DIR / "enums.json").items() if not k.startswith("$")}, "parts": parts, "kinds": kinds}
 
 
+# The narrow reads: each a function of the definition and a few constants, so that a key can hold what a read gives
+# in place of the files' bytes. The map's modules read the definition through these alone (cache.definition_reads).
+def _ids(d: dict) -> dict[str, str]:
+    return {k: v for k, v in d["card"]["ids"].items() if not k.startswith("$")}  # source, loose, written, marked
+
+
+def _values(d: dict, enum: str) -> tuple[str, ...]:
+    return tuple(d["enums"][enum]["values"])
+
+
+def _names(d: dict, enum: str) -> dict[str, dict]:
+    return d["enums"][enum]["values"]
+
+
+def _all_inputs(d: dict) -> tuple[str, ...]:
+    return tuple(sorted({k for kind_ in d["kinds"].values() for k in kind_.get("inputs", {})}))
+
+
+READERS = {"ids": _ids, "values": _values, "names": _names, "all_inputs": _all_inputs}
+# the functions of this module that run for a narrow read: the map stage runs no other (cache.Ran)
+NARROW = (*READERS, *(f.__name__ for f in READERS.values()), "_serve", "_whole", "_parsed", "_read", "as_files")
+
+
+def _serve(reader: str, *args):
+    READ.add((reader, *args))
+    return READERS[reader](_whole(), *args)
+
+
+def as_files(reads) -> dict[str, object]:
+    """What each of these narrow reads gives of the files as they are now (not of this process's loaded copy, so that
+    an edit made while a build runs shows): the part of the definition a cache key holds (atlas/cache.py)."""
+    d = _parsed()
+    return {" ".join(r): READERS[r[0]](d, *r[1:]) for r in reads}
+
+
 def ids() -> dict[str, str]:
     """The grammar of an id (schema/card.json `ids`): `source`, a source record's id whole; `loose`, an id named in
     text (a [[link]], a {{token}})."""
-    return {k: v for k, v in load()["card"]["ids"].items() if not k.startswith("$")}  # source, loose, written, marked
+    return _serve("ids")
 
 
 def id_in(key: str) -> str | None:
@@ -95,12 +146,12 @@ def kind(name: str) -> dict:
 
 def values(enum: str) -> tuple[str, ...]:
     """The allowed values of an enumeration, in its order."""
-    return tuple(load()["enums"][enum]["values"])
+    return _serve("values", enum)
 
 
 def names(enum: str) -> dict[str, dict]:
     """value → its row ({zh, en, …}) of an enumeration."""
-    return load()["enums"][enum]["values"]
+    return _serve("names", enum)
 
 
 def inputs(kind_name: str) -> dict[str, str]:
@@ -111,7 +162,7 @@ def inputs(kind_name: str) -> dict[str, str]:
 
 def all_inputs() -> tuple[str, ...]:
     """Every kind's inputs: the keys of a source record that are left out of the built cards."""
-    return tuple(sorted({k for name in kinds() for k in inputs(name)}))
+    return _serve("all_inputs")
 
 
 def shape_keys(name: str) -> tuple[str, ...]:

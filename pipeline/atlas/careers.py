@@ -168,9 +168,23 @@ def typed(card: dict) -> bool:
 
 # ---- counted debt: the careers not yet typed ---------------------------------------------------------------------------
 
-def _untyped_in(text: str) -> set[str]:
-    doc = yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {}  # noqa: S506 (a safe loader)
+def _untyped_of(doc: dict) -> set[str]:
     return {str(c.get("id")) for c in doc.get(filing.FOLDERS["person"].key) or [] if isinstance(c, dict) and not typed(c)}
+
+
+def _untyped_in(text: str) -> set[str]:
+    return _untyped_of(yaml.load(text, Loader=getattr(yaml, "CSafeLoader", yaml.SafeLoader)) or {})  # noqa: S506 (a safe loader)
+
+
+# the person files as a world of this process has already parsed them (file → document): the count below reads these
+# and does not parse the 349 files a second time (M327: it was 18% of the checks of the sources)
+_LOADED: dict[str, dict] = {}
+
+
+def loaded(world) -> None:
+    """Give the count the person files `world` (the world of the repository, just loaded) has parsed."""
+    if world.root == ROOT / "world":
+        _LOADED.update({Path(p).relative_to(ROOT).as_posix(): doc for p, doc in world.filed["person"].items()})
 
 
 @lru_cache(maxsize=None)
@@ -178,8 +192,8 @@ def _untyped_today() -> dict[str, tuple[str, frozenset]]:
     """file (its path from the repository's root) → (its text, the ids of its people whose career is not typed)."""
     out = {}
     for p in sorted((ROOT / "world" / filing.FOLDERS["person"].path).glob("*.yaml")):
-        text = p.read_text(encoding="utf-8")
-        out[p.relative_to(ROOT).as_posix()] = (text, frozenset(_untyped_in(text)))
+        text, rel = p.read_text(encoding="utf-8"), p.relative_to(ROOT).as_posix()
+        out[rel] = (text, frozenset(_untyped_of(_LOADED[rel]) if rel in _LOADED else _untyped_in(text)))
     return out
 
 
@@ -1075,6 +1089,15 @@ def shape_errors(atlas: _Atlas, es: list[Entry], whole: bool = True) -> list[str
     return out
 
 
+@lru_cache(maxsize=None)
+def _war_word(word: str) -> tuple[str, re.Pattern | None]:
+    """The language a war's name is in, and for an English name the pattern that finds it as whole words: made once a
+    name (M327: person_errors made it anew for every entry of every career, ten million times a run)."""
+    if re.search(r"[\u4e00-\u9fff]", word):
+        return "zh", None
+    return "en", re.compile(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", re.I)
+
+
 def person_errors(atlas: _Atlas, p: dict) -> list[str]:
     out: list[str] = []
     say = out.append
@@ -1264,10 +1287,10 @@ def person_errors(atlas: _Atlas, p: dict) -> list[str]:
             a, b = atlas.war_years(cid)
             if not years_meet(e.start, e.end, a, b):
                 say(f"career[{e.i}] ({e.get('when')}) links {cid}, which ran {a}–{b if atlas.conflicts[cid].get('end') is not None else NOW_WORD}: the entry's years do not meet the war's")
+        bare = {l: LINK.sub("", t) for l, t in texts.items()}
         for word, cid in atlas.war_words:
-            lang = "zh" if re.search(r"[\u4e00-\u9fff]", word) else "en"
-            bare = LINK.sub("", texts[lang])
-            if (word in bare) if lang == "zh" else re.search(rf"(?<![A-Za-z]){re.escape(word)}(?![A-Za-z])", bare, re.I):
+            lang, whole = _war_word(word)
+            if (word in bare[lang]) if lang == "zh" else whole.search(bare[lang]):
                 say(f"career[{e.i}].{lang} names {cid} in words: a war is named by its link ([[{cid}]])")
                 break
     for cid in sorted(atlas.commanders.get(p.get("id"), set()) - linked_wars):

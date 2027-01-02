@@ -3,6 +3,9 @@
     python pipeline/tools/machines.py diff                 # what this machine's last map generated otherwise than the record says
     python pipeline/tools/machines.py check                # CI: fail unless the committed record is what this build made
     python pipeline/tools/machines.py key                  # any machine: fail unless the committed record was made from this tree's map (the gate)
+    python pipeline/tools/machines.py inputs               # the key of what this tree's map is made of, alone on a line (CI names its cache by it)
+    python pipeline/tools/machines.py machine              # a digest of the system that builds here (cache.machine), alone on a line (the same)
+    python pipeline/tools/machines.py regions              # fail unless every region's result of today's key is in .cache (CI saves its cache only then)
     python pipeline/tools/machines.py pull [<run id>]      # bring in the record CI uploaded (the last run of this branch, or the run given)
     python pipeline/tools/machines.py adopt <file>         # bring in a record file: the Linux container's .cache/map/build-record.json
     python pipeline/tools/machines.py of <entities.json>   # the record of a built entities.json (the deployed one, say), written to --out to be read (not adopted)
@@ -117,6 +120,17 @@ def key() -> None:
     print(f"record {was} this tree {now} SAME")
 
 
+def regions() -> None:
+    """Every region's result of today's key is stored (.cache/regions): what a cache named by this map must hold."""
+    from atlas import cache, mapstage  # noqa: PLC0415
+    from atlas.world import World  # noqa: PLC0415
+    keys = {name[7:]: key for name, key in mapstage.parts(World().without_text()).items() if name.startswith("region ")}
+    missing = [name for name, key in sorted(keys.items()) if not (cache.REGION_DIR / f"{name}-{key}" / "result.pkl").exists()]
+    if missing:
+        sys.exit(f"no result of today's key is stored for {', '.join(missing)} ({len(keys) - len(missing)} of {len(keys)} regions are)")
+    print(f"every region's result of today's key is stored: {len(keys)} regions")
+
+
 def diff() -> None:
     if not linux.BUILT.exists():
         sys.exit("no map has been built here")
@@ -170,7 +184,7 @@ def trace(a: Path, b: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("diff", "check", "key", "pull", "adopt", "of", "trace"))
+    ap.add_argument("command", choices=("diff", "check", "key", "inputs", "machine", "regions", "pull", "adopt", "of", "trace"))
     ap.add_argument("args", nargs="*")
     ap.add_argument("--out", default=str(linux.BUILT.with_name("record-of.json")))
     ap.add_argument("--system", default="Linux")
@@ -184,6 +198,13 @@ def main() -> None:
         check()
     elif ARGS.command == "key":
         key()
+    elif ARGS.command == "inputs":
+        print(here())
+    elif ARGS.command == "machine":
+        from atlas import cache  # noqa: PLC0415
+        print(cache.digest(cache.machine()))
+    elif ARGS.command == "regions":
+        regions()
     elif ARGS.command == "pull":
         pull(a[0] if a else None)
     elif ARGS.command == "adopt" and len(a) == 1:

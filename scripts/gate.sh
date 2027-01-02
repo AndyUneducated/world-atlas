@@ -12,6 +12,9 @@
 #
 #   tsc, schema, layer   the site's types, its generated types, its reading layer
 #   look                 the search that leaves the withheld file out still refuses it (pipeline/tests/look-test.sh)
+#   workflow             the working method's tools do what they say: the screening of subagents' records flags what
+#                        it should and passes what is one step away, the register of things noticed only shrinks by a
+#                        ruling (pipeline/tests/workflow.py, M328; it needs no build)
 #   check                --fast only: the checks of the sources (the whole gate's build runs them first, and stops on them)
 #   linuxkey             the committed record of the Linux build was made from this tree's map (not in CI: see record)
 #   build                the build: the map where its inputs changed, then the cards, with every check a build stops
@@ -22,6 +25,8 @@
 #                        says SKIPPED fails the gate
 #   site                 every card against its kind in JavaScript, and every reader of the site over every card
 #   plant                the planted faults: the checks refuse what they should (pipeline/tests/planted.py)
+#   mapkey               the map's cache key leaves out nothing the map is made by: what ran to make each stored region
+#                        and the map, and what was read of schema/, is all in the key (pipeline/tests/mapkey.py, M327)
 #   tiles                the display layers packed into atlas.pmtiles; nothing to do when the archive is this map's
 #   sitebuild            npm run build
 #
@@ -102,6 +107,7 @@ beside tsc npx tsc --noEmit -p .
 beside schema npm run --silent check:schema
 beside layer npm run --silent check:layer
 beside look sh pipeline/tests/look-test.sh
+beside workflow "$PY" pipeline/tests/workflow.py
 if [ "$MODE" = fast ]; then
   beside check "$PY" pipeline/build.py --check
   beside linuxkey "$PY" pipeline/tools/machines.py key
@@ -109,8 +115,8 @@ if [ "$MODE" = fast ]; then
   finish
 fi
 wait
-if ! ok tsc schema layer look; then
-  for n in build verify site plant tiles sitebuild; do not_run $n "a step before it failed"; done
+if ! ok tsc schema layer look workflow; then
+  for n in build verify site plant mapkey tiles sitebuild; do not_run $n "a step before it failed"; done
   finish
 fi
 
@@ -126,7 +132,7 @@ else
   step record "$PY" pipeline/tools/machines.py check
 fi
 if ! ok build; then
-  for n in verify site plant tiles sitebuild; do not_run $n "the build failed"; done
+  for n in verify site plant mapkey tiles sitebuild; do not_run $n "the build failed"; done
   finish
 fi
 
@@ -138,6 +144,7 @@ if "$PY" pipeline/tiles.py --packed > "$G/packed.txt" 2>&1; then
   beside verify "$PY" pipeline/verify.py
   beside site npm run --silent test:site
   beside plant $PLANT
+  beside mapkey "$PY" pipeline/tests/mapkey.py
   beside tiles "$PY" pipeline/tiles.py --require
   beside sitebuild npm run --silent build
   wait
@@ -145,6 +152,7 @@ if "$PY" pipeline/tiles.py --packed > "$G/packed.txt" 2>&1; then
 fi
 beside verify "$PY" pipeline/verify.py
 beside site npm run --silent test:site
+beside mapkey "$PY" pipeline/tests/mapkey.py
 [ -n "$CI_MODE" ] || beside plant $PLANT  # a CI runner has less memory: there it runs beside tiles
 wait
 if ! ok verify site; then

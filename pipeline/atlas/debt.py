@@ -32,6 +32,7 @@ import ast
 import os
 import re
 import subprocess
+from types import SimpleNamespace
 from pathlib import Path
 
 import yaml
@@ -189,11 +190,46 @@ def ratchet_errors(base: str | None = None) -> list[str]:
     - a counted class has no case that commit did not have (COUNTED: its cases are told apart, not only counted).
     A base that has no pins yet (the commit that introduced them) holds nothing."""
     base = base or os.environ.get("DEBT_BASE") or "HEAD"
-    show = lambda path: subprocess.run(["git", "show", f"{base}:{path}"], cwd=ROOT, capture_output=True, text=True, timeout=30)  # noqa: E731
     try:
-        got, code = show("world/registry/debt-ceiling.yaml"), show("pipeline/atlas/debt.py")
-    except (OSError, subprocess.TimeoutExpired) as err:
+        with _Shown(base) as show:
+            return _ratchet(base, show)
+    except (OSError, ValueError) as err:
         return [f"known debt: git could not show the pins of {base} ({err})"]
+
+
+class _Shown:
+    """The files of a commit, each as `git show <commit>:<path>` gives it (`returncode` 0 and `stdout`, or 1 where the
+    commit has no such file), read through one `git cat-file --batch` process: the ratchet asks for some 360 files
+    (every person file, for the count of untyped careers), and a process a file was 3.6 s of every run (M327)."""
+
+    def __init__(self, base: str):
+        self.base = base
+
+    def __enter__(self) -> "_Shown":
+        self.git = subprocess.Popen(["git", "cat-file", "--batch"], cwd=ROOT, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL)
+        return self
+
+    def __exit__(self, *exc) -> None:
+        self.git.stdin.close()
+        self.git.stdout.close()
+        self.git.wait(timeout=30)
+
+    def __call__(self, path: str) -> SimpleNamespace:
+        self.git.stdin.write(f"{self.base}:{path}\n".encode())
+        self.git.stdin.flush()
+        head = self.git.stdout.readline().split()
+        if not head:
+            raise OSError("git cat-file ended")
+        if len(head) != 3:  # "<name> missing"
+            return SimpleNamespace(returncode=1, stdout="")
+        data = self.git.stdout.read(int(head[2]) + 1)[:-1]  # the content, then a newline
+        if head[1] != b"blob":  # a folder: no file
+            return SimpleNamespace(returncode=1, stdout="")
+        return SimpleNamespace(returncode=0, stdout=data.decode("utf-8"))
+
+
+def _ratchet(base: str, show) -> list[str]:
+    got, code = show("world/registry/debt-ceiling.yaml"), show("pipeline/atlas/debt.py")
     if got.returncode:
         return []
     before, now = yaml.safe_load(got.stdout) or {}, _read(CEILING)

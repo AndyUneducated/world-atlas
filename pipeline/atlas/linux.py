@@ -57,10 +57,20 @@ def made(inputs: str) -> dict:
 def record(sources: set[str], cards: dict, inputs: str) -> dict:
     """The record of a map: `cards` as the map stage leaves them, `sources` the ids of the source records, `inputs`
     the key of what the map was made of."""
+    return {"made": made(inputs),
+            "generated": {eid: (cards[eid].get("names") or {}).get("zh", "") for eid in sorted(cards) if eid not in sources},
+            "figures": measured(cards)}
+
+
+def measured(cards: dict) -> dict[str, dict]:
+    """The figures of a record: of every card that competes for a record, the fields its records are measured by.
+    Which cards compete, and by what, is said by the cards' code (atlas/figures.py RECORDS), which is no input of the
+    map (cache.APART): so these are read off a map's cards each time its record is written (mapstage.write_record),
+    never kept from the day the map was made."""
     from . import figures  # noqa: PLC0415
     paths = sorted({r.figure for r in figures.RECORDS.values()})
     kinds = {r.kind for r in figures.RECORDS.values()}
-    measured = {}
+    out = {}
     for eid in sorted(cards):
         e = cards[eid]
         if e.get("kind") not in kinds:
@@ -68,10 +78,8 @@ def record(sources: set[str], cards: dict, inputs: str) -> dict:
         row = {p: v for p in paths if isinstance(v := figures._value(e, tuple(p.split("."))), (int, float)) and not isinstance(v, bool)
                and any(r.figure == p and r.kind == e["kind"] and r.fits(e) for r in figures.RECORDS.values())}
         if row:
-            measured[eid] = row
-    return {"made": made(inputs),
-            "generated": {eid: (cards[eid].get("names") or {}).get("zh", "") for eid in sorted(cards) if eid not in sources},
-            "figures": measured}
+            out[eid] = row
+    return out
 
 
 def dump(rec: dict, path: Path) -> None:

@@ -1,0 +1,51 @@
+name: Audit the map cache
+
+# M327: every region built from nothing and compared, byte for byte, with the result the deploy workflow keeps in its
+# cache under the same key (`python pipeline/build.py --audit-map`). The cache keys say a stored region is today's; if
+# a key ever left out something a region is made by, the stored region would be stale and no other check would say
+# so. This run fails if any region differs, and also if there was nothing to compare (NOT CHECKED is not a pass).
+# It deploys nothing, saves no cache and writes no data.
+on:
+  schedule:
+    - cron: "17 3 * * 1"  # Mondays 03:17 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04  # the deploy workflow's system, by the same rule (see its comment)
+    env:
+      NPY_DISABLE_CPU_FEATURES: "X86_V4 AVX512_ICL AVX512_SPR"
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version-file: pipeline/python-version
+          cache: pip
+          cache-dependency-path: pipeline/requirements.txt
+
+      - name: Install pipeline dependencies
+        run: pip install -r pipeline/requirements.txt
+
+      # the same name the deploy workflow saves under; here the sources must load, or there is nothing to audit
+      - name: Name the map by its inputs
+        id: map
+        run: |
+          echo "key=atlas-map-$(python pipeline/tools/machines.py machine | tail -n 1)-$(python pipeline/tools/machines.py inputs | tail -n 1)" >> "$GITHUB_OUTPUT"
+
+      # restored, never saved: only the cache of exactly this map is of use (its regions are what is audited)
+      - name: Restore the deploy workflow's results
+        uses: actions/cache/restore@v6
+        with:
+          path: .cache
+          key: ${{ steps.map.outputs.key }}
+
+      - name: Build every region from nothing and compare
+        run: python pipeline/build.py --audit-map

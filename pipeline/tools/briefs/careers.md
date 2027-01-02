@@ -254,7 +254,8 @@ the notes, the old career or another card states is written. You may also make u
   one other place shows it. For a lost election, a removal, a suspension, a detention or a flight that place is another
   card (the winner's or the successor's career, the party, the body, a colleague who was there); for a year of illness or
   care, a year out of work or an early job, the person's notes. Write the echoes that fall in your own people's careers;
-  list every other one in your report under WEAVE: card, field, the one clause to add in both languages.
+  hand every other one back as a record whose `echo` says the card, the field and the one clause to add in both
+  languages (HAND BACK below; until M328 this was a list headed WEAVE).
 - Not stiff: an echo is one plain clause from that card's own point of view, where that card would speak of it anyway.
   The text does not explain why the turn is there, and no turn repeats another person's. One new turn in a life is
   usually enough; most lives need none. Never cut a true station out to make room, and never write one for a count: a
@@ -282,7 +283,9 @@ from a colleague; short courses "for some months while in post"; side posts made
 is the parent's trade or a foretaste of the later career; an event that only repeats a medal; a text that argues its
 own label. Check a claim of "first", "only", "youngest" against the state's other cards before you write it, and a
 unit's founding year and a war's dates before you place anyone in it.
-No two of your people share a plot: not every detention is an accident, a suspension of some months and a return at
+No two of your people share a plot, and none takes a plot the register of used plots lists where it says it may not
+come again (world/registry/plots-used.yaml, a registry file and no card file: read it before you make anything up,
+with `sh scripts/look.sh "" world/registry/plots-used.yaml`): not every detention is an accident, a suspension of some months and a return at
 the same grade; some end a career, some end in a court, some are never explained. Not every `care` is a father's
 stroke. Use the unit's and the office's names exactly as their cards and the other careers of the state write them
 (the pack has them): never a second English name for a college, a department or a party.
@@ -312,7 +315,12 @@ HOW TO EDIT. In place, in your own files, one person at a time: replace the line
 the same card and nothing else. Never reformat a file, never reorder cards, never touch a neighbouring card: bound
 every edit to its card (from `  - id:` to the next). Every entry is one line `      - {when: …}`.
 A few files write the old entries at four spaces (`    - {when: …}`): an edit that inserts the new career must take
-every old entry of that career out in the same step, or the file no longer reads and stops every other writer. After
+every old entry of that career out in the same step, or the file no longer reads and stops every other writer.
+Write atomically: a file of yours is whole and loads after every single tool call you make. One edit replaces one
+career from its first line to its last; an edit that takes two calls to be whole again is made the other way: put
+the exact old and new text in a file of edits under scratch/ and run `.venv/bin/python pipeline/tools/replace.py
+<edits.yaml>`, which writes nothing unless every edit matches and every file still reads as YAML, and puts each file
+in place in one step. Never write a card file from a script of your own that opens it for writing. After
 each file, load it (`.venv/bin/python -c "import yaml,sys; yaml.safe_load(open(sys.argv[1]))" <file>`) before going on.
 
 SELF-CHECK, after every file and before you report (it builds nothing and writes nothing):
@@ -334,6 +342,44 @@ what is no card, or to an international or a bloc ([[intl:…]]); a commander of
 a war whose career does not link it; an honour year inside a `detained` or `idle`; an office another person holds;
 a party joined before it existed; a career too short for the age; entries too thin.
 
-REPORT, as your last message: files done; people rewritten; the self-check's last line; your counts per measure;
-every fixed fact you found wrong or contradictory (id, what, where); every person you could not fit to the rules and
-why.
+HAND BACK, as your last message: five lines, then the path of a file of records. No other prose: what you would
+have written in a paragraph goes into a record's `note`.
+  FILES: the files done
+  PEOPLE: how many people rewritten
+  SELF-CHECK: the self-check's last line
+  COUNTS: your counts per measure, as the self-check printed them
+  BANDS: the `against HEAD` and `portraits` lines of `people.py bands`
+  RECORDS: scratch/records-{LANE}.jsonl, and how many lines it has
+The records (M328) are read by a program before anyone rules on them (pipeline/tools/screen.py: it flags a plot
+already used, a fall in the year of an honour, a war the years cannot tell from another, a count taken out of its
+band, a card there is not). One JSON object a line, with exactly these keys in this order:
+  card      the id of the card the record is about
+  change    add (a new entry of the career) | extend (words added to an entry that stands) | replace (an entry
+            written anew) | remove (an entry taken out) | fact (any field but `career`, on any card: you propose it
+            and never make it) | open (what you could not settle; `note` says it)
+  done      true: you have made it, in your own files. false: proposed only (a reader, who writes nothing, says
+            false on every line; so does a writer for anything outside its files)
+  at        the entry concerned, by its `when` as the file writes it ("2031–2035"; where two entries of the career
+            share it, "2031–2035|side"). For `fact` and `open`, the field's name. null for `add`
+  entry     add, replace: the entry whole, as it stands or would stand in the file. Otherwise null
+  zh, en    extend, fact: the words added (for `fact`, the field as it should read). Otherwise null
+  when      the year or years the record speaks of ("2038"), where they are not the entry's own; else null
+  turn      none | honour | reprimand | self-criticism | demotion | removal | detention | suspension | defeat |
+            illness | other: say a fall is a fall, whatever kind of entry tells it
+  plot      the key of its plot: the register's key where the plot is of a kind the register lists, else a new key
+            in the same form (lower-case words joined by hyphens: `night-ward-shut`); null where it tells no story
+  war       the id of the war it links, or null. Link a war only where a card says it was that war: a year in which
+            two wars were fought does not say which
+  echo      {"card": "…", "field": "…", "zh": "…", "en": "…"}: the other card that shows it and the one clause to
+            add there; null where it needs none
+  evidence  where it stands: the cards, fields and years that bear it out (ids, not quotations of a card)
+  rank      your own ranking among your records: 1 is the best founded, and two records do not share a plot
+  moves     the counts it moves, by measure, as `people.py bands` showed: {"setback": 1}; {} where none
+  note      anything else, in words; "" where nothing
+What gets a record: every turn you made up (done true, with its plot and its echo), so that its plot enters the
+register and its echo is written; every echo that falls on a card outside your files; every fixed fact you found
+wrong or contradictory (`fact`: the id, the field, what it should read, where the contradiction stands); every
+person you could not fit to the rules, every honour the true career cannot meet, every count that cannot be met
+from the fixed facts (`open`, with the numbers in `note`). A true station you only wrote out more fully gets none.
+An example line (the ids are placeholders):
+  {"card": "per_xxxxxx", "change": "add", "done": true, "at": null, "entry": {"when": "2036", "kind": "defeated", "zh": "在[[div_xxxxxx]]选区落选，差三百余票", "en": "Lost the seat of [[div_xxxxxx]] by some three hundred votes"}, "zh": null, "en": null, "when": null, "turn": "defeat", "plot": "seat-lost-by-a-few-hundred", "war": null, "echo": {"card": "per_yyyyyy", "field": "career 2036", "zh": "以三百余票之差赢得[[div_xxxxxx]]选区", "en": "Won the seat of [[div_xxxxxx]] by some three hundred votes"}, "evidence": "per_yyyyyy posts: the seat since 2036; pty_xxxxxx notes: the 2036 election", "rank": 1, "moves": {"defeat": 1}, "note": ""}

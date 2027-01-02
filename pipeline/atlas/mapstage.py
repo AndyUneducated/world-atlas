@@ -5,7 +5,9 @@ graph and terrain archive in public/data.
 The stage reads the world without its text (World.without_text): in each region's process and after the merge. So it
 cannot read what is not in its key, and an edit to card text can never make the map out of date. What its own steps
 read of the world is recorded as they read it (Reading) and held to READS; the key (parts) covers the code of every
-module the stage can run, the cards' definition, the numeric libraries, each region's key and those sources.
+module the stage can run, what those modules read of the cards' definition, the numeric libraries, each region's key
+and those sources. Which code ran and what it read of the definition is recorded too (cache.Ran, M327) and held to
+the key: the code of the cards, which the stage does not run, is in no key.
 
     .cache/map/map.pkl            {parts, cards, regions, warnings, dem, layers, files, record}
     .cache/map/build-record.json  what the map generated, in the form of the Linux record (atlas/linux.py)
@@ -38,6 +40,7 @@ from .world import ENTITY_TABLES, REGION_TABLES, WORLD_DIR, World
 DEM_ARCHIVE = "terrain.pmtiles"
 PLACEMENT_FILE = "placement.pkl"
 WARNINGS_FILE = "warnings.json"  # a region's build warnings in its cache folder
+MADE_BY = "made-by.json"  # which modules ran to make a result and what they read of the cards' definition (cache.Ran), beside the result
 MAP_FILE = cache.CACHE_DIR / "map" / "map.pkl"
 # Source keys only the build reads (site layouts, routing options, crossings, operators), left out of entities.json:
 # the inputs of each kind's definition (schema/kinds/<kind>.json `inputs`, M313).
@@ -89,7 +92,7 @@ class Watch:
     Python tells an audit hook of every file opened; one hook a process, listening only while a Watch is on."""
     _on: "Watch | None" = None
     _hooked = False
-    ROOTS = (str(WORLD_DIR),)  # schema/ is read as code is: every key holds its files' bytes (cache._code_digest)
+    ROOTS = (str(WORLD_DIR),)  # schema/ is read through atlas/schema.py, which notes each read: cache.Ran holds those to the key
 
     def __init__(self):
         self.opened: list[str] = []
@@ -150,7 +153,7 @@ def region_inputs(world: World, spec: dict) -> dict:
 
 def parts(world: World) -> dict[str, str]:
     """The map's key, part by part, so that a stale map can say which part changed. `world` is the text-less view."""
-    out = {"code and schema": cache._code_digest(cache.modules_of("mapstage")), "libraries": cache._versions()}
+    out = {"code and schema": cache._code_digest(cache.map_modules()), "libraries": cache._versions()}
     for spec in world.generators:
         out[f"region {spec['_region']}"] = cache.region_key(region_inputs(world, spec))
     for attr in READS:
@@ -163,7 +166,7 @@ def inputs_key(world: World) -> str:
     sources the later steps read, without the machine. Two builds with the same inputs key are builds of the same
     map on (perhaps) two systems: a record of the Linux build is taken only for the map it was made of
     (atlas/linux.py, pipeline/tools/machines.py). `world` is the text-less view."""
-    return cache.digest({"code and schema": cache._code_digest(cache.modules_of("mapstage")),
+    return cache.digest({"code and schema": cache._code_digest(cache.map_modules()),
                          "regions": {spec["_region"]: cache.digest(region_inputs(world, spec)) for spec in world.generators},
                          "sources": {attr: cache.digest(getattr(world, attr)) for attr in READS}})
 
@@ -226,30 +229,96 @@ def last() -> dict | None:
 
 # ---- the steps ------------------------------------------------------------------------------------------------------
 
+def _region(world: World, spec: dict, folder: Path, fresh: bool, ran: cache.Ran) -> dict:
+    """A region built into `folder`, held to what its key covers: the tables and files it read (Reading, Watch), the
+    code that ran and what it read of the cards' definition (cache.Ran, on since its process loaded the world)."""
+    name = spec["_region"]
+    common.WARNINGS.clear()
+    sites.PLACEMENT.clear()
+    reading = Reading(world)
+    with Watch() as watch:
+        result = build_region(reading, spec, base_entities(world), folder / "dem", not fresh)
+    # a region's key holds the code a region can run (and of this module the cards it starts from: region_inputs)
+    if beyond := held(reading, watch, REGION_READS, f"region {name}") + ran.beyond(f"region {name}", (*cache.region_modules(), "mapstage"), "region"):
+        raise SystemExit("build stopped: " + "; ".join(beyond))
+    with open(folder / PLACEMENT_FILE, "wb") as f:  # what each district's sites were laid out against
+        pickle.dump(sites.PLACEMENT, f, protocol=pickle.HIGHEST_PROTOCOL)
+    (folder / WARNINGS_FILE).write_text(json.dumps(common.WARNINGS, ensure_ascii=False), encoding="utf-8")
+    ran.record(folder / MADE_BY)
+    return result
+
+
 def region_worker(name: str, fresh: bool, stale_ok: bool):
     """Build one region (or find it in .cache) in its own process; returns its cache folder and how it was got."""
     common.LOG_TAG = f"{name} "
-    world = World().without_text()
-    spec = next(s for s in world.generators if s["_region"] == name)
+    with cache.Ran() as ran:  # from the loading of the world on: everything this process does for the region
+        world = World().without_text()
+        spec = next(s for s in world.generators if s["_region"] == name)
+        try:
+            return cache.region(name, region_inputs(world, spec), lambda folder: _region(world, spec, folder, fresh, ran),
+                                enabled=not fresh, stale_ok=stale_ok)
+        except Exception:
+            log("FAILED\n" + traceback.format_exc())
+            raise
 
-    def compute(folder: Path) -> dict:
-        common.WARNINGS.clear()
-        sites.PLACEMENT.clear()
-        reading = Reading(world)
-        with Watch() as watch:
-            result = build_region(reading, spec, base_entities(world), folder / "dem", not fresh)
-        if beyond := held(reading, watch, REGION_READS, f"region {name}"):
-            raise SystemExit("build stopped: " + "; ".join(beyond))
-        with open(folder / PLACEMENT_FILE, "wb") as f:  # what each district's sites were laid out against
-            pickle.dump(sites.PLACEMENT, f, protocol=pickle.HIGHEST_PROTOCOL)
-        (folder / WARNINGS_FILE).write_text(json.dumps(common.WARNINGS, ensure_ascii=False), encoding="utf-8")
-        return result
 
-    try:
-        return cache.region(name, region_inputs(world, spec), compute, enabled=not fresh, stale_ok=stale_ok)
-    except Exception:
-        log("FAILED\n" + traceback.format_exc())
-        raise
+# ---- the audit ------------------------------------------------------------------------------------------------------
+
+AUDIT = cache.CACHE_DIR / "audit"  # the regions an audit builds, each removed once compared
+
+
+def _same(a, b) -> bool:
+    """Two results hold the same values: compared value by value where their pickled bytes differ (a set's order)."""
+    if type(a) is not type(b):
+        return False
+    if isinstance(a, dict):
+        return a.keys() == b.keys() and list(a) == list(b) and all(_same(v, b[k]) for k, v in a.items())
+    if isinstance(a, (list, tuple)):
+        return len(a) == len(b) and all(_same(x, y) for x, y in zip(a, b))
+    if hasattr(a, "tobytes"):  # an array, or one number of an array's type
+        return getattr(a, "shape", None) == getattr(b, "shape", None) and a.tobytes() == b.tobytes()
+    return a == b or (a != a and b != b)
+
+
+def audit_worker(name: str) -> list[str]:
+    """One region built from nothing (no stored region, no stored stage of it) beside its stored result of today's
+    key, in its own process: how the two differ, file by file. Nothing of the stored result is changed."""
+    common.LOG_TAG = f"{name} "
+    with cache.Ran() as ran:
+        world = World().without_text()
+        spec = next(s for s in world.generators if s["_region"] == name)
+        stored = cache.REGION_DIR / f"{name}-{cache.region_key(region_inputs(world, spec))}"
+        if not (stored / "result.pkl").exists():
+            return [f"region {name}: NOT CHECKED: no result of today's key is stored to compare with (python pipeline/build.py makes it)"]
+        fresh = AUDIT / name
+        shutil.rmtree(fresh, ignore_errors=True)
+        fresh.mkdir(parents=True)
+        try:
+            result = _region(world, spec, fresh, True, ran)
+            files = lambda folder: {p.relative_to(folder).as_posix() for p in folder.rglob("*") if p.is_file()} - {"result.pkl", MADE_BY}  # noqa: E731
+            out = [f"region {name}: {f} is only in the {'stored result' if f in files(stored) else 'region built from nothing'}" for f in sorted(files(stored) ^ files(fresh))]
+            out += [f"region {name}: {f} differs" for f in sorted(files(stored) & files(fresh)) if (stored / f).read_bytes() != (fresh / f).read_bytes()]
+            was = cache.load_region(stored)
+            out += [f"region {name}: its result differs in `{k}`" for k in sorted(set(was) | set(result)) if k not in was or k not in result or not _same(was[k], result[k])]
+        finally:
+            shutil.rmtree(fresh, ignore_errors=True)
+        log(f"audit: {'the same as its stored result' if not out else f'{len(out)} differences from its stored result'}")
+        return out
+
+
+def audit(world: World, jobs: int, only: list[str] | None = None) -> list[str]:
+    """Every region (or those of `only`) built from nothing and compared with its stored result, byte for byte (M327):
+    what the keys and their guard cannot prove. A stored region is one the keys say is today's; if a key ever left
+    out something the region is made by, the stored result is stale and nothing else says so. This says so. To be
+    run after any change to the keys (atlas/cache.py, the reads declared here) and on a schedule
+    (.github/workflows/audit.yml). It leaves the stored regions as they are, and writes no map."""
+    order = [s["_region"] for s in world.generators if not only or s["_region"] in only]
+    size = {s["_region"]: s["frame"]["size_km"][0] * s["frame"]["size_km"][1] * s["frame"].get("scale", 1) ** 2 for s in world.generators}
+    with ProcessPoolExecutor(max_workers=max(1, min(jobs, len(order)))) as pool:
+        jobs_ = {n: pool.submit(audit_worker, n) for n in sorted(order, key=lambda n: -size[n])}
+        out = [line for n in order for line in jobs_[n].result()]
+    shutil.rmtree(AUDIT, ignore_errors=True)
+    return out
 
 
 # The layers the steps after the merge read or add to (a crossing's tunnel on the roads and the rail, the divisions'
@@ -406,10 +475,10 @@ def make(world: World, jobs: int, fresh: bool = False, only: list[str] | None = 
     m = Making(reading, jobs, fresh, only)
     common.WARNINGS.clear()
     try:
-        with Watch() as watch:
+        with Watch() as watch, cache.Ran() as ran:
             for s in steps("map"):
                 s.run(m)
-        if beyond := held(reading, watch, READS, "the map stage"):
+        if beyond := held(reading, watch, READS, "the map stage") + ran.beyond("the map stage", cache.map_modules(), "mapstage"):
             raise SystemExit("build stopped: " + "; ".join(beyond))
         # the regions' processes load the sources and the code themselves: an edit made while they ran would leave a
         # map of one state of the sources stored under the key of another
@@ -427,6 +496,7 @@ def make(world: World, jobs: int, fresh: bool = False, only: list[str] | None = 
               "files": {name: _stat(OUT / name) for name in m.files}}
     common.WARNINGS.clear()
     MAP_FILE.parent.mkdir(parents=True, exist_ok=True)
+    ran.record(MAP_FILE.with_name(MADE_BY))
     # what this machine's map generated, in the form of the Linux record (atlas/linux.py): written here, as the map
     # stage ends, so that it is there to be uploaded and compared even when a check of the cards stops the build
     stored["record"] = linux.record(set(textless.entities), m.cards, made_of)
@@ -441,8 +511,10 @@ def make(world: World, jobs: int, fresh: bool = False, only: list[str] | None = 
 def write_record(stored: dict) -> None:
     """The record of a stored map as a file (.cache/map/build-record.json, atlas/linux.py): of the map just made, or
     of the stored map a run takes as today's. make() removes the file as it starts, so it is never the record of
-    another map than the one a run made or used (a make that fails leaves none: on CI nothing older is uploaded)."""
-    linux.dump(stored["record"], linux.BUILT)
+    another map than the one a run made or used (a make that fails leaves none: on CI nothing older is uploaded).
+    Its figures are read off the map's cards here, by today's code of the records (linux.measured, M327): that code
+    is no input of the map, so a stored map's record must not carry the figures of the day it was made."""
+    linux.dump({**stored["record"], "figures": linux.measured(stored["cards"])}, linux.BUILT)
 
 
 def undo() -> None:

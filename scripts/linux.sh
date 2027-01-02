@@ -11,7 +11,11 @@
 # build setup-python installs there (pipeline/python-version, which .github/workflows/deploy.yml reads too), the
 # pinned libraries of pipeline/requirements.txt, and the same switch on numpy's per-processor routines.
 # ATLAS_LINUX_PLATFORM chooses the processor: linux/arm64 (the default on an ARM Mac: native speed) or linux/amd64
-# (CI's own; emulated on ARM). JOBS: regions built at once (default 1: Docker Desktop's 8 GB holds one large region).
+# (CI's own; emulated on ARM). JOBS: regions built at once. Left unset, it follows the memory the container has
+# (M327): one region per 5 GB, at most 4, so 1 with Docker Desktop's 8 GB (which holds one large region, as before),
+# 3 with 16 GB (Docker Desktop: Settings, Resources, Memory), and the run says which. How many are built at once
+# changes no result: each region is built from its own inputs whichever process builds it (CI builds 4 at once, and
+# its record is the one this build is held to).
 #
 # The container's .cache is the Docker volume atlas-linux-cache, not this machine's .cache: a region's key names the
 # system, processor, C library and Python that built it (atlas/cache.py), so the two would not be mistaken for each
@@ -28,12 +32,13 @@ docker build -q --platform "$platform" --build-arg PYTHON_VERSION="$python" -t "
 if [ "$#" -eq 0 ]; then
   # a build that wrote its data and has warnings exits 3 (build.py, M326): its map is made, so its record is still
   # brought in, and the run ends with that status; any other failure stops here, as before
-  run='r=0; python pipeline/build.py --jobs "$JOBS" || r=$?; [ "$r" -eq 0 ] || [ "$r" -eq 3 ] || exit "$r"; python pipeline/tools/machines.py adopt .cache/map/build-record.json'
+  jobs='kb=$(sed -n "s/^MemTotal: *\([0-9]*\) kB.*/\1/p" "${MEMINFO:-/proc/meminfo}"); if [ -z "$JOBS" ]; then JOBS=$(( ${kb:-0} / 5000000 )); [ "$JOBS" -ge 1 ] || JOBS=1; [ "$JOBS" -le 4 ] || JOBS=4; fi; echo "regions built at once: $JOBS (memory here: $(( ${kb:-0} / 1000000 )) GB)"; '
+  run="$jobs"'r=0; python pipeline/build.py --jobs "$JOBS" || r=$?; [ "$r" -eq 0 ] || [ "$r" -eq 3 ] || exit "$r"; python pipeline/tools/machines.py adopt .cache/map/build-record.json'
   if [ -n "$VERIFY" ]; then run="$run"' && python pipeline/verify.py --jobs "$JOBS"'; fi
   run="$run"'; s=$?; [ "$s" -eq 0 ] || exit "$s"; exit "$r"'
 else
   run='python pipeline/build.py "$@"'
 fi
 exec docker run --rm --name "${ATLAS_LINUX_NAME:-atlas-linux-build}" --platform "$platform" \
-  -e JOBS="${JOBS:-1}" -e NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR" \
+  -e JOBS="${JOBS:-}" -e NPY_DISABLE_CPU_FEATURES="X86_V4 AVX512_ICL AVX512_SPR" \
   -v "$PWD":/w -v atlas-linux-cache:/w/.cache "$image" sh -c "set -e; $run" linux "$@"

@@ -5,6 +5,7 @@
     python pipeline/build.py --text           # the cards alone; stops if the map is out of date (seconds)
     python pipeline/build.py --lint           # the cards as a dry run on the last map: every problem a build would stop on, nothing written
     python pipeline/build.py --check          # the checks of the sources alone
+    python pipeline/build.py --audit-map      # every region from nothing, compared with its stored result; writes no data (minutes)
 
 Exit status: 0 only for a build that stopped on nothing and has no warning. A build with warnings writes its data and
 exits 3 (M326: it used to log them and say "done"; verify.py fails on them as before). A line of output that names a
@@ -26,7 +27,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 
 import private_ids  # noqa: E402
-from atlas import buildinfo, cardstage, checks, common, mapstage, pins, pipeline  # noqa: E402, F401  (checks registers the table)
+from atlas import buildinfo, cardstage, careers, checks, common, mapstage, pins, pipeline  # noqa: E402, F401  (checks registers the table)
 from atlas.common import log  # noqa: E402
 from atlas.pipeline import Have  # noqa: E402
 from atlas.world import World  # noqa: E402
@@ -74,11 +75,15 @@ def main():
                          "orders, conflicts (seconds); stops if anything the map is made of has changed")
     ap.add_argument("--fresh", action="store_true", help="ignore the cached map, regions and stages and recompute everything")
     ap.add_argument("--only", nargs="+", metavar="REGION", help="rebuild only these regions (a generator's name: world/generator/<name>.yaml)")
+    ap.add_argument("--audit-map", action="store_true",
+                    help="build every region (or those of --only) from nothing and compare each with its stored result, byte for "
+                         "byte: exits 1 on a difference or a region with nothing stored to compare. Stores and writes nothing")
     ap.add_argument("--jobs", type=int, default=min(os.cpu_count() or 4, 8),
                     help="regions built at once, one process each (default: one per core, at most 8)")
     args = ap.parse_args()
     private_ids.filter_output()
     world = World()
+    careers.loaded(world)  # its person files, parsed once
     for line in pins.lower():  # a count of known debt that fell takes its pin down with it (M327); a rise still fails
         log(line)
     names = {s["_region"] for s in world.generators}
@@ -95,6 +100,13 @@ def main():
         return
     if args.lint:
         return lint(world)
+    if args.audit_map:
+        found = mapstage.audit(world, args.jobs, args.only)
+        for line in found:
+            print("  -", line)
+        print(f"audit: {len(found)} problems: a stored region is not what its key's inputs build (atlas/cache.py), or could not be compared" if found
+              else f"audit ok: {len(args.only or names)} regions built from nothing are their stored results, byte for byte")
+        sys.exit(1 if found else 0)
     made = False
     stored = None if args.fresh or args.only else mapstage.cached(world)
     if args.text:

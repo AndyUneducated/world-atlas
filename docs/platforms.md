@@ -90,7 +90,7 @@ sh scripts/linux.sh --text     # 容器里跑 build.py 的其他命令
 容器的 `.cache` 是 Docker 卷 `atlas-linux-cache`，不用本机的 `.cache`（键里有系统，两边的结果不会被认错，但各自构建完会清掉对方同名地区的旧结果）。
 做完以后 `public/data` 是 Linux 的构建（构建本身已经跑过名片的全部检查）。在本机可以照常对它跑 `npm run test:site`、`python pipeline/tiles.py` 和 `verify.py`；`verify.py` 里查地图的两项（「地图是今天的」「再跑一遍字节相同」）在本机会不通过，这是对的：本机自己的地图是另一份。
 
-默认的 `linux/arm64` 容器按本机速度跑（一次一个地区，Docker Desktop 8 GB 内存放不下两个大地区同时构建）。要和 CI 用同一种处理器，设 `ATLAS_LINUX_PLATFORM=linux/amd64`（在 ARM 上是模拟执行）。
+默认的 `linux/arm64` 容器按本机速度跑。同时构建几个地区由容器的内存决定（M327，`scripts/linux.sh`）：每 5 GB 一个、最多 4 个，所以 Docker Desktop 默认的 8 GB 仍是一次一个（放不下两个大地区），调到 16 GB（Settings → Resources → Memory）是一次三个；运行时第一行写明用了几个，`JOBS=n` 可以直接指定。同时建几个不改变结果：每个地区只由自己的输入决定（CI 一次建 4 个，记录以它为准）。要和 CI 用同一种处理器，设 `ATLAS_LINUX_PLATFORM=linux/amd64`（在 ARM 上是模拟执行）。
 
 实测（2026-12-30，M316 交付时的代码，各自从头构建）：
 
