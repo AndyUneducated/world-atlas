@@ -127,15 +127,18 @@ def definition_reads() -> tuple[tuple[str, ...], ...]:
 
 def machine() -> dict:
     """What a build's last digits depend on: the system and its C library (exp, pow, sin come from it), the
-    processor, the Python build and the numeric libraries with the GEOS shapely carries. Part of every region's and
-    the map's key, so a result is never taken for one that another system built (M316: until then the key held the
-    three library versions alone, and a runner image or a Python patch release could leave a map made by two
-    systems), and the `made` of a build's record (atlas/linux.py)."""
+    processor, the Python build and the numeric libraries with the GEOS shapely carries, and Pillow (M334: it fills
+    the outlines a region's land is drawn after, atlas/terrain.py polygon_mask, and encodes every terrain tile,
+    atlas/dem_tiles.py; it is not pinned, so until it was here a newer Pillow's tiles could stand beside an older
+    one's under one key). Part of every region's and the map's key, so a result is never taken for one that another
+    system built (M316: until then the key held the three library versions alone, and a runner image or a Python
+    patch release could leave a map made by two systems), and the `made` of a build's record (atlas/linux.py)."""
     import platform  # noqa: PLC0415
-    import numpy, scipy, shapely  # noqa: PLC0415, E401
+    import numpy, scipy, shapely, PIL  # noqa: PLC0415, E401
     libc = " ".join(platform.libc_ver()).strip() or f"macOS {platform.mac_ver()[0]}"
     return {"system": platform.system(), "machine": platform.machine(), "libc": libc, "python": platform.python_version(),
-            "numpy": numpy.__version__, "scipy": scipy.__version__, "shapely": shapely.__version__, "geos": shapely.geos_version_string}
+            "numpy": numpy.__version__, "scipy": scipy.__version__, "shapely": shapely.__version__, "geos": shapely.geos_version_string,
+            "pillow": PIL.__version__}
 
 
 def _versions() -> str:
@@ -250,6 +253,14 @@ def region_key(inputs: Any) -> str:
     return _key(inputs, region_modules())
 
 
+def stage_key(inputs: Any, modules: tuple[str, ...]) -> str:
+    """The key a stage's result is stored under (`stage`, and the terrain tiles of atlas/dem_tiles.py): the code of
+    the modules it runs, the machine and its inputs. The inputs must be EVERYTHING the stage's computation reads that
+    is not code: a value it reads and the key lacks leaves a stored result standing for another computation, and
+    only `build.py --audit-map` would see it (M334: the partition's key lacked which city a district belongs to)."""
+    return _key(inputs, modules)
+
+
 def digest(value: Any) -> str:
     """A short digest of any value the sources hold, for a key's parts: of its order too (_written)."""
     return hashlib.sha256(_written(value).encode()).hexdigest()[:16]
@@ -260,7 +271,7 @@ def stage(name: str, inputs: Any, compute: Callable[[], Any], modules: tuple[str
 
     modules: atlas module names the stage depends on.
     """
-    path = CACHE_DIR / f"{name}-{_key(inputs, modules)}.pkl"
+    path = CACHE_DIR / f"{name}-{stage_key(inputs, modules)}.pkl"
     if enabled and path.exists():
         with open(path, "rb") as f:
             return pickle.load(f)

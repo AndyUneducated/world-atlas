@@ -3,5 +3,6 @@
 # milestone by which it is ruled on. A line leaves, or changes, only in a commit whose DECISIONS.md names its key in
 # new text (the ruling); a new line may come in freely. Seeded in M328 from the two newest sections of DECISIONS.md
 # (M325、M326 and M327: 「看到了没改的」「留给用户的」) and from nowhere else. Kept in the order of the keys.
-partition-key-lacks-district-city: {"what": "分区这一步的缓存键没有记每个区属于哪个市：把一个 added_districts 的区改到另一个市而面积和方向不变，地区会用旧的分区重建；只有每周的 --audit-map 看得出", "where": ["pipeline/atlas/region.py"], "who": "coordinator", "opened": "M331", "due": "M334"}
-region-key-blind-to-routes-or-railways: {"what": "地区的键不记一条线写在 routes: 还是 railways: 里：一个位置上的移动键不变（源文件检查会拦下绝大多数这样的移动）", "where": ["pipeline/atlas/world.py", "pipeline/atlas/region.py"], "who": "coordinator", "opened": "M331", "due": "M334"}
+cpu-features-switch-in-no-key: {"what": "工作流里的 NPY_DISABLE_CPU_FEATURES 不在任何键里：改它以后旧的地区结果照用", "where": [".github/workflows/deploy.yml", "pipeline/atlas/cache.py"], "who": "coordinator", "opened": "M334", "due": "M335"}
+pmtiles-version-unpinned-and-unrecorded: {"what": "pmtiles 包的版本没有钉死也没有记在任何地方；它写地形瓦片的归档", "where": ["pipeline/requirements.txt"], "who": "coordinator", "opened": "M334", "due": "M335"}
+ship-watch-gives-up-on-network-error: {"what": "npm run ship 盯 CI 时遇到一次网络超时就报「未知」并退出，不重试（2027-01-02 凌晨出过一次，手工用 --watch-only 接上）", "where": ["scripts/ship.sh"], "who": "coordinator", "opened": "M334", "due": "M335"}

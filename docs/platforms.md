@@ -37,7 +37,7 @@ M316 用逐阶段摘要（`ATLAS_TRACE`，见第五节）和逐函数对比查�
 
 `world/registry/linux-build.json`（入库）记下 Linux 构建里取决于平台的事实：
 
-- `made`：谁构建的、由什么构建的。机器的各项（系统、处理器、C 库、Python、numpy、scipy、shapely、GEOS：`cache.machine`，也是每个缓存键的一部分）；所在的提交；`inputs`，「这张地图是由什么做的」的键（`mapstage.inputs_key`：地图阶段的代码、`schema/`、每个地区的输入、合并之后各步读的源数据，不含机器）。只接受 Linux 的。
+- `made`：谁构建的、由什么构建的。机器的各项（系统、处理器、C 库、Python、numpy、scipy、shapely、GEOS、Pillow：`cache.machine`，也是每个缓存键的一部分）；所在的提交；`inputs`，「这张地图是由什么做的」的键（`mapstage.inputs_key`：地图阶段的代码、`schema/`、每个地区的输入、合并之后各步读的源数据，不含机器）。只接受 Linux 的。
 - `generated`：地图阶段生成、而源文件里没有记录的每张名片（街道、支路、地铁线和地铁站、识别出的地貌……）的编号和中文名。
 - `figures`：参加纪录评比的每张名片被评比的数字（线路长度、最长的桥、隧道、防雪棚、岛屿面积、山峰高度、车速……，见 `atlas/figures.py` 的 `RECORDS`）。
 
@@ -77,9 +77,10 @@ python pipeline/tools/machines.py check          # CI 用：入库的记录就�
 | 系统和 C 库 | Ubuntu 24.04（glibc 2.39） | `runs-on: ubuntu-24.04` | `FROM ubuntu:24.04`（`scripts/linux.Dockerfile`） |
 | Python | `pipeline/python-version` 里写的版本，`actions/python-versions` 为 ubuntu-24.04 编译的那一份 | `setup-python` 读这个文件 | Dockerfile 按这个文件从同一处下载同一份 |
 | 数值库和 GEOS | `pipeline/requirements.txt` 钉死的 numpy、scipy、shapely（GEOS 随 shapely 的包） | `pip install -r` | 同 |
+| Pillow（画陆地轮廓的栅格、编码地形瓦片） | `requirements.txt` 的 `pillow==13.0.0`，钉死（M334；此前是 `>=11`，CI 每次取当时最新的） | `pip install -r` 每次运行取当时最新的 | 镜像里 `pip install` 那一层建成时取到的版本，`requirements.txt` 不变就一直是它 |
 | numpy 的处理器专用实现 | 关掉 AVX-512 那几套 | 工作流的 `NPY_DISABLE_CPU_FEATURES` | `scripts/linux.sh` 设同一个值 |
 
-换其中任何一样都是有意为之：改 `pipeline/python-version` 或工作流里的镜像，然后重做记录。这些版本都在每个地区和地图的缓存键里，也在记录的 `made` 里，所以换了以后旧的缓存不会混进来。
+换其中任何一样都是有意为之：改 `pipeline/python-version` 或工作流里的镜像，然后重做记录。这些版本都在每个地区和地图的缓存键里，也在记录的 `made` 里，所以换了以后旧的缓存不会混进来。Pillow 是例外：它没有钉死，CI 和容器可以是两个版本，新版本一发布 CI 就自己换上；M334 起它的版本在键和 `made` 里（`cache.machine`），所以换了以后各地区重建一次、不会混用，但换的时机不由我们定。钉死它（连同只写 `terrain.pmtiles` 的 `pmtiles`）要先确认 CI 和容器现在各装的是哪个版本。
 
 ```sh
 npm run data:linux             # scripts/linux.sh：建好容器镜像，容器里完整构建，并把这次构建的记录写进 world/registry/linux-build.json

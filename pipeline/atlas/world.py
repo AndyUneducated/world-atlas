@@ -291,7 +291,10 @@ class World:
         """Every source a region's build reads: its generator, the divisions, places, features and lines
         in or reaching its territory, engineering standards and name lists. Unchanged sources, unchanged region.
         The records come in the world's order (the order of the files, M331), not sorted: a region's build goes through
-        them in that order, so two records written the other way round are another input (atlas/cache.py `_written`)."""
+        them in that order, so two records written the other way round are another input (atlas/cache.py `_written`).
+        `tables` says which table each of those records stands in, in the table's order (M334): a region asks the
+        tables themselves (a line is a railway because it is in `railways`), and `entities` alone is every table run
+        together, so the last road made the first railway was the same input."""
         tid = spec["territory"]
         inside = self.region_members(spec)
         places = {pid for pid, p in self.places.items() if p["in"] in inside}
@@ -303,7 +306,8 @@ class World:
         entities = {i: {k: v for k, v in e.items() if k not in TEXT_KEYS} for i, e in self.entities.items() if i in ids}
         # of the cards' records, those in or reaching the region; every other table a region may read, whole
         # (REGION_TABLES: a region's process is held to them and to the cards' tables, mapstage.region_worker)
-        out = {"spec": spec, "entities": entities, **{t: getattr(self, t) for t in REGION_TABLES}}
+        out = {"spec": spec, "entities": entities, "tables": {t: [i for i in getattr(self, t) if i in ids] for t in ENTITY_TABLES},
+               **{t: getattr(self, t) for t in REGION_TABLES}}
         if naming := self.street_naming(spec):  # nation card data the street names are drawn from (not in `entities`)
             out["street_naming"] = naming
         return out

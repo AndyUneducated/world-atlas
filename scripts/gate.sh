@@ -15,6 +15,9 @@
 #   workflow             the working method's tools do what they say: the screening of subagents' records flags what
 #                        it should and passes what is one step away, the register of things noticed only shrinks by a
 #                        ruling (pipeline/tests/workflow.py, M328; it needs no build)
+#   tilestore            the store of packed tiles takes an archive only when it is the one a pack would write: the
+#                        same layers, command, tiles.py and tippecanoe, and the file its record names; anything else
+#                        packs (pipeline/tests/tilestore.py, M332; a made-up map and a stand-in packer, it needs no build)
 #   check                --fast only: the checks of the sources (the whole gate's build runs them first, and stops on them)
 #   linuxkey             the committed record of the Linux build was made from this tree's map (not in CI: see record)
 #   build                the build: the map where its inputs changed, then the cards, with every check a build stops
@@ -29,7 +32,9 @@
 #                        fault, and no check alters the world the map is then made from (pipeline/tests/faults.py, M331)
 #   mapkey               the map's cache key leaves out nothing the map is made by: what ran to make each stored region
 #                        and the map, and what was read of schema/, is all in the key (pipeline/tests/mapkey.py, M327)
-#   tiles                the display layers packed into atlas.pmtiles; nothing to do when the archive is this map's
+#   tiles                the display layers packed into atlas.pmtiles; nothing to do when the archive is this map's.
+#                        With ATLAS_TILES_REUSE=1 (CI, when the repository variable says so) the archive of an earlier
+#                        pack of the very same layer files is taken from .tiles-store/ instead (pipeline/tiles.py)
 #   sitebuild            npm run build
 #
 # Steps that only read run side by side; the three that write public/data or dist (build, tiles, sitebuild) run in that
@@ -110,6 +115,7 @@ beside schema npm run --silent check:schema
 beside layer npm run --silent check:layer
 beside look sh pipeline/tests/look-test.sh
 beside workflow "$PY" pipeline/tests/workflow.py
+beside tilestore "$PY" pipeline/tests/tilestore.py
 if [ "$MODE" = fast ]; then
   beside check "$PY" pipeline/build.py --check
   beside linuxkey "$PY" pipeline/tools/machines.py key
@@ -117,7 +123,7 @@ if [ "$MODE" = fast ]; then
   finish
 fi
 wait
-if ! ok tsc schema layer look workflow; then
+if ! ok tsc schema layer look workflow tilestore; then
   for n in build verify site plant faults mapkey tiles sitebuild; do not_run $n "a step before it failed"; done
   finish
 fi

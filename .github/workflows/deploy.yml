@@ -109,6 +109,44 @@ jobs:
           make -C /tmp/tippecanoe -j"$(nproc)" tippecanoe
           mkdir -p ~/.local/bin && cp /tmp/tippecanoe/tippecanoe ~/.local/bin/
 
+      # M332: the archive tiles.py packed in an earlier run, for a run that merges the very same six layers. A fresh
+      # checkout has no public/data, so every run merges the map and (until M332) packed its layers again: two to four
+      # minutes of tippecanoe for an archive the run before had already made. tiles.py takes the stored archive only
+      # when its record names exactly this run's six layer files (by sha256), command line, tiles.py and tippecanoe
+      # program, and the archive itself hashes to what the record says; anything else it packs, as ever. So nothing
+      # here is trusted for correctness, as with the results above: the name only picks the likeliest archive.
+      # Named by what is known before the build: the machine, the key of the map's inputs, tiles.py and tippecanoe,
+      # then this run (a cache is never replaced, so each pack is saved under a name of its own and the newest of a
+      # prefix is restored). Not named `atlas-…`: the restore of the results above falls back to that prefix.
+      # The whole of it is switched by the repository variable ATLAS_TILES_REUSE: unless it is exactly 1, none of
+      # these steps runs, tiles.py is not told of a store, and the run is the run it was before M332.
+      # Saved only by a run of the main branch that passed the gate and packed (a run that reused has nothing new; a
+      # pull request or a run started by hand on another branch would save into a scope of its own, which main never
+      # restores): each save is one archive of about 100 MB in a repository at GitHub's 10 GB of caches.
+      - name: Name the packed tiles
+        id: tiles
+        if: vars.ATLAS_TILES_REUSE == '1'
+        run: |
+          map="${{ steps.map.outputs.key }}"; machine="${{ steps.map.outputs.machine }}"
+          packer="$(sha256sum pipeline/tiles.py | cut -c1-16)-$("$HOME/.local/bin/tippecanoe" --version 2>&1 | tr -cd '0-9.')"
+          echo "map=packed-tiles-${map#atlas-map-}-$packer-" >> "$GITHUB_OUTPUT"
+          echo "machine=packed-tiles-${machine#atlas-map-}" >> "$GITHUB_OUTPUT"
+
+      - name: Restore the packed tiles
+        if: vars.ATLAS_TILES_REUSE == '1'
+        uses: actions/cache/restore@v6
+        with:
+          path: .tiles-store
+          key: ${{ steps.tiles.outputs.map }}${{ github.run_id }}-${{ github.run_attempt }}
+          restore-keys: |
+            ${{ steps.tiles.outputs.map }}
+            ${{ steps.tiles.outputs.machine }}
+
+      - name: Note the packed tiles that were restored
+        id: stored
+        if: vars.ATLAS_TILES_REUSE == '1'
+        run: echo "record=$(sha256sum .tiles-store/atlas.pmtiles.json 2>/dev/null | cut -c1-64 || true)" >> "$GITHUB_OUTPUT"
+
       # M326: one list. scripts/gate.sh is the gate an author runs before pushing (`npm run gate`), and --ci is that
       # same list as this runner runs it. In order: the site's types, its generated types (M313) and its reading layer
       # (M312) first, seconds, where the data build takes minutes; the build, whose first act is the checks of the
@@ -127,9 +165,28 @@ jobs:
       # the two that hold only publication, a picture gone stale and the debt ratchet, are rows of verify.py, which
       # compares with DEBT_BASE as --lint did; its warnings fail the build itself now).
       - name: The gate
+        env:
+          # M332: anything but 1 in the repository variable is empty here, and tiles.py packs as ever
+          ATLAS_TILES_REUSE: ${{ vars.ATLAS_TILES_REUSE == '1' && '1' || '' }}
         run: |
           export PATH="$HOME/.local/bin:$PATH"
           sh scripts/gate.sh --ci
+
+      # M332: the store is saved when the gate passed and tiles.py packed in this run (it then wrote a new record;
+      # a run that took the archive from the store leaves the record as it was restored)
+      - name: See whether this run packed the tiles
+        id: packed
+        if: success() && vars.ATLAS_TILES_REUSE == '1' && github.ref == 'refs/heads/main'
+        run: |
+          now=$(sha256sum .tiles-store/atlas.pmtiles.json 2>/dev/null | cut -c1-64 || true)
+          if [ -n "$now" ] && [ "$now" != "${{ steps.stored.outputs.record }}" ]; then echo "new=true" >> "$GITHUB_OUTPUT"; else echo "new=false" >> "$GITHUB_OUTPUT"; fi
+
+      - name: Save the packed tiles
+        if: success() && steps.packed.outputs.new == 'true'
+        uses: actions/cache/save@v6
+        with:
+          path: .tiles-store
+          key: ${{ steps.tiles.outputs.map }}${{ github.run_id }}-${{ github.run_attempt }}
 
       # ... saved whether or not the run goes on to pass: a run that stops at the record check (the usual
       # end of a map change pushed without `npm run data:linux`) has built every region, and the next run needs them.

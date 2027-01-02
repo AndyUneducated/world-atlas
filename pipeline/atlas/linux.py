@@ -6,7 +6,7 @@ otherwise. On 2026-12-30 three district notes linked streets that only the Mac's
 platform-dependent is therefore recorded as the Linux build makes it, and every machine checks against that record:
 
     world/registry/linux-build.json   (committed)
-      made       what made it: system, processor, C library, Python, numpy, scipy, shapely, GEOS (cache.machine);
+      made       what made it: system, processor, C library, Python, numpy, scipy, shapely, GEOS, Pillow (cache.machine);
                  the commit; and `inputs`, the key of what the map was made of (mapstage.inputs_key)
       generated  {id: zh name} of every card the map stage makes that is no source record (streets, feeder roads,
                  metro lines and stations, detected landforms …)

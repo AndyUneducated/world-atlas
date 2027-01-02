@@ -14,7 +14,7 @@ from pmtiles.tile import Compression, TileType, zxy_to_tileid
 from pmtiles.writer import Writer
 from scipy import ndimage
 
-from .cache import CACHE_DIR
+from .cache import CACHE_DIR, stage_key
 
 MIN_ZOOM = 3
 TILE_PX = 256
@@ -116,12 +116,21 @@ def write_dem_tiles(out_dir: Path, elev: np.ndarray, grid, frame, bounds, zooms:
     return count
 
 
+def tiles_key(elev: np.ndarray, grid, frame, bounds, zooms: range) -> str:
+    """The key a region's terrain tiles are stored under: everything write_dem_tiles reads. The elevation and its
+    cell, the whole frame (Frame.from_lonlat places a tile's pixels by the frame's origin, scale AND size), the
+    bounds, the zooms; the code of this module and of atlas/grid.py, where the frame is; the machine (numpy, scipy's
+    interpolation, Pillow's PNG encoder). Until M334 the key held the frame's origin and scale without its size,
+    this file without grid.py, and no machine: tiles written before a change to any of those were taken again,
+    into a region whose own key had rightly changed."""
+    return stage_key({"elev": hashlib.sha256(elev.tobytes()).hexdigest(), "shape": list(elev.shape), "res": grid.res,
+                      "frame": [frame.lon0, frame.lat0, frame.w, frame.h, frame.scale], "bounds": list(bounds),
+                      "zooms": [zooms.start, zooms.stop, zooms.step]}, ("dem_tiles", "grid"))
+
+
 def cached_dem_tiles(out_dir: Path, name: str, elev: np.ndarray, grid, frame, bounds, zooms: range, enabled: bool = True) -> int:
     """write_dem_tiles, reusing the tiles of an earlier build when the elevation, frame and zooms are unchanged."""
-    h = hashlib.sha256(elev.tobytes())
-    h.update(repr((elev.shape, grid.res, frame.lon0, frame.lat0, frame.scale, bounds, zooms)).encode())
-    h.update(Path(__file__).read_bytes())
-    store = CACHE_DIR / f"dem-{name}-{h.hexdigest()[:16]}"
+    store = CACHE_DIR / f"dem-{name}-{tiles_key(elev, grid, frame, bounds, zooms)}"
     if enabled and (store / "done").exists():
         shutil.copytree(store, out_dir, dirs_exist_ok=True, ignore=shutil.ignore_patterns("done"), copy_function=_link)
         return sum(1 for _ in out_dir.rglob("*.png"))

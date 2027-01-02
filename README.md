@@ -347,7 +347,8 @@ a half, and its fast tier 11 seconds. The build says which it did: `map: cached`
 The map is rebuilt when anything it reads changes: its code (every module the map stage can run, its imports read
 from the syntax tree by `atlas/cache.py`), what those modules read of `schema/` (the values of the enumerations and
 tables they name, not the files' bytes), the machine that builds it (system, processor, C library, Python, the
-numeric libraries and GEOS), or its sources, the order of their records included (M331: the map depends on it). The
+numeric libraries, GEOS and Pillow), or its sources, the order of their records included (M331: the map depends on
+it) and the table each record stands in (M334: a road and a railway are told apart by their table). The
 code of the cards (ranks, careers, people, figures …), the checks of the sources (`atlas/worldcheck.py`, M331) and
 the parts of `schema/` only cards or checks use are not among them (M327): the map stage does not run them, every build is held to that
 (the interpreter reports each function that runs while the map is made, and the build stops on one outside the key),
@@ -504,7 +505,11 @@ Display-only layers with many features (land cover, streams, sea depth, streets,
 with [tippecanoe](https://github.com/felt/tippecanoe), and the site reads them tile by tile.
 CI always builds the archive. The packed layers come from the map stage alone, so when a build leaves the map as it
 was, `tiles.py` says "already packed for this map" and does nothing (it goes by the key of the map's inputs and the
-archive's sha256, which it wrote into the manifest when it packed). Without tippecanoe a local build loads the same layers as
+archive's sha256, which it wrote into the manifest when it packed). CI has no `public/data` to begin with, so it
+merges the map and packs on every run; with the repository variable `ATLAS_TILES_REUSE` set to `1` (M332, off
+unless set) `tiles.py` takes the archive of an earlier run instead, when that archive's record names the very same
+six layer files by sha256, the same command line, `tiles.py` and tippecanoe program, and the archive hashes to
+what the record says; anything else is packed as ever (`docs/engineering.md`, 关口). Without tippecanoe a local build loads the same layers as
 GeoJSON, but `buildings.geojson` is now larger than a browser can parse in one piece (about
 512 MB), so a local preview of the whole map needs tippecanoe.
 

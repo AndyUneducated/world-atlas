@@ -387,8 +387,13 @@ def _partition(x: SimpleNamespace) -> None:
                                                          g.cell, dchanged, [px(sd) for sd in dist_seeds])
         return land, city_r, dist_r, dist_errs, laid_out
 
+    # everything land_and_partition reads (M334): the generator's four blocks it takes its settings from, each
+    # district's direction from its city's seat, the areas laid out for (cities, then districts, in the order they
+    # are laid out in) and the city each district is laid out in. Until M334 the last was not here: an added district
+    # given another parent keeps its place in the list, its direction and its area, and the stored partition of the
+    # old cities was taken for the new ones
     stage_inputs = {"spec": {k: spec.get(k) for k in ("seed", "frame", "land", "layout")}, "dirs": dirs,
-                    "areas": [(d["id"], x.target_area(d)) for d in cities + districts]}
+                    "areas": [(d["id"], x.target_area(d)) for d in cities + districts], "city_of": district_city}
     x.land, x.city_r, x.dist_r, x.dist_errs, x.laid_out = stage(f"partition-{territory['id']}", stage_inputs, land_and_partition,
                                                     ("divisions", "terrain", "noise", "grid", "region"), x.use_cache)
 
