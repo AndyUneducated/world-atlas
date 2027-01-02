@@ -5,7 +5,7 @@ by state, never in code. This module is the pipeline's side of that: the table o
 each lives, who must have it), the readers the other modules share, and the checks. docs/schema.md 「国家和地区的特性」
 is the same table for people; src/lib/read/region.ts reads the built side.
 
-    errors(world)            build.py --check (World.validate): every state, first-level unit and region has every
+    errors(world)            build.py --check (atlas/worldcheck.py): every state, first-level unit and region has every
                              trait it must have; each fault names the state, the trait and the file to write it in
     card_errors(world, ents) a row of atlas/checks.py: what only the built cards can show
     region_records(...)      the regions as the site reads them (manifest.json `regions`), written by the write stage

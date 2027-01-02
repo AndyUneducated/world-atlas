@@ -3,3 +3,5 @@
 # milestone by which it is ruled on. A line leaves, or changes, only in a commit whose DECISIONS.md names its key in
 # new text (the ruling); a new line may come in freely. Seeded in M328 from the two newest sections of DECISIONS.md
 # (M325、M326 and M327: 「看到了没改的」「留给用户的」) and from nowhere else. Kept in the order of the keys.
+partition-key-lacks-district-city: {"what": "分区这一步的缓存键没有记每个区属于哪个市：把一个 added_districts 的区改到另一个市而面积和方向不变，地区会用旧的分区重建；只有每周的 --audit-map 看得出", "where": ["pipeline/atlas/region.py"], "who": "coordinator", "opened": "M331", "due": "M334"}
+region-key-blind-to-routes-or-railways: {"what": "地区的键不记一条线写在 routes: 还是 railways: 里：一个位置上的移动键不变（源文件检查会拦下绝大多数这样的移动）", "where": ["pipeline/atlas/world.py", "pipeline/atlas/region.py"], "who": "coordinator", "opened": "M331", "due": "M334"}

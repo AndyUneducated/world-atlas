@@ -9,13 +9,14 @@ Each check lives in the module of what it checks; this module only lists them. A
 check (docs/engineering.md: every fault class fixed leaves a check that fails the build). Known debt is set aside by
 atlas/debt.py and nowhere else.
 
-Until M316 the sources' checks stood in World.validate and (for --lint only) lint.source_errors, the fact checks in
+Until M316 the sources' checks stood in World.validate (since M331 atlas/worldcheck.py, a module the map's cache key
+does not hold) and (for --lint only) lint.source_errors, the fact checks in
 facts.py, and the card checks were called from both bodies of build.py and again, wrapped, from verify.py."""
 from __future__ import annotations
 
 import json
 
-from . import ages, agree, belong, careers, debt, figures, insignia, linux, lint, military, noticed, numerics, orders, partyorg, people, pictures, pipeline, plots, ranks, schema, seen, traits
+from . import ages, agree, belong, careers, debt, figures, insignia, linux, lint, military, noticed, numerics, orders, partyorg, people, pictures, pipeline, plots, ranks, schema, seen, traits, worldcheck
 from .cardstage import SOURCE_KEYS_REWRITTEN, slim
 from .pipeline import Have, check
 from .world import TEXT_KEYS
@@ -29,7 +30,7 @@ MAP_KINDS = ("division", "natural", "route", "place")
 
 @check("the sources hold together", *SOURCES)
 def _sources(h: Have) -> list[str]:
-    return h.world.validate()
+    return worldcheck.source_errors(h.world)
 
 
 @check("the pipeline's steps and checks hold together (M316)", *SOURCES)

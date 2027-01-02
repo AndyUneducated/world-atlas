@@ -210,4 +210,4 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 1. 新建 `schema/kinds/<kind>.json`：`name`、`type`（字段和枚举）、`belongs`、`pictures`、`fields`、`seats`；类型的枚举写进 `enums.json`。
 2. `npm run gen`，然后 `tsc` 会指出必须改的地方（2026-12-30 演练的结果，共六处）：`src/lib/read/names.ts`（它的类型名用哪张表）；`src/components/InfoCard.tsx` 两处（名片顶部的数字、名片正文各节，后者用 `assertNever` 收尾，没写这种名片的正文编译不过）；`src/components/SearchBox.tsx` 三处（探索栏分组的标题、分组放进哪个大类、这个分组的列表）。
 3. 管线里写生成这种名片的模块（参照 `orders.py`、`conflicts.py`），在 `pipeline/atlas/cardstage.py` 登记成一步（`@step("cards", reads=…, writes=("cards", "kind:<kind>"))`；M316 起只有一条流水线，登记一次，完整构建、`--text`、`--lint` 都会跑到）；它的检查在 `atlas/checks.py` 加一行；归属规则自动生效（`belong.py` 读 `belongs`）。
-4. 源文件的记录不是名片本身时，在定义里写 `source`；加载和检查接进 `world.py` 的 `_source_key_errors`。
+4. 源文件的记录不是名片本身时，在定义里写 `source`；加载在 `world.py`，检查接进 `worldcheck.py` 的 `_source_key_errors`。

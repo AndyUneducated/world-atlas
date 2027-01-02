@@ -52,7 +52,7 @@ python pipeline/new_region.py <地区> --zh 岛名 --en "Island Name" --lonlat <
 | `world/economy.yaml` `languages_more` | **加在末尾**，顺序变了会改动其他地区的数字 |
 | `world/names/streets.yaml` `<语言>_words` | 街道用词 |
 
-注意：`world.py` 是地区构建会用到的代码，改它会让所有地区重建一次（约 4 分钟）。
+注意：`world.py`（加载）是地区构建会用到的代码，改它会让所有地区重建一次（约 4 分钟）；`worldcheck.py`（源文件的检查）不是，改它不重建地区。
 
 ## 3. 国旗
 
@@ -255,6 +255,6 @@ npx tsc -b && npm run dev # 浏览器里看一遍
 地区的缓存只认两样东西：它自己的源数据，和它真正会运行的代码（`region.py` 及其引用的模块，
 `pipeline/atlas/cache.py` 的 `region_modules()` 自动算出）。所以：
 
-- 改 `economy / politics / people / military / insignia / orders / conflicts / lint` 等合并后才运行的代码：**不重建任何地区**。
+- 改 `economy / politics / people / military / insignia / orders / conflicts / lint` 等合并后才运行的代码，或源文件的检查（`worldcheck.py`）：**不重建任何地区**。
 - 改 `world.py`、`common.py`、`region.py`、`divisions.py`、`city.py`、`streets.py` 等：全部重建。
 - 升级 numpy、scipy、shapely：全部重建（版本号在缓存键里，`pipeline/requirements.txt` 已固定版本）。

@@ -23,7 +23,7 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import placecheck  # noqa: E402
-from atlas import placeforms  # noqa: E402
+from atlas import placeforms, worldcheck  # noqa: E402
 from atlas.world import ROOT, WORLD_DIR, World  # noqa: E402
 from new_id import mint  # noqa: E402
 
@@ -124,7 +124,7 @@ def checked_write(edits: dict[Path, list[str]], world: World, new_ids: list[str]
             (tmp_world / path.relative_to(WORLD_DIR)).write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
         try:
             new = World(tmp_world)
-            errors = new.validate()
+            errors = worldcheck.source_errors(new)
         except Exception as exc:  # noqa: BLE001
             sys.exit(f"not written: {exc}")
         if errors:

@@ -347,8 +347,9 @@ a half, and its fast tier 11 seconds. The build says which it did: `map: cached`
 The map is rebuilt when anything it reads changes: its code (every module the map stage can run, its imports read
 from the syntax tree by `atlas/cache.py`), what those modules read of `schema/` (the values of the enumerations and
 tables they name, not the files' bytes), the machine that builds it (system, processor, C library, Python, the
-numeric libraries and GEOS), or its sources. The code of the cards (ranks, careers, people, figures …) and the parts
-of `schema/` only cards use are not among them (M327): the map stage does not run them, every build is held to that
+numeric libraries and GEOS), or its sources, the order of their records included (M331: the map depends on it). The
+code of the cards (ranks, careers, people, figures …), the checks of the sources (`atlas/worldcheck.py`, M331) and
+the parts of `schema/` only cards or checks use are not among them (M327): the map stage does not run them, every build is held to that
 (the interpreter reports each function that runs while the map is made, and the build stops on one outside the key),
 and `pipeline/tests/mapkey.py`, a step of the gate, holds the stored regions to it again. An edit there costs a
 text-only build, not a rebuild of every region and a Linux build. `python pipeline/build.py --audit-map` builds every
@@ -492,7 +493,7 @@ definition that holds together with every card as its kind's definition says (`p
 `verify.py --only <text>` runs only the checks whose title contains the text and `--all` lists every offender; each
 check prints the seconds it took, a check that crashes is reported as failed and the others still run, and a check
 that could not check says `SKIPPED`, which is not a pass (exit 2). CI runs the gate (`sh scripts/gate.sh --ci`): it checks that the generated types are those the cards' definition gives, type-checks the site and checks its reading
-layer first, builds (the build validates the sources first, every record to its full depth, and fails on a warning), stops if the committed record of the Linux build is not what it generated (`pipeline/tools/machines.py check`; the record is uploaded either way), then runs verify beside the site test, the planted faults, the vector tiles and the site build, and deploys only if
+layer first, builds (the build validates the sources first, every record to its full depth, and fails on a warning), stops if the committed record of the Linux build is not what it generated (`pipeline/tools/machines.py check`; the record is uploaded either way), then runs verify beside the site test, the planted faults (of the built cards and of the sources), the vector tiles and the site build, and deploys only if
 every step passed. Pushing to `main` runs the pipeline and
 deploys to GitHub Pages through `.github/workflows/deploy.yml`; CI keeps `.cache` between
 runs under the key of the map's inputs, so only the regions that changed are rebuilt, and a commit that changes no

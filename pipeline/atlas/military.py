@@ -18,7 +18,7 @@ from pathlib import Path
 
 import yaml
 
-from . import debt, schema
+from . import debt, schema, worldcheck
 
 TYPES = schema.values("force_type")  # the kinds of force: schema/enums.json, with their names
 # M240: forces go to level 2 (a division under a district under a service); a force with a defence zone of its own
@@ -178,8 +178,7 @@ def annotate(world, entities: dict) -> list[str]:
                     say(f"other name {n} is also {names[(lang, n)]}: an other name links one force")
                 names[(lang, n)] = fid
         if f.get("flag") is not None:
-            from .world import World  # noqa: PLC0415  the flag rules live with the world's other flags
-            errors += [f"{fid}: flag {m}" for m in World._flag_errors(f, drawn_ok=True)]
+            errors += [f"{fid}: flag {m}" for m in worldcheck.flag_errors(f, drawn_ok=True)]  # the rules of every flag of the sources
 
     # a state with force cards gives one at the top for each force its card lists, under the same name
     tops: dict[str, set[str]] = {}

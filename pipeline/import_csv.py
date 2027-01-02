@@ -31,9 +31,9 @@ from ruamel.yaml.comments import CommentedMap, CommentedSeq
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from atlas import military, schema  # noqa: E402
-from atlas.world import (DETECT_KINDS, FEATURE_SUBTYPES, HARBOUR_TERMINALS, NETWORK_CLASS, PARENT_SUBTYPES,  # noqa: E402
-                         RAIL_NETWORKS, ROOT, SITE_LAYOUTS, WORLD_DIR, World)
+from atlas import military, schema, worldcheck  # noqa: E402
+from atlas.world import RAIL_NETWORKS, ROOT, WORLD_DIR, World  # noqa: E402
+from atlas.worldcheck import DETECT_KINDS, FEATURE_SUBTYPES, HARBOUR_TERMINALS, NETWORK_CLASS, PARENT_SUBTYPES, SITE_LAYOUTS  # noqa: E402
 import add_places  # noqa: E402
 from new_id import mint  # noqa: E402
 
@@ -771,7 +771,7 @@ def main():
             out.parent.mkdir(parents=True, exist_ok=True)
             out.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
         try:
-            errors = World(tmp_world).validate()
+            errors = worldcheck.source_errors(World(tmp_world))
         except Exception as exc:  # noqa: BLE001
             errors = [str(exc)]
         if errors:

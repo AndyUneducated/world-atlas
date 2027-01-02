@@ -20,14 +20,14 @@ CACHE_DIR = ROOT / ".cache"
 REGION_DIR = CACHE_DIR / "regions"
 CODE_DIR = Path(__file__).resolve().parent
 PACKAGE = CODE_DIR.name
-# Functions of the map's modules that the map stage never runs (M327): the checks of the sources, which a build makes
-# before the map and a region's process never, and what reads a map's record once it is made. What they import (the
-# modules of the cards: ranks, people, figures, traits …) and what they read of the cards' definition is therefore
-# not the map's, and is in no key: an edit to card code rebuilds no region. Nothing here is taken on trust: every
-# build holds the map stage to it (Ran, below: one of these running while the map is made stops the build), and
-# pipeline/tests/mapkey.py holds the stored regions to it again.
-APART = {"world": ("World.validate", "World._source_key_errors", "World._organization_errors"),
-         "linux": ("measured", "reference_errors")}
+# Functions of the map's modules that the map stage never runs (M327): what reads a map's record once it is made.
+# What they import (modules of the cards) and what they read of the cards' definition is therefore not the map's, and
+# is in no key: an edit to card code rebuilds no region. Nothing here is taken on trust: every build holds the map
+# stage to it (Ran, below: one of these running while the map is made stops the build), and pipeline/tests/mapkey.py
+# holds the stored regions to it again. The checks of the sources were named here while they were World's methods;
+# since M331 they are a module of their own (atlas/worldcheck.py) that no module of the map imports, so the rule of
+# modules holds them out of the key, and Ran stops a build in which one of them runs while the map is made.
+APART = {"linux": ("measured", "reference_errors")}
 
 
 def _apart(module: str, tree: ast.Module) -> set[ast.AST]:
@@ -71,8 +71,8 @@ def imports(module: str) -> tuple[ast.Module, tuple[str, ...]]:
 def modules_of(root: str) -> tuple[str, ...]:
     """The atlas modules that code starting in `root` can run: the module and everything it imports, directly or not,
     at the top of a file or inside a function (`imports`), but through the functions the map stage never runs (APART).
-    It errs on the side of too many (all of world.py, whose checks of the sources make no map); what it leaves out
-    is held by Ran every time a map is made."""
+    It errs on the side of too many (a module is in whole, whichever of its functions the map runs); what it leaves
+    out is held by Ran every time a map is made."""
     seen: set[str] = set()
     todo = [root]
     while todo:
@@ -119,7 +119,8 @@ def definition_reads() -> tuple[tuple[str, ...], ...]:
                 call = calls.get(id(node))
                 if node.attr not in schema.READERS or call is None or call.keywords or not all(isinstance(a, ast.Constant) and isinstance(a.value, str) for a in call.args):
                     raise ImportError(f"{where}: schema.{node.attr}: the map's modules read the cards' definition as schema.<{' | '.join(schema.READERS)}>(<a name written out>) "
-                                      f"alone, which the cache keys can follow; a check of the sources that needs more belongs in a function cache.APART names")
+                                      f"alone, which the cache keys can follow. If {where.split(':')[0]} is no module of the map, one that is has come to import it "
+                                      f"(a check of the sources belongs in atlas/worldcheck.py, which no module of the map imports): take that import out")
                 found.append((node.attr, *(a.value for a in call.args)))
     return tuple(sorted(set(found)))
 
@@ -228,8 +229,19 @@ def _mine(name: str, p: Path, suffix: str = "") -> bool:
     return re.fullmatch(re.escape(name) + r"-[0-9a-f]{16}" + re.escape(suffix), p.name) is not None
 
 
+def _written(value: Any) -> str:
+    """A value of the sources as the text a key is made of, its ORDER kept (M331): the records of a table in the order
+    the world holds them, and the keys of a record in the order its file writes them. The map depends on both (two
+    places of one district written the other way round number their access roads the other way round, and a card
+    carries its record's keys in their order), so a key that sorted them (as every key did until M331) called two
+    different maps one. Nothing is lost between machines: the world loads each folder's files in the order of
+    their names (atlas/world.py, atlas/filing.py), so one state of the sources is one order everywhere. A set has no
+    order of its own and is written sorted; anything else that JSON has no form for, as its text."""
+    return json.dumps(value, default=lambda v: sorted(v, key=str) if isinstance(v, (set, frozenset)) else str(v), ensure_ascii=False)
+
+
 def _key(inputs: Any, modules: tuple[str, ...]) -> str:
-    return hashlib.sha256((_code_digest(modules) + _versions() + json.dumps(inputs, sort_keys=True, default=str)).encode()).hexdigest()[:16]
+    return hashlib.sha256((_code_digest(modules) + _versions() + _written(inputs)).encode()).hexdigest()[:16]
 
 
 def region_key(inputs: Any) -> str:
@@ -239,8 +251,8 @@ def region_key(inputs: Any) -> str:
 
 
 def digest(value: Any) -> str:
-    """A short digest of any value the sources hold, for a key's parts."""
-    return hashlib.sha256(json.dumps(value, sort_keys=True, default=str, ensure_ascii=False).encode()).hexdigest()[:16]
+    """A short digest of any value the sources hold, for a key's parts: of its order too (_written)."""
+    return hashlib.sha256(_written(value).encode()).hexdigest()[:16]
 
 
 def stage(name: str, inputs: Any, compute: Callable[[], Any], modules: tuple[str, ...], enabled: bool = True) -> Any:

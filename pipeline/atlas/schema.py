@@ -346,7 +346,18 @@ def written(node: dict) -> dict | None:
     src = node.get("source")
     if src is None:
         return node
-    return None if src == "built" else parse(src)
+    if src == "built":
+        return None
+    # one tree for one field, kept with its field: `check` remembers an object's fields by the tree it was given
+    # (_obj_fields), so a tree parsed anew at each call and dropped after it would leave its place in memory, and the
+    # fields remembered for it, to the next tree made there (M331: the record checks then said different things of
+    # the same records from one run to the next, once anything else had been allocated between two calls)
+    if id(node) not in _WRITTEN:
+        _WRITTEN[id(node)] = (node, parse(src))
+    return _WRITTEN[id(node)][1]
+
+
+_WRITTEN: dict[int, tuple[dict, dict]] = {}  # {id of a field's tree: (the tree, held so that its id stays its own; its written form)}
 
 
 def check(v, node: dict, cards: dict | None, src: bool = False) -> Err | None:
@@ -414,7 +425,7 @@ def check(v, node: dict, cards: dict | None, src: bool = False) -> Err | None:
     if t == "obj":
         if type(v) is not dict:
             return [("", "is not an object")]
-        fields = _obj_fields(id(node), node)
+        fields = _obj_fields(node)
         retired = node.get("retired") or {}  # a spelling a migration retired: say what is written now
         out = [("", f"`{k}` is no longer written here: {retired[k]}" if k in retired else f"unknown key {k!r}") for k in v if k not in fields]
         for k, (n, required) in fields.items():
@@ -430,13 +441,13 @@ def check(v, node: dict, cards: dict | None, src: bool = False) -> Err | None:
     raise ValueError(t)
 
 
-_FIELDS: dict[int, dict] = {}
+_FIELDS: dict[int, tuple[dict, dict]] = {}  # {id of an object's tree: (the tree, held so that its id stays its own; its fields)}
 
 
-def _obj_fields(key: int, node: dict) -> dict:
-    if key not in _FIELDS:
-        _FIELDS[key] = fields_of(node)
-    return _FIELDS[key]
+def _obj_fields(node: dict) -> dict:
+    if id(node) not in _FIELDS:
+        _FIELDS[id(node)] = (node, fields_of(node))
+    return _FIELDS[id(node)][1]
 
 
 def _matches(e: dict, cond: dict) -> bool:

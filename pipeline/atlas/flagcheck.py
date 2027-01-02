@@ -26,7 +26,7 @@ from pathlib import Path
 import yaml
 
 from . import figures
-from .world import NATION_FLAGS  # the hand-drawn flags
+from .worldcheck import NATION_FLAGS  # the hand-drawn flags
 
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "world" / "registry"

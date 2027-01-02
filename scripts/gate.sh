@@ -25,6 +25,8 @@
 #                        says SKIPPED fails the gate
 #   site                 every card against its kind in JavaScript, and every reader of the site over every card
 #   plant                the planted faults: the checks refuse what they should (pipeline/tests/planted.py)
+#   faults               the planted faults of the sources: every part of the sources' check is called and refuses its
+#                        fault, and no check alters the world the map is then made from (pipeline/tests/faults.py, M331)
 #   mapkey               the map's cache key leaves out nothing the map is made by: what ran to make each stored region
 #                        and the map, and what was read of schema/, is all in the key (pipeline/tests/mapkey.py, M327)
 #   tiles                the display layers packed into atlas.pmtiles; nothing to do when the archive is this map's
@@ -87,7 +89,7 @@ finish() {
     echo; echo "---- $n failed (exit $(cat "$G/$n.rc")); the end of $G/$n.log:"
     # of verify: the checks that failed or were skipped, each with its offenders, and its last two lines
     { if [ "$n" = verify ]; then awk '/^(FAIL|SKIPPED)/ { p = 1; print; next } /^  / { if (p) print; next } { p = 0 }' "$G/$n.log" | head -n 60; tail -n 2 "$G/$n.log"
-      elif [ "$n" = plant ]; then grep -A 2 '^\[FAIL' "$G/$n.log" | head -n 40; tail -n 1 "$G/$n.log"
+      elif [ "$n" = plant ] || [ "$n" = faults ]; then grep -A 2 '^\[FAIL' "$G/$n.log" | head -n 40; tail -n 1 "$G/$n.log"
       else tail -n 15 "$G/$n.log"; fi; } | shown | cut -c1-400
   done
   total=$(( $(date +%s) - START ))
@@ -116,7 +118,7 @@ if [ "$MODE" = fast ]; then
 fi
 wait
 if ! ok tsc schema layer look workflow; then
-  for n in build verify site plant mapkey tiles sitebuild; do not_run $n "a step before it failed"; done
+  for n in build verify site plant faults mapkey tiles sitebuild; do not_run $n "a step before it failed"; done
   finish
 fi
 
@@ -132,7 +134,7 @@ else
   step record "$PY" pipeline/tools/machines.py check
 fi
 if ! ok build; then
-  for n in verify site plant mapkey tiles sitebuild; do not_run $n "the build failed"; done
+  for n in verify site plant faults mapkey tiles sitebuild; do not_run $n "the build failed"; done
   finish
 fi
 
@@ -144,6 +146,7 @@ if "$PY" pipeline/tiles.py --packed > "$G/packed.txt" 2>&1; then
   beside verify "$PY" pipeline/verify.py
   beside site npm run --silent test:site
   beside plant $PLANT
+  beside faults "$PY" pipeline/tests/faults.py
   beside mapkey "$PY" pipeline/tests/mapkey.py
   beside tiles "$PY" pipeline/tiles.py --require
   beside sitebuild npm run --silent build
@@ -153,15 +156,15 @@ fi
 beside verify "$PY" pipeline/verify.py
 beside site npm run --silent test:site
 beside mapkey "$PY" pipeline/tests/mapkey.py
-[ -n "$CI_MODE" ] || beside plant $PLANT  # a CI runner has less memory: there it runs beside tiles
+[ -n "$CI_MODE" ] || { beside plant $PLANT; beside faults "$PY" pipeline/tests/faults.py; }  # a CI runner has less memory: there they run beside tiles
 wait
 if ! ok verify site; then
-  [ -z "$CI_MODE" ] || not_run plant "verify or the site test failed"
+  [ -z "$CI_MODE" ] || { not_run plant "verify or the site test failed"; not_run faults "verify or the site test failed"; }
   not_run tiles "verify or the site test failed (tiles.py removes files verify.py reads)"
   not_run sitebuild "tiles was not run (the bundle would carry the unpacked layers)"
   finish
 fi
-[ -z "$CI_MODE" ] || beside plant $PLANT
+[ -z "$CI_MODE" ] || { beside plant $PLANT; beside faults "$PY" pipeline/tests/faults.py; }
 step tiles "$PY" pipeline/tiles.py --require
 wait
 if ok tiles; then step sitebuild npm run --silent build; else not_run sitebuild "tiles failed"; fi
