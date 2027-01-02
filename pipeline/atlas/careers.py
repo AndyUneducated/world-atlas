@@ -419,8 +419,16 @@ FORCED = {
 
 
 def population(cards: dict, pid: str) -> str | None:
-    """forces, elected or civil: by the seat the built card files them under (schema/enums.json person_role `careers`)."""
-    return (schema.names("person_role").get((cards.get(pid) or {}).get("subtype") or "") or {}).get("careers")
+    """forces, elected or civil: by the seat the built card files them under (schema/enums.json person_role `careers`).
+    One filed under a civil seat who also holds a seat of the forces (a corps commander who is his state's
+    Inspector-General by office) is of the forces (M322): the office is how the state seats him, the command is his
+    career. The elected stay elected whatever else they hold."""
+    card = cards.get(pid) or {}
+    roles = schema.names("person_role")
+    pop = (roles.get(card.get("subtype") or "") or {}).get("careers")
+    if pop == "civil" and any((roles.get(r.get("role") or "") or {}).get("careers") == "forces" for r in card.get("roles") or []):
+        return "forces"
+    return pop
 
 
 def in_population(pop: str | None, band_pop: str) -> bool:
