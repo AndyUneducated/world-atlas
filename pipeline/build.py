@@ -26,7 +26,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 
 import private_ids  # noqa: E402
-from atlas import buildinfo, cardstage, checks, common, mapstage, pipeline  # noqa: E402, F401  (checks registers the table)
+from atlas import buildinfo, cardstage, checks, common, mapstage, pins, pipeline  # noqa: E402, F401  (checks registers the table)
 from atlas.common import log  # noqa: E402
 from atlas.pipeline import Have  # noqa: E402
 from atlas.world import World  # noqa: E402
@@ -79,6 +79,8 @@ def main():
     args = ap.parse_args()
     private_ids.filter_output()
     world = World()
+    for line in pins.lower():  # a count of known debt that fell takes its pin down with it (M327); a rise still fails
+        log(line)
     names = {s["_region"] for s in world.generators}
     errors = pipeline.problems(Have(frozenset({"sources"}), world=world), holds=("build",))
     errors += [f"--only {n}: no world/generator/{n}.yaml" for n in args.only or () if n not in names]

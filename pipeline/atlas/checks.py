@@ -15,7 +15,7 @@ from __future__ import annotations
 
 import json
 
-from . import belong, careers, debt, figures, insignia, linux, lint, military, numerics, orders, partyorg, people, pictures, pipeline, ranks, schema, traits
+from . import ages, agree, belong, careers, debt, figures, insignia, linux, lint, military, numerics, orders, partyorg, people, pictures, pipeline, ranks, schema, seen, traits
 from .cardstage import SOURCE_KEYS_REWRITTEN, slim
 from .pipeline import Have, check
 from .world import TEXT_KEYS
@@ -108,6 +108,26 @@ def _career_examples(h: Have) -> list[str]:
     return careers.example_errors(h.world)
 
 
+@check("no age a card gives is beyond what a life allows (M327)", *SOURCES)
+def _ages(h: Have) -> list[str]:
+    return ages.errors(h.world)
+
+
+@check("one thing has one name: text that names a card in one language names it in the other by that card's name (M327)", *SOURCES)
+def _one_name(h: Have) -> list[str]:
+    return agree.name_errors(h.world)
+
+
+@check("a year written beside a conflict's link is a year of that conflict, and its end where the text says it ended (M327)", *SOURCES)
+def _war_years(h: Have) -> list[str]:
+    return agree.year_errors(h.world)
+
+
+@check("a party or organisation names its own people in both languages of a text or in neither (M327)", *SOURCES)
+def _leaders(h: Have) -> list[str]:
+    return agree.leader_errors(h.world)
+
+
 @check("a region has what it needs to be built", *SOURCES)
 def _regions(h: Have) -> list[str]:
     return lint.source_errors(h.world)
@@ -121,6 +141,11 @@ def _debt(h: Have) -> list[str]:
 @check("known debt only shrinks (M314)", *SOURCES, holds="publish")
 def _ratchet(h: Have) -> list[str]:
     return debt.ratchet_errors()
+
+
+@check("a picture drawn since the commit before carries a record that someone looked at it (M327)", *SOURCES, holds="publish")
+def _seen(h: Have) -> list[str]:
+    return seen.errors()
 
 
 # ---- the cards --------------------------------------------------------------------------------------------------------

@@ -1,5 +1,6 @@
 # How many cases each class of known debt has (M314, pipeline/atlas/debt.py). These numbers only go down: a list in
-# debt.yaml longer than its pin fails the build, a shorter one fails until its pin is lowered to it, and a pin
+# debt.yaml longer than its pin fails the build, a shorter one has its pin lowered to it by the build on a working
+# machine (M327, pipeline/atlas/pins.py; CI writes nothing and fails on it: commit the lowered file), and a pin
 # higher than in the commit before (or a class that was emptied and is back) fails verify.py and CI. A new fault
 # is fixed, not listed. picture_before_recipes has no list in debt.yaml: its cases are the recipes that say so; nor has
 # career_untyped (M318): its cases are the careers that have an entry without a `kind`.

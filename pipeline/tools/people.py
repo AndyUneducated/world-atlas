@@ -23,6 +23,12 @@ Careers (M318; docs/people-research.md 第六节, pipeline/atlas/careers.py):
                                              # lanes that pass leave the state in its band: <out dir>/<lane>.json.
                                              # A long file is taken in passes: <lane>=<cards.yaml>#1-45 is its first
                                              # 45 cards in file order (one lane a pass; passes of a file never run at once)
+    python pipeline/tools/people.py bands <state id> [--diff]
+                                             # every band the state is held to (the shares and lengths of its careers, its
+                                             # general officers) with its count, its bounds and the room left in people;
+                                             # the ages no life allows (atlas/ages.py). With --diff: what the edits not yet
+                                             # committed to the state's card files move, and the portraits they make stale.
+                                             # Run it before handing back work on a state's careers (M327).
     python pipeline/tools/people.py pack <cards.yaml …> [--quota <quota.json>]   # what a writer of those files (of that pass) reads (JSON)
     python pipeline/tools/people.py brief-careers <state id> <cards.yaml …> --quota <quota.json> --base <commit>
                                              # the writer's brief (pipeline/tools/briefs/careers.md) filled in for them
@@ -368,8 +374,9 @@ def careers_check(args: list[str]) -> int:
             untyped = [i for i, e in enumerate(c.get("career") or []) if not (isinstance(e, dict) and e.get("kind"))]
             found.append(f"{pid}: career[{', '.join(map(str, untyped[:6]))}{' …' if len(untyped) > 6 else ''}] has no kind: the career is not typed")
     found += C.career_errors(world, ents, mine)
+    from atlas import ages, agree
     for m in [*O.honour_errors(world, ents), *P.party_errors(world, ents), *ranks.career_errors(world), *C.award_errors(world), *C.founding_errors(world),
-              *C.join_errors(world)]:
+              *C.join_errors(world), *ages.errors(world, set(mine)), *agree.name_errors(world), *agree.year_errors(world)]:
         if m.split(" ")[0].rstrip(":") in mine:
             found.append(m)
     found += [m for m in C.seat_errors(world, ents) if any(pid in m for pid in mine)]  # a seat's line names the body first, then the two people
@@ -623,8 +630,122 @@ def register(args: list[str]) -> int:
     return len(bad)
 
 
+def band_rows(world, ents: dict, state: str) -> dict[str, tuple[int, int, int, int, str]]:
+    """label → (count, of how many, fewest people, most people, a note) for every band a state is held to, by the
+    build's own code: the shares and the median lengths of its typed careers (atlas/careers.py share_errors), and its
+    general officers (atlas/ranks.py). Fewest and most are in people, with the one person's grace the check gives."""
+    import math
+    from statistics import median
+
+    from atlas import careers as C
+    from atlas import ranks
+    rows: dict[str, tuple[int, int, int, int, str]] = {}
+    people = [p for p in world.person_cards if C.typed(p) and str(p.get("state")) == state]
+    held_to = C.bands(world, state)
+    if held_to is not None:
+        for m, per in held_to["shares"].items():
+            for pop, band in per.items():
+                k, n = C.counted(world, ents, people, m, pop)
+                lo, hi = max(math.ceil(band[0] * n / 100) - 1, 0), math.floor(band[1] * n / 100) + 1
+                note = f"{band[0]}–{band[1]}%" + ("" if C.held(band, n) else "; not held at the state alone (it stands for under three people here): counted with its family's states")
+                rows[f"{m}{'' if pop == 'all' else ' [' + pop + ']'}"] = (k, n, lo, hi, note)
+        for name, lo, hi in C.MEDIAN_BANDS:
+            group = [p for p in people if C._age_band(C.age(p)) == name]
+            pair = held_to["length"]["median"][name]
+            mid = median(len(p["career"]) for p in group) if group else 0
+            rows[f"median entries, aged {C._ages(lo, hi)}"] = (mid, len(group), pair[0], pair[1], "entries, not people" + (
+                "" if len(group) >= C.MEDIAN_FROM else f"; not held at the state alone (under {C.MEDIAN_FROM} people): counted with its family's states"))
+    regime, active, _ = ranks.stated(world, state)
+    band = ranks.band(regime, active) if regime and active is not None else None
+    if band is not None:
+        n = sum(len(v) for v in ranks.generals(world, state).values())
+        rows["general officers"] = (n, active, band["generals"][0], band["generals"][1], f"{band['ratio'][0]}–{band['ratio'][1]} per thousand of {active:,} regulars")
+    return rows
+
+
+def _stale_portraits(world, ents: dict, cards: list[dict]) -> dict[str, list[str]]:
+    """id → the inputs of its portrait that are not what its recipe was drawn from, for these cards."""
+    from atlas import pictures
+    recipes = pictures.read("portraits")[0]
+    inputs = pictures.described("portraits", these_only(world, cards), ents)[0]
+    return {pid: names for pid in sorted(inputs) if pid in recipes and (names := pictures.changed(recipes[pid]["fields"], inputs[pid]))}
+
+
+def these_only(world, cards: list[dict]):
+    """The world with these person cards and no others (a copy)."""
+    import copy
+    w = copy.copy(world)
+    w.person_cards = cards
+    return w
+
+
+def bands(args: list[str]) -> int:
+    """`bands <state id> [--diff]`: see the module's account."""
+    import private_ids
+    from atlas import ages, filing, traits
+    from atlas.world import _TextDates
+    diff = "--diff" in args
+    args = [a for a in args if a != "--diff"]
+    if len(args) != 1:
+        sys.exit("usage: people.py bands <state id> [--diff]")
+    state = args[0]
+    world = _load_world()
+    mine = [c for c in world.person_cards if str(c.get("state")) == state]
+    if not mine:
+        sys.exit(f"{state}: no person's card is of this state (give the state's id, div_…)\n1 problems")
+    if {c.get("id") for c in mine} & private_ids.read():
+        sys.exit(f"{state}: some of this state's people have private cards, and a count over the state would tell of them: "
+                 "its bands are not shown here (the build's own checks hold them)\n1 problems")
+    ents = json.loads(ENTITIES.read_text(encoding="utf-8"))
+    now = band_rows(world, ents, state)
+    print(f"{traits.name(world, state)}: {len(mine)} people. The seat each is filed under is the last build's.")
+    problems = 0
+
+    def line(label: str, row: tuple) -> str:
+        k, n, lo, hi, note = row
+        out = not lo <= k <= hi and "not held" not in note
+        room = f"room: {k - lo:g} down, {hi - k:g} up" if not out else f"OUTSIDE by {lo - k if k < lo else k - hi:g}"
+        return f"  {label}: {k:g} of {n:,}; held to {lo:g}–{hi:g} ({note}); {room}", out
+
+    for label, row in now.items():
+        text, out = line(label, row)
+        problems += out
+        print(text)
+    key = filing.FOLDERS["person"].key
+    too_old = ages.errors(world, {c.get("id") for c in mine})
+    for m in too_old:
+        print("  age:", m)
+    problems += len(too_old)
+    if diff:
+        show, before, paths = _show("HEAD"), [], []
+        for path, doc in world.filed["person"].items():
+            if any(str(c.get("state")) == state for c in doc.get(key) or []):
+                paths.append(path)
+        for path in paths:
+            text = show(path.relative_to(ROOT).as_posix())
+            before += [c for c in ((yaml.load(text, Loader=_TextDates) or {}).get(key) or [] if text else []) if str(c.get("state")) == state]  # noqa: S506
+        named = {p.resolve() for p in paths}
+        old_world = these_only(world, before + [c for path, doc in world.filed["person"].items() if path.resolve() not in named for c in doc.get(key) or []])
+        then = band_rows(old_world, ents, state)
+        moved = [(label, then.get(label), row) for label, row in now.items() if then.get(label, (None, None))[:2] != row[:2]]
+        print(f"against HEAD ({len(paths)} card files of the state): " + ("no band's count is moved by the edits not yet committed" if not moved else ""))
+        for label, was, row in moved:
+            print(f"  {label}: {'(no such band)' if was is None else format(was[0], 'g') + ' of ' + format(was[1], ',')} → {row[0]:g} of {row[1]:,}")
+        stale_then, stale_now = _stale_portraits(world, ents, before), _stale_portraits(world, ents, mine)
+        fresh = {pid: names for pid, names in stale_now.items() if stale_then.get(pid) != names}
+        print(f"portraits the edits make stale: {len(fresh) or 'none'}" + (" (draw each again, or accept it: pipeline/tools/pictures.py)" if fresh else ""))
+        for pid, names in fresh.items():
+            print(f"  {pid}: {', '.join(names)}")
+    print(f"{problems} problems")
+    return 1 if problems else 0
+
+
 def main():
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
+    if cmd == "bands":
+        import private_ids
+        private_ids.filter_output()
+        sys.exit(bands(sys.argv[2:]))
     if cmd == "register":
         sys.exit(1 if register(sys.argv[2:]) else 0)
     if cmd == "lint":

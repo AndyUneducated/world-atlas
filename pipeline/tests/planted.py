@@ -345,6 +345,80 @@ three = [p for p in W.person_cards if p["id"] in ("per_579h81", "per_zq2gcs", "p
 def q_of(lo, hi): return {"measures": {"early": {"all": {"from": lo, "to": hi}}}}
 case("a count below a writer's quota", "pass", [m for m in C.quota_errors(W, ENTS, three, q_of(3, 3)) if "early" in m])
 case("a count above it", "refused", [m for m in C.quota_errors(W, ENTS, three, q_of(0, 0)) if "early" in m], "say so in the report")
+print("== S17 (M327) ages no life allows; one thing, one name; a year beside a war's link; a party's people in both languages; pins that lower themselves; a picture looked at")
+from atlas import ages, agree, debt, pins, seen
+def ok(name, good): RESULTS.append(bool(good)); print(f"[{'ok  ' if good else 'FAIL'}] {name}")
+def with_card(pid, fn, world=W):
+    w = copy.copy(world); w.person_cards = [copy.deepcopy(p) if p["id"] == pid else p for p in world.person_cards]; fn(next(p for p in w.person_cards if p["id"] == pid)); return w
+def every_text(o, fn):
+    for k, v in (o.items() if isinstance(o, dict) else enumerate(o)):
+        if isinstance(v, str): o[k] = fn(k, v)
+        elif isinstance(v, (dict, list)): every_text(v, fn)
+AGED = "per_zq2gcs"
+def born(year): return lambda c: c["born"].update(date=f"{year}-06-01")
+first = int(re.search(r"\((\d{4})", next(m for m in ages.errors(with_card(AGED, born(1898)), {AGED}) if "first entry after the birth" in m))[1])
+case("the ages as they stand", "pass", ages.errors(W))
+case("a serving person born in 1898 (the fault of M322)", "refused", ages.errors(with_card(AGED, born(1898)), {AGED}), "aged")
+case(f"a first entry at {ages.FIRST_ENTRY_BY + 1}", "refused", ages.errors(with_card(AGED, born(first - ages.FIRST_ENTRY_BY - 1)), {AGED}), "first entry after the birth")
+case(f"the same entry at {ages.FIRST_ENTRY_BY}: the oldest a first entry is", "pass", [m for m in ages.errors(with_card(AGED, born(first - ages.FIRST_ENTRY_BY)), {AGED}) if "first entry after the birth" in m])
+NAMED = "per_htk34t"  # a card whose text names Nizhdol (div_qtm3hz) in both languages
+def respell(to): return lambda c: every_text(c, lambda k, v: v.replace("Nizhdol", to) if k == "en" else v)
+mine = lambda found: [m for m in found if m.startswith(NAMED)]
+case("the names as they stand", "pass", agree.name_errors(W))
+case("a town's name spelled another way in the en text of a card whose zh text names it (Nizhdor for Nizhdol)", "refused", mine(agree.name_errors(with_card(NAMED, respell("Nizhdor")))), "Nizhdol")
+case("the same name as a possessive, and the English naming the town by no name at all", "pass",
+     mine(agree.name_errors(with_card(NAMED, respell("Nizhdol's")))) + mine(agree.name_errors(with_card(NAMED, respell("the town")))))
+WAR_AT, LINK = "mil_kn8tf3", "[[cfl_2tdq69]]"  # a force's notes give the year of a conflict of 2041
+WAR = LINK + " of 2041"
+def war_text(to):
+    w = copy.copy(W); w.forces = [copy.deepcopy(f) if f["id"] == WAR_AT else f for f in W.forces]
+    every_text(next(f for f in w.forces if f["id"] == WAR_AT), lambda k, v: v.replace(WAR, to)); return [m for m in agree.year_errors(w) if m.startswith(WAR_AT)]
+ok("the planted year has its text to stand in", any(WAR in box[key] for f in W.forces if f["id"] == WAR_AT for box, key, _, _ in __import__("atlas.figures", fromlist=["texts"]).texts(f)))
+case("the years beside a war's link as they stand", "pass", agree.year_errors(W))
+case("a war of 2041 told as of 2043", "refused", war_text(LINK + " of 2043"), "2043")
+case("the same war told to have ended in 2042", "refused", war_text(LINK + " ended in 2042"), "as the year it ended")
+case("another year in the same sentence, tied to the war by no word (…, and by 2043 …)", "pass", war_text(LINK + ", and by 2043 it"))
+def party_with_leader():
+    registered = {p["en"]: p["id"] for p in W.people}
+    for key in ("parties", "organizations"):
+        for n, rec in enumerate(W.politics.get(key) or []):
+            for h in agree.holders(rec, registered):
+                zh, _, en, _ = agree.name_parts(h)
+                for box, k, at, lang in agree.figures.texts(rec):
+                    if lang == "zh" and len(box[k]) > 40 and zh in box[k] and isinstance(box.get("en"), str) and re.search(r"\b" + re.escape(en) + r"\b", box["en"]) and h["id"] not in PRIV:
+                        return key, n, zh, en, h["zh"]
+found = party_with_leader()
+ok("a party or organisation names one of its own people in a text of both languages (the case below has something to stand on)", found)
+if found:
+    key, n, zh, en, whole = found
+    def party_text(fn):
+        w = copy.copy(W); w.politics = {**W.politics, key: [copy.deepcopy(r) if i == n else r for i, r in enumerate(W.politics[key])]}
+        every_text(w.politics[key][n], fn); return [m for m in agree.leader_errors(w) if m.startswith(w.politics[key][n]["id"])]
+    case("the people a party names, as they stand", "pass", agree.leader_errors(W))
+    case("a party's zh text names another person where its en text names the leader (the fault of M322)", "refused",
+         party_text(lambda k, v: v.replace(whole, "卡林某").replace(zh, "卡林某") if k == "zh" and len(v) > 40 else v), "name the same people")
+    case("the same person left out of both languages of the text", "pass",
+         party_text(lambda k, v: (v.replace(zh, "此人") if k == "zh" else re.sub(r"\b" + re.escape(en) + r"\b", "that person", v) if k == "en" else v) if len(v) > 40 else v))
+pin = Path(TMP.name) / "debt-ceiling.yaml"; head = "# pins\npicture_before_recipes: 6734\ncareer_untyped: 20\n"
+def pinned(have, ci=False): pin.write_text(head); said = pins.lower(pin, have, ci); return said, pin.read_text()
+said, text = pinned({"career_untyped": 18, "picture_before_recipes": 6734})
+ok("a count that fell takes its pin down with it, and says so", "career_untyped: 18\n" in text and "picture_before_recipes: 6734\n" in text and len(said) == 1 and "lowered to 18" in said[0])
+said, text = pinned({"career_untyped": 21, "picture_before_recipes": 6734})
+ok("a count that rose leaves the pin as it was, and the build still fails on it", text == head and not said and any("only shrink" in m for m in debt._pin_errors("x", 21, 20)))
+said, text = pinned({"career_untyped": 18}, ci=True)
+ok("in a CI run nothing is written: a pin committed above its count still fails there", text == head and not said and any("lower its pin" in m for m in debt._pin_errors("x", 18, 20)))
+said, text = pinned({"career_untyped": 0, "picture_before_recipes": 6734})
+ok("a counted class with no case left loses its pin", "career_untyped" not in text and text.startswith("# pins\n") and len(said) == 1)
+R = lambda d, on="2027-01-02": {"file": d, "on": on, "by": "a reader", "saw": "the uniform and the age are the card's"}
+old = {"portraits/per_a": ("d1", "recipe"), "portraits/per_b": ("d2", "recipe")}
+case("a portrait drawn again and no record that anyone looked", "refused", seen.compare({**old, "portraits/per_a": ("d9", "recipe")}, {}, old, {}), "nobody has recorded")
+case("the same, recorded as looked at", "pass", seen.compare({**old, "portraits/per_a": ("d9", "recipe")}, {"portraits/per_a": R("d9")}, old, {}))
+case("the thousands of pictures drawn before M327, which have no record", "pass", seen.compare(old, {}, old, {}))
+case("a picture entered as older than its recipe is no new drawing", "pass", seen.compare({**old, "medals/ord_c": ("d3", "before-recipes")}, {}, old, {}))
+case("a record of the image before the last redraw", "refused", seen.compare({**old, "portraits/per_a": ("d9", "recipe")}, {"portraits/per_a": R("d1")}, old, {"portraits/per_a": R("d1")}), "another image")
+case("a record taken out while its image stands", "refused", seen.compare(old, {}, old, {"portraits/per_a": R("d1")}), "is gone")
+case("a record that says only `ok`", "refused", seen.parse('portraits/per_a: {"file": "d1", "on": "2027-01-02", "by": "x", "saw": "ok"}')[1], "what was looked for")
+case("the records as they stand against HEAD", "pass", seen.errors())
 TMP.cleanup()
 print(f"\n{sum(RESULTS)} of {len(RESULTS)} as wanted")
 sys.exit(0 if all(RESULTS) else 1)

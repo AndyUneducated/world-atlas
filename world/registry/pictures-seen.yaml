@@ -1,0 +1,4 @@
+# The record that a picture was looked at after it was drawn (M327, pipeline/atlas/seen.py). One line a picture:
+#   <family>/<id>: {"file": "<digest of the image, as its recipe gives it>", "on": "YYYY-MM-DD", "by": "<who looked>", "saw": "<what was looked for and found>"}
+# `python pipeline/tools/pictures.py seen <id> --by … --saw …` writes the line. A picture drawn or redrawn since the
+# commit before has one, or verify.py and CI fail; the pictures drawn before M327 have none and need none.

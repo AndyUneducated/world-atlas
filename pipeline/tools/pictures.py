@@ -3,6 +3,7 @@
     python pipeline/tools/pictures.py status                      # how many of each family have a recipe, are older than theirs, stale, missing
     python pipeline/tools/pictures.py stale [family]              # the stale ones: family, id, the inputs that changed
     python pipeline/tools/pictures.py accept <id> --because "…"   # a stale picture that is still right: say why
+    python pipeline/tools/pictures.py seen <id> --by "…" --saw "…" # a picture just drawn: who looked at it, and what they saw (M327)
 
 A stale picture is settled in one of two ways: draw it again (`make <id>` of its tool, which writes its recipe anew),
 or, after looking at it and at what changed on the card, accept it: the recipe then holds the inputs as they are now,
@@ -18,7 +19,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "pipeline"))
-from atlas import debt, pictures  # noqa: E402
+import private_ids  # noqa: E402
+from atlas import debt, pictures, seen  # noqa: E402
 from atlas.world import World  # noqa: E402
 
 
@@ -68,6 +70,21 @@ def accept(pid: str, because: str) -> None:
         print(f"strike \"{key}\" off picture_stale in world/registry/debt.yaml and lower its pin in debt-ceiling.yaml")
 
 
+def seen_it(pid: str, by: str, saw: str) -> None:
+    """Record that the picture of this id, as it stands, was looked at beside its card (atlas/seen.py)."""
+    keys = [f"{family}/{pid}" for family in pictures.FAMILIES if pid in pictures.read(family)[0]]
+    if not keys:
+        sys.exit(f"{pid}: no picture of this id has a recipe")
+    if pid in private_ids.listed():  # nothing of a private card is written into a committed file
+        saw = "looked at beside its card (the card is private: nothing of it is written here)"
+    for key in keys:
+        try:
+            seen.record(key, by, saw, datetime.date.today().isoformat())
+        except ValueError as err:
+            sys.exit(str(err))
+        print(f"{key}: recorded as looked at")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -76,8 +93,15 @@ def main() -> None:
     a = sub.add_parser("accept")
     a.add_argument("id")
     a.add_argument("--because", required=True)
+    a = sub.add_parser("seen")
+    a.add_argument("id")
+    a.add_argument("--by", required=True, help="who looked")
+    a.add_argument("--saw", required=True, help="what was looked for and found, in words")
     args = ap.parse_args()
-    if args.cmd == "status":
+    private_ids.filter_output()
+    if args.cmd == "seen":
+        seen_it(args.id, args.by, args.saw)
+    elif args.cmd == "status":
         status()
     elif args.cmd == "stale":
         list_stale(args.family)

@@ -322,6 +322,8 @@ counts against the mix (it prints your counts first), and that nothing but `care
 prints ids and rules, never text. If it says the sources do not load and the file it names is not yours, another
 writer's file is in the middle of an edit: wait a minute and run it again. Do not run build.py, verify.py, npm, or
 any git command that changes state. zsh: never name a shell variable `path`; quote globs.
+BEFORE YOU HAND BACK, run `.venv/bin/python pipeline/tools/people.py bands {STATE_ID} --diff` (under 30 seconds; it writes nothing): every band of the
+state with its count and the room left in people, what your edits moved, and the portraits they made stale. It must end `0 problems`; report its `against HEAD` and `portraits` lines.
 What the rules will refuse, so that you do not find out one round at a time: an entry without `kind`; a field on a
 kind that has none (tier on a business post, step on the first post, line on an idle, rank on a study); keys out of
 order; a post or side before 18; a break that overlaps work; two years uncovered; a `removed` with no post ending
