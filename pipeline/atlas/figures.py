@@ -555,7 +555,6 @@ def record_errors(world, entities: dict) -> list[str]:
 # docs/schema.md.
 
 NUM = r"(?<![\d.,])(?P<n>\d{1,3}(?:,\d{3})+(?:\.\d+)?|\d+(?:\.\d+)?)"
-NEAR = 0.15  # the migration's line between a figure the build corrects and one an author must look at
 # the word before a number that says which way it was rounded: over 240 is 243 rounded down, nearly 30 is 28 rounded up
 ZQ = r"(?P<q>约|近|达|不到|超过)?"
 EQ = r"(?:(?P<q>about|some|roughly|around|a little over|just over|over|more than|nearly|almost|just under|a little under|under|less than|only about|only) )?"
@@ -571,22 +570,13 @@ FORCE_LINK = re.compile(r"\[\[(mil_[0-9a-z]{6})\]\]")
 
 @dataclass(frozen=True)
 class Quote:
-    """One way text quotes a field, and what tells that this field is meant:
-    any    the wording alone: it names the field and the card as its subject. Read from the sources only, so the
-           same on every machine: this is what quote_errors refuses.
-    The other three compare the text with the build's own values, which differ a little between machines, so they
-    are not checks: they are how the conversion of M314 recognised the quotes it rewrote.
-    named  the build's name of the line's longest structure, typed out, with a length beside it
-    near   the wording names the field but not whose: counted when the number is within NEAR of the card's field
-    exact  only the unit says what is quoted: counted when the number is the field's value at the number's own
-           precision (and no other field of the card gives the same number)
+    """One way text quotes a field: the wording alone names the field and the card as its subject. It is read from
+    the sources only, so the same on every machine: this is what quote_errors refuses.
     `first`: only in the first sentence of `notes` (to its first full stop or semicolon), whose subject is the card."""
     field: str
     lang: str
     pattern: re.Pattern
-    mode: str = "any"
     first: bool = False
-    least: float = 0  # an exact quote counts from this value up (small numbers coincide)
 
 
 def han_number(s: str) -> int | None:
@@ -669,8 +659,8 @@ def _names(e: dict, lang: str) -> list[str]:
 
 
 def quotes(e: dict) -> list[Quote]:
-    """The ways a card's text quotes its own fields (only those the card has). The migration rewrote every match as
-    a token; quote_errors refuses new ones of mode `any`."""
+    """The ways a card's text quotes its own fields (only those the card has): the wordings
+    quote_errors refuses."""
     out: list[Quote] = []
     has = lambda path: _value(e, tuple(path.split("."))) is not None  # noqa: E731
     own_zh = "|".join(_names(e, "zh")) or "(?!)"
@@ -680,25 +670,19 @@ def quotes(e: dict) -> list[Quote]:
 
     def subject(field: str, wording: str) -> None:
         """A Chinese wording whose subject is the card: right after its name, or (the subject left out) after a
-        comma in the first sentence; elsewhere after a comma it counts when the number is near the field."""
+        comma in the first sentence."""
         q(field, "zh", rf"(?:{own_zh}){wording}")
         q(field, "zh", rf"{start_zh}{wording}", first=True)
-        q(field, "zh", rf"{start_zh}{wording}", mode="near")
 
-    no_speed = r"(?<!时速)(?<!限速)(?<!小时)(?<!时速 )(?<!限速 )(?<!小时 )(?<!速度 )(?<!速度)"
     stretch = rf"(?:有|长达|流程|全程长|绵延|延伸)(?:约|近|达)?\s?{NUM}\s?公里"  # 从源头到河口有 N 公里
     if e.get("kind") == "route" and e.get("network") not in STREETS:
         if has(LENGTH):
             subject(LENGTH, rf"全长{ZQ}\s?{NUM}\s?公里(?!每)")
-            q(LENGTH, "zh", rf"(?:这条路|这条线|线路|全线)全长{ZQ}\s?{NUM}\s?公里(?!每)", mode="near")
             q(LENGTH, "zh", stretch, first=True)
             runs = rf"(?:runs (?:for )?(?:about |some |roughly )?{NUM} km|is (?:about |some |roughly )?{NUM.replace('<n>', '<n2>')} km long)"
             q(LENGTH, "en", rf"(?:The )?(?:{own_en}) {runs}")
-            q(LENGTH, "en", rf"(?:^|(?<=[.;] )|(?<=\n))(?:It|The (?:road|line|route|railway|expressway|highway|motorway)) {runs}", mode="near")
             # the card's first sentence ending on its length: "… to Sveten Central, about 640 km." / ", about 250 km in roughly an hour"
             q(LENGTH, "en", rf", {EQ}{NUM} km(?=[.;]|$| in (?:about|roughly|around|just|a little|under|over|some)\b)", first=True)
-            q(LENGTH, "zh", rf"{no_speed}{NUM}\s?公里(?!每|/)", mode="exact", least=20)
-            q(LENGTH, "en", rf"{NUM}\s?(?:km|kilometres)\b(?!/h|²)", mode="exact", least=20)
         for kind, s in (e.get("structures") or {}).items():
             path = f"structures.{kind}.km"
             token = r"\{\{structures\." + kind + r"\.names\}\}"
@@ -709,12 +693,6 @@ def quotes(e: dict) -> list[Quote]:
             q(path, "zh", rf"{token}[^。；\n{{}}]{{0,12}}?[，（](?:全长|长)?(?:约|近|达)?\s?{NUM}\s?公里")
             q(path, "en", rf"{token}[^.;{{}}]{{0,60}}?{NUM} km\b(?!/h)")
             q(path, "en", rf"{NUM}[ -]km(?:-long)? (?:long )?{token}")
-            zh_name, en_name = re.escape(s["names"]["zh"]), re.escape(s["names"]["en"])
-            q(path, "zh", rf"{zh_name}[^。；，、\d{{}}]{{0,6}}?(?:长约|全长约|约|长|（约)\s?{NUM}\s?公里", mode="named")
-            q(path, "zh", rf"(?:长)?约\s?{NUM}\s?公里(?:长)?的{zh_name}", mode="named")
-            q(path, "en", rf"{en_name},? (?:is |runs |of |at )?(?:about |some )?{NUM} km\b(?!/h)", mode="named")
-            q(path, "en", rf"{NUM}[ -]km(?:-long)? {en_name}", mode="named")
-            q(path, "en", rf"{en_name}[^.;{{}}]{{0,60}}?{NUM} km\b(?!/h)", mode="exact")
             # a structure said to be the line's longest of its kind, whatever name it is given
             zh_noun, en_noun = STRUCTURE_WORDS[kind]
             q(path, "zh", rf"(?:{zh_noun})(?:长约|全长约|长)\s?{NUM}\s?公里，是(?:全线|线路|沿线|这条路上|这条线上)最长的")
@@ -733,13 +711,9 @@ def quotes(e: dict) -> list[Quote]:
         if area:
             f = "stats.area_km2_mapped"
             subject(f, rf"(?:总)?面积{ZQ}\s?{km2_zh}")
-            q(f, "zh", km2_zh, mode="exact", least=10)
-            q(f, "en", km2_en, mode="exact", least=10)
         if basin:
             f = "stats.drainage_km2"
             subject(f, rf"流域(?:面积)?{ZQ}\s?{km2_zh}")
-            q(f, "zh", km2_zh, mode="exact", least=10)
-            q(f, "en", km2_en, mode="exact", least=10)
         if area != basin:  # the one area the card has: any square kilometres in its first sentence are it
             f = "stats.area_km2_mapped" if area else "stats.drainage_km2"
             q(f, "zh", rf"{ZQ}\s?{km2_zh}", first=True)
@@ -750,26 +724,16 @@ def quotes(e: dict) -> list[Quote]:
             q("stats.length_km", "zh", rf"公里（{NUM}\s?公里）", first=True)
             q("stats.length_km", "en", rf"{EQ}{NUM} km long\b", first=True)
             q("stats.length_km", "en", rf"km long \({NUM} km\)", first=True)
-            q("stats.length_km", "zh", rf"{NUM}\s?公里", mode="exact", least=20)
-            q("stats.length_km", "en", rf"{NUM}\s?(?:km|kilometres)\b(?!/h|²)", mode="exact", least=20)
         if has("stats.width_km"):
             subject("stats.width_km", rf"宽{ZQ}\s?{NUM}\s?公里")
             q("stats.width_km", "en", rf"{EQ}{NUM} km wide\b", first=True)
         if has("stats.elevation_m"):
             subject("stats.elevation_m", rf"海拔{ZQ}\s?{NUM}\s?米")
             q("stats.elevation_m", "en", rf", {EQ}{NUM}{metres}(?: high)?(?=[,;.]| and| with| in)", first=True)
-        if has("stats.prominence_m"):
-            q("stats.prominence_m", "zh", rf"相对高度{ZQ}\s?{NUM}\s?米", mode="near")
         if has("stats.elev_max_m"):
-            q("stats.elev_max_m", "zh", rf"最高处(?:海拔)?(?:约|只有|仅)?\s?{NUM}\s?米", mode="near")
             q("stats.elev_max_m", "en", rf"rising to {EQ}{NUM}{metres}", first=True)
         if has("stats.elev_mean_m"):
-            q("stats.elev_mean_m", "zh", rf"平均海拔{ZQ}\s?{NUM}\s?米", mode="near")
             q("stats.elev_mean_m", "en", rf"(?:an average height of|averaging|an average of) {EQ}{NUM}{metres}", first=True)
-        for f in ("stats.elevation_m", "stats.prominence_m", "stats.elev_max_m", "stats.elev_mean_m"):
-            if has(f):
-                q(f, "zh", rf"{NUM}\s?米(?![²³])", mode="exact", least=50)
-                q(f, "en", rf"{NUM}{metres}", mode="exact", least=50)
     return out
 
 
@@ -784,9 +748,9 @@ def unit_of(figure: str) -> str:
     return "kmh" if last.endswith("_kmh") else "km2" if "km2" in last else "km" if last.endswith("km") else "m"
 
 
-def found(e: dict, src: dict, modes: tuple[str, ...] = ("any",)) -> list[tuple[str, str, re.Match, Quote]]:
+def found(e: dict, src: dict) -> list[tuple[str, str, re.Match, Quote]]:
     """Every plain figure in a card's source text (notes, background, wonder) that quotes one of its fields, by the
-    card's quotes() of the given modes: (text key, lang, match, quote). And in a `wonder`, a plain number in the unit
+    card's quotes(): (text key, lang, match, quote). And in a `wonder`, a plain number in the unit
     of a record the card declares quotes that record's figure (the record its clause names, else the nearest before)."""
     out, taken = [], set()
 
@@ -813,31 +777,20 @@ def found(e: dict, src: dict, modes: tuple[str, ...] = ("any",)) -> list[tuple[s
                     here = of(w[lang][a:min(c for c in cut if c > m.start())])
                     fig = here[0] if len(here) == 1 else next(iter(reversed(of(w[lang][:m.start()]))), next(f for f in figures if unit_of(f) == unit))
                     add("wonder", lang, m, Quote(fig, lang, pattern))
-    for mode in (m for m in ("any", "named", "near", "exact") if m in modes):
-        for key, t in body.items():
-            for quote in table:
-                if quote.mode != mode or (quote.first and key != "notes"):
-                    continue
-                text = t[quote.lang]
-                end = len(text)
-                if quote.first:  # the first sentence
-                    stop = re.search(r"[。；]" if quote.lang == "zh" else r"[.;](?: |\n|$)", text)
-                    end = stop.end() if stop else end
-                for m in quote.pattern.finditer(text, 0, end):
-                    g = m.groupdict()
-                    if g.get("n") is None and g.get("n2") is not None:
-                        m = _Renamed(m)
-                    v = _value(e, tuple(quote.field.split(".")))
-                    if mode == "near" and abs(read_number(m) - v) > NEAR * abs(v):
-                        continue
-                    if mode == "exact":
-                        if read_number(m) < quote.least or reproduce(v, m) is None:
-                            continue
-                        same = {x.field for x in table if x.mode == "exact" and x.lang == quote.lang and x.pattern.pattern == quote.pattern.pattern
-                                and reproduce(_value(e, tuple(x.field.split("."))), m) is not None}
-                        if len(same) > 1:
-                            continue
-                    add(key, quote.lang, m, quote)
+    for key, t in body.items():
+        for quote in table:
+            if quote.first and key != "notes":
+                continue
+            text = t[quote.lang]
+            end = len(text)
+            if quote.first:  # the first sentence
+                stop = re.search(r"[。；]" if quote.lang == "zh" else r"[.;](?: |\n|$)", text)
+                end = stop.end() if stop else end
+            for m in quote.pattern.finditer(text, 0, end):
+                g = m.groupdict()
+                if g.get("n") is None and g.get("n2") is not None:
+                    m = _Renamed(m)
+                add(key, quote.lang, m, quote)
     return out
 
 
@@ -941,7 +894,7 @@ class _Shifted:
 def quote_errors(world, entities: dict) -> list[str]:
     """A card's text does not type a figure the build has. Detected:
     - in the sources alone, on a line, a natural feature, a city or a place: the wordings of quotes() that name a
-      field of the card with the card as their subject (mode `any`: 全长约 N 公里 after the card's name or in the first
+      field of the card with the card as their subject (全长约 N 公里 after the card's name or in the first
       sentence; any square kilometres in the first sentence of a feature that has one area; "…, about N km." closing
       a line's first sentence; a plain length beside {{structures.<kind>.names}} in any wording; N 座跨河桥; …), and in
       a `wonder` a plain number in the unit of a record the card declares;

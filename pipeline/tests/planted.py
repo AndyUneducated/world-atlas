@@ -368,6 +368,19 @@ case("the names as they stand", "pass", agree.name_errors(W))
 case("a town's name spelled another way in the en text of a card whose zh text names it (Nizhdor for Nizhdol)", "refused", mine(agree.name_errors(with_card(NAMED, respell("Nizhdor")))), "Nizhdol")
 case("the same name as a possessive, and the English naming the town by no name at all", "pass",
      mine(agree.name_errors(with_card(NAMED, respell("Nizhdol's")))) + mine(agree.name_errors(with_card(NAMED, respell("the town")))))
+# M329: a hyphen for a space of the name, and a space for its hyphen
+MINE, mine_of = "per_yhkcbg", lambda found: [m for m in found if m.startswith(MINE)]  # its text names Makara Fish Market (bld_q9z3vx) in both languages
+def market(to): return mine_of(agree.name_errors(with_card(MINE, lambda c: every_text(c, lambda k, v: v.replace("Makara fish market", to) if k == "en" else v))))
+ok("the planted hyphen has its text to stand in", any("Makara fish market" in v for _, _, v in agree.pairs(BY[MINE])))
+case("a card's name with a hyphen where the card has a space (Makara Fish-Market for Makara Fish Market)", "refused", market("Makara Fish-Market"), 'write "Makara Fish Market"')
+case("the same, the right name standing beside it", "refused", market("Makara Fish Market, or Makara fish-market,"), "a hyphen stands for a space")
+case("the same words all in lower case (the makara fish-market: a description), and the name in another case with its space", "pass", market("makara fish-market") + market("MAKARA Fish market"))
+GUARDS = next(f for f in W.forces if f["id"] == "mil_5fxtfe")  # a name whose hyphen is its own: One-Heart Red Guards
+def guards(en):
+    w = copy.copy(W); c = copy.deepcopy(BY[MINE]); c["career"][0].update(zh=f"参加{GUARDS['names']['zh']}", en=en); w.person_cards = [c if p["id"] == MINE else p for p in W.person_cards]
+    return mine_of(agree.name_errors(w))
+case("a name that keeps its hyphen, written with a space (One Heart Red Guards)", "refused", guards("Joined the One Heart Red Guards"), 'write "One-Heart Red Guards"')
+case("the same name as its card has it", "pass", guards("Joined the One-Heart Red Guards"))
 WAR_AT, LINK = "mil_kn8tf3", "[[cfl_2tdq69]]"  # a force's notes give the year of a conflict of 2041
 WAR = LINK + " of 2041"
 def war_text(to):

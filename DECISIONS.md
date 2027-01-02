@@ -1014,3 +1014,12 @@
 - **工作方式成了工具和成文的规则**（M328）：`npm run ship`（关口 → 提交 → 推送 → 等 CI → 核对线上；新文件要点名才加）；子助手交回的是记录（JSON Lines），`pipeline/tools/screen.py` 先筛出重复的情节、受勋当年的处分、分不清的战争、会移动带的提议、不存在或不给看的 id；`world/registry/noticed.yaml` 登记「看到了没改」的事，一行只有在同一次提交的本文件里点了它的名才能离开；`world/registry/plots-used.yaml` 从空开始，不补造以前的；`docs/working-state.md` 写明协调者靠一个状态文件工作、要用户定的事在计划时就问且各带默认做法；`docs/review.md` 第九节是每种改动的「做完」定义。界面的截图仍是手工一步（脚本化要加浏览器依赖，没有加）。
 - `look-sh-refuses-by-name`（登记表里的一行）已了结：`scripts/look.sh` 现在拒绝 world/ 之外的任何路径和带 `..` 的路径，部队文件只能单独一次调用、放在最后（那次调用不带排除项，所以旁边不许有目录）。三处都是助手读代码时发现的，都只是收紧。自定决定，待审，2027-01-01。
 - 登记表里还开着的三行：`unit-names-hyphen-or-space`（用户定）、`readme-cross-territory-road-number-forms`、`unused-in-scope-and-quote-modes`，都记到 M329。
+
+## M329：名称里的连字符（2027-01-02）
+
+- **用户定（2027-01-02）**：英文名称里常见的复合词用空格（Combined Arms、Rare Earth）；卡片名本身带连字符的专有名称（One-Heart）保留，正文跟卡片名走。用户同时认可了 2027-01-01 待审的五件事：两处政党派系说明里的中文人名、Kalmiran、两处地名、恢复旗帜图案目录、收紧搜索脚本。界面截图的自动化暂时不做。
+- 做法：在卡片名里两种写法都有的八个复合词（Combined Arms、Air Defence、Cold Weather、Rare Earth、Deep Water、Early Warning、Open Pit、Red Banner）一律改成空格，764 处；One-Heart Red Guards、One-Heart Unity 的正文改回带连字符。另有十三个只在部队名、职务或正文里两种写法都有的复合词（Mutual Aid、Fast Boat、Mine Clearance、Deep Sea 等，各 1 到 6 处）也改成了空格：这是助手对「常见复合词」的理解，协调者认可。自定决定，待审，2027-01-02。
+- 没有改的，留给以后：军衔和职务里两种写法并存的（Lieutenant-Colonel、Secretary-General 等，各国有各国的写法）；First-Class 这类等级；单独的 "One Heart"（报纸、专列、口号）；一直带连字符、没有第二种写法的（High-Speed 等）。
+- 名称检查收紧：正文的英文点到一张卡时，不得用连字符换空格或空格换连字符的写法（拦构建；现有 0 条，名单里的人 0 条）。它不比较两张卡的名字，所以新加一张 "35th Combined-Arms Brigade" 仍然会过。
+- 九个地点卡改了名，地点名是地图的输入，所以三个地区重建，Linux 记录重新采集。没有图片过期。
+- 登记表了结三行：`unit-names-hyphen-or-space`（本次）；`readme-cross-territory-road-number-forms`（README 第 58 行写错了，现在是 CHN-G1…）；`unused-in-scope-and-quote-modes`（搜过没有人用，删了；新旧引文识别在 15,321 张卡上结果相同）。

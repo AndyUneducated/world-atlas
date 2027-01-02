@@ -96,10 +96,6 @@ def roles(entities: dict) -> dict[str, list[dict]]:
     return out
 
 
-def in_scope(person_roles: list[dict]) -> bool:
-    return any(r["role"] for r in person_roles)
-
-
 NOW = RULES["now"]  # the world's present year (DECISIONS, 2026-12-16)
 DATE = r"\d{4}(?:\.(?:0[1-9]|1[0-2]))?"
 WHEN = re.compile(rf"^({DATE})(?:–({DATE}|今))?$")

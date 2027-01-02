@@ -3,7 +3,7 @@
 Three faults that readers found by eye in M322, each of which now stops a build:
 
     name_errors(world)      one thing, one name: a text whose Chinese names a card by its name, and whose English
-                            names it by that name with one word changed or misspelled
+                            names it by that name with one word changed or misspelled, or hyphened another way
     year_errors(world)      a year written beside a conflict's link is one of that conflict's years
     leader_errors(world)    what a party's card says of its leader's years is what the leader's own card says
 
@@ -87,6 +87,12 @@ def where(known: dict, rid: str, at: str) -> str:
 #     Nizhdol): a finding. A name of one or two words only where the changed word is nearly the same word (NEAR: a
 #     misspelling, a second transliteration), since a two-word name with its class word changed is as often another
 #     thing (the Ostava River, the Ostava Valley); a name of three words or more for any word;
+#   - if it has a form of the card but for a hyphen where the name has a space, or a space where it has a hyphen
+#     ("Firana Rare-Earth Mine" for Firana Rare Earth Mine, "One Heart Red Guards" for One-Heart Red Guards): a
+#     finding, wherever it stands in the text and whether or not the name is also written rightly beside it (M329:
+#     a common compound takes the space in names, a proper name keeps the hyphen its card gives it). Words all in
+#     lower case are a description and not the name ("the search-and-rescue squadron"), and so is a first word
+#     whose only capital is the sentence's;
 #   - anything else (the English does not name it, names it by a pronoun, a description or a shorter form): nothing.
 # What passes by rule, and is no finding:
 #   - an inflection of a word (Tsimarovo, Tsimarovans; Army, Armies; Refugee, Refugees');
@@ -100,12 +106,13 @@ def where(known: dict, rid: str, at: str) -> str:
 #     another, longer name; two numbers (the 26th Group Army is not the 80th).
 # What it does not see: a thing with no card (a people, a trade union no card is written for: those would need a
 # glossary); a name changed by more than one word, or translated a second way in a name of one or two words
-# (Stargaze Observatory, Wangxing Observatory); a class word moved (Isoka Massif, Mount Isoka); a hyphen for a space
-# (Rare-Earth Mine, Rare Earth Mine); and the Chinese side (Chinese has no spaces: "one word changed" cannot be told
-# there).
+# (Stargaze Observatory, Wangxing Observatory); a class word moved (Isoka Massif, Mount Isoka); one compound spelled
+# with a hyphen in one card's name and with a space in another's (each text is held to the card it names, not the
+# cards to each other); and the Chinese side (Chinese has no spaces: "one word changed" cannot be told there).
 
 CONNECT = frozenset({"of", "the", "and", "for", "de", "in", "on", "at", "to", "la", "du", "des", "van", "von", "al", "el", "a", "an"})
 WORD = re.compile(r"[A-Za-z0-9][A-Za-z0-9'’]*")
+JOIN = re.compile(r"[\s\-\u2010\u2011]+")           # what stands between two words of a name: a space or a hyphen
 LOWER = re.compile(r"(?<![A-Za-z'’\-])[a-z]{3,}(?![A-Za-z'’\-])")
 BREAK = re.compile(r"[^A-Za-z0-9'’,\- \u2010-\u2015]")   # what ends a run of words that may be one name
 ENDINGS = frozenset({"", "s", "es", "n", "an", "ans", "ian", "ians", "ese", "i", "is", "ic", "ish", "ite", "ites", "ies", "ns"})
@@ -284,11 +291,35 @@ class Names:
     def _near_single(self, word: str):
         return [s for s in self.single if s[:3] == word[:3]] if len(word) >= 4 else []
 
+    def joined_otherwise(self, en_forms: list[str], plain: str) -> tuple[str, str, str, str] | None:
+        """A form of the card written with a hyphen for a space or a space for a hyphen, as misnamed() returns it."""
+        low = _low(plain)
+        flat = JOIN.sub(" ", low)
+        right = {JOIN.sub(lambda m: m.group() if m.group().strip() else " ", _low(e)) for e in en_forms}
+        for e in en_forms:
+            parts = JOIN.split(_low(e))
+            if len(parts) < 2 or " ".join(parts) not in flat:
+                continue
+            for m in re.finditer(r"(?<![a-z0-9\-])" + r"[\s\-\u2010\u2011]+".join(map(re.escape, parts)) + r"(?![a-z0-9])", low):
+                seen = plain[m.start():m.end()]
+                if re.sub(r"\s+", " ", m.group()) in right:
+                    continue
+                written = JOIN.split(seen)
+                opens = not plain[:m.start()].strip() or plain[:m.start()].rstrip()[-1] in ".;:!?"
+                if not any(_proper(w) and not (n == 0 and opens and _low(w) in self.ordinary) for n, w in enumerate(written) if w):
+                    continue  # a description in lower case
+                gaps = JOIN.findall(e)
+                mended = written[0] + "".join(g + w for g, w in zip(gaps, written[1:]))
+                return "a hyphen stands for a space of the name, or a space for its hyphen", e, seen, mended
+        return None
+
     def misnamed(self, zh_form: str, plain: str, text_runs: list, rid: str, at: str, bare_zh: str) -> tuple[str, str, str, str] | None:
         """(which fault, the card's form, the words the English has, those words mended) where the English names the
         card of this Chinese form by one of its forms with one word changed; None where it does not."""
         d = self.by_zh[zh_form]
         en_forms = sorted(d["en"])
+        if joined := self.joined_otherwise(en_forms, plain):
+            return joined
         form_words = [words(e) for e in en_forms]
         low = _low(plain)
         if any(_low(e) in low for e in en_forms):

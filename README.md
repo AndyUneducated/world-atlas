@@ -55,7 +55,7 @@ figures on the route cards are computed over the whole map.
 | `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, insignia traditions (`insignia.yaml`), how forces are numbered (`numbering.yaml`), the file stem of each state (`files.yaml`), the known debt the checks let stand (`debt.yaml`: every list is empty since M322; the two classes still open, pictures drawn before recipes were kept and careers not fully typed, are only counted, in `debt-ceiling.yaml`), how many general officers a state may have and how high its ranks may stand, by regime and strength (`rank-bands.yaml`, M324), and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
 | `world/divisions/` | Administrative divisions: territory, cities, districts |
 | `world/features/` | Natural features: mountain ranges, rivers, lakes, coastal landforms (bays, fjords, capes, straits, islands, river mouths), peaks, passes and glaciers |
-| `world/transport/` | Numbered routes (expressways, highways, cross-territory `G-XTR-…`), intercity railways and engineering standards |
+| `world/transport/` | Numbered routes (expressways, highways, cross-territory `CHN-G1…`), intercity railways and engineering standards |
 | `world/places/` | Landmarks, buildings and transport facilities (airports, ports, harbours, spaceports) |
 | `world/generator/` | Layout parameters: coastline, terrain, city anchors, seeds |
 | `world/names/` | Stems and suffixes for generated street names (`streets.yaml`), the name pools people are named from (`pools/`) and each state's name profile (`profiles.yaml`) |
