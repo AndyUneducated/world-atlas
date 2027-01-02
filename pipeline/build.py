@@ -6,6 +6,10 @@
     python pipeline/build.py --lint           # the cards as a dry run on the last map: every problem a build would stop on, nothing written
     python pipeline/build.py --check          # the checks of the sources alone
 
+Exit status: 0 only for a build that stopped on nothing and has no warning. A build with warnings writes its data and
+exits 3 (M326: it used to log them and say "done"; verify.py fails on them as before). A line of output that names a
+person whose card is private is left out and counted (pipeline/tools/private_ids.py).
+
 One pipeline (atlas/pipeline.py): the map stage (atlas/mapstage.py: regions in parallel, one process each, their log
 lines carrying the region name; merge; what follows from the map) leaves an intermediate in .cache/map; the cards
 stage (atlas/cardstage.py) runs from it and the write stage writes public/data. Every command is these same steps and
@@ -19,11 +23,16 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 
-from atlas import cardstage, checks, common, mapstage, pipeline  # noqa: E402, F401  (checks registers the table)
+import private_ids  # noqa: E402
+from atlas import buildinfo, cardstage, checks, common, mapstage, pipeline  # noqa: E402, F401  (checks registers the table)
 from atlas.common import log  # noqa: E402
 from atlas.pipeline import Have  # noqa: E402
 from atlas.world import World  # noqa: E402
+
+
+WARNED = 3  # the exit status of a build that wrote its data and has warnings (scripts/linux.sh still takes its record: the map is made)
 
 
 def lint(world: World) -> None:
@@ -68,6 +77,7 @@ def main():
     ap.add_argument("--jobs", type=int, default=min(os.cpu_count() or 4, 8),
                     help="regions built at once, one process each (default: one per core, at most 8)")
     args = ap.parse_args()
+    private_ids.filter_output()
     world = World()
     names = {s["_region"] for s in world.generators}
     errors = pipeline.problems(Have(frozenset({"sources"}), world=world), holds=("build",))
@@ -90,6 +100,9 @@ def main():
             sys.exit("--text: the map is out of date (" + "; ".join(mapstage.stale_because(world)) + "): run a full build "
                      "(python pipeline/build.py; regions that did not change come from .cache)")
     elif stored is None:
+        # why the map is made again, said once (M326: a gate that re-merged an unchanged map every run could not say why)
+        why = ["--fresh was given"] if args.fresh else [f"--only {' '.join(args.only)} was given"] if args.only else mapstage.stale_because(world)
+        log(f"map: made again, because {'; '.join(why[:6])}" + (f" … and {len(why) - 6} more" if len(why) > 6 else ""))
         stored, made = mapstage.make(world, args.jobs, args.fresh, args.only), True
     else:
         log("map: cached (nothing it is made of has changed)")
@@ -104,11 +117,15 @@ def main():
         if made:
             log("the map is made and kept; public/data has no cards until this is mended: then python pipeline/build.py --text")
         raise
+    buildinfo.write()  # public/data/build.json: the commit and the hash of every file just written (scripts/live-check.py)
     warnings = stored["warnings"] + [{"region": "", "message": m} for m in common.WARNINGS]
     if warnings:
-        log(f"{len(warnings)} build warnings (verify.py fails until they are fixed):")
+        log(f"{len(warnings)} build warnings:")
         for w in warnings:
             log(f"  {w['region'] or 'build'}: {w['message']}")
+        # the data is written (a tool may need it to mend the fault), and the build has not passed: no warning may stay
+        print(f"build failed: {len(warnings)} warnings (listed above); public/data is written, and verify.py fails on them too", file=sys.stderr)
+        sys.exit(WARNED)
     log("done")
 
 

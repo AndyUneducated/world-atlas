@@ -174,7 +174,7 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 - **没有默认值**：代码读一项特性时不给「没写就当作……」的值。`military_power`、`double_surname`、`pomp`、`cult`、`langs`、有部队的国家的 `nation.regime`、每支没有上级的部队的 `regular` 都必须写明；只有「许可」是不写就等于没有（`real_models`、`place_flags`），「偏离常规才写」的是档案里的层和比例（`layers`、`clans`、`diaspora`、`village_share` 等，不写就是这个国家没有这种人名）。
 - **缺了怎样报错**：`pipeline/atlas/traits.py` 的 `errors`（`build.py --check`）逐个国家、逐项核对，报错写明国家的编号和名称、缺哪一项、写在哪个文件；`card_errors`（构建和 `verify.py`，登记在 `facts.checks()`）查建好的名片：每条有名片的公路是它所在国家的体系命名的一级，车站的 `serves` 和所停线路一致，每个地图上的国家级单位都在一个地区里，`world/quotes.json`（载入时显示的句子）里的每个编号都是名片、抄的名字和名片一致。
 - **代码里不点名**：`pipeline/atlas/codecheck.py`（`build.py --check`、`verify.py`）。
-  - 查哪里：`pipeline/`、`src/`、`scripts/` 下的 `.py`、`.ts`、`.tsx`、`.mjs`、`.json`，加 `vite.config.ts`、`index.html`；每个文件里的字符串、正则字面量、标识符、数字（注释和文档字符串不查），并排或用 `+` 拼起来的字符串合起来再查一遍；文件名也查。不查 `pipeline/tools/migrations/`、生成的 `src/lib/schema/` 和登记表自己。
+  - 查哪里：`pipeline/`、`src/`、`scripts/` 下的 `.py`、`.ts`、`.tsx`、`.mjs`、`.json`，加 `vite.config.ts`、`index.html`；每个文件里的字符串、正则字面量、标识符、数字（注释和文档字符串不查），并排或用 `+` 拼起来的字符串合起来再查一遍；文件名也查。不查生成的 `src/lib/schema/` 和登记表自己。
   - 查什么（都从数据里取，新地区的名字加进来当天就在查）：名片编号和拆开写的编号标记（`country` 旁边有 `split`、`startswith`）；每个国家、一级单位、阵营、政党国际、地区土地的**每一种语言**的名称和简称，不分大小写；中文名去掉通用词尾后的词干（拉诺瓦岛 → 拉诺瓦）；名称里不是普通词的每个词（People's Republic of China 的 China）和它的变形（Chinese）；能认出一个国家的代码（ISO 3166-1、三字母代码、数字代码、陆块码、地区的键）。哪些是普通词、哪些是通用词尾，写在 `schema/card.json` 的 `generic_name_words`。数据里没有「某国人」这样的称呼，用变形代替。
   - 枚举值不豁免：旗的图样以国家命名（`china`），代码里拿它来比较就是在认国家。
   - 例外只有登记过的 `scripts/state-names.json`：每条写文件、名字、理由，以及**它所在的那一行原文**（`line`）或**在这个文件里出现的次数**（`count`），不能登记整个文件。同一个文件里再多用一次就不过；登记了而对不上的也不过。现有 81 条：各国国旗、领地旗、车牌徽记的画（表的键和画它的函数，62 条按次数）、语言和货币的写法（`zh-CN`、`US$`）、现实地名和族裔词的拒绝名单、旧代码的拒绝名单、标准的名称 ISO。
@@ -192,7 +192,7 @@ records: [{record: longest_bridge, scope: world}, {record: longest_tunnel, scope
 
 检查看不见的，都是有意写明的限度：专名本身是否对应（「拉诺瓦」和 Ranova 不比较；被当作土地名字的简称也不再拆开核对）；表里没有登记的词；第三种文字的名字；阵营和政党国际的全称（它们用的是另一类词，只查简称）；企业、组织、政党的简称（商号或另一类缩写，不查）；中文简称只查字序，用全称里的字拼出的不好的缩写查不出（「转轮王国」按这条是通过的）；词干不足四个字母的词形变化认不出（Peru / Peruvian），遇到时把简称写成全称里的原词。
 
-改国名用迁移脚本整体替换（`pipeline/tools/migrations/m323_names.py` 是样子）：全称只写在国家记录的 `names` 和本国概况的第一句，别处用简称或通行的中间称呼。
+改国名用一次性脚本整体替换，用完就删：全称只写在国家记录的 `names` 和本国概况的第一句，别处用简称或通行的中间称呼。
 
 ## 加一个字段
 

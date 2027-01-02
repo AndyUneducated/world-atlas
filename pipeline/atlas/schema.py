@@ -103,11 +103,6 @@ def names(enum: str) -> dict[str, dict]:
     return load()["enums"][enum]["values"]
 
 
-def type_values(kind_name: str) -> tuple[str, ...]:
-    """The types a card of this kind may be."""
-    return values(kind(kind_name)["type"]["enum"])
-
-
 def inputs(kind_name: str) -> dict[str, str]:
     """What a source record of this kind may write that is no field of the card: what the build takes in (`inputs`
     in its definition), each with what it is."""
@@ -243,16 +238,6 @@ def resolve(node: dict) -> dict:
 def card_fields(kind_name: str) -> dict[str, tuple[dict, bool]]:
     """A kind's fields: name → (type, required)."""
     return {k.rstrip("?"): (parse(v), not k.endswith("?")) for k, v in kind(kind_name)["fields"].items()}
-
-
-def sealed_fields() -> dict[str, str]:
-    """The fields that have a reader on the site (M312), with the readers: left out of the type a component sees."""
-    out: dict[str, str] = {}
-    for k in kinds():
-        for name, (node, _) in card_fields(k).items():
-            if "sealed" in node:
-                out[name] = node["sealed"]
-    return out
 
 
 # ---- checking a value ------------------------------------------------------------------------------------------------

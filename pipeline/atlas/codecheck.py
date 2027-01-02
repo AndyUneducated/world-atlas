@@ -7,9 +7,8 @@ means, and this check fails the build when it does.
 What is read: every file of pipeline/, src/ and scripts/ that is code or is read by code (.py, .ts, .tsx, .mjs, .json),
 vite.config.ts and index.html; in each, every string, regular-expression literal, identifier and number (comments and
 docstrings are prose, and may name what they explain), strings that stand side by side or are joined with + read as
-one; and the names of the files themselves. Left out: pipeline/tools/migrations/ (the one-off conversions, kept with
-their old rules), src/lib/schema/ (written by scripts/gen-schema.mjs from the definition) and the register of
-exceptions itself.
+one; and the names of the files themselves. Left out: src/lib/schema/ (written by scripts/gen-schema.mjs from the
+definition) and the register of exceptions itself.
 
 What may not stand there, all of it taken from the data, so that a new region's names are held the day it is added:
 
@@ -41,7 +40,7 @@ EXCEPTIONS = ROOT / "scripts" / "state-names.json"
 TREES = ("pipeline", "src", "scripts")
 SUFFIXES = (".py", ".ts", ".tsx", ".mjs", ".json")
 ALSO = ("vite.config.ts", "index.html")
-SKIPPED = ("pipeline/tools/migrations/", "src/lib/schema/", "scripts/state-names.json")
+SKIPPED = ("src/lib/schema/", "scripts/state-names.json")
 CJK = re.compile(r"[\u3400-\u9fff]")
 WORD = re.compile(r"[A-Za-z][a-z]+|[A-Z]+(?![a-z])")
 LATIN_WORD = namewords.LATIN_WORD

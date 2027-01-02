@@ -21,7 +21,7 @@
 - 修一个问题之前先问：它是哪一类问题，同类的还有多少处，根因在哪一层。修在根因上，并让同类问题以后在构建里就报错。
 - 每删掉一个兜底，同时加一条检查，保证那个位置的数据以后不会缺。
 - 不新增任何关掉、放宽或跳过的检查；确实要分阶段的，写明到哪一步恢复，并在那一步恢复。
-- 改数据结构用脚本整体转换，转换前后逐项对比，不手改；转换脚本留在 `pipeline/tools/migrations/`。
+- 改数据结构用脚本整体转换，转换前后逐项对比，不手改；转换脚本是一次性的：跑过、审查过就删（见「迁移脚本用完就删」）。
 - 检查不照抄网站某一处的读法；检查的是数据是否满足读取层的约定。
 - 发现自己正要写「如果为空就……」「如果是某某国就……」「先这样，以后再……」时，停下来，回到上面七条。
 
@@ -60,13 +60,13 @@
 - **必填的标准是「没有它这张名片就是错的」**（构建一定算出，或地图集的规矩要求每张都有），不是「现在每张都有」；写在 `docs/schema.md`。
 - 取回数据的上限由用户在 2026-12-30 放宽（单个文件 150 MB、合计 240 MB，`verify.py`）：质量优先，不为了体积删字段、缩短文字或降低精度。此前为体积省掉的三样已恢复：名片上荣誉记录的文字、街道名片的 `source` 和 `status`、`streets-named` 图层的属性。
 - 地区的缓存键包含 `schema/`（`atlas/cache.py` 和 CI 的缓存键）：改枚举或定义会让地区重建。
-- **一个概念一种写法**，旧写法由迁移脚本（`pipeline/tools/migrations/m313_*.py`）整体转换，转换后 `--check` 拒绝旧写法：`hq`（地点）/ `hq_in`（行政区）、政党的 `state`、`capital` / `capital_name`、`at` 只指名片、`at_km`、`align`、`leader_nation`。
+- **一个概念一种写法**，旧写法已整体转换，`--check` 拒绝旧写法：`hq`（地点）/ `hq_in`（行政区）、政党的 `state`、`capital` / `capital_name`、`at` 只指名片、`at_km`、`align`、`leader_nation`。
 - **可有可无和必填分清**：字段要么必填（缺了构建不过），要么可选（没有就不显示那一栏）。网站不为「可能缺」写默认值；旗帜的图样、构图、纹章、路牌符号的名字也是枚举，画和名单对不上编译不过或 `test:site` 不过，`FlagArt` 不再画素色布。
 - **新增内容的三样保证**：检查是 `--check` / `--lint` / 构建 / `verify.py` / `check:schema` / `test:site`；入口是 `schema/` 加 `npm run gen`；规则在 `docs/schema.md`。
 
 ## 事实写成字段（M314，第 5 条的落实）
 
-名字和正文不当数据读。原来从文字里猜的五样改成字段，各有迁移脚本（`pipeline/tools/migrations/m314_*.py`，旧的正则只留在脚本里，已转换的数据上是空操作）、定义（`schema/`）、检查和文档。
+名字和正文不当数据读。原来从文字里猜的五样改成字段，各有定义（`schema/`）、检查和文档。
 
 - **检查集中登记**：M314 起事实类的检查写在一张表里、两种构建和 `verify.py` 同跑；M316 起全部检查（源文件的、名片的、成品的）都在同一张表 `pipeline/atlas/checks.py`（见「一条流水线」），有一条不过构建就停。新的事实成为字段时，检查写在它自己的模块里，在这张表里加一行。
 - **已知欠账只有一种留法**：`world/registry/debt.yaml`（`pipeline/atlas/debt.py`）。新检查查出、而只有作者能定的内容矛盾，逐条写在所属检查的名下，文件写明开列日期和负责清空的阶段（M314–M316 开列的内容矛盾由 M317 全部清空；现在名单上只有待重画的图，期限 M322）。名单之外的照常报错；名单上的案例不再出错也报错，必须划掉。不用阈值、开关或按编号跳过。名单本身也受约束：类别必须是 `debt.py` 里登记的（写一个没人认的类别名不起作用，构建报错）；**只能减少**，每一类有多少条钉在 `world/registry/debt-ceiling.yaml`，名单比它长报错、比它短要把数字改小，数字比上一次提交大、或清空过的一类又回来，`--lint`、`verify.py` 和 CI 不过（「欠账只减不增」这条比的是上一次提交：本机是工作区对 HEAD，CI 是这次推送或拉取请求所基于的提交）。新的一类只能和登记它的 `debt.py` 同一次提交进来，这是数字能变大的唯一入口；还有案例的一类不能从 `debt.py` 里消失（不能改个名字连同案例搬过去）；只计数的一类（`COUNTED`）按案例本身比，不许出现上一次提交没有的案例（M316 复审）；`due` 必须是 `ROADMAP.md` 里还没打钩的阶段（阶段打了钩而名单还有内容，构建报错）；每一类的建议改法写在 `docs/debt/`。
@@ -90,7 +90,6 @@
 - **语言的叫法和取名法是数据**：`world/names/languages.yaml` 每种语言一行，每一项都要写（没有就写 `null`）。真正属于语言的规则（街名的词序、双姓、按音节音译）是按规则名登记的函数，由语言那一行点名，代码里不出现语言代码。
 - **不留默认值、不留开关**：读一项特性时不写「没写就当作……」；不许用记录上的一个键关掉一条检查（`describes_flag` 那样的写法已删，检查改为从句子和数据认出是哪面旗）。
 - **文字键只属于源文件**（`TEXT_KEYS`）：构建的任何一步往没写这个键的名片上写它，就报错（`text_key_errors`）。M316 起 `--text` 和完整构建是同一条流水线，名片阶段每次都从地图阶段的成品重新开始，不再有「刷新时删掉了只有完整构建才写得出的键」这类问题，原来防它的 `removed_key_errors` 和几张手写键名单已删除。两者按定义里字段的顺序写名片，结果逐字节相同（`verify.py` 再跑一遍核对）。
-- 迁移脚本 `pipeline/tools/migrations/m315_*.py`（旧名单和旧正则只留在这里；`m315_words.py` 改掉数据里借用国名的三个词）。
 
 ## 一条流水线（M316）
 
@@ -106,7 +105,7 @@
 - **步骤声明自己写什么**：名片阶段的每一步列出它可以在已有名片上增加、删除或改动的键，和可以新建的名片种类（`@step(... writes=(...))`）；每次运行逐步核对（`pipeline.hold_writes`：每一步前后每张名片的每个键都比较，键的值被改了也算），动了没声明的键就停下。
 - **检查一张表**（`atlas/checks.py`）：每条检查登记一次，写明需要什么（源文件 / 名片 / 写出的成品）。每个命令跑它具备条件的全部检查：`--check` 跑只需源文件的；`--lint`、`--text`、完整构建在写文件之前跑需要名片的；`verify.py` 全跑（它自己那些查成品的检查也登记在同一张表）。所以不会有「这条检查 `--lint` 有、`--check` 没有」。`holds` 写明不通过时拦什么：`build`（什么都不写）或 `publish`（数据照写，好让读它的工具去修，比如重画过期的肖像；`--lint`、`verify.py`、CI 不通过）。`--lint` 两种都列，包括只需要源文件的那条「欠账只减不增」。
 - **逐字节相同是一道检查**：`verify.py` 的「a second run gives the same bytes」从同一份地图再跑一遍名片阶段和写出阶段，和磁盘上的 `entities.json`、`zones.geojson`、`warnings.json`、清单（除时间戳）、全部徽标逐字节比较。只有一份代码以后两者不可能因为代码不同而不同；这道检查拦的是某一步读了声明之外的东西（上一次留下的文件、时钟、集合的顺序）。另一道「the map is today's, whole」查磁盘上的数据确实出自同一次构建。
-- **地铁线的文字**：地铁线由地区按生成参数画，它在 `world/generator/<地区>.yaml` 里的那条记录就是它名片文字的源记录（`World.generated_text`）：`notes` 和 `records` 在名片阶段写上名片，可以写记号、声明纪录，和别的名片一样受检查。原来从正文里读「世界最短的地铁线」的那条检查（`check_generated_line_records`）已删除，46 条线路正文里手写的长度改成了记号（`m316_metro.py`）。
+- **地铁线的文字**：地铁线由地区按生成参数画，它在 `world/generator/<地区>.yaml` 里的那条记录就是它名片文字的源记录（`World.generated_text`）：`notes` 和 `records` 在名片阶段写上名片，可以写记号、声明纪录，和别的名片一样受检查。原来从正文里读「世界最短的地铁线」的那条检查（`check_generated_line_records`）已删除，46 条线路正文里手写的长度改成了记号。
 - **三样保证**：检查是 `pipeline.definition_errors`（步骤和检查的登记自洽，`--check`）、`hold_writes`（每次运行）、`verify.py` 的两道；入口是 `@step` 和 `@check` 两个登记函数，新步骤、新检查只在一处加；规则在这里和 `docs/schema.md`「加一种名片」。
 
 ## 以 Linux 构建为准（M316）
@@ -127,9 +126,9 @@
 - **新记录**写进本国序号最大的文件，满了就开下一个序号；序号较小的文件即使没满也不再加。
 - **记录归档以后不再搬动**，不为了整齐合并文件或重排序号。
 - **读取次序和文件名无关**：`World.person_cards` 和 `World.forces` 按记录编号排，搬动文件不会改变构建结果。
-- **部队的排列次序是字段**：上级名片里的下属名单、驻地名片里的驻军名单，原来按读文件的先后排（文件名、文件内位置），文件内的先后是有意写的（陆军在海军前）。现在每支部队写 `precedence`（正整数，本国之内不重复），两张名单按它排；`python pipeline/new_card.py force <国家>` 给出下一个可用的数。迁移脚本 `m316_precedence.py` 按改名前的读取次序写了 1,527 个，构建结果逐张不变。
+- **部队的排列次序是字段**：上级名片里的下属名单、驻地名片里的驻军名单，原来按读文件的先后排（文件名、文件内位置），文件内的先后是有意写的（陆军在海军前）。现在每支部队写 `precedence`（正整数，本国之内不重复），两张名单按它排；`python pipeline/new_card.py force <国家>` 给出下一个可用的数。现有的次序沿用改名前的读取次序。
 
-三样保证：检查是 `filing.errors`（`--check`：文件名不合规则、词干没登记、记录放错国家、超过上限、同一编号写了两次、有名片或部队的国家没有词干，都不通过）；入口是 `python pipeline/new_card.py person|force <国家编号> [张数]`（说出写进哪个文件，满了就建下一个；新国家用 `--stem` 登记词干）和 `pipeline/new_region.py forces`；规则在本节。迁移脚本 `pipeline/tools/migrations/m316_refile.py`。
+三样保证：检查是 `filing.errors`（`--check`：文件名不合规则、词干没登记、记录放错国家、超过上限、同一编号写了两次、有名片或部队的国家没有词干，都不通过）；入口是 `python pipeline/new_card.py person|force <国家编号> [张数]`（说出写进哪个文件，满了就建下一个；新国家用 `--stem` 登记词干）和 `pipeline/new_region.py forces`；规则在本节。
 
 ## 图片的配方（M316）
 
@@ -167,16 +166,37 @@
 - **比例是算出来的，不是写上去的**：没有「这份履历很丰富」的标记。跨条线、跨部门、出国、受挫、落选、停顿、受审查后复出等十三项，由上面的字段数出来，和 `world/people/careers.yaml` 里本国体制（`nation.regime`，M324 的那个字段；自治的领地写自己的 `regime`，没有另立一张国家到体制的表）的比例带比较。
 - **没有开关，也没有国家名单**：规则和比例只对「每一条都有 `kind`」的履历生效，所以还没改写的国家什么都不受约束；还没改写的人是只计数的欠账（`career_untyped`，逐人和上一次提交比，只降不升）。有 20 人的名片不改写，这一类最终停在 20，`kind` 因此在定义里一直可选；代码里没有任何一处点他们的名。
 - **顺带立下的事实**：49 个国家级单位和 177 个政党的成立年份（`founded`，任职、履历条目和入党年份不能早于它）、15 枚战役奖章为哪场战争颁发（`conflict`）、履历里 1,519 处用文字写的战争改成链接。
-- **复审留下的两条做法**（M318 复审，`scratch/m318/REVIEW.md`）：一条比例带放进表里之前，先由检查证明它能从固定事实达到（第一版的「长期不动」把现任职务算了进去，20 个国家在动笔之前就超限）；成批写作时「只许改某一栏」是一条命令查的，不写在任务书里靠自觉（`people.py careers --base`）。
+- **复审留下的两条做法**（M318 复审）：一条比例带放进表里之前，先由检查证明它能从固定事实达到（第一版的「长期不动」把现任职务算了进去，20 个国家在动笔之前就超限）；成批写作时「只许改某一栏」是一条命令查的，不写在任务书里靠自觉（`people.py careers --base`）。
 - **读取**：`person.career` 是封存的字段，只通过 `careerOf` 读（`src/lib/read/person.ts`）；封存原来只管名片顶层的字段，现在共享形状（`schema/types.json`）里的字段也可以标 `$sealed`（生成器、`check:layer`、网站测试都认）。名片上十种「不是平常任职」的条目前面有一个淡色小标签，兼任的一行用淡色；别的字段名片不显示，留给检查。
 - **三样保证**：
   1. 检查（`atlas/checks.py` 十二行，另有 `debt.py` 的计数）：只需源文件的（`--check`）有 `careers.file_errors`、`founding_errors`、`join_errors`（入党不早于建党）、`succession_errors`、`award_errors`、`war_name_errors`（冲突的英文名不带冠词）、`commander_errors`（冲突的指挥官当时已成年）、`example_errors`（文档和任务书里的例子通过规则）；需要名片的（`--lint`、构建、`verify.py`）有 `careers.career_errors`（逐人规则）、`share_errors`（比例和条数的中位数，按国家、再按体制合起来）、`reach_errors`（每条比例带都能从写手不能改的事实达到）、`seat_errors`（一个席位同时只有一个人）；定义检查拒绝未知的 `kind`、`line`；`check:layer` 和 `tsc` 拒绝组件直接读 `career`。
   2. 入口：`pipeline/new_card.py person` 给出文件时打印履历的写法；`people.py brief` 的 JSON 带 `career` 一段和本国的比例带；`people.py lint` 对新名片跑全部履历规则；`pipeline/new_region.py` 的国家模板写明 `nation.regime`、`founded` 和 `war_torn`；成批改写用任务书 `pipeline/tools/briefs/careers.md`（`people.py brief-careers` 填）、`people.py quota`（一国的全部写手一起分，各人达标则全国在带里）、`pack`、`careers`（自查，规则不比构建少；`--base <提交>` 同时核对除 `career` 以外什么都没改）。
   3. 规则：`people-research.md` 第六节「履历」、`writing.md` 第三节（条数按年龄，一条规则）、`schema.md`「国家和地区的特性」、`adding-a-region.md` 第 11 节、`docs/debt/careers.md`。
 
-## 迁移脚本只记一次改动（M324 复审）
+## 关口（M326）
 
-`pipeline/tools/migrations/` 里的每个脚本记的是一次改动：它带着当时的决定（数据文件），在引入它的那次提交上再跑一遍是 0 处。**以后的阶段改了同样的行，旧脚本不再重跑，也不为了让它「仍然是 0」去改它的数据文件**（M324 第一版给 `m317_figures.yaml` 加过一个 `later` 键，复审删掉了）。验收时只跑本阶段的迁移脚本；要重放一个阶段，从它自己那次提交的前一个状态开始（`m324_ranks.py` 可以用 `M324_FROM=<存着某次提交的 world/ 的目录>` 从那次提交的文字重放，中途不把工作区退回旧状态）。
+提交之前要过的那一关只有一个定义：`scripts/gate.sh`。本机跑 `npm run gate`（完整）或 `npm run gate -- --fast`（不需要构建的那些，一分钟内）；CI 跑同一份清单（`sh scripts/gate.sh --ci`，`.github/workflows/deploy.yml`）。此前它有四份互不包含的写法（一份不入库的脚本、CI、`docs/review.md` 的清单、`npm run data`），而且只看日志判断过没过。
+
+- **退出码说真话**：每一步的退出码都算数；每步打印一行（名字、退出码、秒数、输出的最后一行），最后一行是 `PASS` 或 `FAIL`，任何一步失败或没跑成，脚本退出码非零。每步的完整输出在 `scratch/gate/<步骤>.log`（不入库；CI 上折叠打印在日志里）。没有「每次都失败、大家约定不看」的步骤。
+- **每样证明只做一次**。清单：`tsc`、`schema`、`layer`（网站的类型、生成的类型、读取层）；`look`（`scripts/look.sh` 仍然拒绝不给看的那个文件，`pipeline/tests/look-test.sh`）；`check`（只在 `--fast`：源文件的检查）；`linuxkey`（已提交的 Linux 记录出自这棵树的地图，`machines.py key`；CI 上换成 `record`，即 `machines.py check`，记录的内容就是这次构建生成的）；`build`（构建，先跑源文件的检查，再跑名片的全部检查）；`verify`（整张表在写出的文件上再跑一遍，加上只拦发布的两条和「再跑一次逐字节相同」）；`site`（`npm run test:site`）；`plant`（埋错测试，`pipeline/tests/planted.py`）；`tiles`（打包显示图层）；`sitebuild`（`npm run build`）。
+- **不再单独跑的，和它们由谁覆盖**：
+  - `build.py --lint`：它列的每一行，构建或 `verify.py` 都跑。源文件的检查和名片的检查（`holds: build`），构建自己跑、不过就停（`build.py` 开头、`cardstage.run`）；步骤自己拒绝的（写了没声明的键、名片无处归属、记号填不上）构建同样停；只拦发布的两条（`known debt only shrinks` 和 `every picture has its recipe and is what its card says`）是 `verify.py` 的两行，和 `--lint` 一样按 `DEBT_BASE` 比较；警告现在让构建自己失败，`verify.py` 的 `no build warnings` 也拦。`--lint` 这个命令还在，写名片时不写文件地自查用。
+  - `build.py --text` 再加 `cmp`、第二遍 `verify.py`：`verify.py` 的「a second run gives the same bytes」从同一份地图再跑名片阶段和写出阶段，逐字节比较 `entities.json`、`zones.geojson`、`warnings.json`、清单（除时间戳）和全部徽标，正是那一步手工比的东西。
+  - 单独的 `build.py --check`：完整构建的第一件事就是它（`--fast` 里保留）。
+  - 数 `{{`：表里的一行 `no token is left unfilled`。
+  - 两个 M318 迁移脚本的空跑：迁移脚本用完就删。
+- **第二遍不重复检查**：`verify.py` 的「再跑一次」只要字节，`cardstage.run(..., checked=False)` 跑步骤和写出、不再跑名片的检查（它们本来就是同一次 `verify.py` 的各行）。比较的文件和原来一样。
+- **图层只在需要时打包**：`tiles.py` 把打包所用地图的输入键、归档文件的 sha256、每个被打包图层文件的 sha256 写进清单的 `tiles`。地图没有重做时，它说 `already packed for this map` 并以 0 退出（按键和内容判断，不看文件时间）；只改文字的关口因此不再重新打包。构建会写明地图为什么重做（`map: made again, because …`）。
+- **没检查就不说 ok**：`verify.py` 里没能检查的那一条打印 `SKIPPED` 和原因，整个运行以 2 退出（`--allow-skipped` 才是 0），关口把它当失败。标签字符的检查在图层打包以后不再「未检查却 ok」：打包前 `verify.py` 读过的图层，按文件的 sha256 把字符留在 `.cache/map/label-chars.json`；打包后只有清单里记的 sha256 与之相同才拿来用，否则 `SKIPPED`。
+- **构建有警告就失败**：`build.py` 数据照写（修它的工具可能要读），以 3 退出；`scripts/linux.sh` 对 3 仍然带回记录（地图已经做好），再以 3 结束。
+- **`verify.py` 报每条检查的秒数**，`--only` 只跑点名的检查（检查的标题要跑过才知道，完整跑一遍后记在 `.cache/verify-titles.json`，代码变了就作废）。
+- **不给看的人不靠 grep 过滤**：`build.py` 和 `verify.py` 的输出在代码里按 `pipeline/tools/private_ids.py` 的名单过滤，点到名单上编号的行不打印，只报 `N findings withheld`，计数和退出码不变。没有名单的地方（CI、新克隆）照常全部打印。
+- **上线以后**：构建写 `public/data/build.json`（提交、系统、地图输入键、每个数据文件的 sha256，`pipeline/atlas/buildinfo.py`），`python scripts/live-check.py`（`npm run live`）取线上那份和本地 `HEAD` 比，打印 `PASS` 或 `FAIL`。线上是 CI 在 Linux 上构建的，Mac 的构建末位数字不同（`docs/platforms.md`），所以两种系统之间只要求提交和地图输入键相同；文件的 sha256 只用来核对线上实际提供的文件就是它自己那次构建列出的。
+- **三样保证**：检查是关口自己的退出码和 `pipeline/tests/`（埋错测试、`look.sh` 的拒绝）；入口是 `npm run gate`，文档只指向它，不再另抄命令清单；规则在这里和 `docs/review.md` 第六节。
+
+## 迁移脚本用完就删（用户定，2027-01-01）
+
+迁移脚本只为一次改动写：跑一遍、审查（在已经转换的数据上再跑是 0 处，改动前后逐字段比较），然后删掉，不留在仓库里，也不再重跑。**当时决定了什么，写进 `DECISIONS.md`；清掉欠账的，写进 `docs/debt/` 的那一页。** 脚本本身在 git 历史里：和它改的数据一起提交，随后的提交删掉它，要看当时的做法就看那次提交。要一直成立的规则不靠脚本，写成登记的检查（`pipeline/atlas/checks.py`）。
 
 ## 2026-12-29 审查的要点
 

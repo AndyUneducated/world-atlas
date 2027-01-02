@@ -48,7 +48,6 @@ NOW_WORD = "今"
 DATE = r"\d{4}(?:\.(?:0[1-9]|1[0-2]))?"
 WHEN = re.compile(rf"^({DATE})(?:–({DATE}|{NOW_WORD}))?$")
 LINK = re.compile(r"\[\[(" + schema.ids()["loose"] + r")\]\]")
-FIELDS = ("step", "line", "tier", "abroad", "body", "rank")
 POPULATIONS = ("forces", "civil", "elected")
 AGE_BANDS = (("to_29", 0, 29), ("to_39", 30, 39), ("to_59", 40, 59), ("from_60", 60, 999))  # rule 19's; a median's are the last three
 MEDIAN_BANDS = (("to_39", 0, 39), ("to_59", 40, 59), ("from_60", 60, 999))
@@ -921,7 +920,6 @@ def seat_errors(world, cards: dict) -> list[str]:
 
 # ---- rules 1–20: every typed career ------------------------------------------------------------------------------------
 
-STATES_SPANNED = ("post", "side", "idle", "detained", "exile", "retired", "study", "early", "sick", "care", "sabbatical")
 BREAKS = ("idle", "sick", "care", "sabbatical", "detained")   # they share no time with work, nor with each other (rule 5)
 WORK = ("post", "side", "early")
 ENDING = ("removed", "resigned", "defeated")                  # a turn that ends a post
@@ -994,8 +992,8 @@ class _Atlas:
 
 
 def career_errors(world, cards: dict, only: set[str] | None = None) -> list[str]:
-    """Rules 1–20 of the design (scratch/m318/DESIGN.md §3; docs/people-research.md 第六节), on every typed career, or
-    on those of `only` (ids). Each finding names the person and the entry; no text of a card is given."""
+    """Rules 1–20 (docs/people-research.md 第六节), on every typed career, or on those of `only` (ids).
+    Each finding names the person and the entry; no text of a card is given."""
     atlas = _Atlas(world, cards)
     out: list[str] = []
     for p in world.person_cards:

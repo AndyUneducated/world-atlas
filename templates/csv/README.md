@@ -8,7 +8,7 @@ npm run data:import -- 我的地标.csv --check    # 只校验，不写入
 npm run data                                    # 重新生成地图
 ```
 
-脚本按文件名判断类型：文件名含 `division`/`行政区`、`feature`/`自然要素`、`route`/`道路`、`railway`/`铁路`、`place`/`地标`。也可以用 `--kind divisions|features|routes|railways|places` 指定。新条目默认写入该类的主文件（北维京岛的 `cn-nv-*.yaml`），`--into world/features/xxx.yaml` 可改写到别的文件；其他区域的条目写入对应前缀的文件（`cn-vk`、`cn-ao`、`cn-es`、`us-ca`、`ranova`），例如 `--into world/features/cn-vk-natural.yaml`。自然要素只在文件名前缀相同的生成器区域内识别。
+脚本按文件名判断类型：文件名含 `division`/`行政区`、`feature`/`自然要素`、`route`/`道路`、`railway`/`铁路`、`place`/`地标`。也可以用 `--kind divisions|features|routes|railways|places` 指定。有新条目时必须用 `--into` 指定写进哪个文件（只修改已有条目时不用写）：文件名以所在地区的前缀开头（`cn-nv`、`cn-vk`、`cn-ao`、`cn-es`、`us-ca`、`ranova`、`vedra`、`ilmara`），例如 `--into world/features/cn-vk-natural.yaml`。自然要素只在文件名前缀相同的生成器区域内识别。
 
 整份文件全部通过才会写入。任何一行有错，都会列出“第 N 行 列名：原因”，不改动任何文件。写入后还会用生成器的完整校验（面积、人口之和，区划代码，道路编号等）再查一遍。
 
@@ -32,7 +32,7 @@ npm run data                                    # 重新生成地图
 | 中文名、英文名 | name_zh、name_en | 新建必填 |
 | 维京语名、巴克汉姆语名、塔夫鲁纳克语名、伊武兰语名、西班牙语名、拉诺瓦语名、卡西里语名 | name_viking、name_buckham、name_tavrunaq、name_ivuran、name_es、name_ranova、name_kasiri | 只填所在地区使用的语言 |
 | 中文简称、英文简称 | short_zh、short_en | |
-| 区划代码 | admin_code | 6 位数字：领地 `900000`、市 `900100`、区 `900101`。留空时按上级代码自动编下一个 |
+| 区划代码 | admin_code | 上级代码加两位序号：领地 `NVI`、市 `NVI-02`、区 `NVI-02-05`（见 docs/codes.md）。留空时按上级代码自动编下一个 |
 | 人口、面积 | population、area_km2 | 面积为实际 km²；各区之和须等于所属市 |
 | 主色 | color | `#RRGGBB`，新建市必填 |
 | 锚点X、锚点Y | anchor_x_km、anchor_y_km | 领地的市的中心位置，新建时必填 |
@@ -58,14 +58,14 @@ npm run data                                    # 重新生成地图
 | 列 | 英文列名 | 说明 |
 |---|---|---|
 | 编号、状态 | id、status | |
-| 编号牌 | ref | 按等级：`NVI-G1`、`NVI-S1`、`NVI-S101`、`NVI-X1`（所属方加系列字母加数字，见 docs/codes.md）；加州领道用现实编号（`I-5`、`US-101`、`SR-1`），县道是市道（`G4`）；马索沃利人民军军用公路是市道，编号 `PA-` 加随机四位数（`PA-7351`） |
+| 编号牌 | ref | 按等级：`NVI-G1`、`NVI-S1`、`NVI-S101`、`NVI-X1`（所属方加系列字母加数字，见 docs/codes.md）；加州领道用现实编号（`I-5`、`US-101`、`SR-1`），县道是市道（`G4`）；马索沃利人民军军用公路是市道，编号 `MAS-PA` 加随机四位数（`MAS-PA7351`） |
 | 等级 | network | `national_expressway`（国家高速）、`territorial_expressway`（领地高速）、`territorial_highway`（领道）、`municipal_road`（市道） |
 | 道路类别 | class | 留空时按等级自动填写 |
 | 中文名 … 卡西里语名 | name_zh … name_kasiri | |
 | 途经 | via | 依次经过的市或区，用分号分隔，至少两个。经过市时走该市中心，经过区时走区中心 |
 | 环线、笔直、支线 | ring、straight、ends_at_network | 是/否。笔直的道路每段都是直线，遇山开隧道、遇水架桥；支线从第一个市出发，接入已有路网即止 |
 | 隧道成本 | tunnel_cost | 陡坡每公里成本的上限，越小越倾向于打隧道穿山；不填时不封顶 |
-| 路牌图案 | shield | 领地高速与领道（`S-NV-…`）必填，路牌上部的图案，如 `lighthouse`、`star`、`salmon`、`fir`、`waterfall`、`reindeer`、`peaks`、`wheat`、`compass`；全部可选图案见 `src/lib/glyphs.ts` |
+| 路牌图案 | shield | 领地高速与领道（`NVI-S…`）必填，路牌上部的图案，如 `lighthouse`、`star`、`salmon`、`fir`、`waterfall`、`reindeer`、`peaks`、`wheat`、`compass`；全部可选图案见 `src/lib/glyphs.ts` |
 | 中文简介、英文简介 | notes_zh、notes_en | |
 | 中文建设背景、英文建设背景 | background_zh、background_en | 为什么修、怎么修的。国家高速、领地高速和领道新建时必填（市道不需要） |
 

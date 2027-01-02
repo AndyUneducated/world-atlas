@@ -2,7 +2,7 @@
 
 `pipeline/atlas/debt.py` 的 `award_before_established` 指到这一页（检查 `orders.honour_errors`：每条荣誉的年份不早于勋章的 `established`）。M317 把 67 条全部改掉，`world/registry/debt.yaml` 里已经没有这个名单；清空过的类别不能再回来，新内容出同样的错直接报错。
 
-怎样改的（逐条的决定在 `pipeline/tools/migrations/m317_award_years.yaml`，由 `m317_content.py` 套用，再跑 0 处）：
+怎样改的（下面按类汇总；逐条的改动见 M317 提交的 git 历史）：
 
 - 4 枚勋章改设立年份（志愿军团南方十字章 2024、宽容奖章 2022、国民幸福奖章 2029、训练营结训章 2031，后者的名片补了一句北兵营在训练营正式成立前已在训练本地队员）。
 - 16 枚勋章的 61 条获授年份移到勋章开始颁发的那一年（或其后本人够条件的那一年）；1 条（鸡蛋花奖章）删去。

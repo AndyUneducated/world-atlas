@@ -516,10 +516,3 @@ def seat_errors(world, entities: dict) -> list[str]:
                 elif n.get("id") != pid:
                     out[f"{at}: its holder {pid} has a card and the seat does not carry the id"] = None
     return list(out)
-
-
-def coverage(world, entities: dict) -> list[str]:
-    """Everyone in the card scope who has no card yet."""
-    carded = {c.get("id") for c in world.person_cards}
-    reg = {p["en"]: p for p in world.people}
-    return [f"{reg[en]['id']} {reg[en]['zh']}" for en, rs in roles(entities).items() if in_scope(rs) and en in reg and reg[en]["id"] not in carded]

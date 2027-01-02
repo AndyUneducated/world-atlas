@@ -26,8 +26,11 @@ python="$(cat pipeline/python-version)"
 image="atlas-linux:$python-${platform##*/}"
 docker build -q --platform "$platform" --build-arg PYTHON_VERSION="$python" -t "$image" -f scripts/linux.Dockerfile pipeline >/dev/null
 if [ "$#" -eq 0 ]; then
-  run='python pipeline/build.py --jobs "$JOBS" && python pipeline/tools/machines.py adopt .cache/map/build-record.json'
+  # a build that wrote its data and has warnings exits 3 (build.py, M326): its map is made, so its record is still
+  # brought in, and the run ends with that status; any other failure stops here, as before
+  run='r=0; python pipeline/build.py --jobs "$JOBS" || r=$?; [ "$r" -eq 0 ] || [ "$r" -eq 3 ] || exit "$r"; python pipeline/tools/machines.py adopt .cache/map/build-record.json'
   if [ -n "$VERIFY" ]; then run="$run"' && python pipeline/verify.py --jobs "$JOBS"'; fi
+  run="$run"'; s=$?; [ "$s" -eq 0 ] || exit "$s"; exit "$r"'
 else
   run='python pipeline/build.py "$@"'
 fi

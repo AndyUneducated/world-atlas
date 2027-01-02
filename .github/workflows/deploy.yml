@@ -33,7 +33,7 @@ jobs:
           fetch-depth: 2  # the commit before, for the debt ratchet of a run started by hand
 
       # M314: the known debt may not have grown since the commit this run builds upon: a push's `before`, a pull
-      # request's base, else this commit's parent. --lint and verify.py compare with DEBT_BASE.
+      # request's base, else this commit's parent. verify.py (in the gate) compares with DEBT_BASE.
       - name: Find the commit before, for the debt ratchet
         run: |
           base="${{ github.event.pull_request.base.sha || github.event.before }}"
@@ -56,26 +56,11 @@ jobs:
           node-version: 24
           cache: npm
 
-      # Type errors first: seconds, where the data build takes minutes.
       - name: Install web dependencies
         run: npm ci
 
-      # M313: the site's generated types and tables are those the cards' definition (schema/) gives
-      - name: Check the generated types
-        run: npm run check:schema
-
-      - name: Type check
-        run: npx tsc -b
-
-      # M312: no component reads a card's raw fields past the reading layer (src/lib/read)
-      - name: Check the reading layer
-        run: npm run check:layer
-
       - name: Install pipeline dependencies
         run: pip install -r pipeline/requirements.txt
-
-      - name: Check the sources
-        run: python pipeline/build.py --check
 
       # Region and stage results. build.py checks each one's key itself (its inputs, its code, and the system, C
       # library and Python that built it), so a stale restore is safe and only the regions that changed are rebuilt.
@@ -89,10 +74,44 @@ jobs:
           key: atlas-${{ hashFiles('pipeline/**', 'world/**', 'schema/**') }}
           restore-keys: atlas-
 
-      - name: Build map data
-        run: python pipeline/build.py
+      - name: Cache tippecanoe
+        id: tippecanoe
+        uses: actions/cache@v6
+        with:
+          path: ~/.local/bin/tippecanoe
+          key: tippecanoe-2.79.0-${{ runner.os }}
 
-      # ... saved whether or not the run goes on to pass: a run that stops at the record check below (the usual
+      - name: Build tippecanoe
+        if: steps.tippecanoe.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libsqlite3-dev zlib1g-dev
+          git clone -q --depth 1 --branch 2.79.0 https://github.com/felt/tippecanoe.git /tmp/tippecanoe
+          make -C /tmp/tippecanoe -j"$(nproc)" tippecanoe
+          mkdir -p ~/.local/bin && cp /tmp/tippecanoe/tippecanoe ~/.local/bin/
+
+      # M326: one list. scripts/gate.sh is the gate an author runs before pushing (`npm run gate`), and --ci is that
+      # same list as this runner runs it. In order: the site's types, its generated types (M313) and its reading layer
+      # (M312) first, seconds, where the data build takes minutes; the build, whose first act is the checks of the
+      # sources; the record of the Linux build (below); verify.py beside the site's test (M313, M312); the planted
+      # faults beside the vector tiles (`tiles.py --require`); `npm run build`. Every step's exit status counts, each
+      # step's whole output is folded under its name in this step's log, and the last line is PASS or FAIL.
+      #
+      # The record: the committed world/registry/linux-build.json must be this build's
+      # (`pipeline/tools/machines.py check`, the gate's step `record`). It runs whatever the build came to: the build
+      # judges the cards by the committed record, so with a stale record it can stop on a link or a record claim that
+      # is in fact right, and that step says so and how to bring the new record in (machines.py pull). The build
+      # removes the last record before it makes the map, so what is compared and uploaded is this run's or nothing.
+      #
+      # No longer here, because another step makes the same proof: `build.py --check` as a step of its own (the build
+      # runs the same checks first and stops at the same point) and `build.py --lint` (its checks are the build's;
+      # the two that hold only publication, a picture gone stale and the debt ratchet, are rows of verify.py, which
+      # compares with DEBT_BASE as --lint did; its warnings fail the build itself now).
+      - name: The gate
+        run: |
+          export PATH="$HOME/.local/bin:$PATH"
+          sh scripts/gate.sh --ci
+
+      # ... saved whether or not the run goes on to pass: a run that stops at the record check (the usual
       # end of a map change pushed without `npm run data:linux`) has built every region, and the next run needs them
       - name: Save pipeline results
         if: always() && steps.results.outputs.cache-hit != 'true'
@@ -113,50 +132,6 @@ jobs:
           if-no-files-found: ignore
           include-hidden-files: true
           overwrite: true  # a re-run of the job is the same run: its record replaces the first attempt's
-
-      # ... and the committed record must be this build's. It runs whatever the build step came to: the build judges
-      # the cards by the committed record, so with a stale record it can stop on a link or a record claim that is in
-      # fact right, and this is the step that says so and how to bring the new record in
-      # (python pipeline/tools/machines.py pull). The build removes the last record before it makes the map, so
-      # what is compared and uploaded is this run's or nothing.
-      - name: Check the record of the Linux build
-        if: always()
-        run: python pipeline/tools/machines.py check
-
-      # the cards stage once more as a dry run, with every check of the one table (atlas/checks.py) as a list,
-      # those that hold only publication included (a picture gone stale, the debt ratchet): exit 1 on any
-      - name: Lint the cards
-        run: python pipeline/build.py --lint
-
-      - name: Check map data
-        run: python pipeline/verify.py
-
-      # M313: every card just built held to its kind's definition; M312: every reader of the site run over every card
-      - name: Test the site against the data
-        run: npm run test:site
-
-      - name: Cache tippecanoe
-        id: tippecanoe
-        uses: actions/cache@v6
-        with:
-          path: ~/.local/bin/tippecanoe
-          key: tippecanoe-2.79.0-${{ runner.os }}
-
-      - name: Build tippecanoe
-        if: steps.tippecanoe.outputs.cache-hit != 'true'
-        run: |
-          sudo apt-get update -q && sudo apt-get install -yq libsqlite3-dev zlib1g-dev
-          git clone -q --depth 1 --branch 2.79.0 https://github.com/felt/tippecanoe.git /tmp/tippecanoe
-          make -C /tmp/tippecanoe -j"$(nproc)" tippecanoe
-          mkdir -p ~/.local/bin && cp /tmp/tippecanoe/tippecanoe ~/.local/bin/
-
-      - name: Pack vector tiles
-        run: |
-          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
-          PATH="$HOME/.local/bin:$PATH" python pipeline/tiles.py --require
-
-      - name: Build site
-        run: npm run build
 
       - uses: actions/upload-pages-artifact@v5
         with:

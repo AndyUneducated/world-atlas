@@ -2,7 +2,7 @@
 
 `pipeline/atlas/debt.py` 的三类欠账指到这一页：`figure_in_prose`、`record_in_prose`（检查 `figures.quote_errors`、`claim_errors`）和 `strength_below_exceeds`（检查 `military.strength_errors`）。M317 把它们全部清空，`world/registry/debt.yaml` 里已经没有这三个名单；清空过的类别不能再回来，新内容出同样的错直接报错。写法和规则见 `docs/schema.md`「正文里的数字和纪录」和 `docs/military.md`「兵力」。
 
-怎样改的（逐条的决定在 `pipeline/tools/migrations/m317_figures.yaml`，由 `m317_content.py` 套用，再跑 0 处）：
+怎样改的（下面按类汇总；逐条的改动见 M317 提交的 git 历史）：
 
 - **12 处数字**都以地图为准改成记号；同一个数在别的名片上手写着的 6 处一起改成指向那张名片的记号；尼日多尔老路的走向和路牌按画出来的线改写。瓦希拉群岛管理区的 `area_km2`（500）没有动：它参与划分地图，正文改为引用群岛的陆地面积。
 - **2 处纪录**（洛米西鲁河特大桥，中英文各一）改成这条线路确实持有的纪录的记号。
@@ -12,7 +12,7 @@
 
 检查：`military.strength_errors`（M317 复审时加）。当时战区和联合司令部写 `strength_apart: {as: double_counted, in: 各军种}`，检查要求被点名的军种装得下「自己名下的单位」加「所有算进来的人」，中国差 436,000，美国差 336,400。
 
-M324 的改法（数在 `pipeline/tools/migrations/m324_ranks.yaml` 的 `commands`、`strengths`、`apart`、`fields`）：
+M324 的改法：
 
 - 指挥机关的原因改叫 `under_command`（只有类型标了 `commands` 的部队能写，[military.md](../military.md)「兵力」），**合计的规矩没有放宽**：军种的人要么在军种自己名下的单位里，要么在指挥机关名下的单位里，两边加在一起不超过军种的兵力（按单位的 `branch` 分军种算），各军种合计也一样。
 - 超出的部分靠下调指挥机关一边的数解决，没有增加任何兵力；确实是同一批人的两处，在单位自己的记录上写明。

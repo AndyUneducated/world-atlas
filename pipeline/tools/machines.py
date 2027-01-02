@@ -2,6 +2,7 @@
 
     python pipeline/tools/machines.py diff                 # what this machine's last map generated otherwise than the record says
     python pipeline/tools/machines.py check                # CI: fail unless the committed record is what this build made
+    python pipeline/tools/machines.py key                  # any machine: fail unless the committed record was made from this tree's map (the gate)
     python pipeline/tools/machines.py pull [<run id>]      # bring in the record CI uploaded (the last run of this branch, or the run given)
     python pipeline/tools/machines.py adopt <file>         # bring in a record file: the Linux container's .cache/map/build-record.json
     python pipeline/tools/machines.py of <entities.json>   # the record of a built entities.json (the deployed one, say), written to --out to be read (not adopted)
@@ -103,6 +104,19 @@ def check() -> None:
     print(f"the committed record is this build's: {len(rec['generated'])} generated cards, {len(rec['figures'])} cards with figures")
 
 
+def key() -> None:
+    """The committed record is of this tree's map: its `inputs` key is this tree's. What a machine that is not the
+    Linux build can hold the record to without building (scripts/gate.sh; it was a few lines of Python inside the
+    gate script until M326). It says nothing of the record's content: `check`, on CI, does."""
+    rec = linux.read()
+    was, now = ((rec or {}).get("made") or {}).get("inputs"), here()
+    if was != now:
+        sys.exit(f"record {was} this tree {now} DIFFERENT: the committed record of the Linux build (world/registry/linux-build.json) was made from "
+                 f"another map than this tree makes: something the map is made of has changed since. Run `npm run data:linux` "
+                 f"(it builds the map in the Linux container and brings its record in), then commit the record with the change")
+    print(f"record {was} this tree {now} SAME")
+
+
 def diff() -> None:
     if not linux.BUILT.exists():
         sys.exit("no map has been built here")
@@ -156,7 +170,7 @@ def trace(a: Path, b: Path) -> None:
 
 def main() -> None:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("command", choices=("diff", "check", "pull", "adopt", "of", "trace"))
+    ap.add_argument("command", choices=("diff", "check", "key", "pull", "adopt", "of", "trace"))
     ap.add_argument("args", nargs="*")
     ap.add_argument("--out", default=str(linux.BUILT.with_name("record-of.json")))
     ap.add_argument("--system", default="Linux")
@@ -168,6 +182,8 @@ def main() -> None:
         diff()
     elif ARGS.command == "check":
         check()
+    elif ARGS.command == "key":
+        key()
     elif ARGS.command == "pull":
         pull(a[0] if a else None)
     elif ARGS.command == "adopt" and len(a) == 1:

@@ -575,7 +575,7 @@ class Quote:
     any    the wording alone: it names the field and the card as its subject. Read from the sources only, so the
            same on every machine: this is what quote_errors refuses.
     The other three compare the text with the build's own values, which differ a little between machines, so they
-    are not checks: they are how the migration (tools/migrations/m314_figures.py) recognised the quotes it rewrote.
+    are not checks: they are how the conversion of M314 recognised the quotes it rewrote.
     named  the build's name of the line's longest structure, typed out, with a length beside it
     near   the wording names the field but not whose: counted when the number is within NEAR of the card's field
     exact  only the unit says what is quoted: counted when the number is the field's value at the number's own

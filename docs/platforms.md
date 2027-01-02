@@ -127,4 +127,4 @@ python pipeline/tools/machines.py trace <目录甲> <目录乙>   # 两台机器
 2. **入口**：`npm run data:linux` 自动更新记录；`machines.py pull` 从 CI 取回；`pipeline/new_region.py` 新建地区后的第一次构建照此流程。
 3. **规则**：本页；`docs/adding-a-region.md` 的构建步骤指向本页。
 
-以前的做法都已删除：`DECISIONS.md` M141/M142「名片上的数字以 Linux 构建为准」靠手抄，M314 给三张名片手钉的 Linux 最长结构（`m314_figures_by_hand.json` 只是迁移脚本的输入，已转换的数据不再读它），以及只在 Mac 上失败的两项检查。
+以前的做法都已删除：`DECISIONS.md` M141/M142「名片上的数字以 Linux 构建为准」靠手抄，M314 给三张名片手钉的 Linux 最长结构，以及只在 Mac 上失败的两项检查。

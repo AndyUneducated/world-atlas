@@ -4,7 +4,7 @@ data writes it, all or nothing.
     python pipeline/tools/rename.py apply renames.yaml [--dry]   # renames: a list of {id, zh, en}
 
 The plans of the two renamings of 2026-12 (which names to give whom, by the rules of that time, states and languages
-named) are one-off conversions: pipeline/tools/migrations/m256_plans.py.
+named) were one-off conversions, deleted once done (git history has them).
 
 What `apply` changes:
 - world/people/registry.yaml: the person's zh and en.

@@ -50,7 +50,7 @@
 
 ## 五、数据和迁移
 
-- 改数据结构用脚本，留在 `pipeline/tools/migrations/`。脚本在已经转换的数据上报告 0 处改动，从改动前的提交上重放能得到现在的数据，不依赖不入库的文件。
+- 改数据结构用一次性脚本：跑过、审查过就删，决定写进 `DECISIONS.md` 和 `docs/debt/`，脚本留在 git 历史里（见 `docs/engineering.md`「迁移脚本用完就删」）。审查时，脚本在已经转换的数据上报告 0 处改动，从改动前的提交上重放能得到现在的数据，不依赖不入库的文件。
 - 改动前后的数据**逐字段**比较，不只比条数。每一处看得见的变化都列出来，说明为什么现在的才对；说不出理由的变化是错误。
 - `--text` 和完整构建写出的名片逐字节相同；重跑一次不再变化。
 - 构建产物里没有剩下的 `{{`。
@@ -58,20 +58,16 @@
 
 ## 六、关口
 
-全部通过，并在报告里写明是谁在什么时候跑的：
+关口只有一个定义：`scripts/gate.sh`（M326）。本机和 CI 跑的是同一份清单，这里不再另列命令。
 
 ```sh
-.venv/bin/python pipeline/build.py --check
-.venv/bin/python pipeline/build.py --lint
-.venv/bin/python pipeline/build.py --text      # 会写构建产物，和正在构建的人说好再跑
-.venv/bin/python pipeline/verify.py
-npx tsc -b
-npm run check:schema
-npm run check:layer
-npm run test:site
+npm run gate              # 完整关口：会写构建产物，和正在构建的人说好再跑
+npm run gate -- --fast    # 不需要构建的检查（类型、读取层、源文件、Linux 记录的键），一分钟内，每次提交前跑
 ```
 
-「关口全过」只说明没有触发已有的检查，不能代替第一节的埋错。
+最后一行是 `PASS` 或 `FAIL`，退出码随之；每一步一行（名字、退出码、秒数），完整输出在 `scratch/gate/<步骤>.log`。报告里写明是谁在什么时候跑的，贴最后的汇总。任何一步失败、没有跑成、或 `verify.py` 里有一条 `SKIPPED`，都是 `FAIL`，不靠人读日志判断。每一步查什么、为什么不再单独跑 `--lint` 和 `--text`，见 `docs/engineering.md`「关口」。
+
+「关口全过」只说明没有触发已有的检查，不能代替第一节的埋错。检查自己的埋错测试在 `pipeline/tests/planted.py`，是关口的一步；新检查要带着它的埋错一起进来。
 
 ## 七、文档
 

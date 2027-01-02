@@ -1,15 +1,22 @@
 """Check the built map data in public/data/ against invariants that earlier bugs broke.
 
-    python pipeline/verify.py                 # after build.py, before tiles.py (it reads the GeoJSON tiles.py packs)
-    python pipeline/verify.py --only people   # only the checks whose title contains "people"
+    python pipeline/verify.py                 # after build.py (before or after tiles.py)
+    python pipeline/verify.py --only people   # run only the checks whose title contains "people"
     python pipeline/verify.py --all           # every offender of a failed check, not the first 20
 
-Each check prints ok or FAIL with the offenders; any FAIL exits 1. A check that crashes is reported as failed
-and the others still run.
+Each check prints ok or FAIL with the offenders, and the seconds it took; any FAIL exits 1. A check that crashes is
+reported as failed and the others still run. A check that could not check prints SKIPPED with the reason, never ok
+(M326), and a run with nothing failed and something skipped exits 2 (--allow-skipped: 0). A line that names a person
+whose card is private is left out and counted (pipeline/tools/private_ids.py).
+
+--only runs only the checks it names. A check's titles are known once it has run (one function may report several),
+so a whole run keeps them in .cache/verify-titles.json, with the code they came from; while there is no such list
+for this code, --only runs every check and shows the ones named, as it always did.
 """
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import multiprocessing
@@ -17,6 +24,7 @@ from concurrent.futures import ProcessPoolExecutor
 import os
 import re
 import sys
+import time
 
 import yaml
 from collections import Counter, defaultdict
@@ -29,8 +37,10 @@ from shapely import STRtree, points
 from shapely.geometry import Point, shape
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+sys.path.insert(0, str(Path(__file__).resolve().parent / "tools"))
 
-from atlas import belong, cardstage, checks, mapstage, namewords, people, pipeline, schema, traits  # noqa: E402, F401  (checks registers the table)
+import private_ids  # noqa: E402
+from atlas import belong, buildinfo, cardstage, checks, mapstage, namewords, people, pipeline, schema, traits  # noqa: E402, F401  (checks registers the table)
 from atlas.common import OUT  # noqa: E402
 from atlas.pipeline import Have  # noqa: E402
 from atlas.grid import KM_PER_DEG_LAT, km_per_deg_lon  # noqa: E402
@@ -49,6 +59,15 @@ LOCAL_GLYPHS = ((0x3040, 0x30FF), (0x3400, 0x4DBF), (0x4E00, 0x9FFF), (0xAC00, 0
 LABEL_KEY = re.compile(r"^(name_|ref$|short)")
 # metres per degree of longitude at the equator and of latitude, for the checks measured in metres
 M_PER_DEG_LON, M_PER_DEG_LAT = 111320, 110574
+
+
+class Skipped(list):
+    """What a check returns under a title it could not check: no finding, and no pass. It is printed as SKIPPED with
+    the reason, and a run that skipped anything does not exit 0 (M326: such a check used to print ok)."""
+
+    def __init__(self, reason: str):
+        super().__init__()
+        self.reason = reason
 
 
 def load(name: str):
@@ -471,23 +490,65 @@ def check_expected(world: World, ents: dict) -> dict[str, list[str]]:
     return {"setting's superlatives hold": failed}
 
 
+# What verify.py read of the layers tiles.py packs, kept for when their files are gone: for each, the sha256 of the
+# file and every character of its labels (with how often, and the first label it is in).
+LABEL_CHARS = mapstage.MAP_FILE.parent / "label-chars.json"
+
+
+def label_chars(name: str) -> dict[str, list]:
+    """Every character of the labels of one layer file: {character: [how often, the first label it is in]}."""
+    found: dict[str, list] = {}
+    for f in load(name)["features"]:
+        for k, v in f["properties"].items():
+            if isinstance(v, str) and LABEL_KEY.match(k):
+                for ch in v:
+                    if ch in found:
+                        found[ch][0] += 1
+                    else:
+                        found[ch] = [1, v]
+    return found
+
+
 def check_glyphs() -> dict[str, list[str]]:
-    """Every character of a map label has a glyph: the fetched ranges or the browser's CJK font."""
+    """Every character of a map label has a glyph: the fetched ranges or the browser's CJK font.
+    tiles.py packs six layers and removes their GeoJSON. Read here before that, a layer's characters are kept with
+    the sha256 of its file (LABEL_CHARS); after it, they are taken from there if that sha256 is the one tiles.py
+    wrote for the file it packed (manifest.json, tiles.packed): the same bytes, so the same characters, held to the
+    glyph ranges as they are now. A packed layer with no such record is not checked, and the check says SKIPPED."""
     src = (ROOT / "scripts" / "fetch-glyphs.mjs").read_text(encoding="utf-8")
     starts = [int(s) for s in re.search(r"const starts = \[([\d, ]+)\]", src).group(1).split(",")]
     ok = [(s, s + 255) for s in starts] + list(LOCAL_GLYPHS)
-    bad = Counter()
-    # tiles.py packs these layers and removes their GeoJSON: run verify.py before it, or they go unchecked
-    packed = [n for n in TILE_LAYERS if not (OUT / f"{n}.geojson").exists()]
+    packed = (load("manifest.json").get("tiles") or {}).get("packed") or {}
+    try:
+        kept = json.loads(LABEL_CHARS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        kept = {}
+    chars: dict[str, dict] = {}
+    read = {}
     for p in sorted(OUT.glob("*.geojson")):
-        for f in load(p.name)["features"]:
-            for k, v in f["properties"].items():
-                if isinstance(v, str) and LABEL_KEY.match(k):
-                    for ch in v:
-                        if not any(lo <= ord(ch) <= hi for lo, hi in ok):
-                            bad[f"{ch} U+{ord(ch):04X} in {v}"] += 1
-    title = "label characters have glyphs" + (f" (not checked, already packed by tiles.py: {', '.join(packed)})" if packed else "")
-    return {title: [k for k, _ in bad.most_common()]}
+        chars[p.name] = label_chars(p.name)
+        if p.stem in TILE_LAYERS:
+            read[p.stem] = {"sha256": buildinfo.sha256(p), "chars": chars[p.name]}
+    unread = []
+    for n in TILE_LAYERS:
+        if (OUT / f"{n}.geojson").exists():
+            continue
+        if n in kept and packed.get(n) and kept[n].get("sha256") == packed[n]:
+            chars[f"{n}.geojson (packed; as read before it was)"] = kept[n]["chars"]
+        else:
+            unread.append(n)
+    if read:
+        tmp = LABEL_CHARS.with_name(LABEL_CHARS.name + f".{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({**kept, **read}, ensure_ascii=False), encoding="utf-8")
+        tmp.replace(LABEL_CHARS)
+    bad = sorted(((n, f"{ch} U+{ord(ch):04X} in {first} ({n} times in {name})") for name, found in chars.items() for ch, (n, first) in found.items()
+                  if not any(lo <= ord(ch) <= hi for lo, hi in ok)), key=lambda row: (-row[0], row[1]))
+    title = "label characters have glyphs"
+    if unread and not bad:
+        return {title: Skipped(f"{', '.join(unread)}: packed by tiles.py, and verify.py did not read {'it' if len(unread) == 1 else 'them'} before "
+                               f"(no record of the packed file in .cache/map/{LABEL_CHARS.name}). Run verify.py before tiles.py, as scripts/gate.sh does; "
+                               f"to get the layers back, delete .cache/map/map.pkl and run pipeline/build.py")}
+    return {title: [msg for _, msg in bad]}
 
 
 def check_models(ents: dict) -> dict[str, list[str]]:
@@ -1370,7 +1431,9 @@ def check_reproduces() -> dict[str, list[str]]:
     stored = mapstage.cached(world)
     if stored is None:
         return {"a second run gives the same bytes (M316)": ["the map is out of date, so there is nothing to run again from: run a full build"]}
-    b, folder = cardstage.dry_run(world, stored, write=True)
+    # the steps and the write stage alone (checked=False): the table's checks of the cards are rows of this same run,
+    # on the files as written, and are not run a second time here for bytes nobody compares (M326)
+    b, folder = cardstage.dry_run(world, stored, write=True, checked=False)
     try:
         bad = [f"the run would stop: {msg}" for msg in b.problems[:5]]
         for name in ("entities.json", "zones.geojson", cardstage.WARNINGS_FILE):
@@ -1410,25 +1473,61 @@ for _fn, _takes in OUTPUT_CHECKS:
 
 
 _RUN = None
+TITLES = mapstage.MAP_FILE.parents[1] / "verify-titles.json"
 
 
-def _run_check(n: int) -> dict[str, list[str]]:
-    return _RUN(n)
+def _run_check(n: int) -> tuple[dict[str, list[str]], float]:
+    start = time.monotonic()
+    got = _RUN(n)
+    return got, time.monotonic() - start
+
+
+def code_key() -> str:
+    """The code a check's titles come from: this file, the checks beside it and the package."""
+    here = Path(__file__).resolve().parent
+    h = hashlib.sha256()
+    for p in [*sorted(here.glob("*.py")), *sorted((here / "atlas").glob("*.py"))]:
+        h.update(p.name.encode())
+        h.update(p.read_bytes())
+    return h.hexdigest()
+
+
+def known_titles(code: str) -> dict[str, list[str]]:
+    """{check: the titles it reported} from the last whole run of this code; empty when there is none."""
+    try:
+        kept = json.loads(TITLES.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return kept["titles"] if kept.get("code") == code else {}
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--only", metavar="TEXT", help="report only the checks whose title contains this text")
+    ap.add_argument("--only", metavar="TEXT", help="run only the checks whose title contains this text")
     ap.add_argument("--all", action="store_true", help="list every offender of a failed check, not the first 20")
+    ap.add_argument("--allow-skipped", action="store_true", help="exit 0 although a check was SKIPPED (without this: 2)")
     ap.add_argument("--jobs", type=int, default=min(os.cpu_count() or 4, 6),
                     help="checks run at once, one process each (default: one per core, at most 6; the Linux container, with little memory, runs 1)")
     args = ap.parse_args()
+    private_ids.filter_output()
+    began = time.monotonic()
     world = World()
     ents, manifest = load("entities.json"), load("manifest.json")
     results: dict[str, list[str]] = {}
     # every check of the one table (atlas/checks.py and the rows above): verify.py has every artifact
     have = Have(frozenset(pipeline.ARTIFACTS), world=world, cards=ents, base=mapstage.base_entities(world), manifest=manifest, out=OUT)
-    todo = pipeline.due(have)
+    every = pipeline.due(have)
+    todo = every
+    code = code_key()
+    known = known_titles(code)
+    if args.only and all(c.name in known for c in every):
+        # run only what --only names: by a check's own name, or by a title it reported the last time this code ran whole
+        want = args.only.lower()
+        todo = [c for c in every if want in c.name.lower() or any(want in t.lower() for t in known[c.name])]
+        if not todo:
+            sys.exit(f"--only {args.only}: no check has that in its title")
+    elif args.only:
+        print(f"--only {args.only}: no whole run of this code has listed the checks' titles yet, so every check runs and the ones named are shown")
 
     def run(n: int) -> dict[str, list[str]]:
         return pipeline.run_check(todo[n], have)  # a check that crashes is a finding, and the others still run
@@ -1437,22 +1536,37 @@ def main():
     _RUN = run
     with ProcessPoolExecutor(max(1, args.jobs), mp_context=multiprocessing.get_context("fork")) as pool:
         found = list(pool.map(_run_check, range(len(todo))))
-    for got in found:
+    took: dict[str, tuple[float, int]] = {}  # a title's check: its seconds, and how many titles it reported
+    for (got, seconds) in found:
         for title, bad in got.items():
             if title in results:
                 raise SystemExit(f"two checks report under the same title: {title}")
             results[title] = bad
+            took[title] = (seconds, len(got))
+    if todo is every and not any(t.endswith("crashed") for t in results):
+        TITLES.parent.mkdir(parents=True, exist_ok=True)
+        TITLES.write_text(json.dumps({"code": code, "titles": {c.name: sorted(got) for c, (got, _) in zip(todo, found)}}, ensure_ascii=False, indent=1), encoding="utf-8")
     # a crashed check is always shown: its own title is lost, so --only could not find it
     shown = {t: b for t, b in results.items() if not args.only or args.only.lower() in t.lower() or t.endswith("crashed")}
     if not shown:
         sys.exit(f"--only {args.only}: no check has that in its title")
     for what, bad in shown.items():
-        print(f"{'ok  ' if not bad else 'FAIL'} {what}" + (f": {len(bad)}\n  " + "\n  ".join(bad if args.all else bad[:20]) if bad else ""))
+        seconds, titles = took[what]
+        spent = f"  [{seconds:.1f} s" + (f" for {titles} titles]" if titles > 1 else "]")
+        if isinstance(bad, Skipped):
+            print(f"SKIPPED {what}: {bad.reason}{spent}")
+            continue
+        print(f"{'ok  ' if not bad else 'FAIL'} {what}{spent}" + (f": {len(bad)}\n  " + "\n  ".join(bad if args.all else bad[:20]) if bad else ""))
         if bad and os.environ.get("GITHUB_ACTIONS"):  # shown on the run's summary page
             print(f"::error title=verify: {what}::{len(bad)} offenders, first: {bad[0]}")
     failed = [t for t, b in shown.items() if b]
-    print(f"\n{len(shown) - len(failed)} of {len(shown)} checks passed" + (f"; failed: {'; '.join(failed)}" if failed else ""))
-    sys.exit(1 if failed else 0)
+    skipped = [t for t, b in shown.items() if isinstance(b, Skipped)]
+    slow = sorted(((seconds, next(iter(got)) + (f" (and {len(got) - 1} more titles)" if len(got) > 1 else "")) for got, seconds in found if got), reverse=True)[:5]
+    print(f"\n{len(shown) - len(failed) - len(skipped)} of {len(shown)} checks passed" + (f"; failed: {'; '.join(failed)}" if failed else "")
+          + (f"; SKIPPED, which is not a pass: {'; '.join(skipped)}" if skipped else ""))
+    print(f"{time.monotonic() - began:.0f} s in all ({len(todo)} of {len(every)} checks of the table run); the slowest: "
+          + "; ".join(f"{t} {sec:.1f} s" for sec, t in slow))
+    sys.exit(1 if failed else 2 if skipped and not args.allow_skipped else 0)
 
 
 if __name__ == "__main__":

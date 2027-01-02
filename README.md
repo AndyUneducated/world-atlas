@@ -52,7 +52,7 @@ figures on the route cards are computed over the whole map.
 |:--|:--|
 | `schema/` | The cards' definition (M313): one file per kind of card, the shapes they share and every enumerated value with its names; the build's validation and the site's types and tables of names all come from it ([`docs/schema.md`](docs/schema.md)) |
 | `world/planet.yaml` | Planet and coordinate reference system |
-| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, insignia traditions (`insignia.yaml`), how forces are numbered (`numbering.yaml`), the file stem of each state (`files.yaml`), the known debt the checks let stand (`debt.yaml`: since M324 only pictures to redraw, among them the portraits of the officers it promoted), how many general officers a state may have and how high its ranks may stand, by regime and strength (`rank-bands.yaml`, M324), and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
+| `world/registry/` | China and the US (ISO 3166-1), Ranova's blocs, party internationals, required facilities, building types, licence plates, insignia traditions (`insignia.yaml`), how forces are numbered (`numbering.yaml`), the file stem of each state (`files.yaml`), the known debt the checks let stand (`debt.yaml`: every list is empty since M322; the two classes still open, pictures drawn before recipes were kept and careers not fully typed, are only counted, in `debt-ceiling.yaml`), how many general officers a state may have and how high its ranks may stand, by regime and strength (`rank-bands.yaml`, M324), and the flag system (`flag-system.yaml`) with every flag's design record (`flags/`) |
 | `world/divisions/` | Administrative divisions: territory, cities, districts |
 | `world/features/` | Natural features: mountain ranges, rivers, lakes, coastal landforms (bays, fjords, capes, straits, islands, river mouths), peaks, passes and glaciers |
 | `world/transport/` | Numbered routes (expressways, highways, cross-territory `G-XTR-…`), intercity railways and engineering standards |
@@ -291,9 +291,16 @@ Requirements: Node 22.12+ (CI uses 24) and Python 3.12+ (CI uses 3.14).
 ```sh
 pip install -r pipeline/requirements.txt
 npm install
-npm run data        # generate public/data
+npm run gate        # build public/data and run every check: the gate (the same as `npm run data`)
 npm run dev         # http://localhost:5173
 ```
+
+`npm run gate` (`scripts/gate.sh`) is the one list of what must pass before a push, and CI runs the same script
+(`--ci`). It prints a line per step with its exit status and seconds, ends with `PASS` or `FAIL` and exits non-zero on
+any failure; each step's output is kept in `scratch/gate/`. `npm run gate -- --fast` runs the checks that need no
+build (the site's types and reading layer, the checks of the sources, the key of the Linux record) in well under a
+minute. After a deploy, `npm run live` (`scripts/live-check.py`) asks the site which commit it was built from
+(`data/build.json`) and prints `PASS` when that is `HEAD` ([`docs/engineering.md`](docs/engineering.md), 关口).
 
 `pipeline/requirements.txt` pins numpy, scipy and shapely. The deployed site is built by CI on Linux, and that build
 is the truth: a build on another system differs in a few generated details (after M316 a Mac's build differs from a Linux build of the same sources in five lines' paths; a Linux build on ARM and one on x86 are byte for byte the same),
@@ -311,16 +318,17 @@ A build is one pipeline of steps in three stages (`pipeline/atlas/pipeline.py`; 
 | write | `entities.json`, `zones.geojson`, `manifest.json`, `warnings.json` | the cards |
 
 With the stage caches warm, rebuilding every region takes about 4 minutes on an 18-core machine (one process per
-region, the largest started first); when nothing the map is made of has changed the map stage is skipped and a build
-takes about 25 seconds. Every command of `pipeline/build.py` is these same steps and the same table of checks
+region, the largest started first; 3 min 40 s with the cards, measured 2027-01-01); when nothing the map is made of
+has changed the map stage is skipped and a build takes about 45 seconds. The whole gate then takes about a minute and
+a half, and its fast tier 11 seconds. The build says which it did: `map: cached`, or `map: made again, because …`. Every command of `pipeline/build.py` is these same steps and the same table of checks
 (`atlas/checks.py`); they differ in where the run starts and whether it writes:
 
 | Option | Effect |
 |:--|:--|
-| (none) | The map stage where its inputs changed (regions that did not change come from `.cache`), then the cards and write stages |
-| `--check` | The checks of the sources alone, in about 5 s (`npm run data:check`) |
-| `--lint` | `--check`, then the cards stage as a dry run on the last map with every check a build stops on and those that hold only publication (a stale picture, the debt ratchet), writing nothing: about 25 s, exit 1 on any problem (`npm run data:lint`). It needs a map that has every card of the sources: with none built, or a new place or line the map has not, it stops with one sentence naming the command |
-| `--text` | The cards and write stages on the map as last built, in about 25 s: enough after editing notes, traits, parties, forces, person cards, orders or conflicts. If anything the map is made of has changed it stops and says what: run a build |
+| (none) | The map stage where its inputs changed (regions that did not change come from `.cache`), then the cards and write stages. It exits 3, with the data written, if the build has a warning |
+| `--check` | The checks of the sources alone, in about 11 s (`npm run data:check`) |
+| `--lint` | `--check`, then the cards stage as a dry run on the last map with every check a build stops on and those that hold only publication (a stale picture, the debt ratchet), writing nothing: about 45 s, exit 1 on any problem (`npm run data:lint`). It is a writer's check between builds and no step of the gate: the build and `verify.py` run every one of its rows. It needs a map that has every card of the sources: with none built, or a new place or line the map has not, it stops with one sentence naming the command |
+| `--text` | The cards and write stages on the map as last built, in about 45 s: enough after editing notes, traits, parties, forces, person cards, orders or conflicts. If anything the map is made of has changed it stops and says what: run a build |
 | `--only <region> …` | Rebuild only the named regions (`cn-vk`, `ranova`, …); the others come from their last cached result, even if out of date. Such a map is not today's: `--text` and verify.py refuse it, and the next plain build rebuilds exactly the regions that were out of date |
 | `--fresh` | Ignore the cached map, regions and stages |
 | `--jobs N` | Regions built at once, one process each (default: one per core, at most 8) |
@@ -334,8 +342,8 @@ A step of the cards stage declares the card keys it adds, removes or changes and
 check is registered once and runs in every command that has what it needs. While the map stage writes `public/data`
 the last output waits in `.cache/data.prev` and is put back if the map stage fails; once a map is made it is kept,
 and if the cards stage then stops, `public/data` holds that map's layers until `--text` writes the cards.
-`verify.py` runs the cards and write stages a second time from the same map and compares the bytes with the files on
-disk.
+`verify.py` (about 45 s) runs the cards and write stages a second time from the same map and compares the bytes with
+the files on disk.
 
 Adding a region, step by step, with the scaffold command `pipeline/new_region.py`:
 [`docs/adding-a-region.md`](docs/adding-a-region.md).
@@ -402,7 +410,7 @@ takes as given, and throws on a card that breaks the guarantee. The checks that 
   What is not guaranteed: a field read through a type declared by name outside the layer that has it (`type Shape =
   { state?: string }`), a card walked as a bag of keys (`Object.entries(e)`), a key passed as a variable to a
   helper, `"state" in e`. A text check cannot tell these from honest code; they are left to review;
-- `npm run test:site` (`scripts/site-test.mjs`, in CI after verify and in `npm run data`): every card held to its
+- `npm run test:site` (`scripts/site-test.mjs`, a step of the gate, beside verify): every card held to its
   kind's definition (`schema/`), then every reader run over every card of the built data by the contract in
   `src/lib/read/contract.ts`, which reads how each kind belongs from the kinds' definitions (a state wherever one is due, nothing under a state that holds no land, a division's card colour
   equal to its map colour, the mark its kind must have, a name for its type, dates the formatter can write, a card
@@ -463,17 +471,20 @@ measured with `{{tokens}}` the build fills, `pipeline/atlas/figures.py`; no chec
 the division it is filed under, every card picture present as a file, no link markup left showing in any text, and a
 definition that holds together with every card as its kind's definition says (`pipeline/atlas/schema.py`: a type with no name or icon is refused by
 `build.py --check` as soon as it is added to `schema/enums.json`, and a card of a type no enumeration lists stops the build).
-`verify.py --only <text>` reports only the checks whose title contains the text and `--all` lists every offender; a
-check that crashes is reported as failed and the others still run. CI checks that the generated types are those the cards' definition gives, type-checks the site, checks its reading
-layer and validates the sources first (every record to its full depth), builds, uploads the record of what it generated and stops if the committed record of the Linux build is not that (`pipeline/tools/machines.py check`), runs `--lint` on the built data, then runs verify and the site test and deploys only if
-they pass. Pushing to `main` runs the pipeline and
+`verify.py --only <text>` runs only the checks whose title contains the text and `--all` lists every offender; each
+check prints the seconds it took, a check that crashes is reported as failed and the others still run, and a check
+that could not check says `SKIPPED`, which is not a pass (exit 2). CI runs the gate (`sh scripts/gate.sh --ci`): it checks that the generated types are those the cards' definition gives, type-checks the site and checks its reading
+layer first, builds (the build validates the sources first, every record to its full depth, and fails on a warning), stops if the committed record of the Linux build is not what it generated (`pipeline/tools/machines.py check`; the record is uploaded either way), then runs verify beside the site test, the planted faults, the vector tiles and the site build, and deploys only if
+every step passed. Pushing to `main` runs the pipeline and
 deploys to GitHub Pages through `.github/workflows/deploy.yml`; CI keeps `.cache` between
 runs, so only the regions that changed are rebuilt.
 
 Display-only layers with many features (land cover, streams, sea depth, streets, buildings) are packed into a
 [PMTiles](https://docs.protomaps.com/pmtiles/) vector tile archive by `pipeline/tiles.py`
 with [tippecanoe](https://github.com/felt/tippecanoe), and the site reads them tile by tile.
-CI always builds the archive. Without tippecanoe a local build loads the same layers as
+CI always builds the archive. The packed layers come from the map stage alone, so when a build leaves the map as it
+was, `tiles.py` says "already packed for this map" and does nothing (it goes by the key of the map's inputs and the
+archive's sha256, which it wrote into the manifest when it packed). Without tippecanoe a local build loads the same layers as
 GeoJSON, but `buildings.geojson` is now larger than a browser can parse in one piece (about
 512 MB), so a local preview of the whole map needs tippecanoe.
 

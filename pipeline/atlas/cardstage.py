@@ -266,10 +266,17 @@ def unmapped(world: World, stored: dict) -> list[str]:
     return sorted(base_entities(world).keys() - stored["cards"].keys())
 
 
-def run(world: World, stored: dict, *, dry: bool, write: bool, folder: Path | None = None) -> Build:
+def run(world: World, stored: dict, *, dry: bool, write: bool, folder: Path | None = None, checked: bool = True) -> Build:
     """The cards stage on the stored map, the checks of the cards, and (write) the write stage.
     Not dry: any problem stops the run before a file of public/data is touched. Dry: problems are gathered in
-    Build.problems with the warnings (common.WARNINGS), and files go under `folder`."""
+    Build.problems with the warnings (common.WARNINGS), and files go under `folder`.
+    checked=False (a dry run only): the steps and the write stage without the table's checks of the cards, for a
+    caller that wants the bytes and runs those checks itself (verify.py's second run, M326: it runs every row of the
+    table on the files as written, and ran them all a second time here for nothing). What the steps themselves
+    refuse (a write a step does not declare, a card that belongs nowhere, a token that cannot be filled) is still
+    gathered in Build.problems."""
+    if not checked and not dry:
+        raise ValueError("cardstage.run: only a dry run may leave the checks of the cards out; a build that writes public/data runs them")
     from . import checks  # noqa: PLC0415, F401  (registers the table)
     b = Build(world, stored, dry, folder)
     common.WARNINGS.clear()
@@ -288,7 +295,7 @@ def run(world: World, stored: dict, *, dry: bool, write: bool, folder: Path | No
             for msg in b.problems:
                 warn(msg)
             raise SystemExit(f"build stopped at step {s.name}: {len(b.problems)} problems (WARN above)")
-    found = pipeline.problems(have(b, ("sources", "pictures", "cards")), holds=("build", "publish") if dry and not write else ("build",), of="cards")
+    found = pipeline.problems(have(b, ("sources", "pictures", "cards")), holds=("build", "publish") if dry and not write else ("build",), of="cards") if checked else []
     b.problems += found
     if found and not dry:
         for msg in found:
@@ -300,7 +307,7 @@ def run(world: World, stored: dict, *, dry: bool, write: bool, folder: Path | No
     return b
 
 
-def dry_run(world: World, stored: dict, write: bool = False) -> tuple[Build, Path]:
+def dry_run(world: World, stored: dict, write: bool = False, checked: bool = True) -> tuple[Build, Path]:
     """`run` as a dry run in a fresh temporary folder (the caller removes it)."""
     folder = Path(tempfile.mkdtemp(prefix="atlas-dry-"))
-    return run(world, stored, dry=True, write=write, folder=folder), folder
+    return run(world, stored, dry=True, write=write, folder=folder, checked=checked), folder
